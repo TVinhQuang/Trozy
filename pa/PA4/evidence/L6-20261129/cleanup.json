@@ -1,0 +1,14 @@
+﻿{
+    "task":  "PA4 L6 execution",
+    "scratch":  "D:\\Trozy\\tmp\\pa4-system-nov29-v6",
+    "scratchRemoved":  true,
+    "method":  "Explicit task outputs and tool-generated browser contents were checked for reparse points, hashed, and deleted individually with native PowerShell. Empty directories were then removed. Final empty Intel directory required approved escalation.",
+    "cDriveCandidates":  0,
+    "blockedCandidates":  [
+
+                          ],
+    "counts":  null,
+    "reclaimedBytes":  null,
+    "metricsNote":  "The first cleanup process stopped at the final empty Intel directory before writing its counters. Recovery confirmed Intel was the only remaining entry and empty, then removed it and the empty task root. File counts and reclaimed bytes were not retained.",
+    "preserved":  "Published Excel workbooks, evidence ZIP and three screenshots."
+}
