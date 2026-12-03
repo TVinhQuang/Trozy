@@ -1,9 +1,10 @@
+import {exportJobs,ownedExport,prepareExportFile,finishExport,requestExport} from './scoped-export.mjs';
 import {meterPhotoExpiry} from '../shared/file-policy.mjs';
 import {prepareUpload,canReadFile} from './files.mjs';
 import {queueReminderSql,reminderMailId,acceptsNotice,preferenceKeys} from '../shared/notification-preferences.mjs';
 import {occupancyAction,applyDueTransfers} from './occupancy.mjs';
 import {createServer as httpCreateServer} from 'node:http';
-import {randomBytes,randomInt,createHmac,createHash} from 'node:crypto';
+import {randomBytes,randomInt,createHash} from 'node:crypto';
 import {readFileSync,existsSync,statSync} from 'node:fs';
 import {resolve,extname,sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -42,6 +43,23 @@ async function readJson(req){
 export function createApp(options={}){
   const exportKey=randomBytes(32);
   const store=openStore(options.dbPath??process.env.TROZY_DB_PATH??'data/trozy.sqlite');
+  store.db.exec('CREATE TABLE IF NOT EXISTS export_payloads (id TEXT PRIMARY KEY, content TEXT NOT NULL, expires_at INTEGER NOT NULL)');
+  function processExports(){
+    if(closing)return;
+    store.transaction(()=>{
+      store.db.prepare('DELETE FROM export_payloads WHERE expires_at<=?').run(Date.now());
+      for(const job of store.list('exportJobs')){
+        if(job.expiresAt<=Date.now()){store.remove('exportJobs',job.id);continue;}
+        if(job.status!=='queued')continue;
+        const owner=store.account(job.ownerId);
+        const payload=prepareExportFile(store,owner,job);
+        if(payload)store.db.prepare('INSERT OR REPLACE INTO export_payloads VALUES(?,?,?)').run(job.id,payload,job.expiresAt);
+        finishExport(store,job,!!payload);
+        if(payload)audit(store,owner,job.operation,'data',{id:job.propertyId,propertyId:job.propertyId},job.collections.join(', '));
+      }
+    });
+  }
+  function resumeExports(){try{processExports();}catch(error){console.error('Export processing failed',error.name);}}
   const tenantLinks=sqliteTenantLinks(store);
   const seed=options.seed??!['0','false'].includes(String(process.env.TROZY_SEED_DEMO).toLowerCase());if(seed)seedDemo(store);
   const ai=createAIService(store);
@@ -244,7 +262,11 @@ export function createApp(options={}){
         const input=await readJson(req);limit('verify:'+req.socket.remoteAddress,20);
         const verified=store.transaction(()=>{
           const token=store.db.prepare("SELECT t.*,u.email,u.pending_email,u.tenant_id,u.pending_invite FROM auth_tokens t JOIN users u ON u.id=t.user_id WHERE token_hash=? AND kind IN ('verify','change-email') AND expires_at>?").get(hashToken(String(input.token||'')),Date.now());
-          if(!token)fail(400,'Mã xác thực không hợp lệ hoặc hết hạn.');
+          if(!token){
+            const completed=store.db.prepare("SELECT 1 FROM auth_tokens t JOIN users u ON u.id=t.user_id WHERE token_hash=? AND kind='verified-receipt' AND expires_at>? AND u.verified=1 AND t.target_email=u.email").get(hashToken(String(input.token||'')),Date.now());
+            if(completed)return;
+            fail(400,'Mã xác thực không hợp lệ hoặc hết hạn.');
+          }
           if(token.kind==='change-email'){
             if(!token.target_email||token.target_email!==token.pending_email)fail(400,'Yêu cầu đổi email đã thay đổi.');
             store.db.prepare('UPDATE users SET email=?,verified=1,pending_email=NULL WHERE id=?').run(token.target_email,token.user_id);
@@ -255,7 +277,7 @@ export function createApp(options={}){
           }else{
             if(token.target_email&&token.target_email!==token.email)fail(400,'Địa chỉ xác thực đã thay đổi.');
             store.db.prepare('UPDATE users SET verified=1,pending_invite=NULL WHERE id=?').run(token.user_id);
-            store.db.prepare('DELETE FROM auth_tokens WHERE token_hash=?').run(token.token_hash);
+            store.db.prepare("UPDATE auth_tokens SET kind='verified-receipt' WHERE token_hash=?").run(token.token_hash);
             if(token.pending_invite)return {user:store.account(token.user_id),code:token.pending_invite};
           }
         });
@@ -321,24 +343,28 @@ export function createApp(options={}){
         if(path==='/api/auth/resend-verification'&&req.method==='POST'){
           await readJson(req);limit(`resend:${user.id}`,3);if(user.verified)return json(res,200,{ok:true});store.transaction(()=>outbox(user,'verify'));return json(res,200,{ok:true,delivery:smtpConfigured()?'smtp':'local-outbox'});
         }
+        if(path==='/api/export/jobs'&&req.method==='GET')return json(res,200,exportJobs(store,user,new URL(req.url,'http://localhost').searchParams.get('propertyId')));
+        if(path.startsWith('/api/export/files/')&&req.method==='GET'){
+          const job=ownedExport(store,user,path.slice('/api/export/files/'.length));
+          const file=store.db.prepare('SELECT content FROM export_payloads WHERE id=? AND expires_at>?').get(job.id,Date.now());
+          if(!file)fail(410,'Tệp đã hết hạn. Vui lòng xuất lại.');
+          recordAccess(store,user,{ownerId:user.id,propertyId:job.propertyId},'data',job.id,'download','success');
+          res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Content-Disposition':'attachment; filename="trozy-'+job.id+'.json"'});return res.end(file.content);
+        }
         if((path==='/api/export/preview'||path==='/api/export/download')&&req.method==='POST'){
           const input=await readJson(req),property=store.get('properties',String(input.propertyId||''));
           const scope={ownerId:property?.ownerId,propertyId:property?.id},download=path.endsWith('/download');
           try{
-            if(user.role!=='landlord')fail(403,'Chỉ chủ trọ được xuất dữ liệu cơ sở.');
-            if(!property||property.ownerId!==user.id)fail(404,'Không tìm thấy cơ sở.');
-            if(!['backup','export'].includes(input.operation)||!Array.isArray(input.collections)||!input.collections.length||input.collections.some(c=>!COLLECTIONS.includes(c)))fail(400,'Chọn nghiệp vụ và loại dữ liệu hợp lệ.');
-            const collections=[...new Set(input.collections)].sort(),scoped=dataFor(store,user);
-            const data=Object.fromEntries(collections.map(c=>[c,scoped[c].filter(r=>(c==='properties'?r.id:r.propertyId)===property.id).map(r=>{
-              if(c!=='tenants')return r;
-              const {inviteCode,inviteExpiresAt,...profile}=r;return profile;
-            }).sort((a,b)=>a.id.localeCompare(b.id))]));
-            const revision=createHmac('sha256',exportKey).update(JSON.stringify([user.id,property.id,input.operation,data])).digest('hex');
-            if(!download)return json(res,200,{propertyId:property.id,operation:input.operation,revision,counts:Object.fromEntries(collections.map(c=>[c,data[c].length]))});
-            if(input.revision!==revision)fail(409,'Phạm vi hoặc dữ liệu đã thay đổi. Vui lòng xem trước lại.');
-            audit(store,user,input.operation,'data',{id:property.id,propertyId:property.id},collections.join(', '));
-            recordAccess(store,user,scope,'data',property.id,'download','success');
-            return json(res,200,{format:'trozy-backup-v1',operation:input.operation,propertyId:property.id,exportedAt:now(),data});
+            const result=requestExport(store,user,input,download,exportKey);
+            if(result.jobId){
+              if(result.status==='queued')setImmediate(resumeExports);
+              return json(res,202,result);
+            }
+            if(download){
+              audit(store,user,input.operation,'data',{id:property.id,propertyId:property.id},[...new Set(input.collections)].join(', '));
+              recordAccess(store,user,scope,'data',property.id,'download','success');
+            }
+            return json(res,200,result);
           }catch(error){recordAccess(store,user,scope,'data',property?.ownerId===user.id?property.id:'',download?'download':'view',[403,404].includes(error.status)?'denied':'failed');throw error;}
         }
         if(path==='/api/export'&&req.method==='GET'){
@@ -476,6 +502,7 @@ export function createApp(options={}){
     }
   }
   const server=httpCreateServer(handler);server.requestTimeout=30000;server.headersTimeout=15000;
+  const exportTimer=setInterval(resumeExports,60000);exportTimer.unref();
   const reminderTimer=setInterval(runReminderCycle,24*60*60*1000);reminderTimer.unref?.();
   const initialReminder=setImmediate(runReminderCycle);
   let closePromise;
@@ -483,7 +510,7 @@ export function createApp(options={}){
     if(closePromise)return closePromise;
     // Stop new connections before closing the queue. An in-flight submission either
     // commits with its durable jobs or rolls back through the creation hook.
-    closing=true;clearInterval(reminderTimer);clearImmediate(initialReminder);
+    closing=true;clearInterval(exportTimer);clearInterval(reminderTimer);clearImmediate(initialReminder);
     const serverStopped=new Promise((resolve,reject)=>server.close(error=>error&&error.code!=='ERR_SERVER_NOT_RUNNING'?reject(error):resolve()));
     closePromise=Promise.allSettled([serverStopped,meterAutomatic.close(),notificationDispatch]).then(results=>{store.close();const failed=results.find(result=>result.status==='rejected');if(failed)throw failed.reason;});
     return closePromise;

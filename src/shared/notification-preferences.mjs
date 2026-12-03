@@ -11,7 +11,7 @@ export const preferenceKeys = [...noticeCategories,'emailNotifications',...notic
 
 export function noticeCategory(notice) {
   if(notice.source==='utility-ai')return 'alerts';
-  if(notice.id?.startsWith('rem_ticket_'))return 'support';
+  if(notice.kind==='support'||notice.id?.startsWith('rem_ticket_'))return 'support';
   return {invoice:'invoices',contract:'contracts',maintenance:'maintenance'}[notice.kind]||'general';
 }
 

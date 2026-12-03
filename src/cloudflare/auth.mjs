@@ -192,17 +192,21 @@ export async function authRoute(env,request,path,input,user,json) {
     const digest=hashToken(String(input.token||''));
     const row=await statement(env,`SELECT u.*,t.kind,t.target_email FROM auth_tokens t JOIN users u ON u.id=t.user_id
       WHERE token_hash=? AND expires_at>? AND kind IN ('verify','change-email')`,digest,Date.now()).first();
+    if(!row){
+      const completed=await statement(env,`SELECT 1 FROM auth_tokens t JOIN users u ON u.id=t.user_id WHERE t.token_hash=? AND t.kind='verified-receipt' AND t.expires_at>? AND u.verified=1 AND t.target_email=u.email`,digest,Date.now()).first();
+      if(completed)return json({ok:true,message:'Email đã được xác thực. Bạn có thể đăng nhập.'});
+    }
     if(!row||row.target_email!==(row.kind==='verify'?row.email:row.pending_email)) fail(400,'Liên kết không hợp lệ hoặc đã hết hạn.');
     const result=await env.DB.batch([
       statement(env,`UPDATE users SET verified=1,email=?,pending_email=NULL,pending_invite=NULL WHERE id=? AND (CASE WHEN ?='verify' THEN email ELSE pending_email END)=? AND EXISTS
-        (SELECT 1 FROM auth_tokens WHERE token_hash=? AND expires_at>?)`,row.target_email,row.id,row.kind,row.target_email,digest,Date.now()),
+        (SELECT 1 FROM auth_tokens WHERE token_hash=? AND kind=? AND expires_at>?)`,row.target_email,row.id,row.kind,row.target_email,digest,row.kind,Date.now()),
       ...(row.tenant_id?[
         statement(env,`UPDATE records SET data=json_set(data,'$.email',?) WHERE collection='tenants' AND id=? AND owner_id=?
           AND EXISTS(SELECT 1 FROM users WHERE id=? AND email=?)`,row.target_email,row.tenant_id,row.landlord_id,row.id,row.target_email),
         statement(env,'INSERT INTO owner_revisions(owner_id,version) VALUES(?,1) ON CONFLICT(owner_id) DO UPDATE SET version=version+1',row.landlord_id)
       ]:[]),
       ...(row.kind==='change-email'?[statement(env,expireTenantLinkRequests,row.id,row.target_email,row.target_email)]:[]),
-      statement(env,'DELETE FROM auth_tokens WHERE token_hash=?',digest)]);
+      row.kind==='verify'?statement(env,"UPDATE auth_tokens SET kind='verified-receipt' WHERE token_hash=? AND kind='verify'",digest):statement(env,'DELETE FROM auth_tokens WHERE token_hash=?',digest)]);
     if(!result[0].meta.changes) fail(400,'Liên kết đã dùng.');
     const link=row.kind==='verify'&&row.pending_invite
       ?await workerTenantLinks(env).submit({...row,verified:1},row.pending_invite,{afterVerification:true}):null;

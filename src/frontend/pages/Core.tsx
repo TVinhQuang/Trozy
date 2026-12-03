@@ -563,7 +563,9 @@ function TransferInfo({invoice}:{invoice:RecordData}){
   const amount=Math.max(0,invoice.total-invoice.paid),room=data.rooms.find(r=>r.id===invoice.roomId)?.code||invoice.roomCode||invoice.roomId;
   if(invoice.status!=='issued'||!amount)return null;
   if(!settings?.bankAccount||!settings.bankBin||!settings.bankOwner)return <div className="callout"><p>Chưa đủ thông tin tài khoản nhận tiền. Vui lòng liên hệ chủ trọ.</p></div>;
-  const content=['TROZY',invoice.id,room,invoice.period].join(' ');
+  const content=['TROZY',invoice.id,room,invoice.period].join(' ').normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D')
+    .replace(/[^a-zA-Z0-9 ]/g,'').replace(/ +/g,' ').trim();
   const src='https://img.vietqr.io/image/'+encodeURIComponent(settings.bankBin)+'-'+encodeURIComponent(settings.bankAccount)+'-qr_only.png?'+new URLSearchParams({amount:String(amount),addInfo:content,accountName:settings.bankOwner});
   return <div className="transfer-box"><div><h3>Thông tin chuyển khoản</h3><p>{settings.bankName} · <b>{settings.bankAccount}</b></p><p>{settings.bankOwner}</p><p>Số tiền còn phải trả: <b>{money(amount)}</b></p><small>Nội dung: <b>{content}</b></small><p className="muted small">Chủ trọ xác nhận sau khi nhận tiền.</p><button className="btn btn-sm" onClick={async()=>{await refresh();setFailed('');setAttempt(n=>n+1);}}>Làm mới thông tin thanh toán</button></div>{failed===src?<p role="status">Chưa tải được mã VietQR. Bạn có thể dùng thông tin chuyển khoản trên.</p>:<img key={src+attempt} width="160" height="160" alt="VietQR chuyển khoản hóa đơn" referrerPolicy="no-referrer" src={src} onError={()=>setFailed(src)}/>}</div>;
 }

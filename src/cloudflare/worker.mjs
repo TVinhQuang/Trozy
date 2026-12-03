@@ -1,5 +1,5 @@
 import {mailConfigured,queueNotification,queueAutomaticReminders,deliverQueuedNotifications} from './mail.mjs';
-import {createHmac} from 'node:crypto';
+import {exportJobs,ownedExport,prepareExportFile,finishExport,requestExport} from '../backend/scoped-export.mjs';
 import {audit,createRecord,dataFor,deleteRecord,fail,generatePeriodInvoices,generateReminders,getRecord,importRecords,ownerId,performAction,previewImport,publicTenant,updateRecord} from '../backend/domain.mjs';
 import {COLLECTIONS,hashToken,id,now,safeUser,today} from '../backend/model.mjs';
 import {applyDueTransfers,occupancyAction} from '../backend/occupancy.mjs';
@@ -44,22 +44,20 @@ function access(env,user,row,resource,key,action,outcome) {
   return env.DB.prepare('INSERT INTO access_events(id,ownerId,propertyId,actorId,actorName,createdAt,resource,recordId,action,outcome) VALUES(?,?,?,?,?,?,?,?,?,?)')
     .bind(id('access'),ownerId(user)||user.id,row?.ownerId===ownerId(user)?row.propertyId||null:null,user.id,user.name,now(),resource,key,action,outcome);
 }
-function exportData(env,store,user,input,download) {
-  if(user.role!=='landlord') fail(403,'Chỉ chủ trọ được xuất dữ liệu cơ sở.');
-  const property=getRecord(store,user,'properties',input.propertyId),scoped=dataFor(store,user);
-  if(!['backup','export'].includes(input.operation)||!input.collections?.length||!Array.isArray(input.collections)||input.collections.some(key=>!COLLECTIONS.includes(key))) fail(400,'Chọn loại dữ liệu cần xuất.');
-  const data=Object.fromEntries([...new Set(input.collections)].sort().map(c=>[c,scoped[c].filter(r=>(c==='properties'?r.id:r.propertyId)===property.id).map(r=>{
-    if(c!=='tenants') return r;
-    const {inviteCode,inviteExpiresAt,...profile}=r;return profile;
-  }).sort((a,b)=>a.id.localeCompare(b.id))]));
-  const revision=createHmac('sha256',env.TROZY_DATA_KEY).update(JSON.stringify([user.id,property.id,input.operation,data])).digest('hex');
-  if(!download) return {revision,operation:input.operation,propertyId:property.id,counts:Object.fromEntries(Object.entries(data).map(([k,v])=>[k,v.length]))};
-  if(input.revision!==revision) fail(409,'Dữ liệu đã thay đổi. Vui lòng xem trước lại.');
-  audit(store,user,input.operation,'data',{id:property.id,propertyId:property.id},input.collections.join(', '));
-  return {format:'trozy-backup-v1',exportedAt:now(),propertyId:property.id,operation:input.operation,data};
+async function processExports(env,user){
+  const store=await openOwnerStore(env,user,{includeFiles:false});
+  for(const job of store.list('exportJobs',user.id)){
+    if(job.expiresAt<=Date.now()){store.remove('exportJobs',job.id);continue;}
+    if(job.status!=='queued')continue;
+    const payload=prepareExportFile(store,user,job);
+    if(payload)await env.FILES.put('export/'+job.id,payload,{expiration:Math.max(Math.ceil(job.expiresAt/1000),Math.ceil(Date.now()/1000)+61)});
+    finishExport(store,job,!!payload);
+    if(payload)audit(store,user,job.operation,'data',{id:job.propertyId,propertyId:job.propertyId},job.collections.join(', '));
+  }
+  await store.commit();
 }
 
-async function api(request,env,url,path) {
+async function api(request,env,url,path,ctx) {
   const method=request.method;
   if(method==='GET'&&path==='/health') {
     await env.DB.prepare('SELECT version FROM owner_revisions LIMIT 1').first();
@@ -127,8 +125,18 @@ async function api(request,env,url,path) {
   } else if(path==='/export'&&method==='GET'){
     if(user.role==='landlord') fail(400,'Chọn cơ sở và xem trước dữ liệu xuất.');
     result={format:'trozy-backup-v1',exportedAt:now(),user:safeUser(user),data:dataFor(store,user)};
+  } else if(path==='/export/jobs'&&method==='GET'){
+    result=exportJobs(store,user,url.searchParams.get('propertyId'));
+  } else if(path.startsWith('/export/files/')&&method==='GET'){
+    const job=ownedExport(store,user,path.slice('/export/files/'.length));
+    const payload=await env.FILES.get('export/'+job.id,'stream');
+    if(!payload)fail(503,'Tệp đang đồng bộ. Vui lòng thử tải lại.');
+    await access(env,user,store.get('properties',job.propertyId),'data',job.id,'download','success').run();
+    return new Response(payload,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Content-Disposition':'attachment; filename="trozy-'+job.id+'.json"'}});
   } else if(['/export/preview','/export/download'].includes(path)&&post){
-    result=exportData(env,store,user,input,path.endsWith('/download'));
+    result=requestExport(store,user,input,path.endsWith('/download'),env.TROZY_DATA_KEY);
+    if(result.jobId)status=202;
+    else if(path.endsWith('/download'))audit(store,user,input.operation,'data',{id:input.propertyId,propertyId:input.propertyId},input.collections.join(', '));
     extra.push(access(env,user,store.get('properties',input.propertyId),'data',input.propertyId,path.endsWith('/download')?'download':'view','success'));
   } else if(/^\/access-log(?:\/[^/]+)?$/.test(path)&&method==='GET'){
     const key=path.split('/')[2],{sql,args}=accessLogQuery(store,user,url.searchParams,key);
@@ -247,14 +255,15 @@ async function api(request,env,url,path) {
     result=performAction(fresh,user,path.slice(9),input);
     await fresh.commit();
   }
+  if(status===202&&result?.jobId&&result.status==='queued'&&ctx?.waitUntil)ctx.waitUntil(processExports(env,user));
   return json(result,status);
 }
 
 export default {
-  async fetch(request,env) {
+  async fetch(request,env,ctx) {
     const url=new URL(request.url);
     if(!url.pathname.startsWith('/api/')&&url.pathname!=='/api') return env.ASSETS.fetch(request);
-    try { return await api(request,env,url,decodeURIComponent(url.pathname.slice(4))); }
+    try { return await api(request,env,url,decodeURIComponent(url.pathname.slice(4)),ctx); }
     catch(error) {
       if(error instanceof URIError) return json({error:'Đường dẫn không hợp lệ.'},400);
       if(error.status) return json({error:error.message},error.status);
@@ -277,6 +286,7 @@ export default {
           generatePeriodInvoices(store,user,{propertyId:config.propertyId,period:date.slice(0,7)});
       }
       await store.commit(queueAutomaticReminders(env,store,user.id));
+      if(store.list('exportJobs',user.id).length)await processExports(env,user);
     }
     await env.DB.prepare("INSERT INTO scheduled_work(name,cursor) VALUES('owners',?) ON CONFLICT(name) DO UPDATE SET cursor=excluded.cursor")
       .bind(owners.length===4?owners.at(-1).id:'').run();

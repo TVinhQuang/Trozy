@@ -60,6 +60,26 @@ function fixture(t) {
   return {sql,blobs,request,env};
 }
 
+test('Worker finishes a queued export in its scheduler and privately serves its JSON',async t=>{
+  const {sql,request,env}=fixture(t);
+  const insert=sql.prepare("INSERT INTO records(collection,id,owner_id,property_id,data) VALUES('rooms',?,'o','p',?)");
+  for(let n=0;n<1000;n++){
+    const room={id:'bulk'+n,code:'B'+n,ownerId:'o',propertyId:'p'};
+    insert.run(room.id,JSON.stringify(room));
+  }
+  const scope={propertyId:'p',operation:'export',collections:['rooms']};
+  const preview=await (await request('o','/export/preview',scope)).json();
+  const pending=await request('o','/export/download',{...scope,revision:preview.revision});
+  assert.equal(pending.status,202);
+  const {jobId}=await pending.json();
+  await worker.scheduled({},env);
+  const file=await request('o','/export/files/'+jobId);
+  assert.equal(file.status,200);
+  assert.equal((await file.json()).data.rooms.length,preview.counts.rooms);
+  assert.equal((await request('other','/export/files/'+jobId)).status,404);
+  assert.equal((await request('t','/export/files/'+jobId)).status,403);
+});
+
 test('UC18 Worker serializes decisions, invalidates stale requests and consumes accepted codes',async t=>{
   const {sql,env,request}=fixture(t);
   const owner=await openOwnerStore(env,{id:'o',role:'landlord'});
@@ -252,7 +272,7 @@ test('mail verification uses a private delivery binding; OTP and reset grant are
   assert.equal((await request('','/auth/login',creds)).status,403);
   const token=new URL(sent.at(-1).url).searchParams.get('token');
   assert.equal((await request('','/auth/verify-email',{token})).status,200);
-  assert.equal((await request('','/auth/verify-email',{token})).status,400);
+  assert.equal((await request('','/auth/verify-email',{token})).status,200);
   assert.equal((await request('','/auth/login',creds)).status,200);
   assert.equal((await request('','/auth/forgot-password',{email})).status,200);
   const otp=sent.at(-1).otp;

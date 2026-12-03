@@ -176,7 +176,14 @@ export function dataFor(store,user){
 }
 export function getRecord(store,user,collection,key){const row=store.get(collection,key);must(visible(store,user,collection,row),'Không tìm thấy dữ liệu hoặc bạn không có quyền truy cập.',404);return row;}
 export function audit(store,user,action,collection,row,detail=''){
-  store.put('audits',{id:id('audit'),ownerId:ownerId(user),propertyId:row?.propertyId||(collection==='properties'?row?.id:undefined),actorId:user.id,actorName:user.name,action,collection,recordId:row?.id,detail,changes:store.changeFields(collection,row?.id)});
+  const auditOwner=collection==='users'&&row?.id===user.id ? ownerId(user)??user.id : ownerId(user);
+  store.put('audits',{id:id('audit'),ownerId:auditOwner,propertyId:row?.propertyId||(collection==='properties'?row?.id:undefined),actorId:user.id,actorName:user.name,action,collection,recordId:row?.id,detail,changes:store.changeFields(collection,row?.id)});
+}
+function notifyTicketParty(store,user,ticket,body){
+  const recipient=user.role==='tenant'?ticket.ownerId:store.get('tenants',ticket.tenantId)?.userId;
+  if(!recipient)return;
+  store.put('notifications',{id:id('not'),ownerId:ticket.ownerId,propertyId:ticket.propertyId,roomId:ticket.roomId,
+    tenantId:ticket.tenantId,recipientUserId:recipient,ticketId:ticket.id,kind:'support',title:ticket.title,body,readBy:[]});
 }
 function reference(store,user,collection,key){must(typeof key==='string'&&key,'Thiếu dữ liệu liên kết.');const row=store.get(collection,key);must(row&&row.ownerId===ownerId(user),'Dữ liệu liên kết không hợp lệ hoặc không thuộc quyền quản lý.',403);return row;}
 function number(value,label,{min=0,integer=true}={}){const n=Number(value);must(value!==''&&value!==null&&value!==undefined&&Number.isFinite(n)&&(!integer||Number.isSafeInteger(n))&&n>=min&&n<=1e12,`${label} phải là ${integer?'số nguyên':'số'} hợp lệ${min>=0?' không âm':''}.`);return n;}
@@ -312,9 +319,20 @@ function normalize(store,user,collection,input,existing){
       const amenity=reference(store,user,'amenities',row.amenityId);must(amenity.active,'Tiện ích tạm ngừng nhận đăng ký.');must(!row.propertyId||row.propertyId===amenity.propertyId,'Tiện ích không thuộc cơ sở.');row.propertyId=amenity.propertyId;
       if(user.role==='landlord')must(row.tenantId,'Vui lòng chọn người thuê đăng ký tiện ích.');
       must(/^([01]\d|2[0-3]):[0-5]\d$/.test(row.startTime)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(row.endTime)&&row.startTime<row.endTime,'Khoảng thời gian đăng ký không hợp lệ.');
-      const overlap=store.list('bookings',row.ownerId).filter(b=>b.id!==row.id&&b.amenityId===row.amenityId&&b.date===row.date&&b.status==='confirmed'&&b.startTime<row.endTime&&b.endTime>row.startTime);
-      const starts=[row.startTime,...overlap.map(b=>b.startTime).filter(t=>t>=row.startTime)];
-      must(starts.every(t=>overlap.filter(b=>b.startTime<=t&&b.endTime>t).length<amenity.capacity),'Tiện ích đã đủ lượt đăng ký trong thời gian này.',409);
+      const bookings=store.list('bookings',row.ownerId).filter(b=>b.id!==row.id&&b.amenityId===row.amenityId&&b.date===row.date&&b.status==='confirmed');
+      const minutes=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
+      const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+      const duration=minutes(row.endTime)-minutes(row.startTime);
+      function available(start,end){
+        const overlap=bookings.filter(b=>b.startTime<end&&b.endTime>start);
+        return [start,...overlap.map(b=>b.startTime).filter(t=>t>=start)].every(t=>overlap.filter(b=>b.startTime<=t&&b.endTime>t).length<amenity.capacity);
+      }
+      if(!available(row.startTime,row.endTime)){
+        const starts=[...new Set([row.endTime,...bookings.map(b=>b.endTime)])].filter(t=>t>row.startTime).sort();
+        const next=starts.find(t=>minutes(t)+duration<1440&&available(t,hhmm(minutes(t)+duration)));
+        const suggestion=next?' Khung giờ còn trống: '+next+'–'+hhmm(minutes(next)+duration)+'.':' Vui lòng chọn ngày khác.';
+        must(false,'Tiện ích đã đủ lượt đăng ký trong thời gian này.'+suggestion,409);
+      }
       break;
     }
     case 'settings':
@@ -389,7 +407,10 @@ export function updateRecord(store,user,collection,key,input){
   if(collection==='handovers'&&existing.inspectionPending&&row.condition?.trim())row.inspectionPending=false;
   if(collection==='readings'&&existing.confirmed){const changed=['electricOld','electricNew','waterOld','waterNew'].some(key=>Number(row[key])!==Number(existing[key]));if(changed){const reason=text(input.editReason||'','Lý do mở khóa/chỉnh sửa chỉ số',5,1000);row.history=[...(existing.history||[]),{...Object.fromEntries(['period','electricOld','electricNew','waterOld','waterNew','photoFileId','electricPhotoFileId','waterPhotoFileId','recordedAt','recorderId','finalizedAt'].map(key=>[key,existing[key]])),reason,editedBy:user.id,editedAt:now()}];row.recorderId=user.id;row.recordedAt=now();row.finalizedAt=row.confirmed?now():null;}}
   if(collection==='invoices')Object.assign(row,calculateInvoice(store,user,invoiceInput(existing,input)),{status:'draft',paid:0});
-  if(collection==='properties'&&row.archived&&!existing.archived)must(!store.list('contracts',user.id).some(c=>c.propertyId===key&&['active','terminating','scheduled'].includes(c.status)),'Cần kết thúc các hợp đồng trước khi lưu trữ cơ sở.');
+  if(collection==='properties'&&row.archived&&!existing.archived){
+    const contracts=store.list('contracts',user.id).filter(c=>c.propertyId===key&&['active','terminating','scheduled'].includes(c.status));
+    if(contracts.length)must(false,'Cần kết thúc các hợp đồng trước khi lưu trữ cơ sở. '+contracts.map(c=>c.id+' (phòng '+(store.get('rooms',c.roomId)?.code||c.roomId)+')').join(', '));
+  }
   const saved=store.put(collection,row);if(collection==='invoices')assignInvoiceCharges(store,saved);audit(store,user,'update',collection,saved);
   if(collection==='readings'&&(existing.confirmed||saved.confirmed))syncReadingAlerts(store,user,saved);
   return saved;
@@ -1136,9 +1157,17 @@ export function performAction(store,user,name,input){
     }
     case 'ticket-reply':{
       row=getRecord(store,user,'tickets',input.id);const body=text(input.body,'Nội dung phản hồi',1,5000);checkFile(store,user,input.fileId,row);
+      notifyTicketParty(store,user,row,body);
       saved=store.put('tickets',{...row,messages:[...(row.messages||[]),{id:id('msg'),authorId:user.id,authorName:user.name,body,createdAt:now(),...(input.fileId?{fileId:input.fileId}:{})}]});audit(store,user,name,'tickets',saved);return saved;
     }
-    case 'ticket-transition':row=getRecord(store,user,'tickets',input.id);must(!row.cancelledAt,'Đề nghị đã rút. Hãy tạo đề nghị mới.',409);must(['open','progress','resolved'].includes(input.status),'Trạng thái không hợp lệ.');must(user.role==='landlord'||(row.status==='resolved'&&input.status==='open'),'Bạn chỉ được mở lại yêu cầu đã giải quyết.',403);saved=store.put('tickets',{...row,status:input.status});audit(store,user,name,'tickets',saved);return saved;
+    case 'ticket-transition':
+      row=getRecord(store,user,'tickets',input.id);must(!row.cancelledAt,'Đề nghị đã rút. Hãy tạo đề nghị mới.',409);
+      must(['open','progress','resolved'].includes(input.status),'Trạng thái không hợp lệ.');
+      must(user.role==='landlord'||(row.status==='resolved'&&input.status==='open'),'Bạn chỉ được mở lại yêu cầu đã giải quyết.',403);
+      if(row.status===input.status)return row;
+      saved=store.put('tickets',{...row,status:input.status});
+      notifyTicketParty(store,user,saved,{open:'Yêu cầu đã được mở lại.',progress:'Yêu cầu đang được xử lý.',resolved:'Yêu cầu đã được giải quyết.'}[input.status]);
+      audit(store,user,name,'tickets',saved);return saved;
     case 'invite-tenant':{
       row=getRecord(store,user,'tenants',input.id);must(!row.userId,'Hồ sơ đã liên kết với tài khoản.');const inviteCode=id('INV').slice(4).toUpperCase();saved=store.put('tenants',{...row,inviteCode,inviteExpiresAt:Date.now()+7*86400000});audit(store,user,name,'tenants',saved);return {inviteCode,expiresAt:saved.inviteExpiresAt};
     }

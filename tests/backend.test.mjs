@@ -23,6 +23,61 @@ async function fixture(t,options={}){
 const post=(cookie,body)=>({method:'POST',cookie,body});
 const patch=(cookie,body)=>({method:'PATCH',cookie,body});
 
+test('large scoped export completes in the background and its file belongs to the requesting landlord',async t=>{
+  const {request,store,login}=await fixture(t),owner=await login(),other=await login('khac@trozy.vn');
+  store.transaction(()=>{
+    for(let n=0;n<1000;n++)store.put('rooms',{id:'export_room_'+n,ownerId:'owner_demo',propertyId:'property_01',code:'E'+n});
+  });
+  const scope={propertyId:'property_01',operation:'export',collections:['rooms']};
+  const preview=await request('/api/export/preview',post(owner,scope));
+  const created=await request('/api/export/download',post(owner,{...scope,revision:preview.body.revision}));
+  assert.equal(created.status,202);
+  const path='/api/export/files/'+created.body.jobId;
+  let file;
+  for(let i=0;i<20;i++){
+    file=await request(path,{cookie:owner});
+    if(file.status===200)break;
+    await new Promise(resolve=>setTimeout(resolve,25));
+  }
+  assert.equal(file.status,200);
+  assert.equal(file.body.data.rooms.length,preview.body.counts.rooms);
+  assert.ok(file.body.data.rooms.every(r=>r.propertyId===scope.propertyId));
+  assert.equal((await request(path,{cookie:other})).status,404);
+  assert.equal((await request('/api/export/jobs?propertyId=property_01',{cookie:owner})).body[0].status,'ready');
+  assert.equal(store.get('notifications','notice_'+created.body.jobId).recipientUserId,'owner_demo');
+});
+
+test('verified tenant without a room can change password and invalidate the old session',async t=>{
+  const {request,login,store}=await fixture(t);
+  const email='new-tenant@example.invalid';
+  const {createUser}=await import('../src/backend/db.mjs');
+  createUser(store,{name:'Người thuê QA',email,password:'FirstPass2026',role:'tenant',verified:true});
+  const before=await login(email,'FirstPass2026');
+  const changed=await request('/api/auth/change-password',post(before,{currentPassword:'FirstPass2026',password:'NextPass2026',confirmation:'NextPass2026'}));
+  assert.equal(changed.status,200);
+  assert.equal((await request('/api/auth/me',{cookie:before})).status,401);
+  assert.equal((await request('/api/auth/login',post(null,{email,password:'FirstPass2026'}))).status,401);
+  await login(email,'NextPass2026');
+});
+
+test('support replies and status changes notify only the other party',async t=>{
+  const {request,login,store}=await fixture(t);
+  const landlord=await login(),tenant=await login('thue@trozy.vn');
+  const act=(cookie,name,input)=>request('/api/actions/'+name,post(cookie,{id:'ticket_01',...input}));
+  for(const [cookie,name,input,recipient] of [
+    [landlord,'ticket-reply',{body:'Phí vệ sinh đã được đối chiếu.'},'user_tenant'],
+    [landlord,'ticket-transition',{status:'resolved'},'user_tenant'],
+    [tenant,'ticket-transition',{status:'open'},'owner_demo'],
+    [tenant,'ticket-reply',{body:'Xin đối chiếu thêm.'},'owner_demo'],
+  ]){
+    const old=new Set(store.list('notifications').map(n=>n.id));
+    assert.equal((await act(cookie,name,input)).status,200);
+    const notices=store.list('notifications').filter(n=>!old.has(n.id)&&n.ticketId==='ticket_01');
+    assert.deepEqual(notices.map(n=>n.recipientUserId),[recipient]);
+    if(input.body)assert.ok(notices[0].body.includes(input.body));
+  }
+});
+
 test('UC67 Node exposes the linked requester’s result and retains contact data during an active tenancy',async t=>{
   const {request,login,store}=await fixture(t),landlord=await login(),tenant=await login('thue@trozy.vn');
   const act=(name,body,actor)=>request('/api/actions/privacy-'+name,post(actor,body));
@@ -244,6 +299,9 @@ test('invite linking, local mail tokens, reset invalidation and origin protectio
   const registered=await request('/api/auth/register',post(null,{name:'Trần Thu Hà',email:'ha.demo@example.com',password:'Password@123',consent:true,phone:'0912345678',role:'tenant',inviteCode:invite.body.inviteCode}));assert.equal(registered.status,201);assert(!registered.cookie);assert(!registered.body.user.tenantId);assert.equal((await request('/api/auth/login',post(null,{email:'ha.demo@example.com',password:'Password@123'}))).status,403);assert(!JSON.stringify(registered.body).includes('"token"'));
   const verification=store.db.prepare('SELECT token FROM mail_outbox WHERE email=? AND kind=?').get('ha.demo@example.com','verify');
   assert.equal((await request('/api/auth/verify-email',post(null,{token:verification.token}))).status,200);
+  const replay=await request('/api/auth/verify-email',post(null,{token:verification.token}));
+  assert.equal(replay.status,200);
+  assert.equal(replay.cookie,undefined);
   assert.equal(store.get('tenants','tenant_02').userId,registered.body.user.id);
   const forgot=await request('/api/auth/forgot-password',post(null,{email:'ha.demo@example.com'}));assert.equal(forgot.status,200);assert(!JSON.stringify(forgot.body).includes('"token"'));
   const reset=store.db.prepare('SELECT token FROM mail_outbox WHERE email=? AND kind=?').get('ha.demo@example.com','reset');
@@ -583,6 +641,7 @@ test('UC22 repeated termination opens the same inspection draft',async t=>{
 });
 
 test('UC47 repair damage links the same charge to a single invoice and retains evidence notes',async t=>{
+  t.mock.timers.enable({apis:['Date'],now:new Date('2026-11-03T05:00:00Z')});
   const {request,login,store}=await fixture(t);const owner=await login();
   const values={id:'issue_01',status:'resolved',resolution:'Đã sửa thiết bị phòng',damageCharge:{amount:120000,reason:'Làm hỏng thiết bị',notes:'Thống nhất thay khóa',period:'2026-11'}};
   const proof=await request('/api/files',post(owner,{name:'bien-ban.txt',type:'text/plain',data:Buffer.from('Biên bản xác nhận hư hỏng').toString('base64'),propertyId:'property_01',tenantId:'tenant_01'}));

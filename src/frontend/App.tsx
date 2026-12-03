@@ -10,6 +10,7 @@ import { TenancyPages } from './pages/Tenancy';
 import { OperationsPages } from './pages/Operations';
 import { AssistantPage } from './pages/Assistant';
 import { Field, Modal } from './ui';
+import { TenantLinkAccount } from './tenant-link';
 import { useMeterOwnerUpdates } from './meter-owner-updates';
 import { useWorkspaceShell } from './workspace-shell';
 import { allNav } from './navigation';
@@ -145,6 +146,8 @@ function Auth({onAuthenticated}:{onAuthenticated:()=>Promise<void>}){
 
 export default function App(){
  const [bootstrap,setBootstrap]=useState<Bootstrap|null>(null),[loading,setLoading]=useState(true),[loadError,setLoadError]=useState(''),[page,setPage]=useState<PageId>(initialPage),[toast,setToast]=useState<{message:string;kind:'success'|'error'}|null>(null),[logout,setLogout]=useState(false),[logoutAll,setLogoutAll]=useState(false),[search,setSearch]=useState(''),[searchOpen,setSearchOpen]=useState(false);
+ const [rulesNotice,setRulesNotice]=useState<{userId:string;propertyId:string;name:string}|null>(null);
+ const [sendingRules,setSendingRules]=useState(false);
  const [propertyManager,setPropertyManager]=useState<'list'|'create'|null>(null),[requestedProperty,setRequestedProperty]=useState<{userId:string;id:string}|null>(null);
  const {propertyId,setPropertyId}=usePropertyWorkspace(bootstrap?.user.id,bootstrap?.data.properties||[]);
  const {compact,narrow,mobile,setMobile,toggleCompact,sidebarRef,menuRef,searchRef}=useWorkspaceShell();
@@ -180,7 +183,14 @@ export default function App(){
   if(searchNavigationFrame.current!==undefined)window.cancelAnimationFrame(searchNavigationFrame.current);
   searchNavigationFrame.current=window.requestAnimationFrame(()=>{searchNavigationFrame.current=undefined;(document.querySelector<HTMLElement>('.workspace-add')||document.querySelector<HTMLElement>('.workspace-selector'))?.focus();});
  }
- const ctx=useMemo<AppContextType|null>(()=>bootstrap?{bootstrap,user:bootstrap.user,data:bootstrap.data,propertyId,setPropertyId,page:safePage,navigate,refresh,notify,mutate:async(collection,values,id)=>{const result=await api(`/${collection}${id?`/${encodeURIComponent(id)}`:''}`,{method:id?'PATCH':'POST',body:JSON.stringify(values)});await refresh();return result;},remove:async(collection,id)=>{await api(`/${collection}/${encodeURIComponent(id)}`,{method:'DELETE'});await refresh();},action:async(name,values)=>{const result=await api(`/actions/${name}`,{method:'POST',body:JSON.stringify(values)});await refresh();return result;}}:null,[bootstrap,propertyId,setPropertyId,safePage,navigate,refresh,notify]);
+ const formerTenant=bootstrap?.user.role==='tenant'&&bootstrap.data.tenants.some(t=>t.id===bootstrap.user.tenantId&&t.status==='left');
+ const historyPage=formerTenant&&['invoices','payments','contracts','documents','deposits','handovers'].includes(safePage);
+ const recordProperty=historyPage&&propertyId===emptyWorkspaceId?'':propertyId;
+ const ctx=useMemo<AppContextType|null>(()=>bootstrap?{bootstrap,user:bootstrap.user,data:bootstrap.data,propertyId:recordProperty,setPropertyId,page:safePage,navigate,refresh,notify,mutate:async(collection,values,id)=>{
+   const previous=collection==='properties'&&id?bootstrap.data.properties.find(p=>p.id===id):undefined;
+   const result=await api(`/${collection}${id?`/${encodeURIComponent(id)}`:''}`,{method:id?'PATCH':'POST',body:JSON.stringify(values)});await refresh();
+   if(previous&&typeof values.rules==='string'&&values.rules.trim()!==(previous.rules||'').trim())setRulesNotice({userId:bootstrap.user.id,propertyId:previous.id,name:values.name||previous.name});
+   return result;},remove:async(collection,id)=>{await api(`/${collection}/${encodeURIComponent(id)}`,{method:'DELETE'});await refresh();},action:async(name,values)=>{const result=await api(`/actions/${name}`,{method:'POST',body:JSON.stringify(values)});await refresh();return result;}}:null,[bootstrap,recordProperty,setPropertyId,safePage,navigate,refresh,notify]);
  if(loading)return <div className="app-loading"><BrandLogo/><LoaderCircle className="spin"/><p>Đang chuẩn bị không gian của bạn…</p></div>;
  if(loadError)return <div className="app-loading"><LifeBuoy size={38}/><h2>Chưa kết nối được máy chủ</h2><p>{loadError}</p><button className="btn btn-warning" onClick={()=>{setLoading(true);refresh().catch(e=>setLoadError(e.message)).finally(()=>setLoading(false));}}>Thử kết nối lại</button></div>;
  if(!bootstrap||!ctx||(new URLSearchParams(location.search).has('token')&&['reset','verify'].includes(new URLSearchParams(location.search).get('action')||'')))return <Auth onAuthenticated={async()=>{await refresh();navigate('dashboard');}}/>;
@@ -218,13 +228,28 @@ export default function App(){
         </header>
         <QuickNavigation role={user.role} page={safePage} navigate={chooseSearchPage} unread={unread} issues={issues} resetKey={`${safePage}:${propertyId}:${user.id}`} onOpenChange={setQuickMenuOpen}/>
       </div>
-      <main id="main-content" tabIndex={-1} className="main-content" key={`${safePage}-${propertyId}`}>{propertyId===emptyWorkspaceId&&!['properties','profile','settings','assistant'].includes(safePage)?<section className="card"><div className="card-body stack"><h1>Chưa có cơ sở đang hoạt động</h1><p className="muted">{user.role==='landlord'?'Thêm cơ sở hoặc kiểm tra các cơ sở đã lưu trữ để bắt đầu quản lý.':'Cơ sở của bạn hiện chưa khả dụng. Vui lòng liên hệ chủ trọ.'}</p>{user.role==='landlord'&&<div><button className="btn btn-primary" onClick={()=>navigate('properties')}>Quản lý cơ sở</button></div>}</div></section>:<><CorePages page={safePage}/><TenancyPages page={safePage}/><OperationsPages page={safePage}/>{safePage==='assistant'&&<AssistantPage/>}</>}</main>
+      <main id="main-content" tabIndex={-1} className="main-content" key={`${safePage}-${propertyId}`}>
+        {propertyId===emptyWorkspaceId&&!historyPage&&!['properties','profile','settings','assistant'].includes(safePage) ? (
+          user.role==='landlord' ? <section className="card"><div className="card-body stack"><h1>Chưa có cơ sở đang hoạt động</h1><p>Thêm cơ sở hoặc kiểm tra các cơ sở đã lưu trữ để bắt đầu quản lý.</p><button className="btn btn-primary" onClick={()=>navigate('properties')}>Quản lý cơ sở</button></div></section>
+          : formerTenant ? <section className="card"><div className="card-body stack"><h1>Lịch sử thuê phòng</h1><p>Bạn đã trả phòng. Bạn vẫn có thể tra cứu chứng từ của kỳ thuê đã kết thúc.</p><div className="form-actions"><button className="btn btn-primary" onClick={()=>navigate('invoices')}>Xem hóa đơn</button><button className="btn" onClick={()=>navigate('documents')}>Xem tài liệu</button></div></div></section>
+          : !user.tenantId ? <div className="page-stack"><h1>Liên kết phòng đang thuê</h1><p>Nhập mã mời do chủ trọ cung cấp để liên kết tài khoản với phòng của bạn.</p><TenantLinkAccount/></div>
+          : <section className="card"><div className="card-body"><h1>Chưa có phòng đang thuê</h1><p>Liên hệ chủ trọ để kiểm tra lịch nhận phòng.</p></div></section>
+        ) : <><CorePages page={safePage}/><TenancyPages page={safePage}/><OperationsPages page={safePage}/>{safePage==='assistant'&&<AssistantPage/>}</>}
+      </main>
       <footer className="app-footer"><span>© 2026 Trozy. Chăm chút không gian sống.</span></footer>
     </div>
     {safePage!=='assistant'&&<button inert={mobile&&narrow} className="assistant-fab" onClick={()=>navigate('assistant')}><Sparkles size={18}/>Hỏi Trozy</button>}
     {toast&&<div className={`toast toast-${toast.kind}`} role={toast.kind==='error'?'alert':'status'}><span>{toast.kind==='success'?<Check size={18}/>:<X size={18}/>}</span><p>{toast.message}</p><button className="icon-button" onClick={()=>setToast(null)} aria-label="Đóng thông báo"><X size={15}/></button></div>}
     <InstallWelcome key={user.id} userId={user.id}/>
     {propertyManager&&user.role==='landlord'&&<PropertyManager mode={propertyManager} onClose={closePropertyManager} onSelect={id=>setRequestedProperty({userId:user.id,id})}/>}
+    {rulesNotice?.userId===user.id&&<Modal title="Thông báo nội quy mới cho người thuê?" onClose={()=>{if(!sendingRules)setRulesNotice(null);}}>
+      <p>Nội quy của {rulesNotice.name} đã được lưu. Bạn muốn thông báo cho người thuê đang ở cơ sở này?</p>
+      <div className="form-actions"><button className="btn" disabled={sendingRules} onClick={()=>setRulesNotice(null)}>Để sau</button>
+      <button className="btn btn-primary" disabled={sendingRules} onClick={async()=>{
+        setSendingRules(true);
+        try{await ctx.action('notification-send',{propertyId:rulesNotice.propertyId,scope:'all',kind:'general',title:'Nội quy nhà trọ đã cập nhật',body:'Chủ trọ đã cập nhật nội quy của '+rulesNotice.name+'. Vui lòng xem nội quy mới trong cổng người thuê.'});setRulesNotice(null);notify('Đã gửi thông báo nội quy.');}
+        catch(error){notify((error as Error).message,'error');}finally{setSendingRules(false);}
+      }}>Gửi thông báo</button></div></Modal>}
     {logout&&<Modal title="Đăng xuất khỏi Trozy?" onClose={()=>setLogout(false)}><label className="inline"><input type="checkbox" checked={logoutAll} onChange={e=>setLogoutAll(e.target.checked)}/>Đăng xuất trên tất cả thiết bị</label><div className="form-actions"><button className="btn" onClick={()=>setLogout(false)}>Ở lại</button><button className="btn btn-danger" onClick={async()=>{try{await api('/auth/logout',{method:'POST',body:JSON.stringify({allDevices:logoutAll})});setBootstrap(null);setLogout(false);}catch(error){notify((error as Error).message,'error');}}}>Đăng xuất</button></div></Modal>}
   </div>
  </AppContext.Provider>;
