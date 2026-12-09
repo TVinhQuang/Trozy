@@ -2,7 +2,7 @@ import { createContext, useContext } from 'react';
 import type { AppData, Bootstrap, Collection, PageId, RecordData, User } from './types';
 export type AppContextType = {
   user: User; data: AppData; propertyId: string; setPropertyId: (id:string)=>void;
-  page: PageId; navigate:(page:PageId)=>void; refresh:()=>Promise<void>;
+  page: PageId; navigate:(page:PageId)=>void; refresh:(signal?:AbortSignal)=>Promise<void>;
   notify:(message:string, kind?:'success'|'error')=>void;
   mutate:(collection:Collection, values:Partial<RecordData>, id?:string)=>Promise<any>;
   remove:(collection:Collection,id:string)=>Promise<void>;

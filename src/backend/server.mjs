@@ -10,6 +10,8 @@ import {resolve,extname,sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {loadEnvFile} from 'node:process';
 import {openStore,createUser,safeUser,passwordMatches,passwordHash,hashToken,id,now,COLLECTIONS} from './db.mjs';
+import {tenantUpdatesParams,tenantUpdatesQuery,tenantUpdatesResult} from './tenant-updates.mjs';
+import {readContractConfirmation} from './contract-confirmation.mjs';
 import {expireTenantLinkRequests,sqliteTenantLinks} from './tenant-link.mjs';
 import {contractTarget,contractExcerpt,readPaperContract,proposedFields} from './paper-contract.mjs';
 import {recordAccess,readAccessLog} from './access-log.mjs';
@@ -200,7 +202,7 @@ export function createApp(options={}){
       try{path=decodeURIComponent(url.pathname);if(path.includes('\0'))fail(400,'Đường dẫn không hợp lệ.');}
       catch{fail(400,'Đường dẫn không hợp lệ.');}
       mutationOrigin(req);
-      if(path==='/api/health'&&req.method==='GET')return json(res,200,{ok:true,version:'0.1.0',database:'sqlite'});
+      if(path==='/api/health'&&req.method==='GET')return json(res,200,{ok:true,version:'0.1.0',database:'sqlite',mailDelivery:smtpConfigured()?'smtp':'local-outbox'});
       if(path==='/api/auth/login'&&req.method==='POST'){
         const input=await readJson(req);const email=cleanEmail(input.email);limit(`login:${req.socket.remoteAddress}:${email}`);
         const user=store.db.prepare('SELECT * FROM users WHERE email=? COLLATE NOCASE').get(email);
@@ -288,7 +290,10 @@ export function createApp(options={}){
         const input=await readJson(req),email=cleanEmail(input.email);validateEmail(email);limit('resend-registration:'+req.socket.remoteAddress,6);
         const user=store.db.prepare('SELECT * FROM users WHERE email=? AND verified=0').get(email);
         if(user)store.transaction(()=>outbox(user,'verify'));
-        return json(res,200,{message:'Nếu tài khoản đang chờ xác thực, bạn sẽ nhận được thư mới.'});
+        const smtp=smtpConfigured();
+        return json(res,200,{delivery:smtp?'smtp':'local-outbox',message:smtp
+          ?'Nếu tài khoản đang chờ xác thực, Trozy sẽ gửi lại thư đến email đăng ký.'
+          :'Nếu tài khoản đang chờ xác thực, thư mới được lưu vào hộp thư phát triển cục bộ.'});
       }
       if(path.startsWith('/api/')){
         const user=requireUser(req);
@@ -301,6 +306,15 @@ export function createApp(options={}){
           if(req.method==='POST')return json(res,200,await tenantLinks.decide(user,await readJson(req)));
         }
         const logMatch=path.match(/^\/api\/access-log(?:\/([^/]+))?$/);
+        const confirmation = path.match(/^\/api\/contracts\/([^/]+)\/confirmation$/);
+        if (req.method === 'GET' && confirmation) {
+          return json(res,200,await readContractConfirmation(user, confirmation[1],
+            (sql, ...params) => store.db.prepare(sql).get(...params)));
+        }
+        if(path==='/api/tenant/updates'&&req.method==='GET'){
+          const rows=store.db.prepare(tenantUpdatesQuery).all(...tenantUpdatesParams(user));
+          return json(res,200,tenantUpdatesResult(user,rows));
+        }
         if(logMatch&&req.method==='GET')return json(res,200,readAccessLog(store,user,url.searchParams,logMatch[1]));
         if(path==='/api/auth/me'&&req.method==='GET')return json(res,200,{user:safeUser(user)});
         if(path==='/api/bootstrap'&&req.method==='GET'){applyDueTransfers(store,user);store.transaction(()=>{generateReminders(store,user);syncUtilityNotifications(store,user);});return json(res,200,{user:safeUser(user),data:dataFor(store,user),capabilities:extensionCapabilities()});}
@@ -416,7 +430,12 @@ export function createApp(options={}){
         if(path==='/api/meter/updates'&&req.method==='GET'){
           if(user.role!=='landlord')fail(403,'Chỉ chủ nhà nhận cập nhật bộ ảnh công tơ.');
           const states=store.db.prepare("SELECT id,json_extract(data,'$.status') AS status,json_extract(data,'$.version') AS version,json_extract(data,'$.updatedAt') AS updatedAt FROM records WHERE collection='meterSubmissions' AND owner_id=? ORDER BY rowid").all(user.id).map(row=>[row.id,row.status,row.version,row.updatedAt]);
-          return json(res,200,{revision:createHash('sha256').update(JSON.stringify([states,meterAutomatic.revision(user)])).digest('hex')});
+          const changes=[states,meterAutomatic.revision(user)];
+          if(url.searchParams.get('scope')==='contracts'){
+            const contracts=store.db.prepare("SELECT id,json_extract(data,'$.updatedAt') AS updatedAt,json_extract(data,'$.version') AS version,json_extract(data,'$.acceptedAt') AS acceptedAt FROM records WHERE collection='contracts' AND owner_id=? ORDER BY id").all(user.id);
+            changes.push(contracts);
+          }
+          return json(res,200,{revision:createHash('sha256').update(JSON.stringify(changes)).digest('hex')});
         }
         if(path==='/api/meter/submissions'&&req.method==='POST'){
           limit(`meter-send:${user.id}`,8,1);

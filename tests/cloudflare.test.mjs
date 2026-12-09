@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {DatabaseSync} from 'node:sqlite';
+import {openTestD1} from './fixtures/cloudflare-d1.mjs';
 import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
 import {openOwnerStore} from '../src/cloudflare/store.mjs';
 import worker from '../src/cloudflare/worker.mjs';
 import {meterPhotoExpiry} from '../src/shared/file-policy.mjs';
@@ -14,32 +13,8 @@ test('meter photos expire one calendar month after upload, clamped to the last d
 
 // Run exactly the D1 migration and SQL locally; KV intentionally stores no file in SQL.
 function fixture(t) {
-  const sql = new DatabaseSync(':memory:');
+  const {sql, db} = openTestD1();
   t.after(() => sql.close());
-  sql.exec(readFileSync(new URL('../cloudflare/migrations/0001_trozy.sql', import.meta.url), 'utf8'));
-  sql.exec(readFileSync(new URL('../cloudflare/migrations/0002_scheduled_work.sql', import.meta.url),'utf8'));
-  sql.exec(readFileSync(new URL('../cloudflare/migrations/0003_landlord_signups.sql', import.meta.url),'utf8'));
-  sql.exec(readFileSync(new URL('../cloudflare/migrations/0004_tenant_link_requests.sql', import.meta.url),'utf8'));
-  const result = (query, args) => {
-    const results=sql.prepare(query).all(...args);
-    return {results,meta:{changes:sql.prepare('SELECT changes() AS n').get().n}};
-  };
-  const db = {
-    prepare(query) {
-      function statement(args) {
-        return {query, args, bind: (...params) => statement(params),
-          first: async () => sql.prepare(query).get(...args) ?? null,
-          all: async () => result(query, args),
-          run: async () => ({meta: sql.prepare(query).run(...args)})};
-      }
-      return statement([]);
-    },
-    async batch(statements) {
-      sql.exec('BEGIN');
-      try { const results = statements.map(s => result(s.query,s.args)); sql.exec('COMMIT'); return results; }
-      catch (error) { sql.exec('ROLLBACK'); throw error; }
-    },
-  };
   const blobs = new Map();
   const env = {DB:db, FILES:{
     async put(key,bytes,options){blobs.set(key,{bytes:Buffer.from(bytes),options});},
@@ -59,6 +34,31 @@ function fixture(t) {
   }
   return {sql,blobs,request,env};
 }
+
+test('Worker publishes a tenant acknowledgement to that landlord’s contract revision',async t=>{
+  const {request}=fixture(t);
+  const updates='/meter/updates?scope=contracts';
+  async function revision(actor){
+    const response=await request(actor,updates);
+    assert.equal(response.status,200);
+    const {revision}=await response.json();
+    assert.match(revision,/^[a-f0-9]{64}$/);
+    return revision;
+  }
+  const before=await revision('o'), otherBefore=await revision('other');
+  const confirmation='/contracts/c/confirmation';
+  assert.equal((await request('other',confirmation)).status,404);
+  assert.equal((await request('t',confirmation)).status,403);
+  assert.deepEqual(await (await request('o',confirmation)).json(),{version:1,acceptedAt:null});
+  assert.equal((await request('t','/actions/contract-accept',{id:'c',version:1})).status,200);
+  assert.notEqual(await revision('o'),before);
+  assert.equal(await revision('other'),otherBefore);
+  assert.equal((await request('t',updates)).status,403);
+  const {data}=await (await request('o','/bootstrap')).json();
+  const contract=data.contracts.find(row=>row.id==='c');
+  assert.ok(contract.acceptedAt);
+  assert.deepEqual(await (await request('o',confirmation)).json(),{version:1,acceptedAt:contract.acceptedAt});
+});
 
 test('Worker finishes a queued export in its scheduler and privately serves its JSON',async t=>{
   const {sql,request,env}=fixture(t);
@@ -115,6 +115,32 @@ test('UC18 Worker serializes decisions, invalidates stale requests and consumes 
   assert.equal(profile.email,decision.status==='approved'?'new-account@test.example':'old@test.example');
   assert.equal(linked.tenantId??null,decision.status==='approved'?'new-tenant':null);
   assert.equal((await submit(second,'different-account')).status,400);
+});
+
+test('linked tenant sees their residence before a contract and detects changes to their own support thread', async t => {
+  const {sql,env,request}=fixture(t);
+  sql.prepare("DELETE FROM records WHERE collection='contracts'").run();
+  const store=await openOwnerStore(env,{id:'o',role:'landlord'});
+  store.put('properties',{...store.get('properties','p'),name:'Nhà An Nhiên'});
+  store.put('tenants',{...store.get('tenants','tenant'),name:'Người thuê mới',status:'pending',identityNumber:'012345678912'});
+  await store.commit();
+  const {data}=await (await request('t','/bootstrap')).json();
+  assert.deepEqual(data.properties,[]); assert.deepEqual(data.rooms,[]);
+  assert.equal(data.tenants.length,1);
+  assert.equal(data.tenants[0].residencePropertyName,'Nhà An Nhiên');
+  assert.equal(data.tenants[0].residenceRoomCode,'101');
+  assert.equal(data.tenants[0].identityNumber,'••••8912');
+  async function revision(actor){
+    const res=await request(actor,'/tenant/updates');assert.equal(res.status,200);
+    const {revision}=await res.json();assert.match(revision,/^[a-f0-9]{64}$/);return revision;
+  }
+  const before=await revision('t'), otherBefore=await revision('neighbor');
+  const update=await openOwnerStore(env,{id:'o',role:'landlord'});
+  update.put('tickets',{id:'question',tenantId:'tenant',ownerId:'o',propertyId:'p',roomId:'r',messages:[{body:'Đã phản hồi'}]});
+  await update.commit();
+  assert.notEqual(await revision('t'),before);
+  assert.equal(await revision('neighbor'),otherBefore);
+  assert.equal((await request('o','/tenant/updates')).status,403);
 });
 
 test('UC67 Worker scopes linked requests, preserves account email and commits a reviewed partial deletion once',async t=>{
@@ -359,6 +385,21 @@ test('delivery failure retries later and resend works for an unfinished landlord
   sql.prepare('UPDATE landlord_signups SET requested_at=0').run();
   await worker.scheduled({},env);
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM landlord_signups').get().n,0);
+});
+
+test('a failed resend keeps the previously delivered landlord link usable',async t=>{
+  const {env,request,sql}=fixture(t);
+  const email='resend-owner@example.test';
+  let delivered;
+  env.MAILER={async fetch(_url,options){delivered=JSON.parse(options.body);return new Response(null,{status:202});}};
+  await request('','/auth/landlord-signup',{email});
+  const token=new URLSearchParams(new URL(delivered.url).hash.slice(1)).get('token');
+  sql.prepare('UPDATE landlord_signups SET requested_at=requested_at-600001 WHERE email=?').run(email);
+  env.MAILER={async fetch(){return new Response(null,{status:503});}};
+  await request('','/auth/resend-registration',{email});
+  assert.ok(sql.prepare('SELECT next_send_at FROM landlord_signups WHERE email=?').get(email).next_send_at);
+  const activated=await request('','/auth/landlord-activate',{token,name:'Chủ thử',phone:'0912345678',password:'owner-password',consent:true});
+  assert.equal(activated.status,201);
 });
 
 test('notification dispatch uses the authorized recipient list and persists delivery',async t=>{

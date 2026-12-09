@@ -109,7 +109,7 @@ globalThis.fetch = async (url, options = {}) => {
       { id: 'shell-room-2', propertyId: 'shell-fixture-property-2', code: 'B201', status: 'vacant', floor: 2, area: 22, price: 1200000, capacity: 2 },
     ];
     result = { user: { id: fixtureUserId, name: 'Người dùng mẫu', email: 'shell@example.test', role }, data };
-  } else if (path === '/api/meter/updates') result = { revision: fixtureRevision.toString(16).padStart(64, '0') };
+  } else if (path === '/api/meter/updates' || path === '/api/meter/updates?scope=contracts') result = { revision: fixtureRevision.toString(16).padStart(64, '0') };
   else if (path === '/api/ai/history?feature=B01') result = { entries: [] };
   else if (path === '/api/ai/status') result = { available: false, modelInstalled: false, message: 'Trạng thái AI giả lập cho kiểm thử điều hướng.' };
   else assert.fail(`Unexpected shell API request: ${path}`);
@@ -700,10 +700,134 @@ try {
   assert.equal(document.activeElement, tenantMenuTrigger);
   assert.ok(screen.getByRole('button', { name: 'Tạo yêu cầu', exact: true }));
   pass('Tenant help continues to support requests with its create action on desktop and mobile, closing the mobile drawer');
+  const sessionFetch = globalThis.fetch;
+  const logoutRequests = [];
+  globalThis.fetch = async (path, options = {}) => {
+    if (path === '/api/auth/logout' && options.method === 'POST') {
+      logoutRequests.push(JSON.parse(options.body));
+      return Response.json({ ok: true });
+    }
+    if (path === '/api/health') return Response.json({ database: 'd1', mailAvailable: false });
+    if (path === '/api/auth/tenant-link-requests') return Response.json({ status: null });
+    return sessionFetch(path, options);
+  };
+  function openMobileLogout() {
+    openDrawer();
+    const menu = screen.getByRole('dialog', { name: 'Menu Trozy' });
+    fireEvent.click(within(menu).getByRole('button', { name: 'Đăng xuất', exact: true }));
+    assert.equal(screen.queryByRole('dialog', { name: 'Menu Trozy' }), null);
+    return within(screen.getByRole('dialog', { name: 'Đăng xuất khỏi Trozy?' }));
+  }
+  const firstLogout = openMobileLogout();
+  fireEvent.click(firstLogout.getByRole('checkbox', { name: 'Đăng xuất trên tất cả thiết bị' }));
+  fireEvent.click(firstLogout.getByRole('button', { name: 'Ở lại' }));
+  assert.equal(logoutRequests.length, 0);
+  const account = screen.getByRole('button', { name: /Menu tài khoản/ });
+  fireEvent.click(account);
+  assert.equal(account.getAttribute('aria-expanded'), 'true');
+  key(account, 'Escape');
+  assert.equal(account.getAttribute('aria-expanded'), 'false');
+  fireEvent.click(account);
+  fireEvent.pointerDown(document.body);
+  assert.equal(account.getAttribute('aria-expanded'), 'false');
+  fireEvent.click(account);
+  const accountPanel = () => within(screen.getByRole('group', { name: 'Tùy chọn tài khoản' }));
+  fireEvent.click(accountPanel().getByRole('button', { name: 'Đăng xuất', exact: true }));
+  const fromAvatar = within(screen.getByRole('dialog', { name: 'Đăng xuất khỏi Trozy?' }));
+  assert.equal(fromAvatar.getByRole('checkbox').checked, false);
+  fireEvent.click(fromAvatar.getByRole('button', { name: 'Ở lại' }));
+  assert.equal(document.activeElement, account);
+  fireEvent.click(account);
+  fireEvent.click(accountPanel().getByRole('button', { name: 'Tài khoản của tôi' }));
+  await screen.findByRole('heading', { name: 'Tài khoản của tôi' });
+  const profileLogout = within(screen.getByRole('main')).getByRole('button', { name: 'Đăng xuất', exact: true });
+  assert.equal(profileLogout.closest('form'), null);
+  fireEvent.click(profileLogout);
+  const secondLogout = within(screen.getByRole('dialog', { name: 'Đăng xuất khỏi Trozy?' }));
+  assert.equal(secondLogout.getByRole('checkbox').checked, false);
+  fireEvent.click(secondLogout.getByRole('button', { name: 'Đăng xuất', exact: true }));
+  await screen.findByRole('button', { name: 'Đăng nhập', exact: true });
+  assert.deepEqual(logoutRequests, [{ allDevices: false }]);
+  globalThis.fetch = sessionFetch;
+  pass('A portrait phone tenant can dismiss the account dropdown, view their profile and sign out of this device from either location');
   view.unmount();
   assert.equal(screen.queryByRole('menu', { name: 'Chức năng khác' }), null);
   assert.equal(resizeObservers.size, 0, 'Unmount disconnects every layout observer');
   pass('Tenant navigation covers its 18 permitted routes across both regions, excludes owner pages and never starts owner meter polling');
+
+  let approved = false, message = 'Nội dung ban đầu';
+  globalThis.fetch = async (path, options) => {
+    if (path === '/api/bootstrap') {
+      const result = await (await sessionFetch(path, options)).json();
+      result.data.properties = []; result.data.rooms = [];
+      if (approved) {
+        result.user.tenantId = 'linked';
+        result.data.tenants = [{ id: 'linked', propertyId: 'p', roomId: 'r', name: 'Tên trên hồ sơ lưu trú', residencePropertyName: 'Cơ sở cá nhân', residenceRoomCode: 'CANHAN-01', status: 'pending' }];
+        result.data.tickets = [{ id:'ticket', propertyId:'p', roomId:'r', tenantId:'linked', title:'Kiểm tra hồ sơ', status:'open', body:'Nội dung ban đầu', messages:[{ id:'reply', body:message }] }];
+      }
+      return Response.json(result);
+    }
+    if (path === '/api/auth/tenant-link-requests') return Response.json({status: approved ? 'approved' : 'pending'});
+    if (path === '/api/tenant/updates') return Response.json({revision: (message === 'Nội dung ban đầu' ? 'a' : 'b').repeat(64)});
+    return sessionFetch(path,options);
+  };
+  location.hash = '#profile';
+  view = await mount();
+  await screen.findByText('Đang chờ chủ trọ duyệt liên kết.');
+  assert.equal(propertyCombobox().textContent.includes('Chưa có cơ sở'), true);
+  approved = true;
+  await screen.findByText('Tên trên hồ sơ lưu trú', {}, {timeout:8000});
+  assert.ok(screen.getByText('CANHAN-01', {exact:true}));
+  assert.ok(within(screen.getByRole('main')).getByText('Cơ sở cá nhân', {exact:true}));
+  const residenceLink = within(screen.getByRole('banner')).getByRole('link', {name:/Cơ sở cá nhân/});
+  assert.equal(residenceLink.getAttribute('href'), '#profile');
+  assert.equal(localStorage.getItem('trozy.workspace.' + fixtureUserId), null);
+  act(()=>{location.hash='#rooms';window.dispatchEvent(new Event('hashchange'));});
+  await screen.findByRole('heading', {name:'Chưa có phòng đang thuê'});
+  fireEvent.click(residenceLink);
+  await screen.findByRole('heading', {name:'Hồ sơ thuê của tôi'});
+  assert.equal(screen.queryByText('Người thuê đang ở'),null);
+  act(()=>{location.hash='#tickets';window.dispatchEvent(new Event('hashchange'));});
+  const question = await screen.findByText('Kiểm tra hồ sơ');
+  fireEvent.click(within(question.closest('tr')).getByRole('button', {name:'Mở trao đổi'}));
+  const thread = await screen.findByRole('dialog', {name:'Kiểm tra hồ sơ'});
+  message = 'Phản hồi mới từ chủ trọ';
+  await within(thread).findByText(message, {}, {timeout:8000});
+  view.unmount(); globalThis.fetch=sessionFetch;
+  pass('A portrait tenant sees their residence after approval and a reply in the open ticket without a reload or an active contract');
+
+  await resizeQuick(1200); role = 'landlord'; location.hash = '#contracts';
+  fixtureUserId = 'contract-owner';
+  const contract = {id:'lease', propertyId:firstPropertyId, roomId:'shell-room-1', tenantId:'renter', status:'active', version:2, startDate:'2026-01-01', endDate:'2028-06-05', rent:3000000, deposit:3000000};
+  const lastWorkspaceContract = structuredClone(contract);
+  let detailReads = 0;
+  globalThis.fetch = async (path, options) => {
+    if (path === '/api/contracts/lease') {
+      detailReads++;
+      return Response.json(contract);
+    }
+    if (path === '/api/contracts/lease/confirmation') {
+      return Response.json({version:contract.version, acceptedAt:contract.acceptedAt ?? null});
+    }
+    if (path === '/api/bootstrap') {
+      const result = await (await sessionFetch(path, options)).json();
+      result.data.contracts = [lastWorkspaceContract];
+      return Response.json(result);
+    }
+    return sessionFetch(path,options);
+  };
+  view = await mount();
+  fireEvent.click(await screen.findByRole('button', {name:'Chi tiết', exact:true}));
+  const leaseDialog = await screen.findByRole('dialog', {name:'Hợp đồng · Phòng A101'});
+  assert.ok(within(leaseDialog).getByText('Chưa xác nhận'));
+  contract.acceptedAt = '2026-12-06T10:00:00Z';
+  fixtureRevision++;
+  const acceptedDate = new Date(contract.acceptedAt).toLocaleDateString('vi-VN');
+  await within(leaseDialog).findByText(acceptedDate, {}, {timeout:5500});
+  assert.equal(detailReads, 1);
+  assert.equal(within(leaseDialog).queryByText('Chưa xác nhận'), null);
+  view.unmount(); globalThis.fetch = sessionFetch;
+  pass('A v2 acknowledgement reaches the open landlord dialog even while the workspace snapshot is stale');
 
   // A saved workspace belongs to the signed-in account and must remain selectable.
   await resizeQuick(1200); role = 'landlord'; location.hash = '#rooms';

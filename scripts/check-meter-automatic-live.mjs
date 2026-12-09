@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
-import {setTimeout as delay} from 'node:timers/promises';
+import {waitForMeterJob} from './meter-live-job.mjs';
 import {createApp} from '../src/backend/server.mjs';
 import {meterReaderStatus} from '../src/ai/meter-reader.mjs';
 
@@ -30,17 +30,7 @@ async function upload(cookie,roomId){
  const response=await request(cookie,'/files',{name:'automatic-water.jpg',type:'image/jpeg',data:photo.toString('base64'),propertyId:'property_01',roomId});
  assert.equal(response.status,201,JSON.stringify(response.body));return response.body.id;
 }
-async function waitForJob(cookie,key,fileId){
- const started=Date.now(),states=[];
- while(Date.now()-started<90_000){
-  const response=await request(cookie,`/meter/submissions/${key}/automatic?fileId=${fileId}`);
-  assert.equal(response.status,200,JSON.stringify(response.body));
-  if(states.at(-1)!==response.body.status)states.push(response.body.status);
-  if(!['queued','processing'].includes(response.body.status))return {...response.body,states,durationMs:Date.now()-started};
-  await delay(200);
- }
- throw Error('Automatic job exceeded live-check deadline');
-}
+
 try{
  const owner=await login('chu@trozy.vn'),tenant=await login('thue@trozy.vn'),other=await login('khac@trozy.vn');
  for(const row of app.store.list('readings','owner_demo').filter(row=>row.roomId==='room_101'))app.store.put('readings',{...row,electricOld:0,electricNew:0,waterOld:0,waterNew:0});
@@ -49,8 +39,10 @@ try{
  const submitted=await request(tenant,'/meter/submissions',{roomId:'room_101',period:'2026-11',utility:'water',photos:[{fileId}]});
  assert.equal(submitted.status,202,JSON.stringify(submitted.body));
  const key=submitted.body.id,prefix=`/meter/submissions/${key}`;
- const setup=await request(owner,prefix+`/automatic?fileId=${fileId}`);
- assert.equal(setup.body.status,'needs_setup');assert.equal(setup.body.proposal,null);
+ const initial=await waitForMeterJob(request,owner,key,fileId);
+ assert.equal(initial.status,'ready');assert.equal(initial.profile,null);
+ assert.equal(initial.proposal.profileSource,'image');assert.equal(initial.proposal.reading.displayText,'00001.056');
+ assert.equal(snapshot(),before);
  assert.equal((await request(tenant,prefix+`/automatic?fileId=${fileId}`)).status,403);
  assert.equal((await request(other,prefix+`/automatic?fileId=${fileId}`)).status,404);
  assert.equal((await request(tenant,'/meter/profile?roomId=room_101&utility=water')).status,403);
@@ -58,7 +50,7 @@ try{
  assert.equal((await request(owner,'/meter/profile',layout,'PUT')).status,200);
  // Saving the once-only profile queues this pending photo. Polling is read-only:
  // no locate/read/retry call is needed to create a proposal.
- const automatic=await waitForJob(owner,key,fileId);
+ const automatic=await waitForMeterJob(request,owner,key,fileId);
  assert.equal(automatic.status,'ready',JSON.stringify(automatic));
  const proposal=automatic.proposal;
  assert.equal(proposal.source,'automatic');assert.equal(proposal.profileSource,'confirmed');
@@ -75,7 +67,7 @@ try{
  assert.equal(approved.status,200,JSON.stringify(approved.body));assert.equal(approved.body.reading.waterNew,1);
  assert.equal(approved.body.reading.confirmed,false);assert.equal(approved.body.submission.verificationSource,'wheel-reader-and-human');
  assert.deepEqual(app.store.list('invoices'),JSON.parse(before)[1]);
- evidence.tenantSubmission={status:202,firstStatus:'needs_setup',automaticStates:automatic.states,durationMs:automatic.durationMs,reading:proposal.reading,confidence:proposal.confidence,quality:proposal.quality,source:proposal.source};
+ evidence.tenantSubmission={status:202,firstStatus:initial.states[0],unconfiguredReading:initial.proposal.reading.displayText,automaticStates:automatic.states,durationMs:automatic.durationMs,reading:proposal.reading,confidence:proposal.confidence,quality:proposal.quality,source:proposal.source};
  evidence.authorization={tenantStatus:403,otherOwnerStatus:404,tenantProfile:403,tenantExportHasMachineEvidence:false};
  evidence.review={imageConsentRequired:true,fractionalConsentRequired:true,explicitFixtureReviewStatus:200,waterValue:1,periodConfirmed:false,invoicesUnchanged:true};
  // A newly submitted owner photo starts by itself with a previously saved profile.
@@ -83,7 +75,7 @@ try{
  const ownerFile=await upload(owner,'room_102'),secondBefore=snapshot();
  const owned=await request(owner,'/meter/owner-evidence',{roomId:'room_102',period:'2026-11',utility:'water',photos:[{fileId:ownerFile}]});
  assert.equal(owned.status,201,JSON.stringify(owned.body));
- const ownerRow=owned.body.submission||owned.body,second=await waitForJob(owner,ownerRow.id,ownerFile);
+ const ownerRow=owned.body.submission||owned.body,second=await waitForMeterJob(request,owner,ownerRow.id,ownerFile);
  assert.equal(second.status,'ready',JSON.stringify(second));assert.equal(second.proposal.reading.digits,'00001056');
  assert.equal(snapshot(),secondBefore);
  evidence.ownerSubmission={status:201,automaticStates:second.states,durationMs:second.durationMs,profileReused:true,reading:second.proposal.reading,readingsAndInvoicesUnchanged:true};

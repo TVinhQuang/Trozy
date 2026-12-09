@@ -2,6 +2,7 @@ import {useEffect,useState,type FormEvent} from 'react';
 import {api} from './api';
 import {useApp} from './context';
 import {Field} from './ui';
+import {pollWhileVisible} from './tenant-updates';
 
 type LinkStatus='pending'|'approved'|'rejected'|'expired';
 export type TenantLinkRequest={id:string;tenantId:string;profileEmail:string;requestedEmail:string};
@@ -23,25 +24,16 @@ export function TenantLinkAccount() {
 
   useEffect(()=>{
     if(linked||busy)return;
-    const controller=new AbortController();
-    async function check(){
+    return pollWhileVisible(async signal=>{
       try{
-        const result=await api<{status:LinkStatus|null}>(linkRequestsPath,{signal:controller.signal});
-        if(controller.signal.aborted)return;
+        const result=await api<{status:LinkStatus|null}>(linkRequestsPath,{signal});
+        if(signal.aborted)return;
         setConnectionError('');
-        setStatus(result.status);
-        if(result.status==='approved')await refresh();
-      }catch(failure){if(!controller.signal.aborted)setConnectionError((failure as Error).message);}
-    }
-    void check();
-    const timer=window.setInterval(check,30000);
-    window.addEventListener('focus',check);
-    return ()=>{
-      controller.abort();
-      window.clearInterval(timer);
-      window.removeEventListener('focus',check);
-    };
-  },[user.id,linked,busy,refresh]);
+        if(result.status==='approved')await refresh(signal);
+        else setStatus(result.status);
+      }catch(failure){if(!signal.aborted)setConnectionError((failure as Error).message);}
+    },status==='pending'?3000:30000);
+  },[user.id,linked,busy,status,refresh]);
 
   async function submit(event:FormEvent<HTMLFormElement>){
     event.preventDefault();

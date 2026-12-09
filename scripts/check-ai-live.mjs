@@ -15,6 +15,9 @@ if(existsSync('.env'))process.loadEnvFile('.env');
 const status=await getAiStatus();
 if(!status.available||!status.modelInstalled)throw new Error(status.message);
 const app=createApp({dbPath:':memory:',seed:true});
+// createApp schedules its first reminder and billing cycle immediately after startup.
+// Take the read-only AI baseline after those independent fixture writes finish.
+await new Promise(resolve=>setImmediate(resolve));
 const ownerRow=app.store.db.prepare('SELECT * FROM users WHERE id=?').get('owner_demo');
 const tenantRow=app.store.db.prepare('SELECT * FROM users WHERE id=?').get('user_tenant');
 const owner=safeUser(ownerRow),tenant=safeUser(tenantRow),ownerData=dataFor(app.store,ownerRow),tenantData=dataFor(app.store,tenantRow);

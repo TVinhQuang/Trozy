@@ -421,6 +421,23 @@ test('profile image ownership, gallery ACL and persisted notification preference
   assert.equal((await request('/api/rooms/room_101',patch(owner,{imageFileIds:[foreignProperty.body.id]}))).status,403);
 });
 
+test('registration resend identifies the local outbox and keeps the response generic',async t=>{
+  const host=process.env.SMTP_HOST;
+  delete process.env.SMTP_HOST;
+  t.after(()=>{if(host!==undefined)process.env.SMTP_HOST=host;});
+  const {request,store}=await fixture(t);
+  const email='resend-local@example.test';
+  const registration=await request('/api/auth/register',post(null,{email,name:'Người thử',role:'tenant',phone:'0911111111',password:'resend-local-fixture',consent:true}));
+  assert.equal(registration.status,201);
+  const resend=await request('/api/auth/resend-registration',post(null,{email}));
+  assert.equal(resend.status,200);
+  assert.equal(resend.body.delivery,'local-outbox');
+  assert.match(resend.body.message,/cục bộ/);
+  assert.equal(store.db.prepare('SELECT COUNT(*) AS count FROM mail_outbox WHERE email=?').get(email).count,2);
+  const unknown=await request('/api/auth/resend-registration',post(null,{email:'absent@example.test'}));
+  assert.deepEqual(unknown.body,resend.body);
+});
+
 test('SMTP delivery uses verified TLS config and local outbox stores success or failure safely',async t=>{
   const {store}=await fixture(t);const record={id:'mail_transport_test',email:'test@example.com',kind:'verify',token:'local-test-token'};
   store.db.prepare('INSERT INTO mail_outbox(id,email,kind,token,created_at) VALUES(?,?,?,?,?)').run(record.id,record.email,record.kind,record.token,new Date().toISOString());
@@ -594,7 +611,10 @@ test('PA3 UC20/24 contract PDF and acknowledgements follow the displayed version
   const pdf=await request('/api/contracts/contract_01/pdf?version='+before.version,{cookie:tenant});
   assert.equal(pdf.status,200);assert.match(pdf.body.slice(0,8),/^%PDF-/);
   const accept=version=>act('contract-accept',{id:before.id,version},tenant);
+  const ownerRevision=async()=>(await request('/api/meter/updates?scope=contracts',{cookie:owner})).body.revision;
+  const previousRevision=await ownerRevision();
   assert.equal((await accept(before.version)).status,200);
+  assert.notEqual(await ownerRevision(),previousRevision);
   const renewal=await act('contract-renew',{id:before.id,endDate:'2028-01-01',rent:4000000},owner);
   assert.equal(renewal.status,200);assert.equal(renewal.body.versions.at(-1).acceptedVersion,before.version);
   assert.equal((await accept(before.version)).status,409);

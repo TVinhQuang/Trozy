@@ -14,7 +14,15 @@ const only=(input,keys)=>must(object(input)&&Object.keys(input).every(key=>keys.
 const stringId=value=>typeof value==='string'&&value.length>0&&value.length<=80;
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const owner=user=>must(user?.role==='landlord','Chỉ chủ nhà được xem hoặc cấu hình đọc tự động.',403);
-const REASONS={needs_setup:'Cần xác nhận một lần số bánh số và số chữ số phần lẻ của công tơ cơ.',queued:'Ảnh đang chờ đọc tự động.',processing:'Đang tìm vùng số và đọc từng bánh số.',unavailable:'Bộ đọc tự động chưa sẵn sàng. Bạn có thể thử lại hoặc chọn vùng thủ công.',stale:'Ảnh, bộ gửi hoặc cấu hình đã thay đổi. Hãy tải lại và thử lại.',expired:'Đề xuất đã hết hạn. Hãy đọc tự động lại trước khi xác minh.'};
+const REASONS={
+ needs_setup:'Cần xác nhận một lần số bánh số và số chữ số phần lẻ của công tơ cơ.',
+ queued:'Ảnh đang chờ đọc tự động.',
+ processing:'Đang tìm vùng số và đọc từng bánh số.',
+ retake:'Bộ đọc không xử lý được ảnh này. Hãy đối chiếu ảnh gốc hoặc yêu cầu người thuê chụp lại mặt số.',
+ unavailable:'Bộ đọc tự động chưa sẵn sàng. Bạn có thể thử lại hoặc chọn vùng thủ công.',
+ stale:'Ảnh, bộ gửi hoặc cấu hình đã thay đổi. Hãy tải lại và thử lại.',
+ expired:'Đề xuất đã hết hạn. Hãy đọc tự động lại trước khi xác minh.'
+};
 
 export function initializeMeterAutomatic(store){
  store.db.exec(`CREATE TABLE IF NOT EXISTS meter_reader_jobs(

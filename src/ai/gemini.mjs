@@ -303,7 +303,7 @@ function normalizeVisionReading(data, { utility, width, height, model, attempts,
     },
   });
 
-  if (!data || typeof data !== 'object' || data.readable !== true || data.uncertain === true) {
+  if (!data || typeof data !== 'object' || data.readable !== true || data.uncertain !== false) {
     return baseRefusal(
       'Gemini Vision chưa đủ chắc chắn để đọc ảnh này. Chủ nhà hãy đối chiếu ảnh gốc và nhập tay.',
       data?.reason || 'unreadable'

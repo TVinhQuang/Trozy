@@ -81,6 +81,8 @@ Chép `.env.example` thành `.env` khi cần cấu hình môi trường riêng. 
 
 ## Kiểm thử và phát hành
 
+Chạy riêng bộ kiểm thử đơn vị PA5 bằng `npm run test:unit` tại thư mục gốc. Mỗi lần chạy đầy đủ cập nhật số ca đạt, ca lỗi và độ phủ mã nguồn. [Cách chạy và thử lại lỗi trên web](pa/PA5/Unit/README.md) · [Kết quả unit PA5](pa/PA5/Unit/Ket-qua.md)
+
 ```powershell
 npm test
 npm run check:pages

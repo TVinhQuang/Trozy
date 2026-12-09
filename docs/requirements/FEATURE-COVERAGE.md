@@ -51,6 +51,8 @@ Bảng này đối chiếu bản làm việc trên máy với 23 module và 73 u
 
 ### Kiểm chứng
 
+Ngày 09/12/2026, sổ PA5 của nhóm có 451 ca riêng cho 72 UC phát hành. Đã bổ sung luồng ngừng gửi xe theo kỳ (UC60), giá và số lượng dịch vụ người thuê nhìn thấy (UC31), ghi chú và điều chỉnh khoản chưa phát hành (UC30/32), cùng cách chọn cấu hình điện nước theo kỳ (UC26/29/32). Các bước tái hiện, dữ liệu bàn giao và điều kiện nghiệm thu nằm trong [hướng dẫn nhóm](../test/PA5-KIEM-THU-NHOM.md).
+
 Bộ kiểm thử trên máy sau khi tích hợp UC67 đạt 272/272 ca. Bảy ca UC67 kiểm tra quy tắc từng trường, giới hạn quyền truy cập, thay đổi sau khi xem trước, hoàn tác và thao tác xác nhận trên giao diện.
 
 Đợt đối chiếu PA trước khi bổ sung UC67 đã chạy bộ kiểm thử Node trên dữ liệu cô lập, đạt 265/265. Bản build TypeScript/Vite thành công với cảnh báo một số gói JavaScript vượt 500 kB sau khi rút gọn. Kiểm tra giao diện đạt 134 lượt hiển thị trang theo vai trò/cơ sở, 23 nhóm điều hướng, 48 ca tương tác AI, 7 nhóm nhập chỉ số và 5 nhóm tổng hợp phòng/xuất Excel.

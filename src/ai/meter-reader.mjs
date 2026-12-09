@@ -104,12 +104,12 @@ function checkedEnvelope(output,mode,utility){
 }
 
 /** Factory permits process-lifecycle tests without replacing API authorization. */
-export function createMeterReader({spawnImpl=spawn,timeoutMs}={}){
+export function createMeterReader({spawnImpl=spawn,status:checkStatus=meterReaderStatus,timeoutMs}={}){
  let active=false;
  async function run(input,{signal}={}){
   validateInput(input);
   if(signal?.aborted)throw new MeterReaderError(499,'Yêu cầu đọc ảnh đã được hủy.');
-  const status=meterReaderStatus(input.utility);
+  const status=checkStatus(input.utility);
   if(input.mode==='auto'?!status.automaticAvailable:input.mode==='read'?!status.readerAvailable:!status.locatorAvailable)throw unavailable();
   if(active)throw new MeterReaderError(429,'Bộ đọc đang xử lý ảnh khác. Vui lòng thử lại sau.');
   active=true;
@@ -153,7 +153,7 @@ export function createMeterReader({spawnImpl=spawn,timeoutMs}={}){
    finally{active=false;}
   }
  }
- return {run,status:meterReaderStatus};
+ return {run,status:checkStatus};
 }
 const reader=createMeterReader();
 export const runMeterReader=reader.run;

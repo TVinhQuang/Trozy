@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {createApp} from '../src/backend/server.mjs';
+import {waitForMeterJob} from './meter-live-job.mjs';
 import {meterReaderStatus} from '../src/ai/meter-reader.mjs';
 
 const status=meterReaderStatus('electric');
@@ -40,6 +41,9 @@ try{
  const input={fileId,version:submission.version,corners,digits:6,decimals:1,regionConfirmed:true};
  const before=JSON.stringify([app.store.list('readings'),app.store.list('invoices')]);
  assert.equal((await request(other,prefix+'/read',input)).status,404);
+ const background=await waitForMeterJob(request,owner,submission.id,fileId);
+ assert.equal(background.status,'ready');
+ assert.equal(JSON.stringify([app.store.list('readings'),app.store.list('invoices')]),before);
  const result=await request(owner,prefix+'/read',input);assert.equal(result.status,200,JSON.stringify(result.body));
  const proposal=result.body.proposal;assert.equal(proposal.status,'ready');assert.equal(proposal.reading.displayText,'00766.4');assert.equal(proposal.reading.integerValue,766);
  assert.equal(JSON.stringify([app.store.list('readings'),app.store.list('invoices')]),before,'Inference must not write readings or invoices');
@@ -56,6 +60,8 @@ try{
  const own=await request(owner,'/meter/owner-evidence',{roomId:'room_102',period:'2026-11',utility:'electric',photos:[{fileId:ownerFile.body.id}]});assert.equal(own.status,201,JSON.stringify(own.body));
  const ownRow=own.body.submission||own.body;
  if(status.locatorAvailable){
+  const backgroundOwner=await waitForMeterJob(request,owner,ownRow.id,ownerFile.body.id);
+  assert.equal(backgroundOwner.status,'ready');
   const located=await request(owner,`/meter/submissions/${ownRow.id}/locate`,{fileId:ownerFile.body.id,version:ownRow.version});assert.equal(located.status,200,JSON.stringify(located.body));
   evidence.locate={status:located.body.status,candidates:located.body.candidates.length,noReadingProduced:!Object.hasOwn(located.body,'reading')};
  }

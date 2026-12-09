@@ -2,6 +2,8 @@ import {COLLECTIONS,id,now,today} from './model.mjs';
 import {privacyAction,publicPrivacyRequest} from './privacy-requests.mjs';
 import {acceptsNotice} from '../shared/notification-preferences.mjs';
 import {periodRent} from '../shared/contract-rent.mjs';
+import {defaultServiceItems,nextBillingPeriod,serviceRateForPeriod,vehicleAppliesInPeriod} from '../shared/service-pricing.mjs';
+import {defaultUtilityRates,utilityRatesForPeriod} from '../shared/utility-pricing.mjs';
 import {meterConsumption} from '../shared/meter-consumption.mjs';
 import {analyzeUtilities} from '../ai/anomalies.mjs';
 import {tenantMeterReceipt,ownerMeterSubmission} from './meter-visibility.mjs';
@@ -17,7 +19,7 @@ const fields={
   readings:'propertyId roomId period electricOld electricNew waterOld waterNew confirmed photoFileId electricPhotoFileId waterPhotoFileId meterBreakdown',
   meters:'propertyId roomId utility code initialReading installedAt finalReading removedAt status replacedBy',
   services:'propertyId name rate unit active roomIds contractIds effectiveFrom rateHistory discontinuedAt',
-  charges:'propertyId roomId tenantId period type amount reason evidenceFileId',
+  charges:'propertyId roomId tenantId period type amount reason notes evidenceFileId',
   invoices:'propertyId roomId tenantId period dueDate rent electricOld electricNew waterOld waterNew electricRate waterRate serviceFee serviceItems adjustment note status',
   transactions:'propertyId type category amount date description roomId fileId',
   issues:'propertyId roomId tenantId title category priority description estimatedDate photoFileId assetId',
@@ -32,7 +34,7 @@ const fields={
   settings:'propertyId electricRate waterRate billingDay bankName bankAccount bankOwner bankBin invoiceNote contractTerms notificationDays anomalyThreshold electricMethod waterMethod electricPersonRate waterPersonRate electricFixedFee waterFixedFee effectiveFrom rateHistory'
 };
 const required={properties:'name address',rooms:'propertyId code area capacity price',tenants:'propertyId roomId name',contracts:'propertyId roomId tenantId startDate endDate rent deposit',readings:'propertyId roomId period electricOld electricNew waterOld waterNew',meters:'propertyId roomId utility code initialReading',services:'propertyId name rate unit',charges:'propertyId roomId tenantId period type amount reason',invoices:'roomId period',transactions:'propertyId type category amount date',issues:'roomId title category description',assets:'propertyId roomId name code',handovers:'roomId tenantId contractId type date condition',notifications:'propertyId title body',tickets:'roomId title body',documents:'propertyId name category visibility',vehicles:'roomId tenantId plate type',amenities:'propertyId name capacity',bookings:'amenityId date startTime endTime',settings:'propertyId electricRate waterRate billingDay'};
-const defaults={properties:{floors:1,rules:'',archived:false},rooms:{floor:1,status:'vacant',amenities:'',description:''},tenants:{status:'pending',members:''},contracts:{status:'draft',version:1,terms:''},readings:{confirmed:false,history:[],meterBreakdown:[]},meters:{initialReading:0,status:'active'},services:{active:true,unit:'room',roomIds:[],contractIds:[],rateHistory:[]},charges:{type:'charge',status:'pending'},invoices:{status:'draft',adjustment:0,serviceFee:0,note:''},transactions:{type:'expense',description:''},issues:{status:'new',priority:'normal',cost:0},assets:{status:'good',price:0,note:''},handovers:{status:'draft',electricReading:0,waterReading:0,assets:'',note:''},depositSettlements:{status:'pending_tenant'},notifications:{kind:'general',readBy:[]},tickets:{status:'open',messages:[],category:'Khác'},documents:{version:1,visibility:'landlord',content:''},vehicles:{status:'active',fee:0,parkingSpot:''},amenities:{active:true,capacity:1},bookings:{status:'confirmed'},settings:{electricRate:3500,waterRate:15000,billingDay:5,notificationDays:3,anomalyThreshold:50,electricMethod:'meter',waterMethod:'meter',electricPersonRate:0,waterPersonRate:0,electricFixedFee:0,waterFixedFee:0,effectiveFrom:'0001-01-01',rateHistory:[],bankName:'',bankAccount:'',bankOwner:'',bankBin:'',invoiceNote:''}};
+const defaults={properties:{floors:1,rules:'',archived:false},rooms:{floor:1,status:'vacant',amenities:'',description:''},tenants:{status:'pending',members:''},contracts:{status:'draft',version:1,terms:''},readings:{confirmed:false,history:[],meterBreakdown:[]},meters:{initialReading:0,status:'active'},services:{active:true,unit:'room',roomIds:[],contractIds:[],rateHistory:[]},charges:{type:'charge',status:'pending'},invoices:{status:'draft',adjustment:0,serviceFee:0,note:''},transactions:{type:'expense',description:''},issues:{status:'new',priority:'normal',cost:0},assets:{status:'good',price:0,note:''},handovers:{status:'draft',electricReading:0,waterReading:0,assets:'',note:''},depositSettlements:{status:'pending_tenant'},notifications:{kind:'general',readBy:[]},tickets:{status:'open',messages:[],category:'Khác'},documents:{version:1,visibility:'landlord',content:''},vehicles:{status:'active',fee:0,parkingSpot:''},amenities:{active:true,capacity:1},bookings:{status:'confirmed'},settings:{...defaultUtilityRates,billingDay:5,notificationDays:3,anomalyThreshold:50,effectiveFrom:'0001-01-01',rateHistory:[],bankName:'',bankAccount:'',bankOwner:'',bankBin:'',invoiceNote:''}};
 const numeric=new Set('floor floors area capacity price rent deposit electricOld electricNew waterOld waterNew rate amount cost electricReading waterReading fee version electricRate waterRate billingDay notificationDays anomalyThreshold serviceFee adjustment electricPersonRate waterPersonRate electricFixedFee waterFixedFee finalReading initialReading'.split(' '));
 const booleans=new Set(['active','archived','confirmed','isTemplate','maintenanceDuringStay']);
 const enumFields={
@@ -77,7 +79,8 @@ export function visible(store,user,collection,row){
   const tenant=tenantFor(store,user);if(!tenant)return false;
   const property=row.propertyId===tenant.propertyId,own=row.tenantId===tenant.id,room=row.roomId===tenant.roomId;
   const contracts=store.list('contracts',ownerId(user)).filter(contract=>contract.tenantId===tenant.id);
-  const current=tenant.status==='active'&&contracts.some(contract=>contract.roomId===tenant.roomId&&(contract.status==='active'||contract.status==='terminating'||contract.status==='ended'&&store.get('rooms',tenant.roomId)?.status==='handover'));
+  const isCurrent=contract=>contract.roomId===tenant.roomId&&(contract.status==='active'||contract.status==='terminating'||contract.status==='ended'&&store.get('rooms',tenant.roomId)?.status==='handover');
+  const current=tenant.status==='active'&&contracts.some(isCurrent);
   switch(collection){
     case 'properties':return current&&row.id===tenant.propertyId;
     case 'rooms':return current&&row.id===tenant.roomId;
@@ -91,7 +94,7 @@ export function visible(store,user,collection,row){
     case 'meters':case 'meterSubmissions':return collection==='meterSubmissions'&&own;
     case 'meterProfiles':return false;
     case 'assets':return current&&property&&room;
-    case 'services':return current&&property&&(!row.roomIds?.length||row.roomIds.includes(tenant.roomId))&&(!row.contractIds?.length||contracts.some(contract=>row.contractIds.includes(contract.id)));
+    case 'services':return current&&property&&(!row.roomIds?.length||row.roomIds.includes(tenant.roomId))&&(!row.contractIds?.length||contracts.some(contract=>isCurrent(contract)&&row.contractIds.includes(contract.id)));
     case 'charges':return own&&property;
     case 'depositSettlements':return own&&property;
     case 'amenities':case 'settings':return current&&property;
@@ -164,7 +167,12 @@ export function dataFor(store,user){
     if(collection==='tenants'){
       result.creditBalance=credits.filter(credit=>credit.tenantId===row.id).reduce((sum,credit)=>sum+credit.balance,0);
       Object.assign(result,publicTenant(row,user.role));delete result.ownerId;
-      if(user.role==='tenant'){delete result.inviteCode;delete result.inviteExpiresAt;}
+      if(user.role==='tenant'){
+        delete result.inviteCode;delete result.inviteExpiresAt;
+        const property=row.propertyId&&store.get('properties',row.propertyId),room=row.roomId&&store.get('rooms',row.roomId);
+        if(property?.ownerId===row.ownerId)result.residencePropertyName=property.name;
+        if(room?.ownerId===row.ownerId&&room.propertyId===row.propertyId)result.residenceRoomCode=room.code;
+      }
     }
     if(user.role==='tenant'&&collection==='notifications'){result.readBy=(result.readBy||[]).filter(value=>value===user.id);if(result.readAtBy)result.readAtBy=Object.fromEntries(Object.entries(result.readAtBy).filter(([key])=>key===user.id));}
     if(user.role==='tenant'&&collection==='settings'){delete result.bankHistory;delete result.contractTerms;}
@@ -313,7 +321,18 @@ function normalize(store,user,collection,input,existing){
       }
       if(row.visibility==='tenant')must(row.tenantId||row.roomId,'Tài liệu riêng cần chọn phòng hoặc người thuê.');
       if(existing){row.version=(existing.version||1)+1;row.versions=[...(existing.versions||[]),{version:existing.version,content:existing.content,fileId:existing.fileId,isTemplate:existing.isTemplate,updatedAt:existing.updatedAt}];}break;
-    case 'vehicles':must(!store.list('vehicles',row.ownerId).some(v=>v.id!==row.id&&v.status!=='inactive'&&row.status!=='inactive'&&v.plate.replaceAll(/\W/g,'').toLowerCase()===row.plate.replaceAll(/\W/g,'').toLowerCase()),'Biển số xe đã được đăng ký.',409);break;
+    case 'vehicles':{
+      const month=today().slice(0,7);
+      if(row.status==='active'&&existing?.status!=='active')row.billingFrom=month;
+      if(existing?.status==='active'&&row.status==='inactive'){
+        row.discontinuedFrom=existing.discontinuedFrom||nextBillingPeriod(today());
+        row.status='active';
+      }
+      const registered=v=>v.status==='pending'||vehicleAppliesInPeriod(v,month);
+      const plateKey=v=>v.plate.replaceAll(/\W/g,'').toLowerCase();
+      must(!registered(row)||!store.list('vehicles',row.ownerId).some(v=>v.id!==row.id&&registered(v)&&plateKey(v)===plateKey(row)),'Biển số xe đã được đăng ký.',409);
+      break;
+    }
     case 'amenities':must(row.capacity>=1&&row.capacity<=100,'Sức chứa tiện ích từ 1 đến 100.');break;
     case 'bookings':{
       const amenity=reference(store,user,'amenities',row.amenityId);must(amenity.active,'Tiện ích tạm ngừng nhận đăng ký.');must(!row.propertyId||row.propertyId===amenity.propertyId,'Tiện ích không thuộc cơ sở.');row.propertyId=amenity.propertyId;
@@ -381,6 +400,7 @@ export function createRecord(store,user,collection,input){
   if(collection==='services'){row.effectiveFrom=row.effectiveFrom||'0001-01-01';row.rateHistory=row.rateHistory||[];}
   if(collection==='invoices')Object.assign(row,calculateInvoice(store,user,{...input,id:undefined}),{status:'draft',paid:0,version:1});
   const saved=store.put(collection,row);if(collection==='invoices')assignInvoiceCharges(store,saved);audit(store,user,'create',collection,saved);
+  if(collection==='charges')refreshLinkedDraftCharge(store,saved);
   if(collection==='readings'&&saved.confirmed)syncReadingAlerts(store,user,saved);
   if(collection==='bookings')notify(store,user,saved,'Đã xác nhận đăng ký tiện ích',store.get('amenities',saved.amenityId).name+' · '+saved.date+' '+saved.startTime+' – '+saved.endTime,'general');
   if(collection==='tickets'&&saved.contractId)store.put('notifications',{id:id('not'),ownerId:saved.ownerId,propertyId:saved.propertyId,recipientUserId:saved.ownerId,title:'Đề nghị hợp đồng mới',body:saved.title,kind:'contract',readBy:[]});
@@ -403,7 +423,7 @@ export function updateRecord(store,user,collection,key,input){
   if(collection==='settings'&&['bankName','bankBin','bankAccount','bankOwner'].some(k=>row[k]!==existing[k])){
     row.bankHistory=[...(existing.bankHistory||[]),{bankName:existing.bankName,bankBin:existing.bankBin,bankAccount:existing.bankAccount,bankOwner:existing.bankOwner,supersededAt:now(),actorId:user.id}];
   }
-  if(collection==='settings'&&['electricRate','waterRate','electricMethod','waterMethod','electricPersonRate','waterPersonRate','electricFixedFee','waterFixedFee'].some(key=>Object.hasOwn(input,key)&&input[key]!==existing[key])){const effectiveFrom=input.effectiveFrom||today();date(effectiveFrom,'Ngày áp dụng đơn giá');const rateFields=['electricRate','waterRate','electricMethod','waterMethod','electricPersonRate','waterPersonRate','electricFixedFee','waterFixedFee'];const prior=Object.fromEntries(rateFields.map(key=>[key,existing[key]??defaults.settings[key]]));row.rateHistory=[...(existing.rateHistory||[]),{effectiveFrom:existing.effectiveFrom||'0001-01-01',...prior}].sort((a,b)=>String(a.effectiveFrom).localeCompare(String(b.effectiveFrom)));row.effectiveFrom=effectiveFrom;}
+  if(collection==='settings'&&Object.keys(defaultUtilityRates).some(key=>Object.hasOwn(input,key)&&row[key] !== (existing[key] ?? defaultUtilityRates[key]))){const effectiveFrom=input.effectiveFrom||today();date(effectiveFrom,'Ngày áp dụng đơn giá');const rateFields=Object.keys(defaultUtilityRates);const prior=Object.fromEntries(rateFields.map(key=>[key,existing[key]??defaults.settings[key]]));row.rateHistory=[...(existing.rateHistory||[]),{effectiveFrom:existing.effectiveFrom||'0001-01-01',...prior}].sort((a,b)=>String(a.effectiveFrom).localeCompare(String(b.effectiveFrom)));row.effectiveFrom=effectiveFrom;}
   if(collection==='handovers'&&existing.inspectionPending&&row.condition?.trim())row.inspectionPending=false;
   if(collection==='readings'&&existing.confirmed){const changed=['electricOld','electricNew','waterOld','waterNew'].some(key=>Number(row[key])!==Number(existing[key]));if(changed){const reason=text(input.editReason||'','Lý do mở khóa/chỉnh sửa chỉ số',5,1000);row.history=[...(existing.history||[]),{...Object.fromEntries(['period','electricOld','electricNew','waterOld','waterNew','photoFileId','electricPhotoFileId','waterPhotoFileId','recordedAt','recorderId','finalizedAt'].map(key=>[key,existing[key]])),reason,editedBy:user.id,editedAt:now()}];row.recorderId=user.id;row.recordedAt=now();row.finalizedAt=row.confirmed?now():null;}}
   if(collection==='invoices')Object.assign(row,calculateInvoice(store,user,invoiceInput(existing,input)),{status:'draft',paid:0});
@@ -412,11 +432,20 @@ export function updateRecord(store,user,collection,key,input){
     if(contracts.length)must(false,'Cần kết thúc các hợp đồng trước khi lưu trữ cơ sở. '+contracts.map(c=>c.id+' (phòng '+(store.get('rooms',c.roomId)?.code||c.roomId)+')').join(', '));
   }
   const saved=store.put(collection,row);if(collection==='invoices')assignInvoiceCharges(store,saved);audit(store,user,'update',collection,saved);
+  if(collection==='charges')refreshLinkedDraftCharge(store,saved);
   if(collection==='readings'&&(existing.confirmed||saved.confirmed))syncReadingAlerts(store,user,saved);
   return saved;
 }
 export function deleteRecord(store,user,collection,key){
   const row=getRecord(store,user,collection,key);must(user.role==='landlord'||collection==='vehicles','Bạn không có quyền xóa dữ liệu này.',403);
+  if(collection==='vehicles'){
+    if(!row.discontinuedFrom&&row.status!=='inactive'){
+      const changes=row.status==='pending'?{status:'inactive'}:{discontinuedFrom:nextBillingPeriod(today())};
+      const saved=store.put('vehicles',{...row,...changes});
+      audit(store,user,'vehicle-discontinue',collection,saved);
+    }
+    return {ok:true};
+  }
   must(!['privacyRequests','contracts','invoices','payments','deposits','depositSettlements','readings','meterSubmissions','meterProfiles','audits','settings','handovers'].includes(collection),'Bản ghi có lịch sử nghiệp vụ cần được giữ lại.',403);
   if(collection==='documents'&&row.contractId)must(!['active','terminating'].includes(store.get('contracts',row.contractId)?.status),'Tài liệu đang gắn với hợp đồng hiệu lực.',409);
   if(collection==='charges')must(!row.invoiceId,'Khoản phí đã được lập hóa đơn.',409);
@@ -433,6 +462,7 @@ export function deleteRecord(store,user,collection,key){
   if(collection==='rooms'){must(!store.list('contracts',user.id).some(r=>r.roomId===key),'Phòng có lịch sử hợp đồng; hãy chuyển sang ngừng sử dụng.');}
   if(collection==='tenants'){must(!row.userId&&!store.list('contracts',user.id).some(r=>r.tenantId===key),'Người thuê có tài khoản/hợp đồng; hãy giữ hồ sơ và cập nhật trạng thái.');}
   if(collection==='amenities')must(!store.list('bookings',ownerId(user)).some(b=>b.amenityId===key&&b.status==='confirmed'),'Tiện ích đang có lịch đăng ký; hãy tạm ngừng sử dụng.');
+  if(collection==='charges')refreshLinkedDraftCharge(store,row,true);
   store.remove(collection,key);audit(store,user,'delete',collection,row);return {ok:true};
 }
 function notify(store,user,row,title,body,kind='general'){
@@ -621,37 +651,74 @@ function assignInvoiceCharges(store,bill){
     store.put('invoices',{...draft,items:(draft.items||[]).filter(i=>!keys.has(i.serviceId)),serviceItems:draft.serviceItems.filter(i=>!keys.has(i.serviceId)),total:draft.total-amount,serviceFee:draft.serviceFee-amount});
   }
 }
+function chargeLine(charge){
+  const deduction=charge.type==='deduction', rate=deduction?-charge.amount:charge.amount;
+  return {serviceId:'charge:'+charge.id,name:(deduction?'Giảm trừ: ':'Phụ phí: ')+charge.reason,
+    quantity:1,rate,amount:rate,unit:'one-time',notes:charge.notes,evidenceFileId:charge.evidenceFileId,sourceId:charge.sourceId};
+}
+function chargeApplies(charge,bill){
+  return charge.roomId===bill.roomId&&charge.tenantId===bill.tenantId&&(!charge.contractId||charge.contractId===bill.contractId)
+    &&(!charge.invoiceId||charge.invoiceId===bill.id)&&(!charge.finalDraftId||charge.finalDraftId===bill.id)
+    &&(charge.period===bill.period||(bill.finalInvoice===true&&charge.sourceId));
+}
+function refreshLinkedDraftCharge(store,charge,removed=false){
+  const line=chargeLine(charge);
+  const drafts=store.list('invoices',charge.ownerId).filter(bill=>bill.status==='draft'&&!bill.settlementId);
+  const eligible=removed?[]:drafts.filter(draft=>chargeApplies(charge,draft));
+  const target=eligible.find(draft=>draft.finalInvoice)||eligible[0];
+  for(const draft of drafts){
+    const previous=draft.serviceItems?.find(item=>item.serviceId===line.serviceId);
+    const include=draft.id===target?.id;
+    if(!previous&&!include)continue;
+    const replacement=include?[line]:[];
+    const difference=(include?line.amount:0)-(previous?.amount??0);
+    const total=draft.total+difference;
+    must(Number.isSafeInteger(total)&&total>=0&&total<=1e12,'Khoản thay đổi làm tổng hóa đơn nháp không hợp lệ.',409);
+    const replace=items=>previous?items.flatMap(item=>item.serviceId===line.serviceId?replacement:[item]):[...items,line];
+    store.put('invoices',{...draft,items:replace(draft.items||[]),serviceItems:replace(draft.serviceItems||[]),serviceFee:(draft.serviceFee??0)+difference,total});
+  }
+  if(target?.finalInvoice&&charge.sourceId&&!charge.finalDraftId)store.put('charges',{...charge,finalDraftId:target.id});
+}
 function invoiceServices(store,user,input,room,tenant,contract,billPeriod){
-  const active=store.list('services',user.id).filter(service=>service.propertyId===room.propertyId&&service.active&&(!service.discontinuedAt||String(service.discontinuedAt).slice(0,7)>billPeriod)&&(!service.roomIds?.length||service.roomIds.includes(room.id))&&(!service.contractIds?.length||service.contractIds.includes(contract.id)));
-  const rateFor=(service)=>{const history=[...(service.rateHistory||[]),{effectiveFrom:service.effectiveFrom||'0001-01-01',rate:service.rate}].filter(item=>String(item.effectiveFrom||'0001-01-01')<=`${billPeriod}-31`).sort((a,b)=>String(a.effectiveFrom).localeCompare(String(b.effectiveFrom)));return Number(history.at(-1)?.rate??service.rate);};
-  const occupants=(tenant.occupantStatus==='left'?0:1)+roomMembers(tenant).filter(m=>m.status!=='left'&&m.status!=='pending').length;
+  const vehicles=store.list('vehicles',user.id).filter(vehicle=>vehicle.tenantId===tenant.id&&vehicle.roomId===room.id&&vehicleAppliesInPeriod(vehicle,billPeriod));
+  const original=input.id&&store.get('invoices',input.id);
+  const adjustingIssued=original?.status==='issued'&&original.ownerId===user.id&&original.roomId===room.id&&original.tenantId===tenant.id&&original.period===billPeriod;
+  const originalIds=new Set(adjustingIssued?(original.serviceItems||[]).map(line=>line.serviceId):[]);
   let list;
   if(Object.hasOwn(input,'serviceItems')){
     must(Array.isArray(input.serviceItems)&&input.serviceItems.length<=100,'Danh sách dịch vụ không hợp lệ.');list=[...input.serviceItems];
     const included=new Set(list.map(item=>item?.serviceId));
-    list.push(...store.list('vehicles',user.id).filter(vehicle=>vehicle.tenantId===tenant.id&&vehicle.roomId===room.id&&vehicle.status==='active'&&vehicle.fee>0&&!included.has('vehicle:'+vehicle.id)).map(vehicle=>({serviceId:'vehicle:'+vehicle.id,name:'Gửi xe '+vehicle.plate,quantity:1,rate:vehicle.fee,unit:'vehicle'})));
+    if(!adjustingIssued)list.push(...vehicles.filter(vehicle=>vehicle.fee>0&&!included.has('vehicle:'+vehicle.id)).map(vehicle=>({serviceId:'vehicle:'+vehicle.id,name:'Gửi xe '+vehicle.plate,quantity:1,rate:vehicle.fee,unit:'vehicle'})));
   }else if(input.serviceFee!==undefined){
     const rate=number(input.serviceFee,'Phí dịch vụ');list=rate?[{name:'Dịch vụ',quantity:1,rate}]:[];
   }else{
-    list=active.map(service=>({serviceId:service.id,name:service.name,quantity:service.unit==='person'?occupants:service.unit==='usage'?0:service.unit==='vehicle'?store.list('vehicles',user.id).filter(vehicle=>vehicle.tenantId===tenant.id&&vehicle.roomId===room.id&&vehicle.status==='active').length:1,rate:rateFor(service),unit:service.unit}));
-    list.push(...store.list('vehicles',user.id).filter(vehicle=>vehicle.tenantId===tenant.id&&vehicle.roomId===room.id&&vehicle.status==='active'&&vehicle.fee>0).map(vehicle=>({serviceId:'vehicle:'+vehicle.id,name:'Gửi xe '+vehicle.plate,quantity:1,rate:vehicle.fee,unit:'vehicle'})));
+    const occupants=(tenant.occupantStatus==='left'?0:1)+roomMembers(tenant).filter(m=>m.status!=='left'&&m.status!=='pending').length;
+    list=defaultServiceItems(store.list('services',user.id),{propertyId:room.propertyId,roomId:room.id,contractId:contract.id,period:billPeriod,occupants,vehicleCount:vehicles.length});
+    list.push(...vehicles.filter(vehicle=>vehicle.fee>0).map(vehicle=>({serviceId:'vehicle:'+vehicle.id,name:'Gửi xe '+vehicle.plate,quantity:1,rate:vehicle.fee,unit:'vehicle'})));
   }
   // Rebuild each linked fee from its source when a draft or issued invoice is reopened.
   list=list.filter(item=>!String(item?.serviceId||'').startsWith('charge:'));
-  const eligible=charge=>charge.roomId===room.id&&charge.tenantId===tenant.id&&(!charge.contractId||charge.contractId===contract.id)&&(!charge.invoiceId||charge.invoiceId===input.id)&&(!charge.finalDraftId||charge.finalDraftId===input.id)&&(charge.period===billPeriod||(input.finalInvoice===true&&charge.sourceId));
+  const billScope={id:input.id,roomId:room.id,tenantId:tenant.id,contractId:contract.id,period:billPeriod,finalInvoice:input.finalInvoice};
+  const eligible=charge=>chargeApplies(charge,billScope);
   const charges=store.list('charges',user.id).filter(eligible);
-  for(const charge of charges){
-    const deduction=charge.type==='deduction';
-    list.push({serviceId:'charge:'+charge.id,name:(deduction?'Giảm trừ: ':'Phụ phí: ')+charge.reason,quantity:1,rate:deduction?-charge.amount:charge.amount,unit:'one-time',notes:charge.notes,evidenceFileId:charge.evidenceFileId,sourceId:charge.sourceId});
-  }
+  list.push(...charges.map(chargeLine));
   const seen=new Set();
   return list.map(item=>{
     must(item&&typeof item==='object'&&!Array.isArray(item),'Dòng dịch vụ không hợp lệ.');
     const serviceId=typeof item.serviceId==='string'?item.serviceId:'';
     if(serviceId){
-      if(serviceId.startsWith('vehicle:')){const vehicle=reference(store,user,'vehicles',serviceId.slice(8));must(vehicle.roomId===room.id&&vehicle.tenantId===tenant.id,'Phương tiện không thuộc lượt thuê tính phí.');}
+      if(serviceId.startsWith('vehicle:')){
+        must(originalIds.has(serviceId)||vehicles.some(vehicle=>vehicle.id===serviceId.slice(8)),'Phương tiện chưa được xác nhận hoặc không thuộc lượt thuê tính phí trong kỳ này.');
+      }
       else if(serviceId.startsWith('charge:')){const charge=reference(store,user,'charges',serviceId.slice(7));must(eligible(charge),'Khoản phụ phí/giảm trừ không còn khả dụng.');}
-      else{const service=reference(store,user,'services',serviceId);must(service.propertyId===room.propertyId&&service.active!==false,'Dịch vụ không thuộc cơ sở hoặc đã ngừng áp dụng.');must(!service.roomIds?.length||service.roomIds.includes(room.id),'Dịch vụ không được áp dụng cho phòng này.');must(!service.contractIds?.length||service.contractIds.includes(contract.id),'Dịch vụ không được áp dụng cho hợp đồng này.');must(!service.discontinuedAt||String(service.discontinuedAt).slice(0,7)>billPeriod,'Dịch vụ đã ngừng áp dụng từ kỳ này.');}
+      else if(!originalIds.has(serviceId)){
+        const service=reference(store,user,'services',serviceId);
+        must(service.propertyId===room.propertyId&&service.active!==false,'Dịch vụ không thuộc cơ sở hoặc đã ngừng áp dụng.');
+        must(!service.roomIds?.length||service.roomIds.includes(room.id),'Dịch vụ không được áp dụng cho phòng này.');
+        must(!service.contractIds?.length||service.contractIds.includes(contract.id),'Dịch vụ không được áp dụng cho hợp đồng này.');
+        must(!service.discontinuedAt||service.discontinuedAt.slice(0,7)>billPeriod,'Dịch vụ đã ngừng áp dụng từ kỳ này.');
+        must(serviceRateForPeriod(service,billPeriod)!==null,'Dịch vụ chưa có hiệu lực trong kỳ hóa đơn này.');
+      }
     }
     const name=text(item.name,'Tên dịch vụ',1,200),quantity=number(item.quantity??1,'Số lượng dịch vụ',{integer:false}),rate=serviceId.startsWith('charge:')&&Number(item.rate)<0?-number(-Number(item.rate),'Số tiền giảm trừ'):number(item.rate,'Đơn giá dịch vụ');
     must(quantity<=1000000,'Số lượng dịch vụ vượt giới hạn.');
@@ -697,11 +764,10 @@ export function calculateInvoice(store,user,input){
     must(!store.list('invoices',user.id).some(i=>i.id!==input.id&&i.contractId===contract.id&&i.finalInvoice&&i.status!=='cancelled'),'Lượt thuê đã có hóa đơn cuối.',409);
   }
   const storedConfig=store.list('settings',user.id).find(s=>s.propertyId===room.propertyId)||defaults.settings;
-  const rateHistory=[...(storedConfig.rateHistory||[]),{effectiveFrom:storedConfig.effectiveFrom||'0001-01-01',...Object.fromEntries(['electricRate','waterRate','electricMethod','waterMethod','electricPersonRate','waterPersonRate','electricFixedFee','waterFixedFee'].map(key=>[key,storedConfig[key]??defaults.settings[key]]))}].filter(item=>String(item.effectiveFrom||'0001-01-01')<=`${billPeriod}-31`).sort((a,b)=>String(a.effectiveFrom).localeCompare(String(b.effectiveFrom)));
-  const config={...defaults.settings,...storedConfig,...(rateHistory.at(-1)||{})};
+  const config={...defaults.settings,...storedConfig,...utilityRatesForPeriod(storedConfig,billPeriod)};
   const reading=store.list('readings',user.id).find(r=>r.roomId===room.id&&r.period===billPeriod);
   const previous=priorReading(store,user.id,room.id,billPeriod);
-  const electricMethod=rateHistory.at(-1)?.electricMethod||storedConfig.electricMethod||'meter',waterMethod=rateHistory.at(-1)?.waterMethod||storedConfig.waterMethod||'meter';
+  const {electricMethod,waterMethod}=config;
   if(electricMethod==='meter'||waterMethod==='meter')must(reading?.confirmed===true,'Cần chốt chỉ số điện/nước trước khi lập hóa đơn cho phương thức tính theo công tơ.');
   const tenant=reference(store,user,'tenants',contract.tenantId);
   const occupants=(tenant.occupantStatus==='left'?0:1)+roomMembers(tenant).filter(m=>m.status!=='left'&&m.status!=='pending').length;
@@ -1073,6 +1139,7 @@ export function performAction(store,user,name,input){
         checkFile(store,user,evidenceFileId,row);
         const charge=store.put('charges',{...prior,id:prior?.id||id('chg'),ownerId:user.id,propertyId:row.propertyId,tenantId:row.tenantId,roomId:row.roomId,contractId:contract.id,sourceId:row.id,type:'charge',status:'pending',period:billPeriod,reason,amount,notes,evidenceFileId});
         extra.damageChargeId=charge.id;audit(store,user,'repair-damage-charge','charges',charge);
+        refreshLinkedDraftCharge(store,charge);
       }
       if(input.status==='closed'){if(input.rating!==undefined)extra.rating=number(input.rating,'Đánh giá',{min:1});must(!extra.rating||extra.rating<=5,'Đánh giá từ 1 đến 5.');}
       saved=store.put('issues',{...row,...extra,status:input.status,history:[...(row.history||[]),{status:input.status,actorId:user.id,at:now(),resolution:extra.resolution,reason:extra.reason,category:extra.category,priority:extra.priority}]});

@@ -74,9 +74,10 @@ async function deliverLandlordLink(env,email,origin) {
   const time=Date.now();
   const token=randomBytes(32).toString('hex'),digest=hashToken(token);
   // A single claim covers both the interactive request and the scheduled retry.
-  const claim=await statement(env,`UPDATE landlord_signups SET token_hash=?,expires_at=?,next_send_at=?
+  const retryAt=time+900000;
+  const claim=await statement(env,`UPDATE landlord_signups SET next_send_at=?
     WHERE email=? AND next_send_at<=? AND requested_at>? AND NOT EXISTS (SELECT 1 FROM users WHERE email=? AND ${establishedAccount})`,
-    digest,time+dayMs,time+900000,email,time,time-7*dayMs,email).run();
+    retryAt,email,time,time-7*dayMs,email).run();
   if(!claim.meta.changes) return;
   const url=new URL('/',origin);
   url.searchParams.set('action','create-landlord');
@@ -88,7 +89,9 @@ async function deliverLandlordLink(env,email,origin) {
     // Keep the request due for a later attempt without logging the address or link.
     return;
   }
-  await statement(env,'UPDATE landlord_signups SET next_send_at=NULL WHERE email=? AND token_hash=?',email,digest).run();
+  // A failed resend must not invalidate a link already in the recipient's inbox.
+  await statement(env,'UPDATE landlord_signups SET token_hash=?,expires_at=?,next_send_at=NULL WHERE email=? AND next_send_at=?',
+    digest,time+dayMs,email,retryAt).run();
 }
 
 export async function processLandlordSignups(env) {

@@ -9,16 +9,8 @@ import {createMeterAutomaticService} from '../src/backend/meter-automatic.mjs';
 import {dataFor} from '../src/backend/domain.mjs';
 import {meterReaderModelDigests} from '../src/ai/meter-reader.mjs';
 
-const corners=[[.1,.2],[.9,.2],[.9,.8],[.1,.8]];
+import { corners, ready } from './fixtures/meter-readout.mjs';
 const profile={roomId:'room_101',utility:'electric',digits:6,decimals:1,meterType:'mechanical',confirmed:true};
-function ready(input){
- const {digits,decimals}=input.profile||{digits:6,decimals:1},integerDigits='13010'.padStart(digits-decimals,'0'),fractionalDigits='4'.repeat(decimals);
- return {width:240,height:90,status:'ready',confidence:.91,warnings:[],model:input.utility==='electric'?'paddleocr-ppocrv6':'wheels-v2',engine:input.utility==='electric'?'paddleocr':'visionstate',modelDigest:meterReaderModelDigests(input.utility).modelDigest,config:{digits,decimals,corners},profileSource:input.profile?'confirmed':'image',configNeedsConfirmation:false,
- ...(!input.profile?{layoutEvidence:{version:1,source:'image',method:'red-suffix',digits,decimals,cells:Array.from({length:digits},(_,index)=>({index,redShare:index>=digits-decimals ? .25 : .001,neutralShare:.5})),separatorTexts:[],countSource:input.utility==='electric'?'ocr-line':'detected-wheel-grid',complete:true},...(input.utility==='water'?{waterEvidence:{agreement:true,observations:[0,1].map(()=>({digits:integerDigits+fractionalDigits,corners,confidence:.91}))}}:{})}:{}),
- quality:{canRead:true,checks:{resolution:true,exposure:true,contrast:true,sharpness:true},metrics:{width:200,height:60,cellWidth:33,meanLuma:120,contrast:50,edgeEnergy:150}},
- ...(input.utility==='electric'?{cells:[],ocrEvidence:{scope:input.mode==='read'?'owner-region':'automatic',observations:[input.mode==='read'?'region':'full','crop'].map(pass=>({text:integerDigits+fractionalDigits,confidence:.91,corners,pass})),selectedObservationIndices:[0,1],agreement:true}}:{cells:Array.from({length:digits},(_,index)=>({index,position:1,confidence:.91,alternatives:[{position:1,confidence:.91}]}))}),
- reading:{digits:integerDigits+fractionalDigits,integerDigits,fractionalDigits,displayText:integerDigits+(decimals?'.'+fractionalDigits:''),integerValue:Number(integerDigits),unit:input.utility==='electric'?'kWh':'m3'}};
-}
 async function until(check){for(let i=0;i<400;i++){const result=check();if(result)return result;await new Promise(resolve=>setTimeout(resolve,5));}assert.fail('automatic job did not reach expected state');}
 async function setup(t,run=async input=>ready(input),options={}){
  const store=openStore(':memory:');seedDemo(store);

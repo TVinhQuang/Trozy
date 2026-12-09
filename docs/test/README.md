@@ -4,6 +4,7 @@
 
 | Cần tìm | Nơi tra cứu |
 | --- | --- |
+| Bắt đầu buổi thử PA5 theo nhóm, phân công và nhận dữ liệu từ người thử trước | [Hướng dẫn 72 UC phát hành và các ca cần thử lại](PA5-KIEM-THU-NHOM.md) · [Sổ ghi kết quả của nhóm](../../pa/PA5/Trozy_PA5_Kiem_thu_doc_lap.xlsx) |
 | Báo cáo tách bộ đọc điện/nước, huấn luyện và lần chạy trước khi cấu hình công tơ | [Báo cáo theo mốc](reports/) · [Thử nghiệm không cấu hình trước](reports/METER-ZERO-SETUP-20261105.md) |
 | Quy trình thử và kết quả PaddleOCR ban đầu | [Thử nghiệm PaddleOCR](../research/paddleocr-trial/PADDLEOCR-TRIAL-RESULTS.md) |
 | Các thế hệ OCR định vùng, chia ô, đối chiếu với Vision | [Minh chứng OCR lịch sử](archive/meter-ocr/) · [Các thiết kế cùng thời](../analysis%20and%20design/archive/) |

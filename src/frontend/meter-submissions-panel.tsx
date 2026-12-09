@@ -128,6 +128,7 @@ export function MeterSubmissionReview({ submission, onClose, onSaved }: { submis
 function TenantMeterReceipt({ submission, onClose }: { submission: RecordData; onClose: () => void }) {
   return <Modal title={`Ảnh công tơ ${label(submission.utility)} đã gửi · ${submission.period}`} wide onClose={onClose}><div className="stack">
     <p>{statusLabels[submission.status] || 'Đã gửi ảnh'}. {submission.status === 'rejected' ? 'Vui lòng chụp rõ lại công tơ và gửi ảnh mới.' : 'Chủ nhà sẽ xem xét ảnh và xác minh chỉ số.'}</p>
+    {submission.status === 'rejected' && submission.rejectionReason && <p><strong>Lý do yêu cầu chụp lại</strong><br/>{submission.rejectionReason}</p>}
     {submission.photos.map((photo: any, index: number) => photoExpired(photo) ? <p className="muted" key={photo.fileId}>Ảnh {index + 1} đã hết thời hạn lưu một tháng.</p> : <a key={photo.fileId || index} href={`/api/files/${encodeURIComponent(photo.fileId)}?inline=1`} target="_blank" rel="noreferrer"><img className="meter-review-original" src={`/api/files/${encodeURIComponent(photo.fileId)}?inline=1`} alt={`Ảnh công tơ ${label(submission.utility)} đã gửi ${index + 1}`} /></a>)}
   </div></Modal>;
 }

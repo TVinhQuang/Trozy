@@ -2,6 +2,8 @@ import {mailConfigured,queueNotification,queueAutomaticReminders,deliverQueuedNo
 import {exportJobs,ownedExport,prepareExportFile,finishExport,requestExport} from '../backend/scoped-export.mjs';
 import {audit,createRecord,dataFor,deleteRecord,fail,generatePeriodInvoices,generateReminders,getRecord,importRecords,ownerId,performAction,previewImport,publicTenant,updateRecord} from '../backend/domain.mjs';
 import {COLLECTIONS,hashToken,id,now,safeUser,today} from '../backend/model.mjs';
+import {tenantUpdatesParams,tenantUpdatesQuery,tenantUpdatesResult} from '../backend/tenant-updates.mjs';
+import {readContractConfirmation} from '../backend/contract-confirmation.mjs';
 import {applyDueTransfers,occupancyAction} from '../backend/occupancy.mjs';
 import {meterWorkflow} from '../backend/meter-workflow.mjs';
 import {accessLogQuery} from '../backend/access-log.mjs';
@@ -77,6 +79,15 @@ async function api(request,env,url,path,ctx) {
     if(!input||typeof input!=='object'||Array.isArray(input))fail(400,'Thông tin tệp không hợp lệ.');
   }else input=await requestBody(request);
   if(path.startsWith('/auth/')) return authRoute(env,request,path,input,user,json);
+  const confirmation = path.match(/^\/contracts\/([^/]+)\/confirmation$/);
+  if (method === 'GET' && confirmation) {
+    return json(await readContractConfirmation(user, confirmation[1],
+      (sql, ...params) => env.DB.prepare(sql).bind(...params).first()));
+  }
+  if(path==='/tenant/updates'&&method==='GET'){
+    const {results}=await env.DB.prepare(tenantUpdatesQuery).bind(...tenantUpdatesParams(user)).all();
+    return json(tenantUpdatesResult(user,results));
+  }
   if(path==='/meter/updates'&&method==='GET'){
     if(user.role!=='landlord') fail(403,'Chỉ chủ nhà nhận cập nhật bộ ảnh.');
     const row=await env.DB.prepare('SELECT version FROM owner_revisions WHERE owner_id=?').bind(user.id).first();
