@@ -1,17 +1,38 @@
-import {auditFields, identityCodec, now} from '../backend/model.mjs';
+import {auditFields, identityCodec, now, today} from '../backend/model.mjs';
 import {fail, ownerId} from '../backend/domain.mjs';
 
 // Business rules synchronously inspect multiple collections. Load one landlord's
 // metadata in a consistent D1 batch and commit only changed rows. Concurrent
 // writers must still own the revision they read when the write batch executes.
-export async function openOwnerStore(env, user, {includeFiles=true}={}) {
+// Tenant dashboards still need all contracts and recipients for utility alerts.
+// Collect room keys for this lease (including previous rooms) inside the same
+// snapshot. dataFor performs its normal period and permission checks afterwards.
+const tenantDashboardSQL = `WITH leases AS (
+  SELECT data FROM records WHERE owner_id=? AND tenant_id=? AND collection='contracts'
+), rooms(room) AS (
+  SELECT json_extract(data,'$.roomId') FROM leases
+  UNION SELECT json_extract(p.value,'$.roomId') FROM leases l, json_each(l.data,'$.roomPeriods') p
+)
+SELECT rowid AS seq,collection,id,data FROM records WHERE owner_id=? AND collection IN
+  ('properties','rooms','tenants','contracts','services','assets','notifications','documents','amenities','settings','occupancyTransfers')
+UNION ALL
+SELECT rowid AS seq,collection,id,data FROM records WHERE owner_id=? AND tenant_id=? AND collection IN
+  ('invoices','payments','meterSubmissions','charges','deposits','depositSettlements','issues','handovers','tickets','vehicles','bookings','privacyRequests')
+UNION ALL
+SELECT r.rowid AS seq,r.collection,r.id,r.data FROM rooms CROSS JOIN records r INDEXED BY reading_period_unique
+  WHERE r.owner_id=? AND r.collection='readings' AND json_extract(r.data,'$.roomId')=rooms.room
+ORDER BY seq`;
+
+export async function openOwnerStore(env, user, {includeFiles=true,tenantBootstrap=false}={}) {
   if (!/^[\da-f]{64}$/i.test(env.TROZY_DATA_KEY || '')) fail(503,'Chưa cấu hình khóa dữ liệu Trozy.');
   const owner = ownerId(user) || user.id;
   const db = env.DB;
   const find = (sql, ...params) => db.prepare(sql).bind(...params);
+  const scoped=tenantBootstrap&&user.role==='tenant'&&user.tenant_id&&user.landlord_id;
   const [revision, records, files, accounts] = await db.batch([
     find('SELECT version FROM owner_revisions WHERE owner_id=?', owner),
-    find('SELECT collection,id,data FROM records WHERE owner_id=? ORDER BY rowid', owner),
+    scoped ? find(tenantDashboardSQL,owner,user.tenant_id,owner,owner,user.tenant_id,owner)
+      : find('SELECT collection,id,data FROM records WHERE owner_id=? ORDER BY rowid', owner),
     includeFiles ? find("SELECT * FROM files WHERE owner_id=? AND state='ready'", owner) : find('SELECT id FROM files WHERE 0'),
     find('SELECT id,name,email,role,tenant_id,landlord_id,notification_preferences FROM users WHERE id=? OR landlord_id=?',owner,owner),
   ]);
@@ -22,6 +43,18 @@ export async function openOwnerStore(env, user, {includeFiles=true}={}) {
   for(const row of records.results){
     if(!collectionKeys.has(row.collection))collectionKeys.set(row.collection,new Set());
     collectionKeys.get(row.collection).add(row.id);
+  }
+  if(scoped){
+    // Scheduled work can affect other occupants. Restart from a complete fresh
+    // revision before running any mutation if the dashboard has to apply it.
+    const date=today();
+    for(const collection of ['contracts','occupancyTransfers']){
+      for(const id of collectionKeys.get(collection)??[]){
+        const row=JSON.parse(initial.get(collection+'/'+id));
+        if(row.status==='scheduled'&&(collection==='contracts'?row.startDate:row.date)<=date)
+          return openOwnerStore(env,user,{includeFiles});
+      }
+    }
   }
   const fileMap = new Map(files.results.map(row=>[row.id,row]));
   const users = new Map(accounts.results.map(row=>[row.id,row]));
@@ -86,7 +119,7 @@ export async function openOwnerStore(env, user, {includeFiles=true}={}) {
             :find('INSERT INTO records(collection,id,owner_id,property_id,tenant_id,data) VALUES(?,?,?,?,?,?)',collection,id,owner,row.propertyId||null,row.tenantId||null,data));
         }
       }
-      try { await db.batch([...statements,...extra]); }
+      try { await db.batch([...statements,...extra]); store.version=version+1; }
       catch(error) {
         const detail=[error.message,error.cause?.message].join(' ');
         if(/revision_conflict|UNIQUE constraint/i.test(detail)) fail(409,'Dữ liệu đã thay đổi hoặc bị trùng. Hãy tải lại và thử lại.');

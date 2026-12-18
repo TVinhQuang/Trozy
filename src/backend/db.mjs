@@ -26,6 +26,13 @@ export function openStore(path='data/trozy.sqlite') {
     CREATE INDEX IF NOT EXISTS notification_mail_queue ON notification_mail_outbox(status,created_at);
     CREATE TABLE IF NOT EXISTS records (collection TEXT NOT NULL,id TEXT NOT NULL,owner_id TEXT NOT NULL REFERENCES users(id),property_id TEXT,tenant_id TEXT,data TEXT NOT NULL CHECK(json_valid(data)),PRIMARY KEY(collection,id));
     CREATE INDEX IF NOT EXISTS records_owner ON records(owner_id,collection);
+    CREATE INDEX IF NOT EXISTS payment_references ON records(owner_id)
+      WHERE collection='payments' AND json_extract(data,'$.reference') IS NOT NULL;
+    CREATE INDEX IF NOT EXISTS financial_amount ON records(owner_id,collection,coalesce(json_extract(data,'$.operationAmount'),json_extract(data,'$.amount')))
+      WHERE collection IN ('payments','charges','transactions','deposits');
+    CREATE INDEX IF NOT EXISTS records_by_tenant ON records(owner_id,tenant_id,collection);
+    CREATE INDEX IF NOT EXISTS scheduled_contracts ON records(owner_id,json_extract(data,'$.startDate'))
+      WHERE collection='contracts' AND json_extract(data,'$.status')='scheduled';
     CREATE UNIQUE INDEX IF NOT EXISTS rooms_code_unique ON records(owner_id,property_id,lower(json_extract(data,'$.code'))) WHERE collection='rooms';
 
     CREATE UNIQUE INDEX IF NOT EXISTS reading_period_unique ON records(owner_id,json_extract(data,'$.roomId'),json_extract(data,'$.period')) WHERE collection='readings';
@@ -66,6 +73,22 @@ export function openStore(path='data/trozy.sqlite') {
   db.exec(readFileSync(new URL('../../cloudflare/migrations/0004_tenant_link_requests.sql',import.meta.url),'utf8'));
   const read=db.prepare('SELECT data FROM records WHERE collection=? AND id=?');
   const all=db.prepare('SELECT data FROM records WHERE collection=? ORDER BY rowid');
+  const byTenant=db.prepare('SELECT data FROM records WHERE collection=? AND owner_id=? AND tenant_id=? ORDER BY rowid');
+  // The index already enforces one reading per owner, room and month. Keep rowid
+  // order for clients and collapse overlapping periods after a room transfer.
+  const scopedReadings=db.prepare(`SELECT DISTINCT r.rowid,r.data FROM json_each(?) AS span
+    CROSS JOIN records AS r INDEXED BY reading_period_unique
+    WHERE r.owner_id=? AND r.collection='readings'
+    AND json_extract(r.data,'$.roomId')=json_extract(span.value,'$.roomId')
+    AND json_extract(r.data,'$.period') BETWEEN coalesce(json_extract(span.value,'$.from'),'')
+      AND coalesce(json_extract(span.value,'$.until'),'9999-12')
+    AND json_extract(r.data,'$.confirmed')=1 ORDER BY r.rowid`);
+  const dueContracts=db.prepare(`SELECT data FROM records WHERE owner_id=? AND collection='contracts'
+    AND json_extract(data,'$.status')='scheduled' AND json_extract(data,'$.startDate')<=? ORDER BY rowid`);
+  const byAmount=db.prepare(`SELECT data FROM records WHERE owner_id=? AND collection=?
+    AND collection IN ('payments','charges','transactions','deposits')
+    AND coalesce(json_extract(data,'$.operationAmount'),json_extract(data,'$.amount'))=? ORDER BY rowid`);
+  const references=db.prepare("SELECT data FROM records WHERE owner_id=? AND collection='payments' AND json_extract(data,'$.reference') IS NOT NULL");
   const own=db.prepare('SELECT data FROM records WHERE collection=? AND owner_id=? ORDER BY rowid');
   const write=db.prepare('INSERT INTO records(collection,id,owner_id,property_id,tenant_id,data) VALUES(?,?,?,?,?,?) ON CONFLICT(collection,id) DO UPDATE SET owner_id=excluded.owner_id,property_id=excluded.property_id,tenant_id=excluded.tenant_id,data=excluded.data');
   let original=null;
@@ -81,6 +104,11 @@ export function openStore(path='data/trozy.sqlite') {
     preview:fn=>{db.exec('SAVEPOINT import_preview');try{return fn();}finally{db.exec('ROLLBACK TO import_preview; RELEASE import_preview');}},
     attempt:fn=>{db.exec('SAVEPOINT import_row');try{return fn();}catch(error){db.exec('ROLLBACK TO import_row');throw error;}finally{db.exec('RELEASE import_row');}},
     get:(collection,key)=>{const row=read.get(collection,key);return row?decode(row.data):null;},
+    listForTenant:(collection,ownerId,tenantId)=>byTenant.all(collection,ownerId,tenantId).map(row=>decode(row.data)),
+    byAmount:(collection,owner,amount)=>byAmount.all(owner,collection,amount).map(row=>decode(row.data)),
+    referencedPayments:owner=>references.all(owner).map(row=>decode(row.data)),
+    listReadings:(ownerId,spans)=>spans.length?scopedReadings.all(JSON.stringify(spans),ownerId).map(row=>decode(row.data)):[],
+    dueContracts:(ownerId,date)=>dueContracts.all(ownerId,date).map(row=>decode(row.data)),
     list:(collection,ownerId)=> (ownerId?own.all(collection,ownerId):all.all(collection)).map(row=>decode(row.data)),
     put:(collection,row)=>{remember(collection,row.id);const saved={...row,updatedAt:now(),createdAt:row.createdAt||now()};write.run(collection,saved.id,saved.ownerId,saved.propertyId||null,saved.tenantId||null,JSON.stringify(encode(saved)));return saved;},
     remove:(collection,key)=>{remember(collection,key);return db.prepare('DELETE FROM records WHERE collection=? AND id=?').run(collection,key);},

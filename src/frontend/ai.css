@@ -10,8 +10,8 @@
 .ai-status-panel .card-header>.inline{min-width:0;align-items:flex-start}
 .ai-status-panel .card-header>.btn{flex-shrink:0}
 .ai-status-panel .card-body .inline{flex-wrap:wrap;align-items:flex-start}
-.ai-status-panel .card-body .inline>span{min-width:0;flex:1}
-.ai-status-panel .card-body .inline>.badge{flex:0 1 auto}
+.ai-status-panel .card-body .inline>span{min-width:0;flex:1 1 12rem;overflow-wrap:anywhere}
+.ai-status-panel .card-body .inline>.badge{flex:0 1 auto;white-space:normal}
 .ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;min-width:0}
 .ai-chat-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;align-items:start;min-width:0}
 .ai-chat-layout>aside{min-width:0}
@@ -99,7 +99,7 @@
 /* Original photos stay fully visible for the landlord's verification. */
 .meter-camera{display:flex;flex-direction:column;gap:14px;min-width:0}
 .meter-camera>.toolbar{align-items:center;flex-wrap:wrap;gap:10px}
-.meter-camera>.toolbar>b{font-size:14px}
+.meter-camera>.toolbar>b{flex:1;min-width:0;font-size:14px}
 .meter-camera-stage,.meter-capture-preview{position:relative;overflow:hidden;border-radius:12px;background:#17263d;line-height:0}
 .meter-camera-stage video{display:block;width:100%;height:auto;max-height:430px;object-fit:contain}
 .meter-camera-stage svg,.meter-capture-preview svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

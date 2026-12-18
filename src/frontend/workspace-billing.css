@@ -1,0 +1,103 @@
+/* Keep the measured overflow button independent of the zero-width measuring rail. */
+.quick-nav-measure .quick-nav-more-trigger { width:max-content; max-width:none; flex:none }
+.next-tasks, .bill-pages, .sync-alert { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:16px 20px }
+.next-tasks h2 { font-size:1rem; margin:0 auto 0 0 }
+.next-tasks b { color:var(--accent-text) }
+.bill-pages { justify-content:center; font-size:.875rem }
+.sync-alert { background:var(--warning-bg); border:1px solid var(--border-strong); border-radius:12px; margin-bottom:16px; overflow-wrap:anywhere }
+.sync-alert>:first-child { flex:1 1 12rem }
+.bill-choice.btn { justify-content:space-between; flex-wrap:wrap; white-space:normal; text-align:left; padding:12px; gap:8px; height:auto }
+.bill-choice small { font-weight:400 }
+.bill-comparison { margin-block:14px; background:var(--primary-light); border-radius:12px; padding:12px 14px; overflow-wrap:anywhere }
+.bill-comparison summary { color:var(--accent-text); cursor:pointer; font-weight:600 }
+.bill-comparison summary b { display:inline-block; margin-inline-start:6px }
+.bill-comparison p { margin-top:8px }
+.app-shell:has(.modal-backdrop) .toast-success { visibility:hidden }
+.app-shell:has(.modal-backdrop) .toast-error { top:8px; bottom:auto; pointer-events:none }
+.app-shell:has(.modal-backdrop) .toast-error button { display:none }
+@media screen and (max-width: 1100px) {
+  .app-shell .assistant-fab { display:none }
+}
+@media screen and (max-width:900px) {
+  .workspace-chrome .topbar { min-height:72px }
+  .workspace-chrome .global-search:not(:focus-within) { width:44px; height:44px; padding:0; order:2; justify-content:center }
+  .global-search:not(:focus-within) input { position:absolute; inset:0; opacity:0; cursor:pointer }
+  .global-search kbd { display:none }
+  .workspace-chrome .topbar:has(.global-search:focus-within) { min-height:0 }
+  .workspace-chrome .global-search:focus-within { flex-basis:100%; order:5 }
+  .global-search .search-results { max-height:min(52dvh,360px); overflow-y:auto }
+  .global-search .search-results button { min-height:44px; overflow-wrap:anywhere }
+  .workspace-chrome .workspace-controls { flex:1 1 auto }
+  .workspace-chrome .workspace-selector { min-width:0 }
+  .bill-pages { padding:12px; gap:8px }
+  .bill-pages span { order:-1; text-align:center; width:100% }
+  .next-tasks { padding:14px; gap:8px }
+  .next-tasks h2 { flex-basis:100% }
+  .invoice-page .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; border:1px solid var(--border); border-radius:12px; background:var(--surface); overflow:hidden }
+  .invoice-page .stat-card { padding:12px; border:0; border-radius:0 }
+  .invoice-page .stat-card:nth-child(odd) { border-right:1px solid var(--border) }
+  .invoice-page .stat-card:nth-child(3) { order:-1; background:var(--primary-light) }
+  .invoice-page .stat-card:nth-child(4) { order:-1 }
+  .invoice-page .stat-card:nth-child(n+3) { border-bottom:1px solid var(--border); border-top:0 }
+  .invoice-page .stat-value { font-size:clamp(1rem,5vw,1.25rem); margin-top:auto; padding-top:5px }
+  .invoice-page :is(.stat-icon,.stat-detail) { display:none }
+  .invoice-page .toolbar .tabs { flex-wrap:wrap; gap:4px; overflow:visible; padding:0 }
+  .invoice-page .toolbar .tabs button { padding-inline:10px }
+  .invoice-page .toolbar .search-input { width:100% }
+}
+@media screen {
+  .bill-list, .recent-bills, .bill-lines { min-width:0 }
+  :is(.bill-list,.recent-bills,.bill-lines) .table-scroll { container: invoice-list / inline-size }
+}
+@container invoice-list (max-width: 60rem) {
+  :is(.bill-list,.recent-bills,.bill-lines) .table-scroll :is(table,tbody) { display:block; width:100%; min-width:0 }
+  :is(.bill-list,.recent-bills,.bill-lines) .table-scroll thead { display:block; position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  :is(.bill-list,.recent-bills,.bill-lines) .table-scroll tbody tr {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:8px;
+    padding:16px; border-bottom:1px solid var(--border)
+  }
+  :is(.bill-list,.recent-bills,.bill-lines) .table-scroll tr td {
+    padding:0; border:0; min-width:0; white-space:normal; overflow-wrap:anywhere; font-size:.875rem; text-align:left
+  }
+  :is(.bill-list,.recent-bills,.bill-lines) .table-scroll tr td[colspan] { grid-column:1/-1 }
+  :is(.bill-list,.recent-bills,.bill-lines) .table-scroll tr td:first-child { max-width:none; position:static; background:transparent; box-shadow:none }
+  .bill-list .table-scroll tr td:nth-child(2) { text-align:right }
+  .tenant-bills .table-scroll tr td:nth-child(2) { display:none }
+  .tenant-bills .table-scroll tr td:nth-child(6) { grid-area:1/2; text-align:right }
+  .bill-list .table-scroll tr td:nth-child(3)::before { content:"Tổng tiền"; display:block; color:var(--muted); font-size:.8125rem }
+  .bill-list .table-scroll tr td:nth-child(4)::before { content:"Còn lại"; display:block; color:var(--muted); font-size:.8125rem }
+  .bill-list .table-scroll tr td:nth-child(4),.recent-bills .table-scroll tr td:nth-child(even) { text-align:right }
+  .bill-list .table-scroll tr td:nth-child(5)::before { content:"Hạn "; color:var(--muted) }
+  .bill-list .table-scroll tr td:last-child { grid-column:1/-1 }
+  .bill-list .row-actions { display:flex; flex-wrap:wrap; gap:8px }
+  .bill-list .row-actions button { flex:1; min-height:44px }
+  .recent-bills .room-avatar { display:none }
+  .recent-bills .table-scroll tr td:nth-child(4) .btn { white-space:normal; font-size:.8125rem; padding:6px; width:100% }
+  .bill-lines .table-scroll tr td:nth-child(1) { grid-column:1/-1; font-weight:600 }
+  .bill-lines .table-scroll tr td:nth-child(2)::before { content:"SL "; color:var(--muted) }
+  .bill-lines .table-scroll tr td:nth-child(3)::before { content:"× " }
+  .bill-lines .table-scroll tr td:nth-child(4) { grid-column:1/-1; text-align:right }
+  .bill-lines .table-scroll tr td:nth-child(4)::before { content:"Thành tiền "; float:left; color:var(--muted) }
+}
+@media screen and (max-width:900px) {
+  .invoice-sheet .summary-line,.invoice-sheet .payment-history { flex-wrap:wrap; gap:6px }
+  .invoice-sheet .transfer-box { flex-wrap:wrap; overflow-wrap:anywhere }
+}
+@media screen and (max-width:480px) {
+  .workspace-chrome .topbar { gap:5px; padding:8px }
+  .workspace-chrome .workspace-controls { gap:3px }
+  .workspace-chrome .workspace-selector { gap:4px; padding-inline:6px }
+  .quick-navigation .quick-nav-link { min-height:46px; padding:9px 8px }
+}
+@media screen and (max-width:370px) {
+  .workspace-chrome .workspace-add { display:none }
+  .bill-lines .table-scroll tbody tr { padding:12px 0 }
+}
+
+/* Keep the identity columns flexible when long names and IDs share a desktop row. */
+@container invoice-list (width > 60rem) {
+  .bill-list .table-scroll tr td:is(:first-child,:nth-child(2)) {
+    min-width:0; white-space:normal; overflow-wrap:anywhere;
+  }
+  .bill-list .row-actions { flex-wrap:wrap }
+}

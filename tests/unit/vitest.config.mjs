@@ -1,15 +1,16 @@
 import { defineConfig } from 'vitest/config';
-import { fileURLToPath } from 'node:url';
 
 const reports = 'pa/PA5/Unit';
 
 export default defineConfig({
   envDir: false,
   cacheDir: '.cache/pa5-unit/vite',
-  // The two existing pure node:test files use only its default test(name, fn) API.
-  resolve: { alias: { 'node:test': fileURLToPath(new URL('./node-test-adapter.mjs', import.meta.url)) } },
   test: {
-    include: ['tests/unit/*.spec.mjs', 'tests/anomalies.test.mjs', 'tests/meter-image-quality.test.mjs'],
+    // Module and component tests include isolated request handlers. Network suites run separately.
+    include: ['tests/unit/*.spec.mjs'],
+    exclude: process.env.TROZY_UNIT_NO_ROUTES === '1' ? ['tests/unit/application-routes.spec.mjs'] : [],
+    testTimeout: 20000,
+    maxWorkers: 4,
     environment: 'node',
     restoreMocks: true,
     unstubGlobals: true,

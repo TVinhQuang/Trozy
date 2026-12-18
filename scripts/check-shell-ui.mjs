@@ -245,6 +245,13 @@ function assertRoutePartition(userRole) {
 
 try {
   let view = await mount(false);
+  assert.equal(screen.queryByRole('dialog',{name:installTitle}),null);
+  assert.equal(screen.queryByRole('button',{name:installTitle}),null);
+  view.unmount();
+  Object.defineProperty(navigator,'userAgent',{configurable:true,value:'iPhone'});
+  view=await mount(false);
+  assert.equal(screen.queryByRole('dialog',{name:installTitle}),null);
+  fireEvent.click(screen.getByRole('button',{name:installTitle}));
   const guide = screen.getByRole('dialog', { name: installTitle });
   assert.match(guide.textContent, /Safari/);
   fireEvent.click(within(guide).getByRole('radio', { name: 'Android' }));
@@ -264,10 +271,11 @@ try {
   assert.equal(screen.queryByRole('dialog', { name: installTitle }), null);
   view.unmount(); delete navigator.standalone;
   view = await mount(false);
+  fireEvent.click(screen.getByRole('button',{name:installTitle}));
   assert.ok(screen.getByRole('dialog', { name: installTitle }));
   fireEvent.keyDown(document, { key: 'Escape' });
   assert.equal(screen.queryByRole('dialog', { name: installTitle }), null);
-  view.unmount(); fixtureUserId = 'shell-fixture-user'; role = 'landlord';
+  view.unmount(); delete navigator.userAgent; fixtureUserId = 'shell-fixture-user'; role = 'landlord';
   pass('Install guide switches platform, remembers dismissal per signed-in account and skips installed iOS and Android launches');
   // Automatic layout follows effective CSS width without persisting an incidental resize.
   view = await mount();
@@ -321,7 +329,7 @@ try {
   assert.equal(secondaryNavigation().queryByRole('button', { name: 'Tài liệu & nội quy', exact: true }), null);
   await act(async () => { location.hash = '#reports'; dom.window.dispatchEvent(new dom.window.Event('hashchange')); });
   await screen.findByRole('heading', { name: 'Báo cáo tổng hợp', level: 1 });
-  assert.equal(secondaryNavigation().getByRole('button', { name: 'Tài chính & báo cáo', exact: true }).getAttribute('aria-expanded'), 'true');
+  await waitFor(() => assert.equal(secondaryNavigation().getByRole('button', { name: 'Tài chính & báo cáo', exact: true }).getAttribute('aria-expanded'), 'true'));
   assert.equal(secondaryNavigation().getByRole('button', { name: 'Báo cáo', exact: true }).getAttribute('aria-current'), 'page');
   fireEvent.click(quickNavigation().getByRole('button', { name: 'Tổng quan', exact: true }));
   await waitFor(() => assert.equal(location.hash, '#dashboard'));
@@ -502,6 +510,8 @@ try {
   fireEvent.click(overflowDestination);
   await waitFor(() => assert.equal(location.hash, '#contracts'));
   assert.equal(overflowMenu(), null);
+  // The URL changes first. Check the active page after the lazy route commits.
+  await screen.findByRole('heading',{name:'Hợp đồng thuê',level:1});
   assert.equal(moreButton().classList.contains('active'), true, 'A selected overflow route marks its trigger active');
   fireEvent.click(moreButton());
   assert.equal(within(overflowMenu()).getByRole('menuitem', { name: 'Hợp đồng', exact: true }).getAttribute('aria-current'), 'page');
@@ -533,7 +543,12 @@ try {
   }
   focus(search);
   fireEvent.change(search, { target: { value: 'không-có-trang-này' } });
-  assert.ok(screen.getByText('Chưa tìm thấy trang phù hợp. Thử từ khóa khác.'));
+  assert.ok(screen.getByText('Chưa tìm thấy kết quả. Thử từ khóa khác.'));
+  for(const [term,page] of [['hoa don','Hóa đơn'],['dien nuoc','Điện & nước'],['thu tiền','Lịch sử thanh toán']]){
+    fireEvent.change(search,{target:{value:term}});
+    const region=screen.getByRole('region',{name:'Kết quả tìm trang'});
+    assert.ok(within(region).getByRole('button',{name:page}));
+  }
   key(search, 'Escape');
   pass('Slash focuses search, Escape dismisses it, text entry and modified shortcuts remain available, and empty search explains the result');
 

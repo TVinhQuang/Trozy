@@ -4,6 +4,8 @@ import {prepareUpload,canReadFile} from './files.mjs';
 import {queueReminderSql,reminderMailId,acceptsNotice,preferenceKeys} from '../shared/notification-preferences.mjs';
 import {occupancyAction,applyDueTransfers} from './occupancy.mjs';
 import {createServer as httpCreateServer} from 'node:http';
+import {promisify} from 'node:util';
+import {gzip} from 'node:zlib';
 import {randomBytes,randomInt,createHash} from 'node:crypto';
 import {readFileSync,existsSync,statSync} from 'node:fs';
 import {resolve,extname,sep} from 'node:path';
@@ -68,8 +70,34 @@ export function createApp(options={}){
   const meterReader=createMeterReaderService(store,options.meterReader);
   const meterAutomatic=createMeterAutomaticService(store,meterReader,options.meterAutomatic);
   const meter=createMeterSubmissionService(store,{onCreated:row=>meterAutomatic.enqueueCreated(row),onReviewed:(user,row,proposal)=>meterAutomatic.rememberVerifiedLayout(user,row,proposal)});
+  function revisionFor(user){
+    if(user.role==='tenant'){
+      const rows=store.db.prepare(tenantUpdatesQuery).all(...tenantUpdatesParams(user));
+      return tenantUpdatesResult(user,rows);
+    }
+    const hash=createHash('sha256');
+    hash.update(JSON.stringify([user.id,meterAutomatic.revision(user)]));
+    for(const row of store.db.prepare(`SELECT collection,id,json_extract(data,'$.updatedAt') AS stamp,
+      json_extract(data,'$.status') AS status,json_extract(data,'$.version') AS version,
+      json_extract(data,'$.paid') AS paid,json_array_length(data,'$.messages') AS messages
+      FROM records WHERE owner_id=? AND collection IN
+      ('meterSubmissions','contracts','invoices','payments','tickets','issues','tenants','vehicles','bookings','notifications','settings','deposits','transactions','charges')
+      ORDER BY collection,id`).iterate(user.id)) hash.update(JSON.stringify(row));
+    return {revision:hash.digest('hex')};
+  }
   const secureCookies=options.secureCookies??['1','true'].includes(String(process.env.TROZY_SECURE_COOKIES).toLowerCase());
   const dist=resolve(options.distPath||'dist');
+  const compress=promisify(gzip);
+  // Only immutable, public build assets share a cache. Reuse in-flight work.
+  const compressed=new Map();
+  function compressedAsset(file){
+    if(!compressed.has(file)){
+      if(compressed.size>=32)compressed.delete(compressed.keys().next().value);
+      const task=compress(readFileSync(file)).catch(error=>{compressed.delete(file);throw error;});
+      compressed.set(file,task);
+    }
+    return compressed.get(file);
+  }
   const limiter=new Map();
   function limit(key,max=8,minutes=15){const time=Date.now();const value=limiter.get(key);if(!value||value.until<=time){limiter.set(key,{count:1,until:time+minutes*60000});return;}if(value.count>=max)fail(429,'Bạn đã thử quá nhiều lần. Vui lòng đợi 15 phút rồi thử lại.');value.count++;if(limiter.size>10000)for(const [key,value]of limiter)if(value.until<=time)limiter.delete(key);}
   function userFor(req){const token=tokenFromCookie(req);if(!token)return null;const row=store.db.prepare('SELECT u.* FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token_hash=? AND s.expires_at>?').get(hashToken(token),Date.now());return row||null;}
@@ -312,19 +340,19 @@ export function createApp(options={}){
             (sql, ...params) => store.db.prepare(sql).get(...params)));
         }
         if(path==='/api/tenant/updates'&&req.method==='GET'){
-          const rows=store.db.prepare(tenantUpdatesQuery).all(...tenantUpdatesParams(user));
-          return json(res,200,tenantUpdatesResult(user,rows));
+          if(user.role!=='tenant')fail(403,'Chỉ người thuê nhận cập nhật hồ sơ.');
+          return json(res,200,revisionFor(user));
         }
         if(logMatch&&req.method==='GET')return json(res,200,readAccessLog(store,user,url.searchParams,logMatch[1]));
         if(path==='/api/auth/me'&&req.method==='GET')return json(res,200,{user:safeUser(user)});
-        if(path==='/api/bootstrap'&&req.method==='GET'){applyDueTransfers(store,user);store.transaction(()=>{generateReminders(store,user);syncUtilityNotifications(store,user);});return json(res,200,{user:safeUser(user),data:dataFor(store,user),capabilities:extensionCapabilities()});}
+        if(path==='/api/bootstrap'&&req.method==='GET'){applyDueTransfers(store,user);store.transaction(()=>{generateReminders(store,user);syncUtilityNotifications(store,user);});return json(res,200,{user:safeUser(user),data:dataFor(store,user,{invoiceSummaries:req.headers['x-trozy-invoices']==='summary'}),capabilities:extensionCapabilities(),...revisionFor(user)});}
         if(path==='/api/ai/status'&&req.method==='GET')return json(res,200,await ai.status());
         if(path==='/api/ai/history'&&req.method==='GET')return json(res,200,ai.history(user,url.searchParams.get('feature')));
         if(path==='/api/ai/history/clear'&&req.method==='POST'){await readJson(req);return json(res,200,ai.clearHistory(user));}
         const alertReviewMatch=path.match(/^\/api\/ai\/alerts\/([^/]+)\/review$/);
         if(alertReviewMatch&&req.method==='POST'){const input=await readJson(req);return json(res,200,ai.review(user,alertReviewMatch[1],input));}
         if(path==='/api/auth/profile'&&req.method==='PATCH'){
-          const input=await readJson(req);const name=String(input.name??user.name).trim(),phone=String(input.phone??user.phone??'').trim();if(name.length<2||name.length>150||phone.length>30)fail(400,'Họ tên hoặc số điện thoại không hợp lệ.');
+          const input=await readJson(req);const name=String(input.name??user.name).trim(),phone=String(input.phone??user.phone??'').trim();if(name.length<2||name.length>150||phone.length>30||(input.phone!==undefined&&phone&&(!/^\+?[0-9 ().-]+$/.test(phone)||phone.replace(/\D/g,'').length<7)))fail(400,'Họ tên hoặc số điện thoại không hợp lệ.');
           const avatarFileId=Object.hasOwn(input,'avatarFileId')?input.avatarFileId||null:user.avatar_file_id;
           if(avatarFileId){const file=store.db.prepare('SELECT * FROM files WHERE id=?').get(avatarFileId);if(!file||file.uploader_id!==user.id||!file.type.startsWith('image/'))fail(403,'Ảnh đại diện cần là tệp ảnh do chính bạn tải lên.');}
           const preferences={...safeUser(user).notificationPreferences};
@@ -429,13 +457,7 @@ export function createApp(options={}){
         if(path==='/api/meter/submissions'&&req.method==='GET')return json(res,200,{records:dataFor(store,user).meterSubmissions});
         if(path==='/api/meter/updates'&&req.method==='GET'){
           if(user.role!=='landlord')fail(403,'Chỉ chủ nhà nhận cập nhật bộ ảnh công tơ.');
-          const states=store.db.prepare("SELECT id,json_extract(data,'$.status') AS status,json_extract(data,'$.version') AS version,json_extract(data,'$.updatedAt') AS updatedAt FROM records WHERE collection='meterSubmissions' AND owner_id=? ORDER BY rowid").all(user.id).map(row=>[row.id,row.status,row.version,row.updatedAt]);
-          const changes=[states,meterAutomatic.revision(user)];
-          if(url.searchParams.get('scope')==='contracts'){
-            const contracts=store.db.prepare("SELECT id,json_extract(data,'$.updatedAt') AS updatedAt,json_extract(data,'$.version') AS version,json_extract(data,'$.acceptedAt') AS acceptedAt FROM records WHERE collection='contracts' AND owner_id=? ORDER BY id").all(user.id);
-            changes.push(contracts);
-          }
-          return json(res,200,{revision:createHash('sha256').update(JSON.stringify(changes)).digest('hex')});
+          return json(res,200,revisionFor(user));
         }
         if(path==='/api/meter/submissions'&&req.method==='POST'){
           limit(`meter-send:${user.id}`,8,1);
@@ -502,7 +524,7 @@ export function createApp(options={}){
           if(req.method==='GET'){const scoped=dataFor(store,user)[collection];if(key){const row=scoped.find(row=>row.id===key&&(collection!=='audits'||!url.searchParams.get('propertyId')||row.propertyId===url.searchParams.get('propertyId')));recordAccess(store,user,store.get(collection,key),collection,key,'view',row?'success':'denied');if(!row)fail(404,'Không tìm thấy dữ liệu.');return json(res,200,row);}return json(res,200,{records:scoped});}
           if(req.method==='POST'&&!key){const input=await readJson(req);const record=store.transaction(()=>createRecord(store,user,collection,input));return json(res,201,collection==='tenants'?publicTenant(record,user.role):record);}
           if(req.method==='PATCH'&&key){const input=await readJson(req);const record=store.transaction(()=>updateRecord(store,user,collection,key,input));return json(res,200,collection==='tenants'?publicTenant(record,user.role):record);}
-          if(req.method==='DELETE'&&key){await readJson(req);return json(res,200,store.transaction(()=>deleteRecord(store,user,collection,key)));}
+          if(req.method==='DELETE'&&key){const input=await readJson(req);return json(res,200,store.transaction(()=>deleteRecord(store,user,collection,key,input)));}
         }
         fail(404,'Không tìm thấy API.');
       }
@@ -512,12 +534,24 @@ export function createApp(options={}){
         if(extname(path)&&!path.endsWith('.html'))fail(404,'Không tìm thấy tài nguyên.');file=resolve(dist,'index.html');
       }
       if(!existsSync(file))return json(res,200,{message:'Trozy API đang chạy. Dùng npm run dev để mở giao diện hoặc npm run build rồi npm start.',frontend:'http://127.0.0.1:5173'});
-      const bytes=readFileSync(file);res.writeHead(200,{'Content-Type':MIME[extname(file)]||'application/octet-stream','Cache-Control':file.includes(`${sep}assets${sep}`)?'public, max-age=31536000, immutable':'no-cache'});return res.end(req.method==='HEAD'?undefined:bytes);
+      const asset=file.startsWith(resolve(dist,'assets')+sep),ext=extname(file);
+      const headers={'Content-Type':MIME[ext]||'application/octet-stream','Cache-Control':asset?'public, max-age=31536000, immutable':'no-cache'};
+      if(asset&&['.css','.js','.svg'].includes(ext)&&statSync(file).size>=1024){
+        headers.Vary='Accept-Encoding';
+        const accepts=(req.headers['accept-encoding']||'').split(',').some(token=>{
+          const match=/^\s*gzip\s*(?:;\s*q\s*=\s*([0-9.]+))?\s*$/i.exec(token);
+          return match&&Number(match[1]??1)>0;
+        });
+        if(accepts)headers['Content-Encoding']='gzip';
+      }
+      const bytes=req.method==='HEAD'?undefined:headers['Content-Encoding']?await compressedAsset(file):readFileSync(file);
+      res.writeHead(200,headers);
+      return res.end(bytes);
     }catch(error){
       if(res.headersSent){res.destroy();return;}
       const status=error.status||(String(error.code||'').startsWith('ERR_SQLITE_CONSTRAINT')||String(error.message||'').includes('UNIQUE constraint')?409:500);
       if(status===500)console.error('[Trozy API]',error);
-      json(res,status,{error:status===500?'Có lỗi xử lý dữ liệu. Vui lòng thử lại.':status===409&&!(error instanceof HttpError)?'Dữ liệu bị trùng hoặc vi phạm ràng buộc.':error.message});
+      json(res,status,{...(error.duplicateToken?{duplicateToken:error.duplicateToken}:{}),error:status===500?'Có lỗi xử lý dữ liệu. Vui lòng thử lại.':status===409&&!(error instanceof HttpError)?'Dữ liệu bị trùng hoặc vi phạm ràng buộc.':error.message});
     }
   }
   const server=httpCreateServer(handler);server.requestTimeout=30000;server.headersTimeout=15000;

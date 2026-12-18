@@ -1,9 +1,7 @@
-import type { MeterImageQuality } from '../shared/meter-image-quality.mjs';
+import { readCounterRow } from './meter-photo-review';
+import { analyzeMeterPixels, type MeterImageQuality } from '../shared/meter-image-quality.mjs';
 
 export type MeterCaptureRectangle = { left: number; top: number; width: number; height: number };
-export type CameraReadiness = { consecutive: number; startedAt: number; ready: boolean };
-export const emptyCameraReadiness = (): CameraReadiness => ({ consecutive: 0, startedAt: 0, ready: false });
-
 /** Keep the complete row and its printed scale in the guide. Geometry never infers a digit. */
 export function cameraCounterRectangle(width: number, height: number, rowCenter = .5, rowWidth = .8): MeterCaptureRectangle {
   const w = Math.max(1, Math.round(width * Math.max(.45, Math.min(.95, rowWidth))));
@@ -11,20 +9,28 @@ export function cameraCounterRectangle(width: number, height: number, rowCenter 
   return { left: Math.max(0, Math.round((width - w) / 2)), top: Math.max(0, Math.min(height - h, Math.round(height * rowCenter - h / 2))), width: w, height: h };
 }
 
-/** Several passing preview frames measure camera steadiness. */
-export function cameraReadiness(previous: CameraReadiness, quality: MeterImageQuality, motion: number, now: number): CameraReadiness {
-  if (quality.status !== 'pass' || !Number.isFinite(motion) || motion > 9) return emptyCameraReadiness();
-  const consecutive = previous.consecutive + 1, startedAt = previous.consecutive ? previous.startedAt : now;
-  return { consecutive, startedAt, ready: consecutive >= 4 && now - startedAt >= 750 };
+/** Camera motion is irrelevant once the current guide is sharp and readable. */
+export function cameraReadiness(quality: MeterImageQuality): boolean {
+  return quality.scope === 'counter' && quality.status === 'pass' && quality.canSubmit;
 }
 
-export function cameraLumaSample(data: Uint8ClampedArray): number[] {
-  const sample: number[] = [], stride = Math.max(4, Math.floor(data.length / (256 * 4)) * 4);
-  for (let i = 0; i < data.length; i += stride) sample.push(data[i] * .2126 + data[i + 1] * .7152 + data[i + 2] * .0722);
-  return sample;
-}
+/** Reopen the actual JPEG. Only the guide crop is used for the on-device check. */
+export async function inspectMeterCapture(blob: Blob, rect: MeterCaptureRectangle, signal: AbortSignal) {
+  const bitmap = await createImageBitmap(blob).catch(() => { throw Error('Không đọc được ảnh vừa chụp.'); });
+  const canvas = document.createElement('canvas');
+  try {
+    signal.throwIfAborted();
+    const scale = Math.min(1, 960 / Math.max(bitmap.width, bitmap.height));
+    const width = canvas.width = Math.round(rect.width * scale);
+    const height = canvas.height = Math.round(rect.height * scale);
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) throw Error('Không mở được ảnh để kiểm tra.');
+    context.drawImage(bitmap, rect.left, rect.top, rect.width, rect.height, 0, 0, width, height);
+    const pixels = context.getImageData(0, 0, width, height);
+    const quality = analyzeMeterPixels({ data: pixels.data, width, height }, { scope: 'counter' });
+    if (!cameraReadiness(quality)) throw Error(quality.reasons[0]);
+  } finally { bitmap.close(); }
 
-export function cameraMotion(previous: number[] | null, current: number[]): number {
-  if (!previous || !current.length || previous.length !== current.length) return Infinity;
-  return current.reduce((sum, value, i) => sum + Math.abs(value - previous[i]), 0) / current.length;
+  const readable = await readCounterRow(canvas, signal);
+  if (!readable) throw Error('Chưa đọc rõ dãy số. Đặt trọn hàng số vào khung, tránh lóa và đừng cắt hai đầu.');
 }

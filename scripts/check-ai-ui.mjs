@@ -22,8 +22,8 @@ const store = openStore(':memory:'); seedDemo(store);
 const rawUser = store.db.prepare('SELECT * FROM users WHERE email=?').get('chu@trozy.vn');
 const user = safeUser(rawUser), data = dataFor(store, rawUser);
 const vite = await createVite({ plugins:[{name:'fixture-contract-ocr',enforce:'pre',
-  resolveId(source){if(source==='./contract-ocr')return '\0fixture-contract-ocr';},
-  load(source){if(source==='\0fixture-contract-ocr')return "export async function readContractPage(){return 'Hợp đồng thuê phòng: 101'}";}
+  resolveId(source){if(source==='./meter-photo-review')return '\0fixture-camera-ocr';if(source==='./contract-ocr')return '\0fixture-contract-ocr';},
+  load(source){if(source==='\0fixture-camera-ocr')return "export async function readCounterRow(){return true}";if(source==='\0fixture-contract-ocr')return "export async function readContractPage(){return 'Hợp đồng thuê phòng: 101'}";}
 }], server: { middlewareMode: true, hmr: false }, appType: 'custom' });
 const { createElement: h } = await import('react');
 const { render, screen, fireEvent, waitFor, cleanup, act, within, configure } = await import('@testing-library/react');
@@ -37,7 +37,7 @@ const { MeterEvidenceCapture } = await vite.ssrLoadModule('/src/frontend/meter-e
 const { MeterSubmissionReview, MeterSubmissionsPanel, OwnerMeterEvidenceEntry } = await vite.ssrLoadModule('/src/frontend/meter-submissions-panel.tsx');
 const { MeterReaderPanel, scheduleMeterProposalExpiry } = await vite.ssrLoadModule('/src/frontend/meter-reader-panel.tsx');
 const { MeterAutomaticPanel } = await vite.ssrLoadModule('/src/frontend/meter-automatic-panel.tsx');
-const { cameraReadiness, cameraMotion, cameraCounterRectangle, emptyCameraReadiness } = await vite.ssrLoadModule('/src/frontend/meter-capture-quality.ts');
+const { cameraReadiness, cameraCounterRectangle } = await vite.ssrLoadModule('/src/frontend/meter-capture-quality.ts');
 const { useMeterOwnerUpdates } = await vite.ssrLoadModule('/src/frontend/meter-owner-updates.ts');
 const { AssistantPage } = await vite.ssrLoadModule('/src/frontend/pages/Assistant.tsx');
 const { OperationsPages } = await vite.ssrLoadModule('/src/frontend/pages/Operations.tsx');
@@ -168,7 +168,7 @@ try {
       let expiredRequests = 0; const normalFetch = globalThis.fetch;
       globalThis.fetch = async () => { expiredRequests++; return new Response(JSON.stringify({ error: 'Phiên đăng nhập đã hết hạn.' }), { status: 401, headers: { 'Content-Type': 'application/json' } }); };
       view.rerender(h(AppContext.Provider, { value: fixture.value }, h(Probe, { identity: { id: 'expired-owner', role: 'landlord' } })));
-      await waitFor(() => { assert.equal(expiredRequests, 1); assert.equal(timers.size, 0); }); assert.equal(refreshes, 3); globalThis.fetch = normalFetch;
+      await waitFor(() => { assert.equal(expiredRequests, 1); assert.equal(timers.size, 0); }); assert.equal(refreshes, 4, '401 triggers a single session recheck to clear expired account data'); globalThis.fetch = normalFetch;
       view.unmount();
       pass('Only a visible owner polls revisions; unchanged results avoid refresh, account changes abort pending work, expired sessions stop, and tenants never poll');
     } finally { cleanup(); dom.window.setInterval = savedInterval; dom.window.clearInterval = savedClear; if (visibility) Object.defineProperty(document, 'visibilityState', visibility); else delete document.visibilityState; }
@@ -189,16 +189,12 @@ try {
     pass('An owner meter notification opens the readings page without implicit marking, while explicit marking and recipient filtering stay separate'); cleanup();
   }
 
-  // The live gate requires both technical quality and consecutive steady frames.
+  // A single clear preview is enough, even on a moving phone.
   {
-    let state = emptyCameraReadiness();
-    for (const time of [1000, 1250, 1500]) state = cameraReadiness(state, technicalQuality, 0, time);
-    assert.equal(state.ready, false); state = cameraReadiness(state, technicalQuality, 0, 1750); assert.equal(state.ready, true);
-    assert.equal(cameraReadiness(state, technicalQuality, 20, 2000).ready, false);
-    assert.equal(cameraReadiness(state, { ...technicalQuality, status: 'retake' }, 0, 2000).ready, false);
-    assert.equal(cameraMotion(null, [1, 2]), Infinity); assert.equal(cameraMotion([5, 10], [6, 13]), 2);
+    assert.equal(cameraReadiness(technicalQuality),true);
+    assert.equal(cameraReadiness({...technicalQuality,status:'retake'}),false);
     const rect = cameraCounterRectangle(1080, 1920, .85, .95); assert(rect.left >= 0 && rect.top >= 0 && rect.left + rect.width <= 1080 && rect.top + rect.height <= 1920);
-    pass('Camera readiness resets on motion or bad quality and requires four steady passing frames over 750 ms');
+    pass('Camera enables on the first clear frame and blocks a bad one immediately');
   }
 
   // Camera access is explicit; denied/unsupported access keeps the gallery available.
@@ -228,10 +224,12 @@ try {
   // Mock camera frames exercise the shutter gate and release lifecycle, without real hardware.
   {
     const saved = [], remember = (object, key, value) => { saved.push([object, key, Object.getOwnPropertyDescriptor(object, key)]); Object.defineProperty(object, key, { configurable: true, writable: true, value }); };
-    let blurry = true, stops = 0;
+    let blurry = true, stops = 0, decoded = 0;
+    const decode = () => Promise.resolve({width:960,height:540,close(){decoded++;}});
     const captures = [], track = { stop() { stops++; }, addEventListener() {} }, stream = { active: true, getTracks: () => [track], getVideoTracks: () => [track] };
     try {
       remember(navigator, 'mediaDevices', { getUserMedia: async () => stream });
+      remember(globalThis, 'createImageBitmap', decode);
       remember(document, 'visibilityState', 'visible');
       remember(dom.window.HTMLMediaElement.prototype, 'play', async () => {});
       remember(dom.window.HTMLMediaElement.prototype, 'readyState', 2);
@@ -244,13 +242,28 @@ try {
       await screen.findByText(/Các nét số chưa tách rõ khỏi nền/);
       const shutter = screen.getByRole('button', { name: 'Chụp ảnh đủ nét' }); assert.equal(shutter.disabled, true); fireEvent.click(shutter); assert.equal(captures.length, 0);
       blurry = false;
-      await waitFor(() => assert.equal(shutter.disabled, false), { timeout: 4000 }); fireEvent.click(shutter);
-      await waitFor(() => assert.equal(captures.length, 1)); assert.equal(captures[0][0].type, 'image/jpeg');
+      await waitFor(() => assert.equal(shutter.disabled, false));
+      // The encoded image differs from the last preview. It must never reach the upload queue.
+      blurry = true; fireEvent.click(shutter);
+      await screen.findByText(/Cần chụp lại/);
+      assert.equal(decoded, 1); assert.equal(captures.length, 0);
+      blurry = false;
+      await waitFor(() => assert.equal(shutter.disabled, false));
+      fireEvent.click(shutter);
+      await waitFor(() => assert.equal(captures.length, 1)); assert.equal(decoded, 2); assert.equal(captures[0][0].type, 'image/jpeg');
       assert.deepEqual(captures[0][1], cameraCounterRectangle(960, 540, .5, .8));
       blurry = true;
       await screen.findByText(/Các nét số chưa tách rõ khỏi nền/); assert.equal(shutter.disabled, true); fireEvent.click(shutter); assert.equal(captures.length, 1);
+      let finishDecode;
+      globalThis.createImageBitmap = () => new Promise(resolve => { finishDecode = () => resolve(decode()); });
+      blurry = false;
+      await waitFor(() => assert.equal(shutter.disabled, false));
+      fireEvent.click(shutter);
+      await waitFor(() => assert.equal(typeof finishDecode, 'function'));
       fireEvent.click(screen.getByRole('button', { name: 'Tắt camera' })); assert.equal(stops, 1);
-      pass('The live shutter rejects unclear frames, enables after stable sharp frames, rechecks capture pixels and releases camera tracks'); cleanup();
+      await act(async () => { finishDecode(); await Promise.resolve(); });
+      assert.equal(decoded, 3); assert.equal(captures.length, 1);
+      pass('The live shutter rejects unclear frames, enables immediately on clarity, reopens JPEG pixels and releases camera tracks'); cleanup();
     } finally { cleanup(); for (const [object, key, descriptor] of saved.reverse()) { if (descriptor) Object.defineProperty(object, key, descriptor); else delete object[key]; } }
   }
 

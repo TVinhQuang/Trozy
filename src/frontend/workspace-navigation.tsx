@@ -131,7 +131,11 @@ export function QuickNavigation({role,page,navigate,unread,issues,resetKey,onOpe
     const next=event.key==='Home'?0:event.key==='End'?items.length-1:(current+(event.key==='ArrowDown'?1:-1)+items.length)%items.length;
     items[next]?.focus();
   }
-  return <nav ref={container} className="quick-navigation" aria-label="Chức năng thường dùng" onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setOpen(false);}} onKeyDown={event=>{
+  return <nav ref={container} className="quick-navigation"
+    // WebKit may blur the focused option before a mouse click reaches its button.
+    onMouseDown={event => {
+      if (open && event.button === 0 && (event.target as Element).closest('button')) event.preventDefault();
+    }} aria-label="Chức năng thường dùng" onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setOpen(false);}} onKeyDown={event=>{
     if(event.key==='Escape'&&open){event.preventDefault();event.stopPropagation();trigger.current?.focus();setOpen(false);}
   }}>
     {visible.map(item=><NavigationButton key={item.id} item={item} page={page} navigate={navigate} unread={unread} issues={issues} className="quick-nav-link"/>)}

@@ -96,7 +96,9 @@ try {
   await waitFor(()=>assert.deepEqual(ctx.actions,[['ticket-transition',{id:ticket.id,status:'progress'}]]));
   await waitFor(()=>assert.equal(screen.queryByRole('button',{name:'Tiếp nhận',exact:true}),null));
   change('Phản hồi','  Chủ trọ đã kiểm tra và sẽ cập nhật thông tin.  ');click('Gửi phản hồi');
-  await waitFor(()=>assert.deepEqual(ctx.actions[1],['ticket-reply',{id:ticket.id,body:'Chủ trọ đã kiểm tra và sẽ cập nhật thông tin.',fileId:undefined}]));
+  await waitFor(()=>assert.match(ctx.actions[1]?.[1]?.requestId??'',/^[0-9a-f-]{36}$/i));
+  const requestId=ctx.actions[1][1].requestId;
+  assert.deepEqual(ctx.actions[1],['ticket-reply',{id:ticket.id,requestId,body:'Chủ trọ đã kiểm tra và sẽ cập nhật thông tin.',fileId:undefined}]);
   await waitFor(()=>assert.equal(screen.getByLabelText('Phản hồi',{exact:false}).value,''));
   assert.ok(within(dialog()).getByText('Chủ trọ đã kiểm tra và sẽ cập nhật thông tin.',{exact:true}));
   click('Đánh dấu đã giải quyết');
@@ -117,7 +119,9 @@ try {
   for(const [name,value]of [['roomId','r2'],['tenantId','t2'],['propertyId','p2']]){const input=document.createElement('input');input.type='hidden';input.name=name;input.value=value;form.append(input);}
   fireEvent.submit(form);
   await waitFor(()=>assert.equal(ctx.mutations.length,1));
-  assert.deepEqual(ctx.mutations[0],['tickets',{title:'Đề nghị kiểm tra hóa đơn',category:'Hóa đơn & thanh toán',body:'Nhờ chủ trọ kiểm tra lại hóa đơn kỳ này.',roomId:'r1',tenantId:'t1',propertyId:'p1',status:'open',fileId:undefined,messages:[]},undefined]);
+  const submissionId=ctx.mutations[0][1].submissionId;
+  assert.match(submissionId,/^[0-9a-f-]{36}$/);
+  assert.deepEqual(ctx.mutations[0],['tickets',{submissionId,title:'Đề nghị kiểm tra hóa đơn',category:'Hóa đơn & thanh toán',body:'Nhờ chủ trọ kiểm tra lại hóa đơn kỳ này.',roomId:'r1',tenantId:'t1',propertyId:'p1',status:'open',fileId:undefined,messages:[]},undefined]);
   await waitFor(()=>assert.ok(screen.getByRole('dialog',{name:'Đề nghị kiểm tra hóa đơn'})));
   assert.equal(screen.queryByRole('button',{name:'Tiếp nhận',exact:true}),null);
   assert.equal(screen.queryByRole('button',{name:'Đánh dấu đã giải quyết',exact:true}),null);

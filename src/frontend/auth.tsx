@@ -5,7 +5,7 @@ import { api } from './api';
 import { InstallHelp } from './install-help';
 import { Field } from './ui';
 
-export function Auth({onAuthenticated}:{onAuthenticated:()=>Promise<void>}){
+export function Auth({onAuthenticated,onLoginFocus}:{onAuthenticated:()=>Promise<void>;onLoginFocus?:()=>void}){
  const query=new URLSearchParams(location.search),action=query.get('action');
  const token=action==='create-landlord'?new URLSearchParams(location.hash.slice(1)).get('token')||'':query.get('token')||'';
  const [mode,setMode]=useState(action==='create-landlord'?'activate':action==='register-landlord'?'owner':action==='reset'?'forgot':action==='verify'?'verify':'login'),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(''),[email,setEmail]=useState(''),[password,setPassword]=useState('');
@@ -82,7 +82,7 @@ export function Auth({onAuthenticated}:{onAuthenticated:()=>Promise<void>}){
  const [title,description,submitLabel]=pages[mode];
  return <div className="auth-layout"><aside className="auth-story"><Brand/><div className="auth-story-main"><h1>Chăm chút tổ ấm.<br/><span>Nhẹ gánh quản lý.</span></h1><p>Từ căn phòng đầu tiên đến cả một khu trọ.<br/>Trozy giúp bạn kết nối mọi việc, mỗi ngày.</p><div className="auth-feature-list"><div><DoorOpen size={22}/><span><b>Phòng trọ, gọn trong tầm tay</b><small>Thông tin phòng, người thuê và hợp đồng.</small></span></div><div><ReceiptText size={22}/><span><b>Rõ ràng từng khoản thu</b><small>Điện nước, hóa đơn và lịch sử thanh toán.</small></span></div><div><MessageSquare size={22}/><span><b>Kết nối mỗi ngày</b><small>Thông báo, hỗ trợ và yêu cầu sửa chữa.</small></span></div></div><p className="auth-audience">Dành cho chủ trọ &amp; người thuê</p></div><div className="auth-story-bottom"><span>© 2026 Trozy · Nhóm 11</span><ShieldCheck size={18}/></div></aside><main className="auth-main"><div className="auth-mobile-brand"><Brand/></div><div className="auth-form-wrap">
   <h2>{title}</h2><p>{description}</p>
-  <form key={mode} onSubmit={submit} className="stack">
+  <form key={mode} onFocusCapture={mode==='login'?onLoginFocus:undefined} onSubmit={submit} className="stack">
     {mode==='owner'&&<Field label="Email của chủ trọ" name="email" type="email" autoComplete="email" defaultValue={email} maxLength={254} required/>}
     {(mode==='register'||mode==='activate')&&<>
       {mode==='register'&&<>

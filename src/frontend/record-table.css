@@ -1,0 +1,120 @@
+.room-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+.room-pagination .btn { min-height: 44px; padding-inline: 12px; }
+
+@media screen and (min-width: 901px) {
+  .table-scroll .record-table:not(:is(.bill-list,.recent-bills,.bill-lines) *) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: break-word;
+    & :is(th,td) { padding-inline: clamp(10px,1vw,18px); }
+    & .row-actions { flex-wrap: wrap; }
+    & .actions-cell { width: auto; }
+    & .badge { white-space: normal; }
+    & td .btn { white-space: normal; min-width: min-content; }
+  }
+}
+
+/* Keep the original column headers for assistive technology. The invoice
+   lists have their own condensed layout in workspace-billing.css. */
+@media screen {
+  .room-summary-scroll { container: record-list / inline-size; }
+}
+@media screen and (max-width: 900px) {
+  .table-scroll { container: record-list / inline-size; }
+}
+@container record-list (max-width: 65rem) {
+  .record-table:not(:is(.bill-list,.recent-bills,.bill-lines) *) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    font-size: .9375rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+
+    & thead {
+      display: block;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    & tbody { display: block; }
+    & tbody tr {
+      display: block;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    & tbody:last-child tr:last-child { border-bottom: 0; }
+    & tbody tr.room-summary-group { padding: 0; }
+    & tbody tr:not(.room-summary-group) > th:first-child,
+    & tbody tr > td {
+      display: block;
+      position: static;
+      width: auto;
+      max-width: none;
+      min-width: 0;
+      padding: 4px 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-align: left;
+      line-height: 1.45;
+    }
+    & tbody tr > td[data-label]:not([data-label=""],[data-label="Thao tác"]) {
+      display: grid;
+      grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+      column-gap: 12px;
+      align-items: baseline;
+      text-align: right;
+    }
+    & td[data-label]:not([data-label=""],[data-label="Thao tác"])::before {
+      content: attr(data-label);
+      content: attr(data-label) / "";
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 500;
+      grid-column: 1;
+      text-align: left;
+    }
+    & td[data-label] > * { grid-column: 2; justify-self: end; min-width: 0; max-width: 100%; }
+    & tbody tr:not(.room-summary-group) > :first-child:not([colspan]) {
+      padding-bottom: 9px;
+      margin-bottom: 5px;
+      font-weight: 650;
+      border-bottom: 1px solid var(--border);
+    }
+    & td :is(.row-actions,.inline) { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    & td :is(.btn,.badge,.money,small,b,span,a) { white-space: normal; overflow-wrap: anywhere; }
+    & td :is(.btn,.icon-button), & .room-summary-link { min-height: 42px; }
+    & td .icon-button { min-width: 42px; }
+    & td .badge { line-height: 1.4; text-align: left; }
+    & td .badge-dot { flex: none; }
+    & td[data-label="Thao tác"], & td[data-label=""] { text-align: right; padding-top: 8px; }
+    & td .row-actions:empty { display: none; }
+    & td.actions-cell:has(.row-actions:empty) { padding: 0; }
+    & tr.clickable:focus-visible { outline-offset: -3px; }
+    & .room-summary-group th { display: block; }
+    @container record-list (min-width: 40rem) {
+      &.rooms-overview-table tbody tr:not(.room-summary-group) {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        column-gap: 28px;
+      }
+      &.rooms-overview-table tbody tr:not(.room-summary-group) > th,
+      &.rooms-overview-table td[data-label="Thao tác"] { grid-column: 1/-1; }
+      &.rooms-overview-table tbody tr > th:first-child { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+      &.rooms-overview-table tbody tr > td { min-width: 0; }
+    }
+  }
+}

@@ -21,6 +21,19 @@ describe('Tiện ích, hỗ trợ và vận hành cơ sở', () => {
     performAction(store, owner, 'booking-cancel', { id: first.id });
     expect(book('10:30', '11:30').status).toBe('confirmed');
   });
+  it('UC61 · chặn hai suất cùng người dù còn chỗ, cho phép tiếp giáp',()=>{
+    revise(store,'amenities','wash',{capacity:2});
+    book('09:00','10:00');
+    expect(()=>book('09:59','10:30')).toThrow(/lịch/);
+    expect(book('10:00','10:30').status).toBe('confirmed');
+  });
+  it('UC61 · thời lượng theo cấu hình riêng của tiện ích',()=>{
+    updateRecord(store,owner,'amenities','wash',{maxMinutes:60});
+    expect(()=>book('09:00','10:01')).toThrow(/60 phút/);
+    expect(book('09:00','10:00').status).toBe('confirmed');
+    updateRecord(store,owner,'amenities','wash',{maxMinutes:0});
+    expect(book('10:00','13:00').status).toBe('confirmed');
+  });
   it('UC61 · hai khung giờ tiếp giáp không chiếm chỗ của nhau', () => {
     book('10:00', '11:00');
     expect(book('11:00', '11:30').startTime).toBe('11:00');

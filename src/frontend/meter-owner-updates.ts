@@ -5,11 +5,11 @@ type OwnerIdentity = { id: string; role: 'landlord' | 'tenant' } | null;
 type Refresh = (signal?: AbortSignal) => Promise<void>;
 
 /** Poll only a revision token; full scoped data is fetched when it changes. */
-export function watchMeterOwnerUpdates(user: OwnerIdentity, refresh: Refresh, watchContracts = false) {
+export function watchMeterOwnerUpdates(user: OwnerIdentity, refresh: Refresh, watchContracts = false, initial?:string, onOffline?:()=>void) {
   if (!user || user.role !== 'landlord') return () => {};
   const path = watchContracts ? '/meter/updates?scope=contracts' : '/meter/updates';
-  const interval = watchContracts ? 3000 : 10000;
-  let stopped = false, busy = false, revision: string | undefined;
+  const interval = watchContracts ? 3000 : 5000;
+  let stopped = false, busy = false, revision = initial;
   let timer: number | undefined, controller: AbortController | undefined;
   const visible = () => document.visibilityState !== 'hidden';
   function stop() {
@@ -32,7 +32,10 @@ export function watchMeterOwnerUpdates(user: OwnerIdentity, refresh: Refresh, wa
         if (!stopped && !request.signal.aborted) revision = next.revision;
       }
     } catch (reason) {
-      if (reason instanceof ApiError && reason.status === 401) stop();
+      if(stopped || request.signal.aborted)return;
+      revision=undefined;
+      onOffline?.();
+      if (reason instanceof ApiError && reason.status === 401){stop();await refresh(new AbortController().signal).catch(()=>{});}
       // A transient network error is retried by the next visible poll.
     } finally { busy = false; if (controller === request) controller = undefined; }
   }
@@ -44,15 +47,13 @@ export function watchMeterOwnerUpdates(user: OwnerIdentity, refresh: Refresh, wa
     void poll(); timer = window.setInterval(() => { void poll(); }, interval);
   }
   document.addEventListener('visibilitychange', visibilityChanged);
-  if (watchContracts) {
-    window.addEventListener('focus', poll);
-    window.addEventListener('online', poll);
-  }
+  window.addEventListener('focus', poll);
+  window.addEventListener('online', poll);
   visibilityChanged();
   return stop;
 }
 
-export function useMeterOwnerUpdates(user: OwnerIdentity, refresh: Refresh, watchContracts = false) {
+export function useMeterOwnerUpdates(user: OwnerIdentity, refresh: Refresh, watchContracts = false, initial?:string, onOffline?:()=>void) {
   const latest = useRef(refresh); latest.current = refresh;
-  useEffect(() => watchMeterOwnerUpdates(user, signal => latest.current(signal), watchContracts), [user?.id, user?.role, watchContracts]);
+  useEffect(() => watchMeterOwnerUpdates(user, signal => latest.current(signal), watchContracts, initial, onOffline), [user?.id, user?.role, watchContracts, initial, onOffline]);
 }

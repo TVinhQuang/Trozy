@@ -42,7 +42,7 @@ export function seedDemo(store) {
     put('documents',{id:'document_rules',propertyId:'property_01',name:'Nội quy Nhà trọ An Nhiên',category:'rules',version:1,content:'1. Giữ yên lặng sau 22:00.\n2. Đỗ xe đúng vị trí đã đăng ký.\n3. Không hút thuốc trong phòng.\n4. Thanh toán hóa đơn trước ngày 05 hằng tháng.\n5. Báo chủ trọ trước 30 ngày khi có nhu cầu trả phòng.',visibility:'all'});
     put('documents',{id:'document_contract',propertyId:'property_01',roomId:'room_101',tenantId:'tenant_01',name:'Điều khoản thuê phòng 101',category:'contract',version:1,content:'Giá thuê 3.500.000đ/tháng. Tiền cọc 3.500.000đ. Thời hạn thuê đến 30/06/2027. Không tự ý thay đổi kết cấu phòng.',visibility:'tenant'});
     put('vehicles',{id:'vehicle_01',propertyId:'property_01',roomId:'room_101',tenantId:'tenant_01',plate:'59-X1 123.45',type:'Xe máy',parkingSpot:'A-01',fee:100000,status:'active'});
-    put('amenities',{id:'amenity_01',propertyId:'property_01',name:'Máy giặt chung',description:'Khu giặt sấy tầng trệt. Mỗi lượt tối đa 60 phút.',capacity:2,active:true});
+    put('amenities',{id:'amenity_01',propertyId:'property_01',name:'Máy giặt chung',description:'Khu giặt sấy tầng trệt. Mỗi lượt tối đa 60 phút.',maxMinutes:60,capacity:2,active:true});
     put('bookings',{id:'booking_01',propertyId:'property_01',amenityId:'amenity_01',tenantId:'tenant_01',date:'2026-10-28',startTime:'18:00',endTime:'19:00',status:'confirmed'});
     put('audits',{id:id('audit'),actorId:owner.id,actorName:owner.name,action:'seed',collection:'properties',recordId:'property_01',detail:'Khởi tạo dữ liệu minh họa; không phải dữ liệu khách thuê thật.'});
   });

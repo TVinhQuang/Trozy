@@ -1,3 +1,4 @@
+import {createRequire} from 'node:module';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import {existsSync,readFileSync} from 'node:fs';
@@ -9,6 +10,20 @@ const viteDefaultDeny=['.dev.vars','.dev.vars.*','.env','.env.*','*.{crt,pem}','
 const privateTrees=['.runtime','.cache','.wrangler','.secrets','data','tmp'].flatMap(name=>[`**/${name}`,`**/${name}/**`]);
 export default defineConfig({
   plugins: [react(),{
+    name:'trozy-report-assets', enforce:'pre', apply:'build',
+    resolveId(source) {
+      // Application targets modern browsers. Skip ExcelJS's legacy polyfills.
+      if(source==='exceljs')return createRequire(import.meta.url).resolve('exceljs/dist/exceljs.bare.min.js');
+      if(source==='pdfmake/build/vfs_fonts.js')return '\0trozy-document-fonts';
+    },
+    load(id) {
+      if(id!=='\0trozy-document-fonts')return;
+      // Document definitions use only normal and bold, as on the Node server.
+      const fonts=createRequire(import.meta.url)('pdfmake/build/vfs_fonts.js');
+      const used=['Roboto-Regular.ttf','Roboto-Medium.ttf'];
+      return 'export default '+JSON.stringify(Object.fromEntries(used.map(name=>[name,fonts[name]])));
+    },
+  },{
     name:'trozy-contract-ocr',
     configureServer(server){
       server.middlewares.use('/contract-ocr',(req,res,next)=>{

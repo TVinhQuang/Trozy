@@ -132,7 +132,7 @@ try {
   assert.equal(mainTab().getAttribute('aria-selected'),'true');
   assert.equal(cardTab().getAttribute('aria-selected'),'false');
   assert.deepEqual(visibleIds(),['r1','r2','r3','r4']);
-  assert.ok(screen.getByRole('region',{name:'Bảng tổng hợp phòng trọ, có thể cuộn ngang'}));
+  assert.ok(screen.getByRole('region',{name:'Bảng tổng hợp phòng trọ'}));
   assert.ok(screen.getByText(/Cơ sở Ánh Hồng.*Tầng 1/));
   assert.ok(screen.getByText(/Cơ sở Bình Minh.*Tầng trệt/));
   const a101=rowFor('r1');
@@ -254,6 +254,29 @@ try {
   assert.equal(document.querySelector('.rooms-overview-table').textContent.includes('B01'),false);
   assert.deepEqual(ctx.mutations,[]); view.unmount();
   pass('Global property scope and tenant data scope are retained, and tenant views omit owner export/create/edit controls');
+
+  ctx=fixture({propertyId:'p1'});
+  ctx.value.data.rooms=Array.from({length:43},(_,index)=>({
+    ...ctx.value.data.rooms[0],propertyId:'p1',id:'scale-'+index,code:'QA-'+(index+1),floor:1,
+  }));
+  view=mount(Rooms,ctx);
+  assert.equal(roomRows().length,20);
+  assert.ok(screen.getByText('Xuất 43 phòng theo bộ lọc hiện tại.'));
+  fireEvent.click(screen.getAllByRole('button',{name:'Trang phòng sau'})[0]);
+  assert.ok(visibleIds().includes('scale-20'));
+  fireEvent.click(screen.getAllByRole('button',{name:'Trang phòng sau'})[1]);
+  assert.equal(document.activeElement,document.querySelector('.room-pagination'));
+  assert.equal(roomRows().length,3);
+  assert.ok(screen.getAllByRole('button',{name:'Trang phòng sau'})[0].disabled);
+  change('Tìm phòng','QA-12');
+  assert.deepEqual(visibleIds(),['scale-11']);
+  assert.equal(screen.queryByRole('button',{name:'Trang phòng sau'}),null);
+  clearSearch();
+  assert.ok(visibleIds().includes('scale-0'));
+  fireEvent.click(cardTab());
+  assert.equal(document.querySelector('.room-grid').children.length,20);
+  view.unmount();
+  pass('Room paging keeps totals, exports and filtering independent of the visible slice');
 
   ctx=fixture(); view=mount(Dashboard,ctx);
   for(const unwanted of ['Chào ','một ngày tốt lành','Hôm nay, mình chăm chút','Mọi hoạt động nhà trọ, trong một góc nhìn.'])assert.equal(document.body.textContent.includes(unwanted),false);

@@ -18,6 +18,7 @@
     "build": "node scripts/run-project.mjs scripts/build.mjs",
     "start": "node scripts/run-project.mjs src/backend/server.mjs",
     "test": "node scripts/run-project.mjs --test tests/*.test.mjs",
+    "test:system": "node scripts/run-project.mjs tests/system/run.mjs",
     "test:unit": "node scripts/run-project.mjs scripts/pa5-unit.mjs",
     "check:pages": "node scripts/run-project.mjs scripts/check-pages.mjs",
     "check:rooms-ui": "node scripts/run-project.mjs scripts/check-rooms-ui.mjs",
@@ -56,6 +57,7 @@
   "dependencies": {
     "@tesseract.js-data/vie": "1.0.0",
     "exceljs": "^4.4.0",
+    "jszip": "^3.10.2",
     "lucide-react": "^0.468.0",
     "nodemailer": "^10.2.1",
     "pdfmake": "^0.2.23",

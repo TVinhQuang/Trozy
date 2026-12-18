@@ -28,13 +28,51 @@ function fixture(t) {
   for (const [collection,id,extra] of [['properties','p',{}],['rooms','r',{code:'101',propertyId:'p'}],['tenants','tenant',{roomId:'r',propertyId:'p',status:'active',userId:'t'}],['rooms','next',{code:'102',propertyId:'p'}],['tenants','n',{roomId:'next',propertyId:'p',status:'active',userId:'neighbor'}],['contracts','c',{roomId:'r',tenantId:'tenant',propertyId:'p',status:'active',startDate:'2020-01-01',endDate:'2099-12-31'}]]) {
     sql.prepare('INSERT INTO records(collection,id,owner_id,property_id,tenant_id,data) VALUES(?,?,?,?,?,?)').run(collection,id,'o',extra.propertyId??null,extra.tenantId??null,JSON.stringify({id,ownerId:'o',...extra}));
   }
-  function request(user,path,body) {
-    return worker.fetch(new Request('https://trozy.example/api'+path,{method:body?'POST':'GET',
+  function request(user,path,body,method=body?'POST':'GET') {
+    return worker.fetch(new Request('https://trozy.example/api'+path,{method,
       headers:{cookie:'trozy_session='+user,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}),env,{});
   }
   return {sql,blobs,request,env};
 }
 
+test('Worker D1 replays one expense across conflicting snapshots and isolates actors',async t=>{
+  const {request}=fixture(t);
+  const payload={propertyId:'p',type:'expense',category:'Vệ sinh',description:'Dọn sân',amount:80000,date:'2026-10-01',requestId:'expense-retry'};
+  const send=()=>request('o','/transactions',payload);
+  const [a,b]=await Promise.all([send(),send()]);
+  for(const r of [a,b])assert.equal(r.status,201,await r.clone().text());
+  assert.equal((await a.json()).id,(await b.json()).id);
+  assert.equal((await request('o','/transactions',{...payload,description:'Thay đổi'})).status,409);
+  assert.equal((await request('t','/transactions',payload)).status,403);
+  const owner=await (await request('o','/bootstrap')).json();
+  assert.equal(owner.data.transactions.length,1);
+  assert.equal(owner.data.writeReceipts,undefined);
+});
+
+test('Worker keeps update tokens in sync and deduplicates retries only within a ticket attempt',async t=>{
+  const {request,env}=fixture(t);
+  const ownerStore=await openOwnerStore(env,{id:'o',role:'landlord'});
+  ownerStore.put('invoices',{id:'test-bill',ownerId:'o',propertyId:'p',roomId:'r',tenantId:'tenant',status:'issued',period:'2026-10',total:900000,paid:0,version:1});
+  await ownerStore.commit();
+  const snapshot=async actor=>(await request(actor,'/bootstrap')).json();
+  const revision=async actor=>(await (await request(actor,actor==='o'?'/meter/updates':'/tenant/updates')).json()).revision;
+  const before=await snapshot('t'),owner=await snapshot('o'),neighbor=await revision('neighbor');
+  assert.equal(before.revision,await revision('t'));
+  assert.equal(owner.revision,await revision('o'));
+  const payload={title:'Kiểm tra đèn',body:'Đèn không sáng',roomId:'r',tenantId:'tenant',propertyId:'p',category:'Khác',submissionId:crypto.randomUUID()};
+  const first=await request('t','/tickets',payload),again=await request('t','/tickets',payload);
+  assert.ok(first.ok,await first.clone().text());
+  assert.equal((await again.json()).id,(await first.json()).id);
+  assert.equal((await request('t','/tickets',{...payload,title:'Khác'})).status,409);
+  assert.equal((await snapshot('o')).data.tickets.length,1);
+  assert.notEqual(await revision('o'),owner.revision);
+  const tenantRevision=await revision('t');
+  const receipt=await request('o','/actions/payment-record',{invoiceId:'test-bill',amount:900000,method:'cash',date:'2026-10-10',requestId:crypto.randomUUID(),expectedVersion:1,expectedBalance:900000});
+  assert.ok(receipt.ok,await receipt.clone().text());
+  assert.notEqual(await revision('t'),tenantRevision);
+  assert.equal((await snapshot('t')).data.invoices[0].paid,900000);
+  assert.equal(await revision('neighbor'),neighbor);
+});
 test('Worker publishes a tenant acknowledgement to that landlord’s contract revision',async t=>{
   const {request}=fixture(t);
   const updates='/meter/updates?scope=contracts';
@@ -205,10 +243,14 @@ test('UC37/39 concurrent retries return the persisted payment and one ledger ent
   }
   const report={invoiceId:'bill',amount:2000,requestId:'tenant-first'};
   const pending=await duplicate('t','payment-report-transfer',report);
+  assert.equal((await request('t','/actions/payment-report-transfer',{...report,amount:3000})).status,409);
   const secondTab={...report,requestId:'tenant-second-tab'};
+  assert.equal((await request('t','/actions/payment-report-transfer',{...secondTab,amount:1000})).status,409);
   assert.equal((await (await request('t','/actions/payment-report-transfer',secondTab)).json()).id,pending.id);
   const receipt=await duplicate('o','payment-confirm-transfer',{id:pending.id});
   assert.equal(receipt.status,'confirmed');
+  assert.equal((await request('o','/actions/payment-confirm-transfer',{id:receipt.id,amount:3000})).status,409);
+  assert.equal((await request('o','/actions/payment-confirm-transfer',{id:receipt.id,reference:'changed'})).status,409);
   assert.equal((await (await request('t','/actions/payment-report-transfer',report)).json()).id,receipt.id);
   assert.equal((await (await request('t','/actions/payment-report-transfer',secondTab)).json()).id,receipt.id);
   assert.equal((await request('other','/actions/payment-confirm-transfer',{id:receipt.id})).status,404);
@@ -229,6 +271,11 @@ test('cloud receipt correction, authorized PDF and all-device logout use the sam
   const pdf=await (await request('t',path)).json();
   assert.match(pdf.filename,/-v2\.pdf$/);assert.match(JSON.stringify(pdf.definition),/60\.000/);
   assert.equal((await request('neighbor',path)).status,404);
+  const file=path.split('?')[0],binary=await request('t',file);
+  assert.equal(binary.status,200);
+  assert.equal(binary.headers.get('content-type'),'application/pdf');
+  assert.equal(Buffer.from(await binary.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
+  assert.equal((await request('neighbor',file)).status,404);
   assert.equal((await request('o','/auth/logout',{allDevices:true})).status,200);
   assert.equal((await request('o','/bootstrap')).status,401);
   assert.equal((await request('t','/bootstrap')).status,200);
@@ -514,4 +561,101 @@ test('Worker uses Gemini for scoped drafts and saved repair tickets and keeps re
   const retry=await (await request('o','/issues/retry-classification',{id:issue.id})).json();
   assert.equal(retry.classificationHistory.length,2);
   assert.equal(calls,3);
+});
+
+async function billingFixture(t){
+  const {request,env}=fixture(t);
+  const store=await openOwnerStore(env,{id:'o',role:'landlord'});
+  store.put('contracts',{...store.get('contracts','c'),rent:3500000,deposit:3500000,version:1});
+  store.put('rooms',{...store.get('rooms','r'),price:3500000,status:'occupied'});
+  store.put('readings',{id:'nov',ownerId:'o',propertyId:'p',roomId:'r',period:'2026-11',
+    confirmed:true,electricOld:1000,electricNew:1100,waterOld:100,waterNew:105});
+  await store.commit();
+  return async(path,data,code=200,method,user='o')=>{
+    const res=await request(user,'/'+path,data,method);
+    const body=await res.json();
+    assert.equal(res.status,code,path+' '+(body.error||''));return body;
+  };
+}
+const nov={roomId:'r',period:'2026-11'};
+const cost={...nov,propertyId:'p',tenantId:'tenant',type:'charge',amount:60000,reason:'Sửa vòi nước',requestId:'charge-nov'};
+test('Worker D1 rejects stale preview and publishes the reviewed amount to the tenant only once',async t=>{
+  const call=await billingFixture(t);
+  const fee=await call('charges',cost,201);
+  const {id}=await call('actions/invoice-draft',nov);
+  const first=await call('actions/invoice-preview',{...nov,id});
+  assert.ok(first.previewToken);
+  await call('charges/'+fee.id,{amount:170000},200,'PATCH');
+  await call('actions/invoice-issue',{...nov,id,previewToken:first.previewToken},409);
+  assert.equal((await call('invoices/'+id)).status,'draft');
+  const snapshot=await call('actions/invoice-preview',{...nov,id});
+  assert.equal(snapshot.total-first.total,110000);
+  await call('actions/invoice-issue',{...nov,id,previewToken:snapshot.previewToken});
+  const tenant=await call('bootstrap',undefined,200,'GET','t');
+  assert.deepEqual(tenant.data.invoices.map(r=>r.total),[snapshot.total]);
+});
+for(const [collection,path,body,code] of [
+  ['charges','charges',cost,201],
+  ['deposits','actions/deposit-record',{contractId:'c',amount:350000,type:'receipt',note:'Cọc mẫu',requestId:'deposit-once'},200],
+]){
+  test('Worker D1 concurrent '+collection+' retries commit only one record',async t=>{
+    const call=await billingFixture(t);
+    const revision=async()=>(await call('meter/updates')).revision;
+    const before=await revision();
+    const [a,b]=await Promise.all([call(path,body,code),call(path,body,code)]);
+    assert.ok(a.id);assert.equal(a.id,b.id);assert.notEqual(await revision(),before);
+    await call(path,{...body,amount:body.amount+1000},409);
+    assert.deepEqual((await call('bootstrap')).data[collection].map(r=>r.amount),[body.amount]);
+  });
+}
+test('Worker D1 refuses stale expense edits and stale deletions, accepts the current version',async t=>{
+  const call=await billingFixture(t);
+  const tx=await call('transactions',{propertyId:'p',type:'expense',amount:450000,date:'2026-11-03',category:'Sửa chữa',description:'Sơn tường'},201);
+  const key='transactions/'+tx.id;
+  const updated=await call(key,{expectedVersion:1,amount:525000},200,'PATCH');
+  await call(key,{expectedVersion:1,amount:450000},409,'PATCH');
+  await call(key,{expectedVersion:1},409,'DELETE');
+  assert.equal((await call(key)).amount,525000);
+  await call(key,{expectedVersion:updated.version},200,'DELETE');
+  assert.equal((await call('bootstrap')).data.transactions.length,0);
+});
+
+test('D1 tenant bootstrap loads only leased room histories and individual invoices, falling back for scheduled work',async t=>{
+  const {env,request}=fixture(t),owner={id:'o',role:'landlord'},user={id:'t',role:'tenant',landlord_id:'o',tenant_id:'tenant'};
+  const store=await openOwnerStore(env,owner);
+  store.put('contracts',{...store.get('contracts','c'),currentRoomFrom:'2024-03-01',roomPeriods:[{roomId:'old',from:'2024-02-01',until:'2024-02-29'}]});
+  for(const roomId of ['old','r','next']){
+    for(const period of ['2024-02','2024-03'])store.put('readings',{ownerId:'o',propertyId:'p',id:roomId+period,roomId,period,confirmed:true});
+  }
+  for(const tenantId of ['tenant','n']){
+    store.put('invoices',{ownerId:'o',propertyId:'p',id:'i'+tenantId,tenantId,roomId:tenantId==='n'?'next':'r',period:'2024-02',status:'issued',total:1000,paid:1000});
+    store.put('payments',{ownerId:'o',propertyId:'p',id:'p'+tenantId,tenantId,amount:1000,invoiceId:'i'+tenantId,kind:'receipt'});
+  }
+  await store.commit();
+  const options={includeFiles:false,tenantBootstrap:true};
+  const view=await openOwnerStore(env,user,options);
+  assert.deepEqual(view.list('invoices').map(r=>r.id),['itenant']);
+  assert.deepEqual(view.list('payments').map(r=>r.id),['ptenant']);
+  assert.deepEqual(view.list('readings').map(r=>r.id),['old2024-02','old2024-03','r2024-02','r2024-03']);
+  const result=await (await request('t','/bootstrap')).json();
+  assert.deepEqual(result.data.readings.map(r=>r.id),['old2024-02','r2024-03']);
+  assert.deepEqual(result.data.invoices.map(r=>r.id),['itenant']);
+  const all=await openOwnerStore(env,owner);
+  all.put('occupancyTransfers',{id:'scheduled',ownerId:'o',status:'scheduled',date:'2020-03-01'});
+  await all.commit();
+  assert.equal((await openOwnerStore(env,user,options)).list('invoices').length,2);
+});
+
+test('D1 simultaneous distinct payment forms warn before writing a second receipt',async t=>{
+  const {env,request}=fixture(t),owner={id:'o',role:'landlord'};
+  const store=await openOwnerStore(env,owner);
+  store.put('invoices',{id:'bill',ownerId:'o',propertyId:'p',roomId:'r',tenantId:'tenant',status:'issued',total:10000,paid:0});
+  await store.commit();
+  const action=requestId=>request('o','/actions/payment-record',{invoiceId:'bill',amount:500,method:'cash',requestId});
+  const responses=await Promise.all([action('form-first'),action('form-second')]);
+  assert.deepEqual(responses.map(r=>r.status).sort(),[200,409]);
+  assert.ok((await responses.find(r=>r.status===409).json()).duplicateToken);
+  const saved=await openOwnerStore(env,owner);
+  assert.equal(saved.list('transactions').length,1);
+  assert.equal(saved.get('invoices','bill').paid,500);
 });

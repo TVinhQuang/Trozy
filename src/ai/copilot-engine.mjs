@@ -1,5 +1,6 @@
 import {cleanForModel} from './model-text.mjs';
 import {normalizeVietnamese as normalize} from './maintenance-engine.mjs';
+import {billedUsage,compareInvoice,previousPeriod} from '../shared/invoice-comparison.mjs';
 import {invoiceLines} from '../shared/invoice-lines.mjs';
 
 const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'});
@@ -31,25 +32,53 @@ export function scopeCopilotData(user,data,input={}){
   }
   let propertyId=input.propertyId,roomId=input.roomId;
   if(input.invoiceId){const invoice=get('invoices').find(row=>row.id===input.invoiceId);if(!invoice)throw error('Hóa đơn không thuộc quyền truy cập.',403);if(propertyId&&propertyId!==invoice.propertyId||roomId&&roomId!==invoice.roomId)throw error('Phạm vi hóa đơn không khớp.',400);propertyId=invoice.propertyId;roomId=invoice.roomId;}
-  for(const collection of Object.keys(result))result[collection]=result[collection].filter(row=>(!propertyId||(collection==='properties'?row.id===propertyId:!row.propertyId||row.propertyId===propertyId))&&(!roomId||(collection==='rooms'?row.id===roomId:!row.roomId||row.roomId===roomId)));
+  for(const collection of Object.keys(result))result[collection]=result[collection].filter(row=>(!propertyId||(collection==='properties'?row.id===propertyId:!row.propertyId||row.propertyId===propertyId))&&(!roomId||(collection==='rooms'?row.id===roomId:row.roomId===roomId||!row.roomId&&!['transactions','payments','invoices','credits','deposits','charges'].includes(collection))));
   return result;
 }
 
 function source(collection,row,label,excerpt){return {collection,id:String(row.id),label:String(label||row.name||row.title||row.code||row.id).slice(0,180),page:sourcePages[collection]||'dashboard',...(excerpt?{excerpt:String(excerpt).slice(0,650)}:{})};}
 function knownRoom(question,data){
-  const hit=normalize(question).match(/\bphong\s+([a-z]?\d{1,6}[a-z]?)\b/);
-  if(!hit)return null;
-  const room=(data.rooms||[]).find(row=>normalize(row.code)===hit[1]);
-  return room||{unknown:true,code:hit[1]};
+  const q=normalize(question);
+  const codes=[];
+  for(const match of q.matchAll(/\b(phong(?:\s*[:#]\s*|\s+)|p\.\s*|p\s+(?=\d)|p(?=\d))(?:so\s+)?([a-z0-9]+(?:[-_][a-z0-9]+)*)\b/g)){
+    let code=match[2];
+    if(match[1]==='p'&&(data.rooms||[]).some(room=>normalize(room.code)===match[0])){
+      if(data.rooms.some(room=>normalize(room.code)===code))return {ambiguous:true};
+      code=match[0];
+    }
+    if(!/\d/.test(code)&&match[1].trim()==='phong'&&!/[:#]/.test(match[0])&&
+      /^(?:nao|con|trong|da|dang|chua|cua|toi|minh|co|cho|thue|o|tai|nay|theo|va|can|het|bao|thang|ky|hien|la|duoc|tren|duoi|sap|tat|no|phai|voi|khong|bi|do|du|gia)$/.test(code))continue;
+    codes.push(code);
+    const rest=q.slice(match.index+match[0].length);
+    if(/^\s*(?:,|\/|&|\+|\bden\b|\bva\b|\bhoac\b)\s*(?:phong\s+|p\.\s*)?[a-z]*[-_]?\d/.test(rest))return {ambiguous:true};
+  }
+  if(!codes.length)return null;
+  const matches=(data.rooms||[]).filter(row=>normalize(row.code)===codes[0]);
+  if(new Set(codes).size>1||matches.length>1)return {ambiguous:true};
+  return matches[0]||{unknown:true};
+}
+function billingText(question){
+  // Normalize month/year shorthand without reading the tail of a full date as a billing period.
+  return normalize(question).replace(/\b(thang|ky)\s*:\s*(?=\d)/g,'$1 ')
+    .replace(/(?<![\d/-])\b(?:t\s*)?(\d{1,2})\s*[/-]\s*(20\d{2})\b/g,(value,month,year,index,q)=>
+      /\b(?:thang|ky)\s+$/.test(q.slice(0,index))?value:'thang '+month+'/'+year);
+}
+function invalidMonth(question){
+  const q=billingText(question);
+  for(const match of q.matchAll(/\b(?:thang|ky)\s+(\d+)(?:(?:\s*[/-]\s*|\s+nam\s+)(\d+))?\b/g)){
+    if(/^20\d{2}$/.test(match[1])&&match[2])continue; // ISO period checked below
+    if(!/^(0?[1-9]|1[0-2])$/.test(match[1])||match[2]&&!/^20\d{2}$/.test(match[2]))return true;
+  }
+  return [...q.matchAll(/\b20\d{2}\s*[-/]\s*(\d+)\b/g)].some(match=>!/^(0[1-9]|1[0-2])$/.test(match[1]));
 }
 function monthFilter(question,input){
   if(input.period!==undefined){if(typeof input.period!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(input.period))throw error('Kỳ được hỏi không hợp lệ.');return input.period;}
-  const q=normalize(question),now=today();
-  const iso=q.match(/\b(20\d{2})-(0[1-9]|1[0-2])\b/);if(iso)return iso[0];
-  const monthYear=q.match(/\bthang\s+(0?[1-9]|1[0-2])(?:\s*[\/-]\s*|\s+nam\s+)(20\d{2})\b/);if(monthYear)return `${monthYear[2]}-${monthYear[1].padStart(2,'0')}`;
+  const q=billingText(question),now=today();
+  const iso=q.match(/\b(20\d{2})\s*[-/]\s*(0[1-9]|1[0-2])\b/);if(iso)return iso[1]+'-'+iso[2];
+  const monthYear=q.match(/\b(?:thang|ky)\s+(0?[1-9]|1[0-2])(?:\s*[\/-]\s*|\s+nam\s+)(20\d{2})\b/);if(monthYear)return `${monthYear[2]}-${monthYear[1].padStart(2,'0')}`;
   if(/thang (?:nay|hien tai)/.test(q))return now.slice(0,7);
   if(/thang truoc/.test(q)){const d=new Date(`${now.slice(0,7)}-01T12:00:00Z`);d.setUTCMonth(d.getUTCMonth()-1);return d.toISOString().slice(0,7);}
-  const month=q.match(/\bthang\s+(0?[1-9]|1[0-2])\b/);if(month)return `${now.slice(0,4)}-${month[1].padStart(2,'0')}`;
+  const month=q.match(/\b(?:thang|ky)\s+(0?[1-9]|1[0-2])\b/);if(month)return `${now.slice(0,4)}-${month[1].padStart(2,'0')}`;
   return null;
 }
 
@@ -107,7 +136,7 @@ function validateDraft(draft, original, question) {
       (scale.test(normalize(output)) && !scale.test(normalize(question)))) throw Error('unsupported draft amount');
 }
 
-function deterministicAnswer(user,data,input){
+function deterministicAnswer(user,data,input,currentQuestion){
   const q=normalize(input.question),period=monthFilter(input.question,input),when=period?`kỳ ${period}`:'toàn bộ dữ liệu được cấp quyền',get=name=>data[name]||[];
   const rooms=get('rooms'),roomName=id=>rooms.find(row=>row.id===id)?.code||'đã lưu trữ',tenantName=id=>get('tenants').find(row=>row.id===id)?.name||'người thuê';
   const invoices=get('invoices').filter(row=>!period||row.period===period),issued=invoices.filter(row=>row.status==='issued'),due=openInvoices(issued),active=get('contracts').filter(row=>row.status==='active');
@@ -119,13 +148,45 @@ function deterministicAnswer(user,data,input){
   if(drafting){
     if(user.role!=='landlord')return {...base,answer:'Bạn có thể gửi câu hỏi hoặc yêu cầu đến chủ trọ ở mục Yêu cầu hỗ trợ. Việc phát hành thông báo thuộc quyền chủ trọ.',_known:true};
     const debtRelated=/\bno\b|\btien\b|thanh toan|hoa don/.test(q),repairRelated=/sua|bao tri|dien nuoc|cat (?:dien|nuoc)|ngung cap/.test(q);
+    if(debtRelated&&!due.length)return {...base,answer:'Không còn công nợ trong '+when+'. Không cần gửi nhắc thanh toán.',_known:true};
     const title=debtRelated?'Nhắc thanh toán hóa đơn':/cat nuoc|ngung cap nuoc/.test(q)?'Thông báo tạm ngưng cấp nước':/cat dien|ngung cap dien/.test(q)?'Thông báo tạm ngưng cấp điện':repairRelated?'Thông báo lịch kiểm tra, bảo trì':'Thông báo đến người thuê';
     let body;
     if(debtRelated){const total=due.reduce((s,row)=>s+Math.max(0,row.total-row.paid),0),singleRoom=new Set(due.map(row=>row.roomId)).size===1;body=`Kính gửi người thuê, vui lòng kiểm tra hóa đơn ${period?`kỳ ${period}`:'được phát hành'} tại Trozy và hoàn tất phần còn phải thanh toán. ${due.length&&singleRoom?`Số tiền còn phải thanh toán của phòng: ${money(total)}.`:'Vui lòng xem số tiền của phòng mình trong mục Hóa đơn và bỏ qua nếu chủ trọ đã xác nhận thanh toán đủ.'} Nếu có khoản phí cần làm rõ, hãy gửi yêu cầu hỗ trợ để được kiểm tra. Cảm ơn bạn.`;}
     else{const detail=input.question.trim().replace(/^(?:soạn|viết)(?:\s+giúp(?:\s+(?:tôi|mình))?)?\s+(?:một\s+)?(?:thông báo|bản nháp)\s*[:\-]?\s*/iu,'').trim();body=detail?`Kính gửi người thuê,\n\nNội dung dự kiến: ${detail}\n\nVui lòng kiểm tra lại lịch, phạm vi áp dụng và liên hệ chủ trọ nếu cần hỗ trợ. Cảm ơn bạn.`:'Kính gửi người thuê, [bổ sung nội dung, thời gian và phạm vi thông báo tại đây]. Vui lòng liên hệ chủ trọ nếu cần hỗ trợ. Cảm ơn bạn.';}
-    return {...base,answer:`Bản nháp chưa được gửi. Hãy kiểm tra nội dung và người nhận trước khi phát hành.\n\n${title}\n${body}`,draft:{title,body,kind:debtRelated?'invoice':repairRelated?'maintenance':'general',roomIds:[...new Set(debtRelated?due.map(row=>row.roomId):input.roomId?[input.roomId]:rooms.length===1?[rooms[0].id]:[])]},sources:debtRelated?withSources('invoices',due,row=>`Hóa đơn ${row.id}`):[],_known:true};
+    return {...base,answer:`Bản nháp chưa được gửi. Hãy kiểm tra nội dung và người nhận trước khi phát hành.\n\n${title}\n${body}`,draft:{title,body,...(debtRelated?{debtItems:due.map(row=>({id:row.id,balance:row.total-row.paid}))}:{}),kind:debtRelated?'invoice':repairRelated?'maintenance':'general',roomIds:[...new Set(debtRelated?due.map(row=>row.roomId):input.roomId?[input.roomId]:rooms.length===1?[rooms[0].id]:[])]},sources:debtRelated?withSources('invoices',due,row=>`Hóa đơn ${row.id}`):[],_known:true};
   }
   const invoiceQuestion=Boolean(input.invoiceId)||/giai thich.*(?:hoa don|khoan phi)|chi tiet.*hoa don|hoa don (?:moi nhat|cua toi)|tai sao.*(?:tien|phi)|phi dich vu|tinh tien dien|tinh tien nuoc/.test(q);
+  // Carry room and period forward, but do not let the previous intent replace a new question.
+  const current=billingText(currentQuestion);
+  const askingUsage=!/\bdien thoai\b/.test(current)&&/so dien|kwh|khoi nuoc|m3 nuoc|tieu thu|xai|dung bao nhieu|may khoi|may so/.test(current)&&/\b(dien|nuoc|kwh)\b/.test(current);
+  const comparing=/so sanh|cao hon|thap hon|chenh lech|khac nhau|tang|giam/.test(current)&&/hoa don|tien dien|tien nuoc/.test(q);
+  if(comparing||askingUsage){
+    const periods=[...current.matchAll(/\b(?:(?:thang|ky)\s+(0?[1-9]|1[0-2])(?:\s*[\/-]\s*(20\d{2})|\s+nam\s+(20\d{2}))?|(20\d{2})[-/](0[1-9]|1[0-2]))\b/g)]
+      .map(m=>(m[2]||m[3]||m[4]||today().slice(0,4))+'-'+(m[1]||m[5]).padStart(2,'0'));
+    const all=get('invoices').filter(i=>i.status==='issued'&&!i.finalInvoice&&!i.settlementId);
+    const selected=input.period||periods[0]||(comparing&&/ky truoc|thang truoc/.test(q)&&!/thang nay/.test(q)?null:period);
+    const rows=all.filter(i=>(!input.invoiceId||i.id===input.invoiceId)&&(!selected||i.period===selected)).sort((a,b)=>b.period.localeCompare(a.period));
+    const invoice=rows[0];
+    if(!invoice)return {...base,answer:'Chưa có hóa đơn đã phát hành cho kỳ được hỏi.',_known:true};
+    if(new Set(rows.map(i=>i.roomId)).size>1 || rows.filter(i=>i.period===invoice.period).length>1)
+      return {...base,answer:'Có nhiều hóa đơn phù hợp. Bạn hãy nêu mã phòng hoặc mã hóa đơn cụ thể.',_known:true};
+    const cite=i=>source('invoices',i,'Hóa đơn '+i.id);
+    if(comparing){
+      const target=periods[1]||previousPeriod(invoice.period);
+      const comparison=compareInvoice(invoice,all,target);
+      if(!comparison)return {...base,answer:'Chưa có đủ hai hóa đơn cùng lượt thuê để so sánh kỳ '+invoice.period+' với '+target+'.',sources:[cite(invoice)],_known:true};
+      const change=n=>n===0?'không đổi':(n>0?'tăng ':'giảm ')+money(Math.abs(n));
+      const details=comparison.lines.map(l=>'• '+l.name+(l.usage?' ('+l.usage+')':'')+' '+change(l.diff));
+      return {...base,answer:['Hóa đơn kỳ '+invoice.period+' '+change(comparison.delta)+' so với '+target+'.',...details].join('\n'),sources:[cite(invoice),cite(comparison.previous)],_known:true};
+    }
+    const usage=[];
+    for(const [key,label,unit] of [['electric','Điện','kWh'],['water','Nước','m³']]){
+      if(key==='electric'?!/dien|kwh/.test(current):!current.includes('nuoc'))continue;
+      const value=billedUsage(invoice,key);
+      usage.push(label+(value===null?' không có số tiêu thụ theo công tơ trên hóa đơn.':': '+number(value)+' '+unit+'.'));
+    }
+    return {...base,answer:'Phòng '+roomName(invoice.roomId)+' · kỳ '+invoice.period+'\n'+usage.join('\n'),sources:[cite(invoice)],_known:true};
+  }
   if(invoiceQuestion){
     const invoice=input.invoiceId?issued.find(row=>row.id===input.invoiceId):[...issued].sort((a,b)=>b.period.localeCompare(a.period))[0];
     if(!invoice)return {...base,answer:'Chưa có hóa đơn đã phát hành phù hợp để giải thích.',_known:true};
@@ -168,7 +229,7 @@ function deterministicAnswer(user,data,input){
     return {...base,answer:`Có ${rows.length} yêu cầu sửa chữa phù hợp.\n${listNames(rows.map(row=>`• Phòng ${roomName(row.roomId)} · ${row.title||row.category}: ${states[row.status]||row.status}; ưu tiên ${row.priority==='urgent'?'khẩn cấp':row.priority==='low'?'thấp':'bình thường'}${row.estimatedDate?`; dự kiến ${row.estimatedDate}`:''}.`))}`,sources:withSources('issues',rows,row=>row.title||`Sự cố ${row.id}`),_known:true};
   }
   if(/phong trong|phong nao|lap day|dang thue|tong (?:so )?phong|con phong/.test(q)){
-    const vacant=/phong trong|con phong/.test(q),rows=vacant?rooms.filter(row=>row.status==='vacant'):rooms.filter(row=>row.status!=='archived'),occupied=rooms.filter(row=>row.status==='occupied').length;
+    const vacant=/phong (?:nao )?(?:con |dang )?trong|con phong/.test(q),rows=vacant?rooms.filter(row=>row.status==='vacant'):rooms.filter(row=>row.status!=='archived'),occupied=rooms.filter(row=>row.status==='occupied').length;
     return {...base,answer:vacant?`Có ${rows.length} phòng trống.\n${listNames(rows.map(row=>`• Phòng ${row.code}: ${number(row.area)} m², tối đa ${number(row.capacity)} người, giá ${money(row.price)}/tháng.`))}`:`Có ${rooms.filter(row=>row.status!=='archived').length} phòng đang quản lý; ${occupied} đang thuê, ${rooms.filter(row=>row.status==='vacant').length} trống.\n${listNames(rows.map(row=>`• Phòng ${row.code}: ${row.status==='occupied'?'đang thuê':row.status==='vacant'?'trống':row.status==='maintenance'?'bảo trì':row.status==='handover'?'chờ bàn giao':row.status}, ${money(row.price)}/tháng.`))}`,sources:withSources('rooms',rows,row=>`Phòng ${row.code}`),_known:true};
   }
   if(/noi quy|quy dinh|hut thuoc|yen lang|gio giac|de xe|nuoi (?:meo|cho|thu)|khach (?:qua dem|o lai)/.test(q)){
@@ -227,11 +288,27 @@ export async function answerQuestion({user,data={},input={}}={}, provider){
     input={...input,question:`${currentQuestion}\nNgữ cảnh câu nối tiếp: ${lastQuestion}`,...(inheritedPeriod?{period:inheritedPeriod}:{})};
   }
   let scoped=scopeCopilotData(user,data,input);
-  if(!input.invoiceId){const mentionedInvoice=(scoped.invoices||[]).find(row=>normalize(currentQuestion).includes(normalize(row.id)));if(mentionedInvoice){input={...input,invoiceId:mentionedInvoice.id};scoped=scopeCopilotData(user,scoped,input);}}
-  const mentioned=knownRoom(input.question,scoped);
+  const clarify=answer=>({feature:'B01',engine:'local',answer,sources:[],suggestions:nextQuestions,warnings:[]});
+  if(invalidMonth(currentQuestion))return clarify('Bạn kiểm tra lại kỳ cần hỏi nhé. Hãy nhập tháng từ 1 đến 12 và năm có bốn chữ số, ví dụ tháng 10/2026.');
+  const billing=billingText(currentQuestion);
+  if(/cong no|con no|con phai|thuc thu|doanh thu|thu chi/.test(billing)&&
+     [...billing.matchAll(/\b(?:(?:thang|ky)\s+\d{1,2}(?:\s*[/-]\s*20\d{2})?|20\d{2}\s*[/-]\s*\d{1,2})\b/g)].length>1)
+    return clarify('Bạn chọn một kỳ để mình tính chính xác nhé.');
+  const tokens=normalize(currentQuestion).match(/[a-z0-9]+(?:[-_][a-z0-9]+)*/g)||[];
+  const invoiceCodes=tokens.filter(token=>/^(?:hd|bill|inv|invoices?)[-_][a-z0-9]/.test(token));
+  const mentionedInvoices=(scoped.invoices||[]).filter(row=>tokens.includes(normalize(row.id)));
+  if(new Set(invoiceCodes).size>1||mentionedInvoices.length>1)return clarify('Bạn chọn một mã hóa đơn để mình tra cứu nhé.');
+  const invoice=mentionedInvoices[0];
+  if(invoiceCodes.length&&!invoice||invoice&&input.invoiceId&&invoice.id!==input.invoiceId)return clarify('Mình không tìm thấy hóa đơn khớp với phạm vi đã chọn.');
+  if(invoice&&!input.invoiceId){
+    input={...input,invoiceId:invoice.id};
+    scoped=scopeCopilotData(user,scoped,input);
+  }
+  const mentioned=knownRoom(currentQuestion,scoped)??knownRoom(input.question,scoped);
+  if(mentioned?.ambiguous)return clarify('Bạn chọn một cơ sở và một mã phòng cụ thể để mình tra cứu chính xác nhé.');
   if(mentioned?.unknown)return {feature:'B01',engine:'local',answer:'Mình không tìm thấy phòng này trong phạm vi dữ liệu bạn được phép xem.',sources:[],suggestions:nextQuestions,warnings:[]};
   if(mentioned&&!input.roomId)scoped=scopeCopilotData(user,scoped,{roomId:mentioned.id,propertyId:input.propertyId});
-  const base=deterministicAnswer(user,scoped,input),known=base._known,blocked=base._blocked;delete base._known;delete base._blocked;
+  const base=deterministicAnswer(user,scoped,input,currentQuestion),known=base._known,blocked=base._blocked;delete base._known;delete base._blocked;
   if(blocked||!provider)return base;
   if(base.draft){
     try{

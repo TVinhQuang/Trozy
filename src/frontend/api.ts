@@ -1,4 +1,4 @@
-export class ApiError extends Error { constructor(message: string, public status: number) { super(message); } }
+export class ApiError extends Error { constructor(message: string, public status: number, public duplicateToken?: string) { super(message); } }
 const disconnected = 'Không kết nối được máy chủ Trozy. Vui lòng thử lại sau hoặc kiểm tra máy chủ ứng dụng.';
 function responseError(status: number, gateway = false) {
   if (status >= 500) return gateway ? disconnected : 'Máy chủ Trozy chưa xử lý được yêu cầu. Vui lòng thử lại.';
@@ -21,8 +21,11 @@ export async function api<T = any>(path: string, options: RequestInit = {}): Pro
     if (options.signal?.aborted || (error as Error)?.name === 'AbortError') throw error;
     throw new ApiError(response.ok ? 'Máy chủ trả về dữ liệu không hợp lệ. Vui lòng tải lại ứng dụng và thử lại.' : responseError(response.status, true), response.status);
   }
-  if (!response.ok) throw new ApiError(typeof value?.error === 'string' && value.error.trim() ? value.error : responseError(response.status), response.status);
+  if (!response.ok) throw new ApiError(typeof value?.error === 'string' && value.error.trim() ? value.error : responseError(response.status), response.status, typeof value?.duplicateToken === 'string' ? value.duplicateToken : undefined);
   return value;
+}
+export function getBootstrap(signal?:AbortSignal){
+  return api<import('./types').Bootstrap>('/bootstrap',{signal,headers:{'X-Trozy-Invoices':'summary'}});
 }
 export const money = (value: any) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(Number(value)||0);
 export const number = (value: any) => new Intl.NumberFormat('vi-VN').format(Number(value)||0);

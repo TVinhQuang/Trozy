@@ -177,10 +177,12 @@ describe('Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn', () =
     const delivered = act('delivered',{id:request.id});
     expect(act('delivered',{id:request.id}).deliveredAt).toBe(delivered.deliveredAt);
   });
-  it('UC36 · cấu hình tài khoản nhận cần đầy đủ BIN và tên chủ tài khoản', () => {
-    const input = { propertyId: 'p1', electricRate: 3500, waterRate: 15000, billingDay: 5, bankName: 'Ngân hàng thử',
-      bankBin: '123456', bankOwner: 'CHU THU', bankAccount: '000001' };
+  it('UC36 · tự xác định ngân hàng và ngăn mã BIN không khớp', () => {
+    const input = { propertyId: 'p1', electricRate: 3500, waterRate: 15000, billingDay: 5, bankName: 'Vietcombank',
+      bankOwner: 'CHU THU', bankAccount: '000001' };
     expect(() => createRecord(store, owner, 'settings', { ...input, bankBin: '12345' })).toThrow(/BIN/);
-    expect(createRecord(store, owner, 'settings', input).bankAccount).toBe('000001');
+    expect(() => createRecord(store, owner, 'settings', {...input,bankBin:'970422'})).toThrow(/BIN/);
+    expect(() => createRecord(store, owner, 'settings', {...input,bankAccount:'123-45'})).toThrow(/tài khoản/);
+    expect(createRecord(store, owner, 'settings', input)).toMatchObject({bankBin:'970436',bankAccount:'000001'});
   });
 });

@@ -262,7 +262,7 @@ export async function authRoute(env,request,path,input,user,json) {
   }
   if(request.method==='PATCH'&&path==='/auth/profile') {
     const name=String(input.name??user.name).trim(), phone=String(input.phone??user.phone).trim();
-    if(name.length<2||name.length>150||phone.length>30) fail(400,'Thông tin liên hệ không hợp lệ.');
+    if(name.length<2||name.length>150||phone.length>30||(input.phone!==undefined&&phone&&(!/^\+?[0-9 ().-]+$/.test(phone)||phone.replace(/\D/g,'').length<7))) fail(400,'Thông tin liên hệ không hợp lệ.');
     const avatar=input.avatarFileId===undefined?user.avatar_file_id:input.avatarFileId||null;
     if(avatar && !await statement(env,"SELECT id FROM files WHERE id=? AND uploader_id=? AND raster_type IS NOT NULL AND purpose='attachment' AND state='ready'",avatar,user.id).first()) fail(403,'Ảnh đại diện không hợp lệ.');
     const prefs=safeUser(user).notificationPreferences;

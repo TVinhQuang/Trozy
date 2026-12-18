@@ -38,18 +38,31 @@ const readingValue = (value: unknown) => value !== null && value !== undefined &
 const belongsTo = (row: RecordData, room: RecordData) => row.roomId === room.id && row.propertyId === room.propertyId;
 const newestContract = (a: RecordData, b: RecordData) => String(b.activatedAt || b.endedAt || b.startDate || '').localeCompare(String(a.activatedAt || a.endedAt || a.startDate || '')) || String(b.id).localeCompare(String(a.id));
 
+function groupByRoom(rows: RecordData[]) {
+  const index = new Map<string, RecordData[]>();
+  for (const row of rows) {
+    const group = index.get(row.roomId);
+    if (group) group.push(row);
+    else index.set(row.roomId, [row]);
+  }
+  return (room: RecordData) => (index.get(room.id) ?? []).filter(row => belongsTo(row, room));
+}
+
 export function buildRoomSummaries(data: AppData, rooms: RecordData[], asOf = today()): RoomSummary[] {
   // Callers pass only permitted rooms. Never discover more rooms through joined collections.
+  const contractsFor = groupByRoom(data.contracts), tenantsFor = groupByRoom(data.tenants);
+  const depositsFor = groupByRoom(data.deposits), invoicesFor = groupByRoom(data.invoices);
+  const readingsFor = groupByRoom(data.readings), issuesFor = groupByRoom(data.issues);
   return rooms.map(room => {
-    const contracts = data.contracts.filter(row => belongsTo(row, room));
+    const contracts = contractsFor(room);
     const activeContracts = contracts.filter(row => row.status === 'active').sort(newestContract);
     const handoverContracts = room.status === 'handover' ? contracts.filter(row => ['terminating','ended'].includes(row.status)).sort(newestContract) : [];
     const contract = activeContracts[0] || handoverContracts[0];
-    const tenants = data.tenants.filter(row => belongsTo(row, room) && row.status === 'active');
+    const tenants = tenantsFor(room).filter(row => row.status === 'active');
     const currentTenant = contract && tenants.find(row => row.id === contract.tenantId);
     // tenantCount counts maintained tenant profiles, not free-text 'members' prose.
     const currentTenants = contract ? (currentTenant ? [currentTenant] : []) : tenants;
-    const ledger = contract ? data.deposits.filter(row => belongsTo(row, room) && row.contractId === contract.id && row.tenantId === contract.tenantId) : [];
+    const ledger = contract ? depositsFor(room).filter(row => row.contractId === contract.id && row.tenantId === contract.tenantId) : [];
     const netDeposit = (entries: RecordData[]) => entries.reduce((balance, row) => {
       const value = amount(row.amount);
       return balance + (row.type === 'receipt' ? value : ['deduction', 'refund'].includes(row.type) ? -value : 0);
@@ -58,12 +71,12 @@ export function buildRoomSummaries(data: AppData, rooms: RecordData[], asOf = to
     // Draft contracts can hold real reservation receipts. Keep those separate
     // from the present tenancy and never treat a promised contract deposit as cash.
     const reservationContracts = contracts.filter(row => ['draft','scheduled'].includes(row.status));
-    const reservationDeposit = netDeposit(data.deposits.filter(row => belongsTo(row, room) && reservationContracts.some(reservation => row.contractId === reservation.id && row.tenantId === reservation.tenantId)));
-    const unpaid = data.invoices.filter(row => belongsTo(row, room) && row.status === 'issued');
+    const reservationDeposit = netDeposit(depositsFor(room).filter(row => reservationContracts.some(reservation => row.contractId === reservation.id && row.tenantId === reservation.tenantId)));
+    const unpaid = invoicesFor(room).filter(row => row.status === 'issued');
     const remaining = (invoice: RecordData) => Math.max(0, amount(invoice.total) - amount(invoice.paid));
     const roomDebt = unpaid.reduce((total, row) => total + remaining(row), 0);
     const overdueDebt = unpaid.filter(row => typeof row.dueDate === 'string' && row.dueDate < asOf).reduce((total, row) => total + remaining(row), 0);
-    const reading = data.readings.filter(row => belongsTo(row, room) && row.confirmed === true)
+    const reading = readingsFor(room).filter(row => row.confirmed === true)
       .sort((a, b) => String(b.period || '').localeCompare(String(a.period || '')) || String(b.id).localeCompare(String(a.id)))[0];
     const contractState = !contract ? 'Chưa có hợp đồng hiện tại'
       : contract.status === 'ended' ? 'Chờ bàn giao'
@@ -94,7 +107,7 @@ export function buildRoomSummaries(data: AppData, rooms: RecordData[], asOf = to
       latestReadingPeriod: typeof reading?.period === 'string' ? reading.period : null,
       electricReading: readingValue(reading?.electricNew),
       waterReading: readingValue(reading?.waterNew),
-      openIssues: data.issues.filter(row => belongsTo(row, room) && ['new', 'progress', 'resolved'].includes(row.status)).length,
+      openIssues: issuesFor(room).filter(row => ['new', 'progress', 'resolved'].includes(row.status)).length,
       amenities: String(room.amenities || ''),
       description: String(room.description || ''),
     };

@@ -25,6 +25,10 @@ export function AccountMenu({ user, open, onOpenChange, onProfile, onLogout }: P
   }, [open, onOpenChange]);
 
   return <div className="account-menu" ref={root}
+    // WebKit may blur the focused option before a mouse click reaches its button.
+    onMouseDown={event => {
+      if (open && event.button === 0 && (event.target as Element).closest('button')) event.preventDefault();
+    }}
     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onOpenChange(false); }}
     onKeyDown={event => {
       if (open && event.key === 'Escape') {

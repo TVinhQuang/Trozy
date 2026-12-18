@@ -80,7 +80,11 @@ export function PropertyWorkspacePicker({ properties, propertyId, onChange, role
     const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : (current + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
     options[next]?.focus();
   }
-  return <div ref={root} className="workspace-picker" onKeyDown={keyboard} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false); }}>
+  return <div ref={root} className="workspace-picker"
+    // WebKit may blur the focused option before a mouse click reaches its button.
+    onMouseDown={event => {
+      if (open && event.button === 0 && (event.target as Element).closest('button')) event.preventDefault();
+    }} onKeyDown={keyboard} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false); }}>
     <button ref={trigger} type="button" className="workspace-selector" role="combobox" aria-label="Chọn cơ sở nhà trọ" aria-describedby={listId + '-selected-name'} aria-haspopup="listbox" aria-expanded={open} aria-controls={listId} disabled={!available.length} data-property-id={selected?.id} onClick={() => open ? setOpen(false) : show()} onKeyDown={event => {
       if (!open && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) { event.preventDefault(); event.stopPropagation(); show(event.key === 'Home' ? 'first' : event.key === 'End' ? 'last' : undefined); }
     }}>

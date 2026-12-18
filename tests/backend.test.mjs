@@ -23,6 +23,202 @@ async function fixture(t,options={}){
 const post=(cookie,body)=>({method:'POST',cookie,body});
 const patch=(cookie,body)=>({method:'PATCH',cookie,body});
 
+test('resend refund, allocation and remaining credit concurrently across sessions',async t=>{
+  const {store,request,login}=await fixture(t),cookies=[await login(),await login()],invoiceId='HD-10-101';
+  const bill=store.get('invoices',invoiceId);
+  const cash=await request('/api/actions/payment-record',post(cookies[0],{invoiceId,amount:bill.total-bill.paid+200000,method:'cash',requestId:'qa-prepay'}));
+  assert.equal(cash.body.creditAmount,200000);
+  const once=async (name,input)=>{
+    const send=(cookie,data)=>request('/api/actions/'+name,post(cookie,data));
+    const [a,b]=await Promise.all(cookies.map(cookie=>send(cookie,input)));
+    for(const r of [a,b])assert.equal(r.status,200,r.body.error);
+    assert.deepEqual(a.body.entries.map(r=>r.id),b.body.entries.map(r=>r.id));
+    assert.equal((await send(cookies[0],{...input,amount:input.amount+1})).status,409);
+  };
+  const n=store.list('transactions').length;
+  const refund={invoiceId,method:'cash',amount:50000,note:'Điều chỉnh sổ',requestId:'retry-refund'};
+  await once('payment-refund',refund);
+  const another={...refund,requestId:'another-refund'};
+  const challenge=await request('/api/actions/payment-refund',post(cookies[1],another));
+  assert.equal(challenge.status,409);
+  assert.ok(challenge.body.duplicateToken);
+  await once('payment-refund',{...another,duplicateToken:challenge.body.duplicateToken});
+  await once('payment-apply-credit',{invoiceId,amount:30000,requestId:'retry-allocation'});
+  await once('credit-refund',{creditId:cash.body.id,method:'cash',amount:170000,note:'Hoàn nốt số dư',requestId:'retry-credit'});
+  assert.equal(store.list('transactions').length,n+3);
+  assert.equal(store.get('invoices',invoiceId).paid,bill.total-70000);
+});
+
+test('resend expense and reply without duplicating effects or accepting changed contents',async t=>{
+  const {request,login,store}=await fixture(t);
+  const owner=await login(),tenant=await login('thue@trozy.vn');
+  const cost={propertyId:'property_01',type:'expense',category:'Bảo trì',amount:80000,date:today(),description:'Ống nước',requestId:'expense-key'};
+  const save=data=>request('/api/transactions',post(owner,data));
+  const [a,b]=await Promise.all([save(cost),save(cost)]);
+  assert.equal(a.status,201,a.body.error);
+  assert.equal(b.body.id,a.body.id);
+  assert.equal((await save({...cost,amount:79000})).status,409);
+  const other={...cost,requestId:'other-key'};
+  const warning=await save(other);
+  assert.equal(warning.status,409);
+  const accepted=await save({...other,duplicateToken:warning.body.duplicateToken});
+  assert.equal(accepted.status,201);
+  assert.notEqual(accepted.body.id,a.body.id);
+  const reply=body=>request('/api/actions/ticket-reply',post(tenant,{id:'ticket_01',requestId:'message-key',body}));
+  const count=store.list('notifications').length;
+  const [m,n]=await Promise.all([reply('Xin kiểm tra'),reply('Xin kiểm tra')]);
+  assert.equal(m.status,200);
+  assert.equal(n.body.messages.at(-1).id,m.body.messages.at(-1).id);
+  assert.equal((await reply('Nội dung khác')).status,409);
+  assert.equal(store.list('notifications').length,count+1);
+});
+
+test('past booking and duplicate bookings from one tenant do not consume capacity',async t=>{
+  const {request,login}=await fixture(t),tenant=await login('thue@trozy.vn');
+  const send=data=>request('/api/bookings',post(tenant,{amenityId:'amenity_01',startTime:'08:00',endTime:'09:00',...data}));
+  assert.equal((await send({date:'2020-01-01'})).status,400);
+  const input={date:'2099-10-12',requestId:'booking-one'};
+  const [a,b]=await Promise.all([send(input),send(input)]);
+  assert.equal(a.status,201,a.body.error);
+  assert.equal(b.body.id,a.body.id);
+  assert.equal((await send({...input,requestId:'other-tab'})).status,409);
+  assert.equal((await send({...input,startTime:'07:30'})).status,409);
+});
+
+test('stale reply cannot silently append to a resolved ticket',async t=>{
+  const {request,login}=await fixture(t),owner=await login(),tenant=await login('thue@trozy.vn');
+  const id='ticket_01';
+  assert.equal((await request('/api/actions/ticket-transition',post(owner,{id,status:'resolved'}))).status,200);
+  assert.equal((await request('/api/actions/ticket-reply',post(tenant,{id,body:'Cần hỏi thêm'}))).status,409);
+});
+
+test('bulk alert sync reads each data set at most once and preserves existing alerts',async t=>{
+  const {store}=await fixture(t);
+  const {syncUtilityNotifications}=await import('../src/backend/ai-scope.mjs');
+  const user=store.account('user_tenant'),original=store.list.bind(store),counts={};
+  store.list=(key,...args)=>{counts[key]=(counts[key]||0)+1;return original(key,...args);};
+  syncUtilityNotifications(store,user);
+  for(const key of ['readings','notifications','settings','tenants','contracts'])assert.ok((counts[key]||0)<=1,key+' '+counts[key]);
+  const notices=original('notifications');
+  syncUtilityNotifications(store,user);
+  assert.deepEqual(original('notifications'),notices);
+});
+
+test('two owner sessions cannot collect the same balance or reuse a receipt ID for another amount',async t=>{
+  const {store,request,login}=await fixture(t);
+  const cookies=[await login(),await login()];
+  const invoice=store.get('invoices','HD-10-101'), balance=invoice.total-invoice.paid;
+  const payload={invoiceId:invoice.id,method:'cash',expectedBalance:balance,amount:50000,date:today()};
+  const send=(index,body)=>request('/api/actions/payment-record',post(cookies[index],body));
+  const bodies=cookies.map((_,index)=>({...payload,requestId:'cash-race-'+index}));
+  const replies=await Promise.all(bodies.map((body,index)=>send(index,body)));
+  assert.deepEqual(replies.map(r=>r.status).sort(),[200,409]);
+  const winner=replies.findIndex(r=>r.status===200);
+  const retried=await send(1-winner,bodies[winner]);
+  assert.equal(retried.body.id,replies[winner].body.id);
+  const edited=await send(winner,{...bodies[winner],amount:100000});
+  assert.equal(edited.status,409);
+  assert.equal(store.get('invoices',invoice.id).paid,invoice.paid+50000);
+  assert.equal(store.list('transactions','owner_demo').filter(row=>row.sourceId===retried.body.id).length,1);
+});
+test('cash amounts reject booleans, arrays, fractions and unsafe values without writing a journal',async t=>{
+  const {store,request,login}=await fixture(t), owner=await login();
+  const invoice=store.get('invoices','HD-10-101'), before=store.list('transactions').length;
+  for(const amount of [true,[12000],1.25,Number.MAX_SAFE_INTEGER,0,-3,'  ']){
+    const res=await request('/api/actions/payment-record',post(owner,{invoiceId:invoice.id,amount,method:'cash'}));
+    assert.equal(res.status,400,JSON.stringify(amount));
+  }
+  assert.equal(store.get('invoices',invoice.id).paid,invoice.paid);
+  assert.equal(store.list('transactions').length,before);
+});
+test('two sessions cannot refund the same cash surplus twice',async t=>{
+  const {store,request,login}=await fixture(t), owner=await login(), second=await login();
+  const invoice=store.get('invoices','HD-10-101');
+  const receipt=await request('/api/actions/payment-record',post(owner,{invoiceId:invoice.id,amount:invoice.total-invoice.paid+15000,method:'cash'}));
+  assert.equal(receipt.body.creditAmount,15000);
+  const before=store.list('transactions').length;
+  const refunds=await Promise.all([owner,second].map(cookie=>request('/api/actions/credit-refund',post(cookie,{
+    creditId:receipt.body.id,amount:15000,method:'cash',reason:'Hoàn phần dư tiền mặt',date:today()
+  }))));
+  assert.deepEqual(refunds.map(r=>r.status).sort(),[200,400]);
+  assert.equal(store.list('transactions').length,before+1);
+  const tenant=await login('thue@trozy.vn');
+  const {data}=(await request('/api/bootstrap',{cookie:tenant})).body;
+  assert.equal(data.credits.find(c=>c.id===receipt.body.id).balance,0);
+  assert.equal(data.tenants[0].creditBalance,0);
+  assert.equal(data.invoices.find(row=>row.id===invoice.id).paid,invoice.total);
+});
+test('two drafts for one room cannot both become active from concurrent owner sessions',async t=>{
+  const {store,request,login}=await fixture(t), cookies=[await login(),await login()];
+  const drafts=[];
+  for(const [i,cookie] of cookies.entries()){
+    const person=await request('/api/tenants',post(cookie,{propertyId:'property_01',roomId:'room_101',name:'Người thuê thử '+i}));
+    assert.equal(person.status,201);
+    const contract=await request('/api/contracts',post(cookie,{propertyId:'property_01',roomId:'room_103',tenantId:person.body.id,
+      startDate:today(),endDate:(Number(today().slice(0,4))+1)+'-12-31',rent:3200000,deposit:3200000,terms:'Điều khoản thử nghiệm đồng thời.'}));
+    assert.equal(contract.status,201);
+    drafts.push(contract.body);
+  }
+  const replies=await Promise.all(drafts.map((d,i)=>request('/api/actions/contract-activate',post(cookies[i],{id:d.id}))));
+  assert.equal(replies.filter(r=>r.status===200).length,1);
+  assert.ok([400,409].includes(replies.find(r=>r.status!==200).status));
+  const active=store.list('contracts').filter(c=>c.roomId==='room_103'&&c.status==='active');
+  assert.equal(active.length,1);
+  assert.deepEqual(store.list('tenants').filter(t=>t.roomId==='room_103'&&t.status==='active').map(t=>t.id),[active[0].tenantId]);
+  assert.equal(store.get('rooms','room_103').status,'occupied');
+});
+
+test('tenant update signal follows changed payment destination only for the current property',async t=>{
+  const {request,login,store}=await fixture(t);
+  const cookie=await login('thue@trozy.vn');
+  const revision=async()=>(await request('/api/tenant/updates',{cookie})).body.revision;
+  const first=await revision();
+  const settings=store.get('settings','settings_property_01');
+  store.put('settings',{...settings,propertyId:'other-property',id:'offsite',bankAccount:'123456789'});
+  assert.equal(await revision(),first);
+  store.put('settings',{...settings,bankAccount:'11112222'});
+  assert.notEqual(await revision(),first);
+});
+test('owner summaries keep totals while audited detail, default API and personal costs retain lines',async t=>{
+  const {base,login,request}=await fixture(t);
+  const summary=async cookie=>(await (await fetch(base+'/api/bootstrap',{headers:{Cookie:cookie,'X-Trozy-Invoices':'summary'}})).json()).data.invoices;
+  const cookie=await login(),list=await summary(cookie),row=list.find(i=>i.id==='HD-10-101');
+  assert.equal(row.summary,true);
+  assert.equal(row.items,undefined);
+  const detailed=(await request('/api/invoices/'+row.id,{cookie})).body;
+  assert.ok(detailed.items.length);
+  assert.equal(row.total,detailed.total);
+  assert.equal(row.paid,detailed.paid);
+  assert.deepEqual((await request('/api/bootstrap',{cookie})).body.data.invoices.find(i=>i.id===row.id).items,detailed.items);
+  assert.deepEqual((await summary(await login('thue@trozy.vn'))).find(i=>i.id===row.id).items,detailed.items);
+});
+test('retry after losing a ticket response creates one ticket per submission, not per title',async t=>{
+  const {request,login,store}=await fixture(t),cookie=await login('thue@trozy.vn');
+  const values={submissionId:'same-request',title:'Kiểm tra phí',body:'Xin kiểm tra phí phát sinh',category:'Khác',roomId:'room_101',propertyId:'property_01',tenantId:'tenant_01'};
+  const submit=body=>request('/api/tickets',post(cookie,body));
+  const [a,b]=await Promise.all([submit(values),submit(values)]);
+  assert.equal(a.status,201,a.body.error);assert.equal(b.status,201,b.body.error);
+  assert.equal(a.body.id,b.body.id);
+  assert.equal((await submit({...values,body:'Thay nội dung sau lần gửi'})).status,409);
+  assert.notEqual((await submit({...values,submissionId:'separate'})).body.id,a.body.id);
+  assert.equal(store.list('tickets').filter(row=>row.title===values.title).length,2);
+});
+
+test('both roles observe payment changes but another tenant’s bill does not invalidate the current tenant',async t=>{
+  const {login,request,store}=await fixture(t),o=await login(),r=await login('thue@trozy.vn');
+  const revision=async cookie=>(await request(cookie===r?'/api/tenant/updates':'/api/meter/updates',{cookie})).body.revision;
+  const tenant=await revision(r),owner=await revision(o);
+  for(const [cookie,expected] of [[r,tenant],[o,owner]]) assert.equal((await request('/api/bootstrap',{cookie})).body.revision,expected);
+  store.put('invoices',{...store.get('invoices','HD-10-102'),paid:100});
+  assert.equal(await revision(r),tenant);
+  const payment=await request('/api/actions/payment-record',post(o,{invoiceId:'HD-10-101',amount:100000,method:'cash'}));
+  assert.equal(payment.status,200,payment.body.error);
+  assert.notEqual(await revision(o),owner);assert.notEqual(await revision(r),tenant);
+  const after=await revision(r);
+  store.put('meterSubmissions',{id:'retake',ownerId:'owner_demo',propertyId:'property_01',roomId:'room_101',tenantId:'tenant_01',submittedBy:'user_tenant',status:'rejected',version:2});
+  assert.notEqual(await revision(r),after);
+});
+
 test('large scoped export completes in the background and its file belongs to the requesting landlord',async t=>{
   const {request,store,login}=await fixture(t),owner=await login(),other=await login('khac@trozy.vn');
   store.transaction(()=>{
@@ -212,7 +408,12 @@ test('invoice validation, duplicate prevention and concurrent partial payment',a
   assert.equal((await request('/api/invoices/'+issued.body.id,patch(cookie,{rent:1,paid:3985000}))).status,400);
   assert.equal((await request('/api/readings',post(cookie,{propertyId:'property_01',roomId:'room_101',period:'2026-12',electricOld:0,electricNew:100,waterOld:0,waterNew:1,confirmed:true}))).status,400);
   const payment=await request('/api/actions/payment-record',post(cookie,{invoiceId:issued.body.id,amount:1000000,method:'transfer',date:'2026-11-04'}));assert.equal(payment.status,200);
-  const simultaneous=await Promise.all([1,2].map(()=>request('/api/actions/payment-record',post(cookie,{invoiceId:issued.body.id,amount:2000000,method:'cash',date:'2026-11-04'}))));assert.deepEqual(simultaneous.map(r=>r.status).sort(),[200,200]);
+  const simultaneous=await Promise.all([1,2].map(()=>request('/api/actions/payment-record',post(cookie,{invoiceId:issued.body.id,amount:2000000,method:'cash',date:'2026-11-04'}))));assert.deepEqual(simultaneous.map(r=>r.status).sort(),[200,409]);
+  assert.equal(store.get('invoices',issued.body.id).paid,3000000);
+  const duplicateToken=simultaneous.find(r=>r.status===409).body.duplicateToken;
+  assert.ok(duplicateToken);
+  const second=await request('/api/actions/payment-record',post(cookie,{invoiceId:issued.body.id,amount:2000000,method:'cash',date:'2026-11-04',duplicateToken}));
+  assert.equal(second.status,200);
   const invoice=store.get('invoices',issued.body.id);assert.equal(invoice.paid,invoice.total);
   const bootstrap=(await request('/api/bootstrap',{cookie})).body;assert.equal(bootstrap.data.credits.filter(credit=>credit.tenantId==='tenant_01').reduce((sum,credit)=>sum+credit.balance,0),1015000);
   assert.equal((await request('/api/actions/invoice-cancel',post(cookie,{id:invoice.id,reason:'Kiểm tra điều chỉnh hóa đơn'}))).status,400);
@@ -370,7 +571,7 @@ test('authorized file association, atomic imports and amenity capacity',async t=
   assert.equal((await request('/api/documents',post(owner,{propertyId:'property_01',name:'Giả mạo file',category:'other',visibility:'all',fileId:privateFile.body.id}))).status,403);
   const before=store.list('rooms').length;
   const imported=await request('/api/import',post(owner,{collection:'rooms',rows:[{propertyId:'property_01',code:'NEW-01',area:20,capacity:2,price:3000000},{propertyId:'property_01',code:'101',area:20,capacity:2,price:3000000}]}));assert.equal(imported.status,409);assert.equal(store.list('rooms').length,before);
-  const booking={amenityId:'amenity_01',date:'2026-10-28',startTime:'18:30',endTime:'19:30'};assert.equal((await request('/api/bookings',post(tenant,booking))).status,201);assert.equal((await request('/api/bookings',post(tenant,booking))).status,409);
+  const booking={amenityId:'amenity_01',date:new Date(Date.parse(today())+86400000).toISOString().slice(0,10),startTime:'18:30',endTime:'19:30'};assert.equal((await request('/api/bookings',post(tenant,booking))).status,201);assert.equal((await request('/api/bookings',post(tenant,booking))).status,409);
   assert.equal((await request('/api/vehicles',post(tenant,{roomId:'room_102',tenantId:'tenant_02',plate:'59-X1 123.45',type:'Xe máy',fee:0}))).status,409);
 });
 

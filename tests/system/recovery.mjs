@@ -1,0 +1,98 @@
+import {scenario as test,run} from './harness.mjs';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {O,T,roomId,propertyId,invoiceId,id,btn,dlg,field,click,fill,save,check,snap,configure,png,send,transfer,act} from './browser-helpers.mjs';
+
+test(29,'Chặn chỉ số giảm, đổi cách nhập, mở khóa có lý do và lưu lại',async({page,call})=>{
+  const p=await page(O,'readings'),d=dlg(p);
+  await click(p,'Ghi chỉ số');
+  await d.getByLabel(/Phòng/).first().selectOption(roomId);
+  await d.getByLabel(/Kỳ ghi chỉ số/).fill('2026-11');
+  const electric=d.getByLabel(/Chỉ số điện cuối kỳ/),water=d.getByLabel(/Chỉ số nước cuối kỳ/);
+  await electric.fill('1');await water.fill('125');
+  await click(d,'Lưu bản nháp');
+  await d.getByRole('alert').filter({hasText:/nhỏ hơn đầu kỳ/}).waitFor();
+  assert.ok(!(await snap(call)).readings.some(r=>r.roomId===roomId&&r.period==='2026-11'));
+  await d.getByLabel('Cách nhập điện nước').selectOption('consumption');
+  await d.getByLabel(/Điện tiêu thụ kỳ này/).fill('80');await d.getByLabel(/Nước tiêu thụ kỳ này/).fill('5');
+  assert.equal(await electric.inputValue(),'1442');assert.equal(await water.inputValue(),'125');
+  await d.locator('[type=file]').first().setInputFiles(png);
+  const row=await send(p,'readings');
+  assert.equal(row.confirmed,false);
+  await p.getByLabel('Tìm kỳ hoặc phòng').fill('2026-11');
+  await save(p,()=>click(p,'Chốt kỳ'),'actions/reading-finalize');
+  p.once('dialog',box=>box.accept('abc'));await click(p,'Mở khóa');
+  assert.equal((await check(call,'readings',row.id)).confirmed,true);
+  p.once('dialog',box=>box.accept('Đối chiếu lại chỉ số trên ảnh gốc'));
+  await save(p,()=>click(p,'Mở khóa'),'actions/reading-unlock');
+  await d.getByRole('heading',{name:'Chỉnh sửa chỉ số nháp'}).waitFor();
+  await electric.fill('1440');
+  const updated=await send(p,'readings/'+row.id,200);
+  assert.equal(updated.electricNew,1440);assert.equal(updated.confirmed,false);
+});
+test(29,'Bỏ qua đề nghị chốt bất thường phải giữ nháp',async({page,call})=>{
+  const row=await call('readings',{roomId,propertyId,period:'2026-11',electricOld:1362,electricNew:1892,waterOld:120,waterNew:125},O,201);
+  const p=await page(O,'readings');await p.getByLabel('Tìm kỳ hoặc phòng').fill('2026-11');
+  const choice=async agree=>{
+    const event=p.waitForEvent('dialog');const clicked=click(p,'Chốt kỳ');const box=await event;
+    assert.match(box.message(),/bất thường|biến động/i);await (agree?box.accept():box.dismiss());await clicked;
+  };
+  await choice(false);assert.equal((await check(call,'readings',row.id)).confirmed,false);
+  const [ok]=await Promise.all([p.waitForResponse(r=>r.url().endsWith('/reading-finalize')&&r.ok()),choice(true)]);
+  assert.equal((await ok.json()).confirmed,true);
+});
+test(67,'Đổi phạm vi sau xem trước và thay đổi dữ liệu trước khi tải',async({page,call})=>{
+  const p=await page(O,'settings');await click(p,'Dữ liệu');
+  const review=()=>save(p,()=>click(p,'Xem trước dữ liệu'),'export/preview');
+  const label='Xác nhận và tải tệp JSON';
+  await review();await btn(p,label).waitFor();
+  await p.getByLabel('Thao tác',{exact:true}).selectOption('export');
+  assert.equal(await btn(p,label).count(),0);
+  const checkboxes=p.locator('fieldset input[type=checkbox]');
+  for(const box of await checkboxes.all())await box.uncheck();
+  assert.ok(await btn(p,'Xem trước dữ liệu').isDisabled());
+  await p.getByRole('checkbox',{name:'Phòng',exact:true}).check();
+  assert.equal((await review()).counts.rooms,8);
+  await call('rooms/'+roomId,{description:'Thay đổi sau khi xem trước'},O,200,'PATCH');
+  await save(p,()=>click(p,label),'export/download',409);
+  await review();
+  const [file]=await Promise.all([p.waitForEvent('download'),click(p,label)]);
+  const download=JSON.parse(readFileSync(await file.path(),'utf8').replace(/^\uFEFF/,''));
+  assert.equal(download.data.rooms.length,8);
+  assert.ok(download.data.rooms.some(r=>r.description==='Thay đổi sau khi xem trước'));
+  assert.ok(!download.data.tenants);
+});
+test(3,'Mất kết nối khi khởi động và kết nối lại không mất phiên',async({page})=>{
+  const p=await page(T);
+  await p.route('**/api/bootstrap*',r=>r.fulfill({status:503,json:{error:'Máy chủ đang bận'}}),{times:1});
+  await p.reload();await click(p,'Thử kết nối lại');
+  await p.locator('#main-content h1').first().waitFor();
+  assert.match(await p.locator('#main-content').innerText(),/101/);
+});
+test(9,'Lưu nội quy nhưng mất phản hồi tải lại không tạo thêm lần cập nhật',async({page,call})=>{
+  const p=await page();
+  await p.getByRole('combobox',{name:'Chọn cơ sở nhà trọ'}).click();await click(p,'Quản lý danh sách cơ sở');
+  await click(dlg(p),'Chỉnh sửa cơ sở Nhà trọ An Nhiên');
+  const d=dlg(p);
+  await fill(d,{rules:'Không để xe trước cửa phòng'});
+  let writes=0;
+  p.on('request',r=>{if(r.method()==='PATCH')writes++});
+  await p.route('**/api/bootstrap*',r=>r.fulfill({status:503,json:{error:'Lỗi thử nghiệm đồng bộ'}}),{times:1});
+  await save(p,()=>click(d,'Lưu thay đổi'),'properties/'+propertyId);
+  await p.locator('.sync-alert').getByText(/Đã lưu thay đổi/).waitFor();
+  await btn(d,'Gửi thông báo').waitFor();
+  await save(p,()=>click(d,'Gửi thông báo'),'actions/notification-send');
+  await btn(p,'Gửi thông báo').waitFor({state:'hidden'});
+  await p.locator('.sync-alert').waitFor({state:'hidden'});
+  assert.equal(writes,1);
+  assert.equal((await check(call,'properties',propertyId)).rules,'Không để xe trước cửa phòng');
+});
+test(49,'Gỡ ảnh vừa chọn rồi chọn lại trước khi cập nhật tài sản',async({page,call})=>{
+  const p=await page(O,'assets');await click(p,'Ảnh');
+  const file=dlg(p).locator('[type=file]');
+  await file.setInputFiles(png);await click(dlg(p),'Bỏ tệp đã chọn');await file.setInputFiles(png);
+  await click(dlg(p),'Lưu ảnh');await dlg(p).waitFor({state:'hidden'});
+  const assets=(await snap(call)).assets;
+  assert.ok(assets.some(x=>x.photoFileId||x.fileId||x.imageFileId));
+});
+await run('recovery');

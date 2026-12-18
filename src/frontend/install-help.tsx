@@ -37,17 +37,20 @@ export function InstallHelp() {
 
 export function InstallWelcome({ userId }: { userId: string }) {
   const key = 'trozy.install-guide.' + userId;
-  const [open, setOpen] = useState(() => {
+  const [open,setOpen]=useState(false);
+  const [visible,setVisible]=useState(()=>{
+    if(!/iPhone|iPad|Android/i.test(navigator.userAgent))return false;
     if (window.matchMedia?.('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone) return false;
     try { return localStorage.getItem(key) !== 'dismissed'; }
     catch { return true; }
   });
   function dismiss() {
-    setOpen(false);
+    setOpen(false);setVisible(false);
     try { localStorage.setItem(key, 'dismissed'); }
     catch { /* The guide can still be closed when browser storage is unavailable. */ }
   }
-  if (!open) return null;
+  if(!visible)return null;
+  if(!open)return <button className="text-button" onClick={()=>setOpen(true)}>{guideTitle}</button>;
   return <Modal title={guideTitle} onClose={dismiss}>
     <div className="install-intro">
       <img src="/icons/apple-touch-icon.png?v=2" width="60" height="60" alt=""/>

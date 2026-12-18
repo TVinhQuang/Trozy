@@ -5,7 +5,7 @@ import { useApp } from './context';
 import { Badge, EmptyState, Field, Modal } from './ui';
 
 export type AISource = { collection: string; id: string; label: string; page: string; excerpt?: string };
-export type CopilotResult = { feature: 'B01'; engine: 'local' | 'ollama' | 'gemini'; answer: string; sources: AISource[]; suggestions: string[]; draft?: { title: string; body: string; kind: string; roomIds?: string[] }; warnings: string[]; model?: string };
+export type CopilotResult = { feature: 'B01'; engine: 'local' | 'ollama' | 'gemini'; answer: string; sources: AISource[]; suggestions: string[]; draft?: { title: string; body: string; kind: string; roomIds?: string[]; debtItems?: {id:string;balance:number}[] }; warnings: string[]; model?: string };
 export type MaintenanceSuggestion = { feature: 'B04'; engine: 'rules' | 'ollama' | 'gemini'; category: string; priority: 'low' | 'normal' | 'urgent'; confidence: number; reasons: string[]; suggestedTitle: string; safetyAdvice: string[]; suggestedSteps: string[]; requiresConfirmation: true; model?: string; warnings: string[] };
 type AIStatus = { provider?: 'ollama' | 'gemini'; available: boolean; model: string; modelInstalled: boolean; models: string[]; rotationPool?: string[]; availableModels?: number; keyCount?: number; message: string };
 type UtilityAlert = { id: string; propertyId: string; roomId: string; roomCode: string; period: string; utility: 'electric' | 'water'; kind: string; severity: 'warning' | 'critical'; currentUsage: number; baseline: number; changePercent: number | null; threshold: number; explanation: string; recommendation: string; readingId: string; reviewed: boolean; dismissed?: boolean; reviewNote?: string; history: { period: string; usage: number }[] };

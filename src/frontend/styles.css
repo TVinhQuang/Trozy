@@ -442,7 +442,22 @@ tbody tr:hover { background: var(--surface-hover); }
 .timeline { display: flex; flex-direction: column; gap: 16px; margin: 20px 0; }
 .timeline>div, .timeline-item { border-left: 1px solid var(--border-strong); padding: 3px 0 10px 16px; font-size: .8125rem; color: var(--muted); }
 .timeline b { display: block; margin-bottom: 4px; color: var(--foreground); }
-.settings-tabs { margin-bottom: 22px; }
+.settings-tabs { flex-wrap: wrap; overflow: visible; }
+.settings-tabs button { white-space: normal; justify-content: center; min-height: 44px; }
+.bank-settings .form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bank-settings .form-actions { justify-content: flex-start; margin: 0; padding: 0; border: 0; }
+.bank-settings .btn { min-height: 44px; }
+.bank-settings .form-note { font-size: .875rem; line-height: 1.55; }
+.bank-settings input[name="bankAccount"] { font-variant-numeric: tabular-nums; }
+@media (max-width: 880px) {
+  .settings-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; }
+  .settings-tabs button { padding: 5px 6px; line-height: 1.3; height: 100%; overflow-wrap: anywhere; }
+  .bank-settings .form-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+@media (max-width: 520px) {
+  .settings-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bank-settings .form-actions .btn { flex: 1 1 128px; padding-inline: 8px; white-space: normal; }
+}
 .asset-photo, .room-photo { width: 100%; max-height: 240px; border-radius: 12px; object-fit: cover; }
 .issue-photo { display: block; width: 100%; max-height: 280px; border-radius: 12px; object-fit: contain; background: var(--background); }
 .photo-grid, .room-gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
@@ -677,3 +692,24 @@ tbody tr:hover { background: var(--surface-hover); }
   .invoice-sheet h3 { color: #000; }
   .modal .btn { display: none; }
 }
+
+.text-button.ticket-summary { min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; text-align:left }
+
+.duplicate-review { overflow-wrap:anywhere; }
+.duplicate-review label { display:flex; align-items:flex-start; gap:12px; padding:12px; border-radius:10px; background:var(--background); cursor:pointer; }
+.duplicate-review input[type=checkbox] { inline-size:20px; block-size:20px; flex-shrink:0; accent-color:var(--focus); }
+.duplicate-review .form-actions { margin-top:0; }
+.invoice-transfer dl { margin:14px 0 6px; }
+.invoice-transfer dt { font-size:.8125rem; color:var(--muted); }
+.invoice-transfer dd { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 6px; }
+.invoice-transfer dd b { user-select:all; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.invoice-transfer .icon-button { width:44px; height:44px; flex-shrink:0; }
+.invoice-transfer img { max-width:100%; height:auto; }
+.invoice-transfer .btn { margin-top:10px; white-space:normal; }
+@media(max-width:600px) {
+  .duplicate-review .form-actions { display:grid; grid-template-columns:minmax(0,1fr); }
+  .duplicate-review .btn, .invoice-transfer .btn { min-height:44px; }
+  .invoice-transfer .btn { width:100%; }
+  .invoice-transfer img { order:-1; }
+}
+@media print { .invoice-transfer button { display:none; } }

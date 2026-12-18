@@ -94,12 +94,17 @@ async function api(request,env,url,path,ctx) {
     return json({revision:hashToken(user.id+':'+(row?.version??0))});
   }
   if(path==='/ai/status'&&method==='GET')return json(workerGemini(env).getStatus());
-  let store=await openOwnerStore(env,user,{includeFiles:!['GET','HEAD'].includes(method)&&path!=='/files'});
+  // Take the tenant revision before the snapshot so it never runs ahead of visible data.
+  const bootstrapTenant=path==='/bootstrap' && method==='GET' && user.role==='tenant'
+    ?tenantUpdatesResult(user,(await env.DB.prepare(tenantUpdatesQuery).bind(...tenantUpdatesParams(user)).all()).results)
+    :null;
+  let store=await openOwnerStore(env,user,{includeFiles:!['GET','HEAD'].includes(method)&&path!=='/files',tenantBootstrap:!!bootstrapTenant});
   let result,status=200; const extra=[];
   const post=method==='POST';
   if(path==='/bootstrap'&&method==='GET'){
     applyDueTransfers(store,user); generateReminders(store,user);syncUtilityNotifications(store,user);
-    result={user:safeUser(user),data:dataFor(store,user),capabilities};
+    result={user:safeUser(user),data:dataFor(store,user,{invoiceSummaries:request.headers.get('X-Trozy-Invoices')==='summary'}),capabilities,
+      ...bootstrapTenant};
   } else if(path==='/files'&&post) {
     await limit(env,'files:'+user.id,30);
     return json(await uploadFile(env,store,user,input,rawUpload?await readBytes(request,5*1024*1024):undefined),201);
@@ -252,7 +257,7 @@ async function api(request,env,url,path,ctx) {
       const saved=post?createRecord(store,user,collection,input):updateRecord(store,user,collection,key,input);
       result=collection==='tenants'?publicTenant(saved,user.role):saved;
       status=post?201:200;
-    }else if(method==='DELETE'&&key) result=deleteRecord(store,user,collection,key);
+    }else if(method==='DELETE'&&key) result=deleteRecord(store,user,collection,key,input);
     else fail(405,'Phương thức không hợp lệ.');
   }
   if(post&&(path.startsWith('/meter/submissions/')||path.startsWith('/readings')||['/actions/reading-finalize','/actions/invoice-adjust'].includes(path))){
@@ -260,12 +265,17 @@ async function api(request,env,url,path,ctx) {
   }
   try{await store.commit(extra);}
   catch(error){
-    const replayable=['/actions/payment-report-transfer','/actions/payment-confirm-transfer'].includes(path)||path==='/actions/payment-record'&&input.requestId;
+    const create=post&&((path==='/tickets'&&input.submissionId)||(['/transactions','/bookings','/charges'].includes(path)&&input.requestId));
+    const replayable=create||['/actions/payment-report-transfer','/actions/payment-confirm-transfer'].includes(path)
+      ||post&&input.requestId&&['/actions/deposit-record','/actions/payment-record','/actions/payment-refund','/actions/credit-refund',
+        '/actions/payment-apply-credit','/actions/credit-apply','/actions/ticket-reply','/actions/invoice-issue','/actions/invoice-adjust','/actions/deposit-settlement-refund'].includes(path);
     if(error.status!==409||!replayable)throw error;
     const fresh=await openOwnerStore(env,user);
-    result=performAction(fresh,user,path.slice(9),input);
+    result=create?createRecord(fresh,user,path.slice(1),input):performAction(fresh,user,path.slice(9),input);
     await fresh.commit();
   }
+  // A bootstrap can commit due transfers or reminders. Use the committed snapshot's token.
+  if(path==='/bootstrap'&&method==='GET'&&user.role==='landlord')result.revision=hashToken(user.id+':'+store.version);
   if(status===202&&result?.jobId&&result.status==='queued'&&ctx?.waitUntil)ctx.waitUntil(processExports(env,user));
   return json(result,status);
 }
@@ -277,7 +287,7 @@ export default {
     try { return await api(request,env,url,decodeURIComponent(url.pathname.slice(4)),ctx); }
     catch(error) {
       if(error instanceof URIError) return json({error:'Đường dẫn không hợp lệ.'},400);
-      if(error.status) return json({error:error.message},error.status);
+      if(error.status) return json({error:error.message,...(error.duplicateToken?{duplicateToken:error.duplicateToken}:{})},error.status);
       if(/UNIQUE constraint/.test(error.message)) return json({error:'Dữ liệu bị trùng.'},409);
       console.error('Trozy cloud request failed',request.method,url.pathname.split('/').slice(0,3).join('/'),error.name);
       return json({error:'Không thể xử lý yêu cầu.'},500);

@@ -1,5 +1,5 @@
 import {COLLECTIONS} from './model.mjs';
-import {dataFor,fail,ownerId,syncReadingAlerts} from './domain.mjs';
+import {dataFor,fail,ownerId,readingSpans,syncReadingAlerts} from './domain.mjs';
 import {createHash} from 'node:crypto';
 const sourcePages={properties:'properties',rooms:'rooms',tenants:'tenants',contracts:'contracts',readings:'readings',services:'services',invoices:'invoices',payments:'payments',credits:'payments',deposits:'deposits',transactions:'transactions',issues:'issues',assets:'assets',handovers:'handovers',notifications:'notifications',tickets:'tickets',documents:'documents',vehicles:'vehicles',amenities:'amenities',bookings:'amenities',settings:'settings'};
 const isObject=value=>value&&typeof value==='object'&&!Array.isArray(value);
@@ -51,9 +51,44 @@ export function validateResult(name,result,data){
 export function syncUtilityNotifications(store,user){
  const ownerUser=user.role==='landlord'?user:store.account(ownerId(user));
  if(!ownerUser)return;
- const latest=new Map();
- for(const reading of store.list('readings',ownerUser.id)){
-  if(reading.confirmed&&(!latest.has(reading.roomId)||latest.get(reading.roomId).period<reading.period))latest.set(reading.roomId,reading);
+ const owner=ownerUser.id,latest=new Map();
+ // The tenant dashboard needs alerts only for rooms in this tenancy. Keep
+ // complete histories inside those rooms for the owner's baseline.
+ let readings;
+ if(user.role==='tenant'&&store.listReadings){
+   const tenant=store.get('tenants',user.tenant_id);
+   if(!tenant)return;
+   const spans=readingSpans(store.listForTenant('contracts',owner,tenant.id),tenant);
+   readings=store.listReadings(owner,[...new Set(spans.map(s=>s.roomId))].map(roomId=>({roomId})));
+ }else readings=store.list('readings',owner);
+ const byRoom=Map.groupBy(readings,reading=>reading.roomId);
+ for(const [room,readings] of byRoom){
+  for(const reading of readings)if(reading.confirmed&&(!latest.has(room)||latest.get(room).period<reading.period))latest.set(room,reading);
  }
- for(const reading of latest.values())syncReadingAlerts(store,ownerUser,reading);
+ if(!latest.size)return;
+ // Request-local indexes, scoped to one owner. Preserve legacy alerts without a reading id.
+ const notices=Map.groupBy(store.list('notifications',owner).filter(n=>n.source==='utility-ai'),n=>n.readingId||null);
+ const settings=store.list('settings',owner);
+ let recipients;
+ function tenantsFor(roomId){
+  if(!recipients){
+   recipients=new Map();
+   const tenants=new Map(store.list('tenants',owner).map(t=>[t.id,t]));
+   for(const contract of store.list('contracts',owner)){
+    const tenant=tenants.get(contract.tenantId);
+    if(!tenant?.userId)continue;
+    const rooms=new Set([contract.roomId,...(contract.roomPeriods||[]).map(p=>p.roomId)]);
+    for(const room of rooms){
+     if(!recipients.has(room))recipients.set(room,new Map());
+     const group=recipients.get(room);
+     if(!group.has(tenant.id))group.set(tenant.id,{tenant,contracts:[]});
+     group.get(tenant.id).contracts.push(contract);
+    }
+   }
+  }
+  return recipients.get(roomId)?.values()||[];
+ }
+ for(const reading of latest.values())syncReadingAlerts(store,ownerUser,reading,{
+  readings:byRoom.get(reading.roomId),settings,tenantsFor,notices:[...(notices.get(reading.id)||[]),...(notices.get(null)||[])]
+ });
 }

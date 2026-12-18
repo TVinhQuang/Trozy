@@ -17,6 +17,9 @@
 .rose-metric p { color: var(--muted); font-size: .75rem; line-height: 1.7; margin-top: 5px; }
 .rose-dashboard-panels { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 24px; align-items: stretch; min-width: 0; }
 .rose-dashboard-panels > section { min-width: 0; }
+.rose-dashboard-panels .card-body.stack > .inline { flex-wrap: wrap; }
+.rose-dashboard-panels .card-body.stack > .inline > :first-child { flex: 1 1 13rem; min-width: 0; overflow-wrap: anywhere; }
+.rose-dashboard-panels .card-body.stack .badge { white-space: normal; overflow-wrap: anywhere; }
 .rose-dashboard .card-header { gap: 16px; align-items: flex-start; }
 .rose-dashboard .card-header h2 { font-size: 1rem; color: var(--foreground); line-height: 1.5; }
 .rose-dashboard .card-header p { font-size: .8125rem; color: var(--muted); line-height: 1.65; margin-top: 3px; }

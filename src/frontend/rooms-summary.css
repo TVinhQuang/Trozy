@@ -44,6 +44,18 @@
 .room-summary-link { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; border: 0; padding: 0; background: transparent; color: var(--foreground); font-size: .9375rem; font-weight: 700; }
 .room-summary-link:hover { text-decoration: underline; text-underline-offset: .2em; }
 .room-open-issues { display: inline-flex; width: max-content; max-width: 100%; padding: 4px 7px; border: 1px solid var(--action-warning-border); border-radius: 6px; background: var(--action-warning-bg); color: var(--foreground); font-size: .75rem; font-weight: 600; }
+/* Preserve horizontal comparison in the desktop overview. Reserve scrolling
+   for narrow desktop windows and exceptional values that need the space. */
+@media screen and (min-width:901px) {
+  .rooms-overview-table { min-width: 1000px; white-space: normal; }
+  .rooms-overview-table th, .rooms-overview-table td { padding-inline: clamp(8px, calc(2vw - 21px), 18px); }
+  .rooms-overview-table thead th:first-child,
+  .rooms-overview-table tbody tr:not(.room-summary-group)>th:first-child { width: 9%; min-width: 84px; overflow-wrap: anywhere; }
+  .rooms-overview-table :is(td:nth-child(5),.room-summary-amenities) { min-width: 90px; overflow-wrap: break-word; }
+  .rooms-overview-table .room-summary-link { max-width: 100%; overflow-wrap: anywhere; }
+  .rooms-overview-table .row-actions { flex-wrap: wrap; }
+  .rooms-overview-table .row-actions .btn { white-space: nowrap; }
+}
 @media(max-width:1200px) {
  .room-filter-fields { grid-template-columns: repeat(3,minmax(0,1fr)); }
  .room-overview-metrics>div { flex-basis: 210px; }

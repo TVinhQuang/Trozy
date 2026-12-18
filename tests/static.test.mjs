@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { request } from 'node:http';
+import {gunzipSync} from 'node:zlib';
 import { mkdtempSync, mkdirSync, writeFileSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve, join, dirname, basename, sep } from 'node:path';
@@ -22,6 +23,7 @@ async function fixture(t) {
   writeFileSync(join(distPath, 'assets', 'chunk-123.js'), 'export const label = "Trozy";');
   writeFileSync(join(distPath, 'assets', 'app-123.css'), 'body { color: #172033; }');
   writeFileSync(join(distPath, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><path d="M0 0h1v1H0z"/></svg>');
+  writeFileSync(join(distPath,'assets','heavy-123.js'),'const a="test";'.repeat(4096));
   const app = createApp({ dbPath: ':memory:', seed: false, distPath });
   await new Promise(resolve => app.server.listen(0, '127.0.0.1', resolve));
   const port = app.server.address().port;
@@ -35,12 +37,12 @@ async function fixture(t) {
     assert(target.startsWith(temporaryParent + sep));
     rmSync(target, { recursive: true, force: true });
   });
-  const http = (path, method = 'GET') => new Promise((resolve, reject) => {
+  const http = (path, method = 'GET', headers = {}) => new Promise((resolve, reject) => {
     // Raw request paths deliberately avoid fetch/URL normalizing traversal cases.
-    const req = request({ hostname: '127.0.0.1', port, path, method }, res => {
+    const req = request({ hostname: '127.0.0.1', port, path, method, headers }, res => {
       const chunks = [];
       res.on('data', chunk => chunks.push(chunk));
-      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks).toString('utf8') }));
+      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks).toString('utf8'),raw:Buffer.concat(chunks) }));
     });
     req.on('error', reject);
     req.end();
@@ -132,4 +134,22 @@ test('malformed URL encoding is a client error rather than an internal server er
   assert.equal(response.status, 400);
   assert(!response.body.includes('URIError'));
   assert(!response.body.includes('server.mjs'));
+});
+
+test('only compress sizable assets for clients accepting gzip, with separate cache variants',async t=>{
+  const {http}=await fixture(t);
+  const path='/assets/heavy-123.js';
+  const get=encoding=>http(path,'GET',{'Accept-Encoding':encoding});
+  const original=await get('gzip;q=0, br');
+  assert.equal(original.headers['content-encoding'],undefined);
+  assert.equal(original.headers.vary,'Accept-Encoding');
+  for(const res of await Promise.all([get('gzip'),get('deflate, gzip;q=0.6')])){
+    assert.equal(res.headers['content-encoding'],'gzip');
+    assert.deepEqual(gunzipSync(res.raw),original.raw);
+    assert.ok(res.raw.length<original.raw.length/10);
+  }
+  const head=await http(path,'HEAD',{'Accept-Encoding':'gzip'});
+  assert.equal(head.headers['content-encoding'],'gzip');
+  assert.equal(head.raw.length,0);
+  assert.equal((await http('/assets/app-123.js','GET',{'Accept-Encoding':'gzip'})).headers['content-encoding'],undefined);
 });

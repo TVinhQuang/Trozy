@@ -17,7 +17,7 @@ function nextPeriod(period: string) { const [year, month] = period.split('-').ma
 
 /** Captures are submitted evidence; an owner review is the only write to readings. */
 export function MeterSubmissionsPanel() {
-  const { data, user, propertyId, refresh, notify, bootstrap } = useApp(), landlord = user.role === 'landlord', readerEnabled = bootstrap.capabilities?.meterReader !== false;
+  const { data, user, propertyId, refresh, refreshAfterWrite=refresh, notify, bootstrap } = useApp(), landlord = user.role === 'landlord', readerEnabled = bootstrap.capabilities?.meterReader !== false;
   const tenant = data.tenants.find(row => row.id === user.tenantId || row.userId === user.id), room = data.rooms.find(row => row.id === tenant?.roomId);
   const last = data.readings.filter(row => row.roomId === room?.id && row.confirmed).sort((a, b) => b.period.localeCompare(a.period))[0];
   const defaultPeriod = last?.period >= today().slice(0, 7) ? nextPeriod(last.period) : today().slice(0, 7);
@@ -26,6 +26,14 @@ export function MeterSubmissionsPanel() {
   const [automatic, setAutomatic] = useState<Record<string, MeterAutomaticResult | null>>({});
   const [page, setPage] = useState(0);
   const rows = (data.meterSubmissions || []).filter(row => !propertyId || row.propertyId === propertyId).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const latestByUtility=new Map<string,RecordData>();
+  if(!landlord&&room&&tenant?.status==='active'){
+    for(const row of rows){
+      const key=row.period+'-'+row.utility;
+      if(row.roomId===room.id&&!latestByUtility.has(key))latestByUtility.set(key,row);
+    }
+  }
+  const retakes=[...latestByUtility.values()].filter(r=>r.status==='rejected'&&!data.readings.some(x=>x.roomId===r.roomId&&x.period===r.period&&x.confirmed));
   const filteredRows = rows.filter(row => filter === 'all' || waiting(row)), pageCount = Math.max(1, Math.ceil(filteredRows.length / 30)), currentPage = Math.min(page, pageCount - 1), visibleRows = filteredRows.slice(currentPage * 30, (currentPage + 1) * 30);
   const automaticRows = readerEnabled ? visibleRows.filter(waiting) : [], automaticKey = JSON.stringify(automaticRows.map(row => [row.id, row.version, row.selectedFileId || row.photos[0]?.fileId]));
   const latestRows = useRef(automaticRows); latestRows.current = automaticRows;
@@ -64,11 +72,16 @@ export function MeterSubmissionsPanel() {
     event.preventDefault(); if (!room || !capture || !eligible.length || !period || uploading) return; setBusy(true); setError('');
     try {
       await api('/meter/submissions', { method: 'POST', body: JSON.stringify({ roomId: room.id, period, utility: capture, photos: eligible.map(photo => ({ fileId: photo.fileId, ...(photo.guideBox ? { guideBox: photo.guideBox } : {}) })), note }) });
-      await refresh(); setCapture(null); setPhotos([]); notify('Đã gửi ảnh cho chủ nhà để xem và xác minh chỉ số.');
+      await refreshAfterWrite(); setCapture(null); setPhotos([]); notify('Đã gửi ảnh cho chủ nhà để xem và xác minh chỉ số.');
     } catch (reason) { setError((reason as Error).message); } finally { setBusy(false); }
   }
   return <section className="card meter-submissions"><div className="card-header"><div><h2>{landlord ? 'Ảnh công tơ cần xác minh' : 'Chụp và gửi ảnh công tơ'}</h2><p>{landlord && !readerEnabled ? 'Mở ảnh gốc để đối chiếu và nhập chỉ số. Ảnh được lưu một tháng từ ngày tải lên.' : landlord ? 'Xem chỉ số và lượng dùng dự kiến đã đọc từ ảnh. Mở ảnh để đối chiếu và xác minh.' : 'Chụp rõ công tơ và gửi ảnh để chủ nhà xem và xác minh chỉ số.'}</p></div><div className="inline">{landlord ? <><button className="btn btn-assistant btn-sm" onClick={() => setOwnerCapture(true)}><Camera size={16} />Đọc ảnh công tơ</button><button className="btn btn-warning btn-sm" onClick={() => void refresh().catch(reason => notify(reason.message, 'error'))}><RefreshCw size={15} />Tải lại</button></> : room && tenant?.status === 'active' ? (['electric', 'water'] as const).map(utility => <button key={utility} className="btn btn-sm" onClick={() => { setPeriod(defaultPeriod); setCapture(utility); setPhotos([]); setNote(''); setError(''); }}><Camera size={16} />Chụp {label(utility)}</button>) : <span className="muted">Cần liên kết phòng đang thuê để gửi ảnh.</span>}</div></div>
-    <div className="card-body stack"><div className="tabs">{[['pending', 'Chờ xác minh'], ['all', 'Tất cả']].map(([value, text]) => <button key={value} className={filter === value ? 'active' : ''} onClick={() => setFilter(value)}>{text}{value === 'pending' ? ` (${rows.filter(waiting).length})` : ''}</button>)}</div>
+    <div className="card-body stack">
+      {retakes.map(row=><div className="sync-alert" key={row.id}>
+        <div><strong>Cần chụp lại · {label(row.utility)} · {row.period}</strong><p>{row.rejectionReason||'Vui lòng chụp rõ công tơ.'}</p></div>
+        <button className="btn" onClick={()=>{setPeriod(row.period);setCapture(row.utility);setPhotos([]);setNote('');setError('');}}>Chụp lại</button>
+      </div>)}
+      <div className="tabs">{[['pending', 'Chờ xác minh'], ['all', 'Tất cả']].map(([value, text]) => <button key={value} className={filter === value ? 'active' : ''} onClick={() => setFilter(value)}>{text}{value === 'pending' ? ` (${rows.filter(waiting).length})` : ''}</button>)}</div>
       {visibleRows.map(row => <div className="meter-submission-row" key={row.id}><div><strong>Phòng {data.rooms.find(item => item.id === row.roomId)?.code || '—'} · {label(row.utility)} · {row.period}</strong><small className="muted block">{landlord ? `${row.submittedByName || 'Người thuê'} · ` : ''}{date(row.createdAt)} · {row.photos.length} ảnh</small><Badge value={row.status === 'approved' ? 'confirmed' : row.status === 'rejected' ? 'overdue' : 'draft'} label={statusLabels[row.status]} />{landlord && readerEnabled && waiting(row) && <SubmissionAutomaticSummary result={automatic[row.id]} utility={row.utility} />}{landlord && row.reviewNote && <p>{row.reviewNote}</p>}</div><button className="btn btn-sm" onClick={() => setSelected(row)}>{landlord && waiting(row) ? 'Xem ảnh & xác minh' : landlord ? 'Xem ảnh' : 'Xem ảnh đã gửi'}</button></div>)}
       {pageCount > 1 && <nav className="inline meter-automatic-actions" aria-label="Trang bộ ảnh công tơ"><button type="button" className="btn btn-sm" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>Trang trước</button><span className="form-note">Trang {currentPage + 1}/{pageCount} · {filteredRows.length} bộ ảnh</span><button type="button" className="btn btn-sm" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)}>Trang sau</button></nav>}
       {!rows.some(row => filter === 'all' || waiting(row)) && <p className="muted">{filter === 'pending' ? 'Chưa có bộ ảnh chờ xác minh.' : 'Chưa có ảnh công tơ được gửi.'}</p>}
@@ -81,7 +94,7 @@ export function MeterSubmissionsPanel() {
       {error && <p className="form-error" role="alert">{error}</p>}<div className="form-actions"><button type="button" className="btn" disabled={busy} onClick={() => setCapture(null)}>Hủy</button><button className="btn btn-primary" disabled={busy || uploading || !eligible.length || !period}>{busy ? 'Đang gửi…' : `Gửi ${eligible.length || ''} ảnh cho chủ nhà`}</button></div>
     </form></Modal>}
     {landlord && ownerCapture && <OwnerMeterEvidenceEntry onClose={() => setOwnerCapture(false)} onCreated={async row => { setOwnerCapture(false); setSelected(row); await refresh().catch(reason => notify(reason.message, 'error')); }} />}
-    {selected && <MeterSubmissionReview submission={rows.find(row => row.id === selected.id) || selected} onClose={() => setSelected(null)} onSaved={async () => { await refresh(); setSelected(null); }} />}
+    {selected && <MeterSubmissionReview submission={rows.find(row => row.id === selected.id) || selected} onClose={() => setSelected(null)} onSaved={async () => { await refreshAfterWrite(); setSelected(null); }} />}
   </section>;
 }
 
