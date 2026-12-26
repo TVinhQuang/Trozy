@@ -1,6 +1,16 @@
 import { it, expect, vi } from 'vitest';
 import ExcelJS from 'exceljs';
 import { reportBytes } from '../../src/frontend/simple-xlsx.ts';
+import JSZip from 'jszip';
+
+it('UC43/62/66 · khai báo đúng kiểu Open XML của định dạng và từng trang bảng tính',async()=>{
+  const bytes=await reportBytes(['Phòng','Thu chi'].map(name=>({name,rows:[['Tên'],['An Nhiên']]})));
+  const zip=await JSZip.loadAsync(bytes);
+  const types=await zip.file('[Content_Types].xml').async('string');
+  const prefix='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  expect(types).toContain('PartName="/xl/styles.xml" ContentType="'+prefix+'styles+xml"');
+  for(const n of [1,2])expect(types).toContain('PartName="/xl/worksheets/sheet'+n+'.xml" ContentType="'+prefix+'worksheet+xml"');
+});
 import { documentBlob } from '../../src/frontend/business-pdf-link.tsx';
 
 it('Mở lại tệp mẫu và báo cáo bằng ExcelJS, giữ số 0, dấu tiếng Việt, số âm và nội dung văn bản',async()=>{

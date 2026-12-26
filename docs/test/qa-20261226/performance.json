@@ -1,0 +1,883 @@
+{
+  "runtime": "v24.19.0",
+  "platform": "win32",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "logical": 16,
+  "api": [
+    {
+      "label": "seed",
+      "who": "chu",
+      "concurrent": 1,
+      "rooms": 9,
+      "invoices": 13,
+      "bytes": 31697,
+      "errors": 0,
+      "latencyMs": {
+        "n": 30,
+        "p50": 14.5,
+        "p95": 18.2,
+        "max": 20
+      },
+      "rps": 73.8
+    },
+    {
+      "label": "seed",
+      "who": "chu",
+      "concurrent": 10,
+      "rooms": 9,
+      "invoices": 13,
+      "bytes": 31697,
+      "errors": 0,
+      "latencyMs": {
+        "n": 50,
+        "p50": 45.2,
+        "p95": 52.9,
+        "max": 53.4
+      },
+      "rps": 200.2
+    },
+    {
+      "label": "seed",
+      "who": "thue",
+      "concurrent": 1,
+      "rooms": 1,
+      "invoices": 4,
+      "bytes": 13363,
+      "errors": 0,
+      "latencyMs": {
+        "n": 30,
+        "p50": 14.9,
+        "p95": 16.7,
+        "max": 19.5
+      },
+      "rps": 72.4
+    },
+    {
+      "label": "seed",
+      "who": "thue",
+      "concurrent": 10,
+      "rooms": 1,
+      "invoices": 4,
+      "bytes": 13363,
+      "errors": 0,
+      "latencyMs": {
+        "n": 50,
+        "p50": 34,
+        "p95": 38.9,
+        "max": 39.3
+      },
+      "rps": 264.4
+    },
+    {
+      "label": "plus100",
+      "who": "chu",
+      "concurrent": 1,
+      "rooms": 109,
+      "invoices": 2413,
+      "bytes": 2165629,
+      "errors": 0,
+      "latencyMs": {
+        "n": 30,
+        "p50": 187.8,
+        "p95": 205.9,
+        "max": 229.6
+      },
+      "rps": 5.4
+    },
+    {
+      "label": "plus100",
+      "who": "chu",
+      "concurrent": 10,
+      "rooms": 109,
+      "invoices": 2413,
+      "bytes": 2165629,
+      "errors": 0,
+      "latencyMs": {
+        "n": 50,
+        "p50": 1616.6,
+        "p95": 1720.4,
+        "max": 1755
+      },
+      "rps": 6
+    },
+    {
+      "label": "plus100",
+      "who": "thue",
+      "concurrent": 1,
+      "rooms": 1,
+      "invoices": 4,
+      "bytes": 13379,
+      "errors": 0,
+      "latencyMs": {
+        "n": 30,
+        "p50": 14.9,
+        "p95": 16.8,
+        "max": 17.9
+      },
+      "rps": 75.2
+    },
+    {
+      "label": "plus100",
+      "who": "thue",
+      "concurrent": 10,
+      "rooms": 1,
+      "invoices": 4,
+      "bytes": 13379,
+      "errors": 0,
+      "latencyMs": {
+        "n": 50,
+        "p50": 34.4,
+        "p95": 45,
+        "max": 46
+      },
+      "rps": 248.3
+    }
+  ],
+  "web": [
+    {
+      "label": "seed",
+      "who": "chu",
+      "width": 1366,
+      "height": 900,
+      "metrics": {
+        "ready": {
+          "n": 5,
+          "p50": 461.1,
+          "p95": 966.2,
+          "max": 966.2
+        },
+        "lcp": {
+          "n": 5,
+          "p50": 156,
+          "p95": 1088,
+          "max": 1088
+        },
+        "fcp": {
+          "n": 5,
+          "p50": 88,
+          "p95": 504,
+          "max": 504
+        },
+        "ttfb": {
+          "n": 5,
+          "p50": 4.9,
+          "p95": 6.8,
+          "max": 6.8
+        },
+        "bytes": {
+          "n": 5,
+          "p50": 189980,
+          "p95": 189980,
+          "max": 189980
+        }
+      },
+      "maxCls": 0.03264854356902783,
+      "timings": [
+        {
+          "ready": 966.2,
+          "ttfb": 6.800000011920929,
+          "fcp": 504,
+          "bytes": 189980,
+          "lcp": 1088,
+          "cls": 0
+        },
+        {
+          "ready": 460,
+          "ttfb": 4.800000011920929,
+          "fcp": 88,
+          "bytes": 189980,
+          "lcp": 148,
+          "cls": 0.03264854356902783
+        },
+        {
+          "ready": 461.1,
+          "ttfb": 4.699999988079071,
+          "fcp": 96,
+          "bytes": 189980,
+          "lcp": 156,
+          "cls": 0.03264854356902783
+        },
+        {
+          "ready": 456.7,
+          "ttfb": 5.399999976158142,
+          "fcp": 80,
+          "bytes": 189980,
+          "lcp": 156,
+          "cls": 0.03264854356902783
+        },
+        {
+          "ready": 468.4,
+          "ttfb": 4.899999976158142,
+          "fcp": 88,
+          "bytes": 189980,
+          "lcp": 164,
+          "cls": 0.03264854356902783
+        }
+      ]
+    },
+    {
+      "label": "seed",
+      "who": "thue",
+      "width": 390,
+      "height": 844,
+      "metrics": {
+        "ready": {
+          "n": 5,
+          "p50": 477.4,
+          "p95": 482.7,
+          "max": 482.7
+        },
+        "lcp": {
+          "n": 5,
+          "p50": 476,
+          "p95": 484,
+          "max": 484
+        },
+        "fcp": {
+          "n": 5,
+          "p50": 88,
+          "p95": 104,
+          "max": 104
+        },
+        "ttfb": {
+          "n": 5,
+          "p50": 5.5,
+          "p95": 5.6,
+          "max": 5.6
+        },
+        "bytes": {
+          "n": 5,
+          "p50": 171646,
+          "p95": 171646,
+          "max": 171646
+        }
+      },
+      "maxCls": 0.11729857819905214,
+      "timings": [
+        {
+          "ready": 482.7,
+          "ttfb": 5.599999964237213,
+          "fcp": 104,
+          "bytes": 171646,
+          "lcp": 484,
+          "cls": 0.11729857819905214
+        },
+        {
+          "ready": 460.5,
+          "ttfb": 5.199999988079071,
+          "fcp": 88,
+          "bytes": 171646,
+          "lcp": 464,
+          "cls": 0.11729857819905214
+        },
+        {
+          "ready": 477.4,
+          "ttfb": 5.5,
+          "fcp": 92,
+          "bytes": 171646,
+          "lcp": 480,
+          "cls": 0.11729857819905214
+        },
+        {
+          "ready": 481.1,
+          "ttfb": 5.5,
+          "fcp": 88,
+          "bytes": 171646,
+          "lcp": 476,
+          "cls": 0.11729857819905214
+        },
+        {
+          "ready": 466.3,
+          "ttfb": 5.099999964237213,
+          "fcp": 88,
+          "bytes": 171646,
+          "lcp": 468,
+          "cls": 0.11729857819905214
+        }
+      ]
+    },
+    {
+      "label": "plus100",
+      "who": "chu",
+      "width": 1366,
+      "height": 900,
+      "metrics": {
+        "ready": {
+          "n": 5,
+          "p50": 631.8,
+          "p95": 777.9,
+          "max": 777.9
+        },
+        "lcp": {
+          "n": 5,
+          "p50": 320,
+          "p95": 1060,
+          "max": 1060
+        },
+        "fcp": {
+          "n": 5,
+          "p50": 104,
+          "p95": 520,
+          "max": 520
+        },
+        "ttfb": {
+          "n": 5,
+          "p50": 5.4,
+          "p95": 5.6,
+          "max": 5.6
+        },
+        "bytes": {
+          "n": 5,
+          "p50": 2323912,
+          "p95": 2323912,
+          "max": 2323912
+        }
+      },
+      "maxCls": 0.03264854356902783,
+      "timings": [
+        {
+          "ready": 777.9,
+          "ttfb": 5.600000023841858,
+          "fcp": 520,
+          "bytes": 2323912,
+          "lcp": 1060,
+          "cls": 0.03264854356902783
+        },
+        {
+          "ready": 617.5,
+          "ttfb": 5.400000035762787,
+          "fcp": 92,
+          "bytes": 2323912,
+          "lcp": 308,
+          "cls": 0.03264854356902783
+        },
+        {
+          "ready": 603.3,
+          "ttfb": 4.5,
+          "fcp": 76,
+          "bytes": 2323912,
+          "lcp": 308,
+          "cls": 0.03264854356902783
+        },
+        {
+          "ready": 636.6,
+          "ttfb": 4.800000011920929,
+          "fcp": 104,
+          "bytes": 2323912,
+          "lcp": 320,
+          "cls": 0.03264854356902783
+        },
+        {
+          "ready": 631.8,
+          "ttfb": 5.600000023841858,
+          "fcp": 112,
+          "bytes": 2323912,
+          "lcp": 328,
+          "cls": 0.03264854356902783
+        }
+      ]
+    },
+    {
+      "label": "plus100",
+      "who": "thue",
+      "width": 390,
+      "height": 844,
+      "metrics": {
+        "ready": {
+          "n": 5,
+          "p50": 472.7,
+          "p95": 481.1,
+          "max": 481.1
+        },
+        "lcp": {
+          "n": 5,
+          "p50": 472,
+          "p95": 484,
+          "max": 484
+        },
+        "fcp": {
+          "n": 5,
+          "p50": 80,
+          "p95": 92,
+          "max": 92
+        },
+        "ttfb": {
+          "n": 5,
+          "p50": 4.5,
+          "p95": 5.3,
+          "max": 5.3
+        },
+        "bytes": {
+          "n": 5,
+          "p50": 171662,
+          "p95": 171662,
+          "max": 171662
+        }
+      },
+      "maxCls": 0.11729857819905214,
+      "timings": [
+        {
+          "ready": 468.9,
+          "ttfb": 5.300000011920929,
+          "fcp": 76,
+          "bytes": 171662,
+          "lcp": 472,
+          "cls": 0.11729857819905214
+        },
+        {
+          "ready": 472.7,
+          "ttfb": 4.800000011920929,
+          "fcp": 84,
+          "bytes": 171662,
+          "lcp": 476,
+          "cls": 0.11729857819905214
+        },
+        {
+          "ready": 481.1,
+          "ttfb": 4.199999988079071,
+          "fcp": 80,
+          "bytes": 171662,
+          "lcp": 484,
+          "cls": 0.11729857819905214
+        },
+        {
+          "ready": 473,
+          "ttfb": 4.5,
+          "fcp": 92,
+          "bytes": 171662,
+          "lcp": 468,
+          "cls": 0.11729857819905214
+        },
+        {
+          "ready": 456.7,
+          "ttfb": 4.100000023841858,
+          "fcp": 76,
+          "bytes": 171662,
+          "lcp": 460,
+          "cls": 0.11729857819905214
+        }
+      ]
+    }
+  ],
+  "nav": [
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "dashboard",
+      "hash": "#dashboard",
+      "h1": "Tổng quan",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "rooms",
+      "hash": "#rooms",
+      "h1": "Quản lý phòng trọ",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "readings",
+      "hash": "#readings",
+      "h1": "Chỉ số điện nước",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "invoices",
+      "hash": "#invoices",
+      "h1": "Hóa đơn & thu tiền",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "payments",
+      "hash": "#payments",
+      "h1": "Thanh toán & số dư",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "contracts",
+      "hash": "#contracts",
+      "h1": "Hợp đồng thuê",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "tenants",
+      "hash": "#tenants",
+      "h1": "Người thuê",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "issues",
+      "hash": "#issues",
+      "h1": "Bảo trì & sự cố",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "properties",
+      "hash": "#properties",
+      "h1": "Cơ sở nhà trọ",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "services",
+      "hash": "#services",
+      "h1": "Dịch vụ & phụ phí",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "assets",
+      "hash": "#assets",
+      "h1": "Tài sản & thiết bị",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "vehicles",
+      "hash": "#vehicles",
+      "h1": "Phương tiện & chỗ đỗ",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "amenities",
+      "hash": "#amenities",
+      "h1": "Tiện ích dùng chung",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "handovers",
+      "hash": "#handovers",
+      "h1": "Bàn giao & trả phòng",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "transactions",
+      "hash": "#transactions",
+      "h1": "Sổ thu chi",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "deposits",
+      "hash": "#deposits",
+      "h1": "Tiền cọc & hoàn cọc",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "reports",
+      "hash": "#reports",
+      "h1": "Báo cáo tổng hợp",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "insights",
+      "hash": "#insights",
+      "h1": "Tiêu thụ điện nước",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "notifications",
+      "hash": "#notifications",
+      "h1": "Thông báo",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "tickets",
+      "hash": "#tickets",
+      "h1": "Yêu cầu hỗ trợ",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "documents",
+      "hash": "#documents",
+      "h1": "Tài liệu & nội quy",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "assistant",
+      "hash": "#assistant",
+      "h1": "Trợ lý Trozy",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "settings",
+      "hash": "#settings",
+      "h1": "Cài đặt",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "dashboard",
+      "hash": "#dashboard",
+      "h1": "Tổng quan",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "rooms",
+      "hash": "#rooms",
+      "h1": "Phòng của tôi",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "readings",
+      "hash": "#readings",
+      "h1": "Điện nước phòng của tôi",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "invoices",
+      "hash": "#invoices",
+      "h1": "Hóa đơn của tôi",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "payments",
+      "hash": "#payments",
+      "h1": "Thanh toán & số dư",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "contracts",
+      "hash": "#contracts",
+      "h1": "Hợp đồng thuê",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "issues",
+      "hash": "#issues",
+      "h1": "Bảo trì & sự cố",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "services",
+      "hash": "#services",
+      "h1": "Dịch vụ & phụ phí",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "assets",
+      "hash": "#assets",
+      "h1": "Tài sản & thiết bị",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "vehicles",
+      "hash": "#vehicles",
+      "h1": "Phương tiện & chỗ đỗ",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "amenities",
+      "hash": "#amenities",
+      "h1": "Tiện ích dùng chung",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "handovers",
+      "hash": "#handovers",
+      "h1": "Bàn giao & trả phòng",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "deposits",
+      "hash": "#deposits",
+      "h1": "Tiền cọc & hoàn cọc",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "insights",
+      "hash": "#insights",
+      "h1": "Tiêu thụ điện nước",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "notifications",
+      "hash": "#notifications",
+      "h1": "Thông báo",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "tickets",
+      "hash": "#tickets",
+      "h1": "Yêu cầu hỗ trợ",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "documents",
+      "hash": "#documents",
+      "h1": "Tài liệu & nội quy",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "thue",
+      "width": 390,
+      "tab": "assistant",
+      "hash": "#assistant",
+      "h1": "Trợ lý Trozy",
+      "overflow": 0,
+      "alert": false
+    }
+  ],
+  "chrome": "159.0.8154.113",
+  "backup": {
+    "backupMs": 156.1,
+    "reopenAndLoginMs": 333.7,
+    "dbBytes": 6213632,
+    "sizes": {
+      "records": 7600,
+      "users": 3,
+      "files": 1,
+      "access_events": 0,
+      "sessions": 2,
+      "schema_migrations": 5
+    },
+    "equal": true,
+    "integrity": "ok",
+    "protectedId": true,
+    "identityRestored": true,
+    "blobRestored": true,
+    "ownerInvoices": 2413,
+    "tenantInvoices": 4
+  },
+  "otherHashes": [
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "management",
+      "hash": "#management",
+      "h1": "Tổng quan",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "finance",
+      "hash": "#finance",
+      "h1": "Tổng quan",
+      "overflow": 0,
+      "alert": false
+    },
+    {
+      "who": "chu",
+      "width": 1366,
+      "tab": "communication",
+      "hash": "#communication",
+      "h1": "Tổng quan",
+      "overflow": 0,
+      "alert": false
+    }
+  ]
+}

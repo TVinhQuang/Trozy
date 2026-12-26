@@ -376,7 +376,8 @@ function nextInvoice(store,roomId='room_101'){
 
 async function zeroFinal(store,request,owner){
   const input=nextInvoice(store);
-  const result=await request('/api/actions/invoice-issue',post(owner,{...input,finalInvoice:true,rent:0,electricRate:0,waterRate:0,serviceItems:[],adjustment:0}));
+  const charges=(input.electricNew-input.electricOld)*input.electricRate+(input.waterNew-input.waterOld)*input.waterRate;
+  const result=await request('/api/actions/invoice-issue',post(owner,{...input,finalInvoice:true,rent:0,serviceItems:[],adjustment:-charges}));
   assert.equal(result.status,200,result.body.error);
   const due=result.body.total;
   if(due)assert.equal((await request('/api/actions/payment-record',post(owner,{invoiceId:result.body.id,amount:due,method:'cash'}))).status,200);
@@ -433,7 +434,7 @@ test('contract overlap, renewal acknowledgement and move-out settlement',async t
   assert.equal((await request('/api/rooms/room_103',patch(owner,{status:'vacant'}))).status,400);
   const renewed=await request('/api/actions/contract-renew',post(owner,{id:'contract_01',endDate:'2027-07-31',rent:3600000}));assert.equal(renewed.status,200);assert.equal(renewed.body.acceptedAt,null);assert.equal(renewed.body.version,2);
   assert.equal((await request('/api/actions/contract-accept',post(tenant,{id:'contract_01',version:renewed.body.version}))).status,200);
-  assert.equal((await request('/api/actions/contract-end',post(owner,{id:'contract_01',endDate:today(),reason:'Hai bên thống nhất trả phòng'}))).status,200);assert.equal(store.get('rooms','room_101').status,'handover');
+  assert.equal((await request('/api/actions/contract-end',post(owner,{id:'contract_01',endDate:'2026-11-30',reason:'Hai bên thống nhất trả phòng'}))).status,200);assert.equal(store.get('rooms','room_101').status,'handover');
   const handover=await request('/api/handovers',post(owner,{propertyId:'property_01',roomId:'room_101',tenantId:'tenant_01',contractId:'contract_01',type:'move_out',date:'2026-11-01',condition:'Đã kiểm tra hiện trạng phòng.',electricReading:1400,waterReading:130}));assert.equal(handover.status,201);
   assert.equal((await request('/api/actions/handover-confirm',post(owner,{id:handover.body.id}))).status,200);
   assert.equal((await request('/api/actions/handover-confirm',post(tenant,{id:handover.body.id}))).status,200);
@@ -711,8 +712,8 @@ test('M09 tenant transfer reports remain pending until landlord confirmation',as
 
 test('M10 deposit settlement requires cleared invoices, tenant agreement and payment of excess damage',async t=>{
   const {store,request,login}=await fixture(t);const owner=await login(),tenant=await login('thue@trozy.vn');
-  assert.equal((await request('/api/actions/contract-end',post(owner,{id:'contract_01',endDate:today(),reason:'Hai bên thống nhất trả phòng'}))).status,200);
-  const handover=await request('/api/handovers',post(owner,{propertyId:'property_01',roomId:'room_101',tenantId:'tenant_01',contractId:'contract_01',type:'move_out',date:today(),condition:'Đã kiểm tra và ghi nhận tình trạng phòng.'}));assert.equal(handover.status,201);
+  assert.equal((await request('/api/actions/contract-end',post(owner,{id:'contract_01',endDate:'2026-11-30',reason:'Hai bên thống nhất trả phòng'}))).status,200);
+  const handover=await request('/api/handovers',post(owner,{propertyId:'property_01',roomId:'room_101',tenantId:'tenant_01',contractId:'contract_01',type:'move_out',date:'2026-11-30',condition:'Đã kiểm tra và ghi nhận tình trạng phòng.'}));assert.equal(handover.status,201);
   assert.equal((await request('/api/actions/handover-confirm',post(owner,{id:handover.body.id}))).status,200);
   assert.equal((await request('/api/actions/handover-confirm',post(tenant,{id:handover.body.id}))).status,200);
   const action=(key,body,actor=owner)=>request('/api/actions/'+key,post(actor,body));
@@ -1007,7 +1008,7 @@ test('UC52 final billing in the same period retains the original payment and onl
   const {store,request,login}=await fixture(t),owner=await login();
   const act=(name,body)=>request('/api/actions/'+name,post(owner,body)),monthly=nextInvoice(store);
   const first=await act('invoice-issue',{...monthly,serviceItems:[]});assert.equal(first.status,200);
-  const end=await act('contract-end',{id:'contract_01',endDate:today(),reason:'Trả phòng theo thỏa thuận'});
+  const end=await act('contract-end',{id:'contract_01',endDate:monthly.period+'-30',reason:'Trả phòng theo thỏa thuận'});
   const h=store.get('handovers',end.body.moveOutId);store.put('handovers',{...h,status:'confirmed',tenantAcceptedAt:today(),inspectionPending:false});
   const fin=await act('invoice-issue',{...monthly,finalInvoice:true,rent:0,serviceItems:[]});
   assert.equal(fin.status,200,fin.body.error);assert.equal(fin.body.total,0);assert.equal(fin.body.earlierInvoiceId,first.body.id);

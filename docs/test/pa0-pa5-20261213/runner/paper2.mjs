@@ -1,0 +1,44 @@
+import sharp from 'sharp';
+import fs from 'node:fs';
+const out=[];
+globalThis.qaContractOptions={readPaperContract:async()=>['Giá thuê: 3.500.000 đồng','Tiền cọc: 3.000.000 đồng']};
+const {owner,store,group,finish}=await import('./runlib.mjs');
+const {browser,pageFor,goto}=await import('./browserlib.mjs');
+const page=await pageFor(owner),sent=[];
+const check=(keys,pass,detail)=>{out.push({keys,pass:!!pass,detail,level:'Chrome + synthetic page + controlled provider'});console.log(keys,!!pass,detail)};
+page.on('request',r=>{if(r.url().endsWith('/api/paper-contract/extract'))sent.push(r.postDataJSON())});
+const image=async (a,b,c)=>({name:'test.png',mimeType:'image/png',buffer:await sharp(Buffer.from('<svg width="1500" height="690" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="white"/><g fill="black" font-family="Arial" font-size="54"><text x="80" y="135">'+a+'</text><text x="80" y="260">'+b+'</text><text x="80" y="375">'+c+'</text></g></svg>')).png().toBuffer()});
+await group('paper forms',async()=>{
+ const main=await goto(page,'contracts');
+ const snapshot=()=>[store.list('contracts').length,store.db.prepare('SELECT COUNT(*) AS n FROM files').get().n].join('/');
+ const initial=snapshot();
+ await main.getByRole('button',{name:/Thêm mới|^Thêm$|Tạo hợp đồng/}).first().click();
+ const d=page.getByRole('dialog');
+ await d.locator('select[name=roomId]').selectOption('room_103');
+ const rent=d.locator('[name=rent]'),deposit=d.locator('[name=deposit]');
+ await rent.fill('3100000');await deposit.fill('1800000');
+ const old=[await rent.inputValue(),await deposit.inputValue()];
+ await d.getByRole('button',{name:'Nhập từ hợp đồng giấy'}).click();
+ const file=d.getByLabel('Ảnh hợp đồng giấy'),read=d.getByRole('button',{name:'Đọc ảnh hợp đồng'});
+ const before=!(await file.count())&&!(await read.count())&&!sent.length;
+ await d.locator('fieldset').getByRole('checkbox').first().check();
+ let refused=0;
+ for(const s of [['IDENTITY CARD','National Identification','No. 000000000000'],['CAMPUS LIBRARY','Opening hours','Monday to Friday']]){
+  await file.setInputFiles(await image(...s));await read.click();
+  await d.getByRole('status').filter({hasText:/Chưa nhận diện|Chỉ chọn ảnh/}).waitFor({timeout:24000});
+  if(!sent.length&&await rent.inputValue()===old[0]&&await deposit.inputValue()===old[1])refused++;
+ }
+ check('16.08',refused===2,[refused,sent.length]);
+ await file.setInputFiles(await image('RENTAL AGREEMENT','Monthly rent: 3500000','Deposit: 3000000'));await read.click();
+ await d.getByRole('textbox',{name:'Đối chiếu Tiền thuê'}).waitFor({timeout:24000});
+ const body=sent[0]||{};
+ check('16.10',before&&sent.length===1&&body.geminiConsent&&body.collection==='contracts'&&body.roomId==='room_103'&&/rent/i.test(body.contractText)&&!JSON.stringify(body).includes('base64')&&Object.keys(body).every(k=>['geminiConsent','collection','roomId','contractText','source','id'].includes(k)),[before,sent.length,Object.keys(body)]);
+ await d.getByRole('checkbox',{name:/Tiền thuê/}).check();
+ await d.getByRole('button',{name:'Điền các trường đã xác nhận'}).click();
+ await d.getByText(/Đã điền vào bản đang sửa/).waitFor();
+ const values=[await rent.inputValue(),await deposit.inputValue()];
+ await page.keyboard.press('Escape');await d.waitFor({state:'hidden'});
+ check('16.01',values[0].replace(/\D/g,'')==='3500000'&&values[1]===old[1]&&initial===snapshot(),[old,values,initial===snapshot()]);
+});
+fs.writeFileSync(new URL('./paper2.json',import.meta.url),JSON.stringify(out));
+await globalThis.flushChrome();await browser.close();await finish('paper2-end');

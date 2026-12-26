@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13",
+  "unit": 543,
+  "systemCases": 526,
+  "webkit": 107,
+  "regressionChecks": 79,
+  "node": {
+    "nodefinal": {
+      "tests": 314,
+      "pass": 314,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "http": {
+      "tests": 97,
+      "pass": 97,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "meter": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "cloud": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "types": "ok",
+  "vite": "ok",
+  "renderedPages": 134,
+  "colorPairs": 87,
+  "workerConcurrency": [
+    "Worker D1 rejects stale preview and publishes the reviewed amount to the tenant only once",
+    "Worker D1 concurrent charges retries commit only one record",
+    "Worker D1 concurrent deposits retries commit only one record",
+    "Worker D1 refuses stale expense edits and stale deletions, accepts the current version"
+  ]
+}

@@ -30,7 +30,7 @@ npm.cmd run test:unit -- --setup-python
 | Vận hành cơ sở | Hai lượt đặt tranh một chỗ, khung giờ liền kề, tiến trình phiếu sự cố và hỗ trợ, thông báo đã đọc, tài sản, dữ liệu nhập trùng, xem trước xuất và xử lý yêu cầu riêng tư. |
 | Giao diện và lưu dữ liệu | Component theo vai người dùng, trạng thái hóa đơn, bảng tổng hợp phòng, lỗi API, giao diện liên kết hồ sơ và gửi email, xung đột phiên bản lưu và hoàn nguyên giao dịch. |
 
-Mã test mới nằm ở [tests/unit](../../../tests/unit). Bộ chạy dùng lại hai tệp Node kiểm tra thống kê và chất lượng ảnh cùng bốn tệp Python về công tơ. Bản ghi, HTTP, dịch vụ thư hoặc mô hình được thay bằng dữ liệu kiểm soát ở các ca cần chúng. Kết quả render component xác nhận nội dung hoặc hành vi được nêu trong từng ca. Kết quả thao tác thực tế của năm thành viên vẫn ghi riêng trong [workbook PA5](../Trozy_PA5_Kiem_thu_doc_lap.xlsx).
+Mã test mới nằm ở [tests/unit](../../../tests/unit). Bộ chạy dùng lại hai tệp Node kiểm tra thống kê và chất lượng ảnh cùng bốn tệp Python về công tơ. Bản ghi, HTTP, dịch vụ thư hoặc mô hình được thay bằng dữ liệu kiểm soát ở các ca cần chúng. Kết quả render component xác nhận nội dung hoặc hành vi được nêu trong từng ca. Kết quả thao tác thực tế của năm thành viên vẫn ghi riêng trong phiếu thử PA5 của từng người trong gói nhóm chia riêng.
 
 ## Ba lỗi đã sửa cần đối chiếu trên web
 

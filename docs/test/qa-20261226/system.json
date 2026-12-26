@@ -1,0 +1,5333 @@
+{
+  "suites": {
+    "assistant": [
+      {
+        "id": "UC72-S01",
+        "uc": 72,
+        "name": "Sự cố chưa xong phòng 101",
+        "pass": true,
+        "ms": 284
+      },
+      {
+        "id": "UC72-S02",
+        "uc": 72,
+        "name": "Lịch sử sửa chữa phòng 102",
+        "pass": true,
+        "ms": 202
+      },
+      {
+        "id": "UC72-S03",
+        "uc": 72,
+        "name": "Hợp đồng phòng 101",
+        "pass": true,
+        "ms": 204
+      },
+      {
+        "id": "UC72-S04",
+        "uc": 72,
+        "name": "Hợp đồng sắp hết hạn",
+        "pass": true,
+        "ms": 246
+      },
+      {
+        "id": "UC72-S05",
+        "uc": 72,
+        "name": "Quy định về giờ giấc",
+        "pass": true,
+        "ms": 197
+      },
+      {
+        "id": "UC72-S06",
+        "uc": 72,
+        "name": "Tiền cọc phòng 101",
+        "pass": true,
+        "ms": 193
+      },
+      {
+        "id": "UC72-S07",
+        "uc": 72,
+        "name": "Thu chi tháng 10/2026",
+        "pass": true,
+        "ms": 197
+      },
+      {
+        "id": "UC72-S08",
+        "uc": 72,
+        "name": "Tiền trả dư phòng 101",
+        "pass": true,
+        "ms": 191
+      },
+      {
+        "id": "UC72-S09",
+        "uc": 72,
+        "name": "Số điện nước phòng 101 tháng 10/2026",
+        "pass": true,
+        "ms": 189
+      },
+      {
+        "id": "UC72-S10",
+        "uc": 72,
+        "name": "Số điện phòng 101 tháng 05/2025",
+        "pass": true,
+        "ms": 186
+      },
+      {
+        "id": "UC72-S11",
+        "uc": 72,
+        "name": "So sánh hóa đơn phòng 101 tháng 10/2026 và tháng 09/2026",
+        "pass": true,
+        "ms": 190
+      },
+      {
+        "id": "UC72-S12",
+        "uc": 72,
+        "name": "Tiêu thụ điện tháng 10/2026",
+        "pass": true,
+        "ms": 195
+      },
+      {
+        "id": "UC72-S13",
+        "uc": 72,
+        "name": "Công nợ tháng 13/2026",
+        "pass": true,
+        "ms": 207
+      },
+      {
+        "id": "UC72-S14",
+        "uc": 72,
+        "name": "Thực thu tháng 10/2026 và tháng 11/2026",
+        "pass": true,
+        "ms": 208
+      },
+      {
+        "id": "UC72-S15",
+        "uc": 72,
+        "name": "HD-10-101 và HD-10-102",
+        "pass": true,
+        "ms": 209
+      },
+      {
+        "id": "UC72-S16",
+        "uc": 72,
+        "name": "Giải thích hóa đơn HD-10-999",
+        "pass": true,
+        "ms": 182
+      },
+      {
+        "id": "UC72-S17",
+        "uc": 72,
+        "name": "Giải thích hóa đơn HD-10-101",
+        "pass": true,
+        "ms": 259
+      },
+      {
+        "id": "UC72-S18",
+        "uc": 72,
+        "name": "Tổng số phòng đang thuê",
+        "pass": true,
+        "ms": 214
+      },
+      {
+        "id": "UC72-S19",
+        "uc": 72,
+        "name": "Hóa đơn tháng 10/2026",
+        "pass": true,
+        "ms": 217
+      },
+      {
+        "id": "UC72-S20",
+        "uc": 72,
+        "name": "Thông tin sân vườn?",
+        "pass": true,
+        "ms": 208
+      },
+      {
+        "id": "UC71-S01",
+        "uc": 71,
+        "name": "Hỏi tiếp theo kỳ của người thuê",
+        "pass": true,
+        "ms": 199
+      },
+      {
+        "id": "UC72-S21",
+        "uc": 72,
+        "name": "Tiền dư thực nhận không bị nhầm thành công nợ",
+        "pass": true,
+        "ms": 208
+      },
+      {
+        "id": "UC72-S22",
+        "uc": 72,
+        "name": "So sánh hai kỳ phát hành cùng lượt thuê",
+        "pass": true,
+        "ms": 264
+      },
+      {
+        "id": "UC71-S02",
+        "uc": 71,
+        "name": "Tra cứu khi dịch vụ hết lượt",
+        "pass": true,
+        "ms": 180
+      },
+      {
+        "id": "UC71-S03",
+        "uc": 71,
+        "name": "Tra cứu khi dịch vụ bận",
+        "pass": true,
+        "ms": 174
+      },
+      {
+        "id": "UC71-S04",
+        "uc": 71,
+        "name": "Tra cứu khi dịch vụ mất model",
+        "pass": true,
+        "ms": 182
+      },
+      {
+        "id": "UC71-S05",
+        "uc": 71,
+        "name": "Tra cứu khi dịch vụ không có quyền",
+        "pass": true,
+        "ms": 190
+      },
+      {
+        "id": "UC71-S06",
+        "uc": 71,
+        "name": "Tra cứu khi dịch vụ chuyển hướng",
+        "pass": true,
+        "ms": 171
+      },
+      {
+        "id": "UC71-S07",
+        "uc": 71,
+        "name": "Tra cứu khi dịch vụ không phải JSON",
+        "pass": true,
+        "ms": 179
+      },
+      {
+        "id": "UC71-S08",
+        "uc": 71,
+        "name": "Tra cứu khi dịch vụ thiếu dữ liệu",
+        "pass": true,
+        "ms": 168
+      },
+      {
+        "id": "UC71-S09",
+        "uc": 71,
+        "name": "Tra cứu khi dịch vụ sai nguồn",
+        "pass": true,
+        "ms": 194
+      },
+      {
+        "id": "UC71-S10",
+        "uc": 71,
+        "name": "Tra cứu khi dịch vụ sai tiền",
+        "pass": true,
+        "ms": 193
+      },
+      {
+        "id": "UC71-S11",
+        "uc": 71,
+        "name": "Tra cứu khi dịch vụ lỗi mạng",
+        "pass": true,
+        "ms": 183
+      },
+      {
+        "id": "UC71-S12",
+        "uc": 71,
+        "name": "Tra cứu khi dịch vụ quá dài",
+        "pass": true,
+        "ms": 189
+      },
+      {
+        "id": "UC71-S13",
+        "uc": 71,
+        "name": "Đổi mô hình khi hết lượt",
+        "pass": true,
+        "ms": 242
+      },
+      {
+        "id": "UC71-S14",
+        "uc": 71,
+        "name": "Đổi mô hình khi bận",
+        "pass": true,
+        "ms": 245
+      },
+      {
+        "id": "UC71-S15",
+        "uc": 71,
+        "name": "Đổi mô hình khi mất model",
+        "pass": true,
+        "ms": 235
+      },
+      {
+        "id": "UC46-S01",
+        "uc": 46,
+        "name": "Phân loại bên ngoài không được hạ ưu tiên khẩn",
+        "pass": true,
+        "ms": 197
+      },
+      {
+        "id": "UC73-S01",
+        "uc": 73,
+        "name": "Dịch vụ soạn sai loại thông báo không tự gửi",
+        "pass": true,
+        "ms": 332
+      }
+    ],
+    "evidence": [
+      {
+        "id": "UC28-S01",
+        "uc": 28,
+        "name": "electric approve",
+        "pass": true,
+        "ms": 2879,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC28-S02",
+        "uc": 28,
+        "name": "electric retake",
+        "pass": true,
+        "ms": 1349,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC28-S03",
+        "uc": 28,
+        "name": "electric reader",
+        "pass": true,
+        "ms": 1922,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC28-S04",
+        "uc": 28,
+        "name": "water approve",
+        "pass": true,
+        "ms": 1214,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC28-S05",
+        "uc": 28,
+        "name": "water retake",
+        "pass": true,
+        "ms": 1178,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC28-S06",
+        "uc": 28,
+        "name": "water reader",
+        "pass": true,
+        "ms": 1798,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC27-S01",
+        "uc": 27,
+        "name": "Người thuê gửi ảnh điện upload",
+        "pass": true,
+        "ms": 1270,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC27-S02",
+        "uc": 27,
+        "name": "Người thuê gửi ảnh nước upload",
+        "pass": true,
+        "ms": 1249,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC27-S03",
+        "uc": 27,
+        "name": "Người thuê gửi ảnh điện remove",
+        "pass": true,
+        "ms": 1184,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC27-S04",
+        "uc": 27,
+        "name": "Người thuê gửi ảnh nước camera",
+        "pass": true,
+        "ms": 5559,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC27-S05",
+        "uc": 27,
+        "name": "Người thuê gửi ảnh điện denied",
+        "pass": true,
+        "ms": 1931,
+        "browser": "159.0.8154.113"
+      }
+    ],
+    "independent": [
+      {
+        "id": "UC01-S01",
+        "uc": 1,
+        "name": "Đăng ký chưa mở phiên",
+        "pass": true,
+        "ms": 262
+      },
+      {
+        "id": "UC01-S02",
+        "uc": 1,
+        "name": "Thiếu đồng ý",
+        "pass": true,
+        "ms": 146
+      },
+      {
+        "id": "UC01-S03",
+        "uc": 1,
+        "name": "Trùng email",
+        "pass": true,
+        "ms": 146
+      },
+      {
+        "id": "UC01-S04",
+        "uc": 1,
+        "name": "Thiếu tên",
+        "pass": true,
+        "ms": 141
+      },
+      {
+        "id": "UC01-S05",
+        "uc": 1,
+        "name": "Email sai",
+        "pass": true,
+        "ms": 140
+      },
+      {
+        "id": "UC02-S01",
+        "uc": 2,
+        "name": "Xác minh địa chỉ · valid",
+        "pass": true,
+        "ms": 233
+      },
+      {
+        "id": "UC02-S02",
+        "uc": 2,
+        "name": "Xác minh địa chỉ · replay",
+        "pass": true,
+        "ms": 265
+      },
+      {
+        "id": "UC02-S03",
+        "uc": 2,
+        "name": "Xác minh địa chỉ · old",
+        "pass": true,
+        "ms": 270
+      },
+      {
+        "id": "UC02-S04",
+        "uc": 2,
+        "name": "Xác minh địa chỉ · invalid",
+        "pass": true,
+        "ms": 184
+      },
+      {
+        "id": "UC02-S05",
+        "uc": 2,
+        "name": "Xác minh địa chỉ · pending",
+        "pass": true,
+        "ms": 238
+      },
+      {
+        "id": "UC03-S01",
+        "uc": 3,
+        "name": "Phiên chu",
+        "pass": true,
+        "ms": 199
+      },
+      {
+        "id": "UC03-S02",
+        "uc": 3,
+        "name": "Phiên thue",
+        "pass": true,
+        "ms": 190
+      },
+      {
+        "id": "UC03-S03",
+        "uc": 3,
+        "name": "Phiên khac",
+        "pass": true,
+        "ms": 192
+      },
+      {
+        "id": "UC03-S04",
+        "uc": 3,
+        "name": "Chưa đăng nhập",
+        "pass": true,
+        "ms": 137
+      },
+      {
+        "id": "UC03-S05",
+        "uc": 3,
+        "name": "Tài khoản chưa xác minh",
+        "pass": true,
+        "ms": 235
+      },
+      {
+        "id": "UC04-S01",
+        "uc": 4,
+        "name": "Kết thúc phiên chu hiện tại",
+        "pass": true,
+        "ms": 255
+      },
+      {
+        "id": "UC04-S02",
+        "uc": 4,
+        "name": "Kết thúc phiên thue hiện tại hai lần",
+        "pass": true,
+        "ms": 277
+      },
+      {
+        "id": "UC04-S03",
+        "uc": 4,
+        "name": "Kết thúc phiên chu trên mọi máy",
+        "pass": true,
+        "ms": 256
+      },
+      {
+        "id": "UC04-S04",
+        "uc": 4,
+        "name": "Kết thúc phiên thue trên mọi máy",
+        "pass": true,
+        "ms": 261
+      },
+      {
+        "id": "UC04-S05",
+        "uc": 4,
+        "name": "Kết thúc phiên khac trên mọi máy hai lần",
+        "pass": true,
+        "ms": 278
+      },
+      {
+        "id": "UC05-S01",
+        "uc": 5,
+        "name": "Sai mật khẩu hiện tại",
+        "pass": true,
+        "ms": 216
+      },
+      {
+        "id": "UC05-S02",
+        "uc": 5,
+        "name": "Xác nhận lệch",
+        "pass": true,
+        "ms": 181
+      },
+      {
+        "id": "UC05-S03",
+        "uc": 5,
+        "name": "Mật khẩu ngắn",
+        "pass": true,
+        "ms": 178
+      },
+      {
+        "id": "UC05-S04",
+        "uc": 5,
+        "name": "Đổi mật khẩu và đăng nhập lại",
+        "pass": true,
+        "ms": 331
+      },
+      {
+        "id": "UC05-S05",
+        "uc": 5,
+        "name": "Đặt lại qua hộp thư cục bộ",
+        "pass": true,
+        "ms": 145
+      },
+      {
+        "id": "UC06-S01",
+        "uc": 6,
+        "name": "Đổi tên và đọc lại",
+        "pass": true,
+        "ms": 194
+      },
+      {
+        "id": "UC06-S02",
+        "uc": 6,
+        "name": "Tên ngắn",
+        "pass": true,
+        "ms": 188
+      },
+      {
+        "id": "UC06-S03",
+        "uc": 6,
+        "name": "Email sai",
+        "pass": true,
+        "ms": 195
+      },
+      {
+        "id": "UC06-S04",
+        "uc": 6,
+        "name": "Trùng tài khoản",
+        "pass": true,
+        "ms": 196
+      },
+      {
+        "id": "UC06-S05",
+        "uc": 6,
+        "name": "Điện thoại thiếu số",
+        "pass": true,
+        "ms": 182
+      },
+      {
+        "id": "UC07-S01",
+        "uc": 7,
+        "name": "Tắt maintenance",
+        "pass": true,
+        "ms": 226
+      },
+      {
+        "id": "UC07-S02",
+        "uc": 7,
+        "name": "Tắt general",
+        "pass": true,
+        "ms": 185
+      },
+      {
+        "id": "UC07-S03",
+        "uc": 7,
+        "name": "Tắt email_invoices",
+        "pass": true,
+        "ms": 186
+      },
+      {
+        "id": "UC07-S04",
+        "uc": 7,
+        "name": "Tắt emailNotifications",
+        "pass": true,
+        "ms": 199
+      },
+      {
+        "id": "UC07-S05",
+        "uc": 7,
+        "name": "Từ chối chuỗi thay cho boolean",
+        "pass": true,
+        "ms": 191
+      },
+      {
+        "id": "UC08-S01",
+        "uc": 8,
+        "name": "Tạo cơ sở hai tầng",
+        "pass": true,
+        "ms": 229
+      },
+      {
+        "id": "UC08-S02",
+        "uc": 8,
+        "name": "Tên trống",
+        "pass": true,
+        "ms": 180
+      },
+      {
+        "id": "UC08-S03",
+        "uc": 8,
+        "name": "Địa chỉ trống",
+        "pass": true,
+        "ms": 181
+      },
+      {
+        "id": "UC08-S04",
+        "uc": 8,
+        "name": "Tầng âm",
+        "pass": true,
+        "ms": 177
+      },
+      {
+        "id": "UC08-S05",
+        "uc": 8,
+        "name": "Người thuê không tạo cơ sở",
+        "pass": true,
+        "ms": 181
+      },
+      {
+        "id": "UC09-S01",
+        "uc": 9,
+        "name": "Đổi nội quy",
+        "pass": true,
+        "ms": 183
+      },
+      {
+        "id": "UC09-S02",
+        "uc": 9,
+        "name": "Đổi ngày chốt",
+        "pass": true,
+        "ms": 177
+      },
+      {
+        "id": "UC09-S03",
+        "uc": 9,
+        "name": "Ngày 32",
+        "pass": true,
+        "ms": 188
+      },
+      {
+        "id": "UC09-S04",
+        "uc": 9,
+        "name": "Người thuê không sửa nội quy",
+        "pass": true,
+        "ms": 194
+      },
+      {
+        "id": "UC09-S05",
+        "uc": 9,
+        "name": "Cơ sở khác giữ cấu hình",
+        "pass": true,
+        "ms": 216
+      },
+      {
+        "id": "UC10-S01",
+        "uc": 10,
+        "name": "Phòng đang thuê",
+        "pass": true,
+        "ms": 192
+      },
+      {
+        "id": "UC10-S02",
+        "uc": 10,
+        "name": "Còn ba phòng trống An Nhiên",
+        "pass": true,
+        "ms": 201
+      },
+      {
+        "id": "UC10-S03",
+        "uc": 10,
+        "name": "Phòng bảo trì",
+        "pass": true,
+        "ms": 220
+      },
+      {
+        "id": "UC10-S04",
+        "uc": 10,
+        "name": "Bình Minh chỉ có B01",
+        "pass": true,
+        "ms": 179
+      },
+      {
+        "id": "UC10-S05",
+        "uc": 10,
+        "name": "Không lẫn cơ sở ngoài danh sách",
+        "pass": true,
+        "ms": 207
+      },
+      {
+        "id": "UC11-S01",
+        "uc": 11,
+        "name": "Đúng cơ sở",
+        "pass": true,
+        "ms": 199
+      },
+      {
+        "id": "UC11-S02",
+        "uc": 11,
+        "name": "Địa chỉ",
+        "pass": true,
+        "ms": 227
+      },
+      {
+        "id": "UC11-S03",
+        "uc": 11,
+        "name": "Tên cơ sở",
+        "pass": true,
+        "ms": 205
+      },
+      {
+        "id": "UC11-S04",
+        "uc": 11,
+        "name": "Nội quy",
+        "pass": true,
+        "ms": 183
+      },
+      {
+        "id": "UC11-S05",
+        "uc": 11,
+        "name": "Cơ sở không thuê",
+        "pass": true,
+        "ms": 212
+      },
+      {
+        "id": "UC12-S01",
+        "uc": 12,
+        "name": "Phòng mới ở trạng thái trống",
+        "pass": true,
+        "ms": 202
+      },
+      {
+        "id": "UC12-S02",
+        "uc": 12,
+        "name": "Trùng mã",
+        "pass": true,
+        "ms": 193
+      },
+      {
+        "id": "UC12-S03",
+        "uc": 12,
+        "name": "Giá âm",
+        "pass": true,
+        "ms": 214
+      },
+      {
+        "id": "UC12-S04",
+        "uc": 12,
+        "name": "Sức chứa 0",
+        "pass": true,
+        "ms": 205
+      },
+      {
+        "id": "UC12-S05",
+        "uc": 12,
+        "name": "Thiếu mã",
+        "pass": true,
+        "ms": 255
+      },
+      {
+        "id": "UC13-S01",
+        "uc": 13,
+        "name": "Đưa vào bảo trì",
+        "pass": true,
+        "ms": 282
+      },
+      {
+        "id": "UC13-S02",
+        "uc": 13,
+        "name": "Mở lại phòng sửa xong",
+        "pass": true,
+        "ms": 293
+      },
+      {
+        "id": "UC13-S03",
+        "uc": 13,
+        "name": "Trạng thái không hợp lệ",
+        "pass": true,
+        "ms": 198
+      },
+      {
+        "id": "UC13-S04",
+        "uc": 13,
+        "name": "Người thuê không đổi trạng thái",
+        "pass": true,
+        "ms": 189
+      },
+      {
+        "id": "UC13-S05",
+        "uc": 13,
+        "name": "Đang có hợp đồng",
+        "pass": true,
+        "ms": 212
+      },
+      {
+        "id": "UC14-S01",
+        "uc": 14,
+        "name": "Xem đúng mã",
+        "pass": true,
+        "ms": 201
+      },
+      {
+        "id": "UC14-S02",
+        "uc": 14,
+        "name": "Diện tích",
+        "pass": true,
+        "ms": 201
+      },
+      {
+        "id": "UC14-S03",
+        "uc": 14,
+        "name": "Giá thuê",
+        "pass": true,
+        "ms": 210
+      },
+      {
+        "id": "UC14-S04",
+        "uc": 14,
+        "name": "Lịch sử hợp đồng phòng",
+        "pass": true,
+        "ms": 222
+      },
+      {
+        "id": "UC14-S05",
+        "uc": 14,
+        "name": "Không xem phòng chủ khác",
+        "pass": true,
+        "ms": 207
+      },
+      {
+        "id": "UC15-S01",
+        "uc": 15,
+        "name": "Hồ sơ mới chờ hợp đồng",
+        "pass": true,
+        "ms": 242
+      },
+      {
+        "id": "UC15-S02",
+        "uc": 15,
+        "name": "Thiếu tên",
+        "pass": true,
+        "ms": 184
+      },
+      {
+        "id": "UC15-S03",
+        "uc": 15,
+        "name": "Thiếu phòng",
+        "pass": true,
+        "ms": 192
+      },
+      {
+        "id": "UC15-S04",
+        "uc": 15,
+        "name": "Cơ sở không khớp",
+        "pass": true,
+        "ms": 188
+      },
+      {
+        "id": "UC15-S05",
+        "uc": 15,
+        "name": "Cập nhật người đại diện",
+        "pass": true,
+        "ms": 200
+      },
+      {
+        "id": "UC16-S01",
+        "uc": 16,
+        "name": "Chưa đồng ý",
+        "pass": true,
+        "ms": 206
+      },
+      {
+        "id": "UC16-S02",
+        "uc": 16,
+        "name": "Thiếu trang",
+        "pass": true,
+        "ms": 191
+      },
+      {
+        "id": "UC16-S03",
+        "uc": 16,
+        "name": "Không đúng nguồn",
+        "pass": true,
+        "ms": 195
+      },
+      {
+        "id": "UC16-S04",
+        "uc": 16,
+        "name": "Sai loại hồ sơ",
+        "pass": true,
+        "ms": 198
+      },
+      {
+        "id": "UC16-S05",
+        "uc": 16,
+        "name": "Người thuê không trích xuất",
+        "pass": true,
+        "ms": 209
+      },
+      {
+        "id": "UC17-S01",
+        "uc": 17,
+        "name": "Xem trước không chuyển ngay",
+        "pass": true,
+        "ms": 208
+      },
+      {
+        "id": "UC17-S02",
+        "uc": 17,
+        "name": "Phòng cũ",
+        "pass": true,
+        "ms": 191
+      },
+      {
+        "id": "UC17-S03",
+        "uc": 17,
+        "name": "Phòng khác đang thuê",
+        "pass": true,
+        "ms": 192
+      },
+      {
+        "id": "UC17-S04",
+        "uc": 17,
+        "name": "Ngày không có thật",
+        "pass": true,
+        "ms": 196
+      },
+      {
+        "id": "UC17-S05",
+        "uc": 17,
+        "name": "Không có người chuyển",
+        "pass": true,
+        "ms": 207
+      },
+      {
+        "id": "UC18-S01",
+        "uc": 18,
+        "name": "Mời hồ sơ chưa liên kết",
+        "pass": true,
+        "ms": 191
+      },
+      {
+        "id": "UC18-S02",
+        "uc": 18,
+        "name": "Người thuê không tự mời",
+        "pass": true,
+        "ms": 218
+      },
+      {
+        "id": "UC18-S03",
+        "uc": 18,
+        "name": "Chủ khác không mời",
+        "pass": true,
+        "ms": 183
+      },
+      {
+        "id": "UC18-S04",
+        "uc": 18,
+        "name": "Tài khoản đã gắn",
+        "pass": true,
+        "ms": 186
+      },
+      {
+        "id": "UC18-S05",
+        "uc": 18,
+        "name": "Người thuê thấy đúng liên kết",
+        "pass": true,
+        "ms": 177
+      },
+      {
+        "id": "UC19-S01",
+        "uc": 19,
+        "name": "Đúng tên",
+        "pass": true,
+        "ms": 176
+      },
+      {
+        "id": "UC19-S02",
+        "uc": 19,
+        "name": "Đúng ngày vào",
+        "pass": true,
+        "ms": 178
+      },
+      {
+        "id": "UC19-S03",
+        "uc": 19,
+        "name": "Đang thuê",
+        "pass": true,
+        "ms": 184
+      },
+      {
+        "id": "UC19-S04",
+        "uc": 19,
+        "name": "Hồ sơ khác",
+        "pass": true,
+        "ms": 187
+      },
+      {
+        "id": "UC19-S05",
+        "uc": 19,
+        "name": "Không yêu cầu dữ liệu của người khác",
+        "pass": true,
+        "ms": 201
+      },
+      {
+        "id": "UC20-S01",
+        "uc": 20,
+        "name": "Tạo hợp đồng nháp",
+        "pass": true,
+        "ms": 186
+      },
+      {
+        "id": "UC20-S02",
+        "uc": 20,
+        "name": "Ngày đảo",
+        "pass": true,
+        "ms": 185
+      },
+      {
+        "id": "UC20-S03",
+        "uc": 20,
+        "name": "Tiền cọc âm",
+        "pass": true,
+        "ms": 173
+      },
+      {
+        "id": "UC20-S04",
+        "uc": 20,
+        "name": "Tiền thuê âm",
+        "pass": true,
+        "ms": 203
+      },
+      {
+        "id": "UC20-S05",
+        "uc": 20,
+        "name": "Thiếu ngày nhận",
+        "pass": true,
+        "ms": 200
+      },
+      {
+        "id": "UC21-S01",
+        "uc": 21,
+        "name": "Gia hạn tăng phiên bản",
+        "pass": true,
+        "ms": 181
+      },
+      {
+        "id": "UC21-S02",
+        "uc": 21,
+        "name": "Thuê âm",
+        "pass": true,
+        "ms": 181
+      },
+      {
+        "id": "UC21-S03",
+        "uc": 21,
+        "name": "Ngày hết hạn sai",
+        "pass": true,
+        "ms": 175
+      },
+      {
+        "id": "UC21-S04",
+        "uc": 21,
+        "name": "Ngày trước hợp đồng",
+        "pass": true,
+        "ms": 181
+      },
+      {
+        "id": "UC21-S05",
+        "uc": 21,
+        "name": "Người thuê không ký thay",
+        "pass": true,
+        "ms": 174
+      },
+      {
+        "id": "UC22-S01",
+        "uc": 22,
+        "name": "Tạo biên bản khi chấm dứt",
+        "pass": true,
+        "ms": 184
+      },
+      {
+        "id": "UC22-S02",
+        "uc": 22,
+        "name": "Thử lại không nhân biên bản",
+        "pass": true,
+        "ms": 169
+      },
+      {
+        "id": "UC22-S03",
+        "uc": 22,
+        "name": "Người thuê không duyệt kết thúc",
+        "pass": true,
+        "ms": 180
+      },
+      {
+        "id": "UC22-S04",
+        "uc": 22,
+        "name": "Lý do trống",
+        "pass": true,
+        "ms": 176
+      },
+      {
+        "id": "UC22-S05",
+        "uc": 22,
+        "name": "Ngày sai",
+        "pass": true,
+        "ms": 173
+      },
+      {
+        "id": "UC23-S01",
+        "uc": 23,
+        "name": "Nhận biết hạn gần nhất",
+        "pass": true,
+        "ms": 194
+      },
+      {
+        "id": "UC23-S02",
+        "uc": 23,
+        "name": "Ba hồ sơ cùng hạn",
+        "pass": true,
+        "ms": 196
+      },
+      {
+        "id": "UC23-S03",
+        "uc": 23,
+        "name": "Lọc tháng không có hạn",
+        "pass": true,
+        "ms": 192
+      },
+      {
+        "id": "UC23-S04",
+        "uc": 23,
+        "name": "Cơ sở trống",
+        "pass": true,
+        "ms": 202
+      },
+      {
+        "id": "UC23-S05",
+        "uc": 23,
+        "name": "Không hiện hợp đồng của chủ khác",
+        "pass": true,
+        "ms": 199
+      },
+      {
+        "id": "UC24-S01",
+        "uc": 24,
+        "name": "Xác nhận đúng phiên bản",
+        "pass": true,
+        "ms": 187
+      },
+      {
+        "id": "UC24-S02",
+        "uc": 24,
+        "name": "Thiếu phiên bản",
+        "pass": true,
+        "ms": 178
+      },
+      {
+        "id": "UC24-S03",
+        "uc": 24,
+        "name": "Bản khác",
+        "pass": true,
+        "ms": 178
+      },
+      {
+        "id": "UC24-S04",
+        "uc": 24,
+        "name": "Hợp đồng phòng bên",
+        "pass": true,
+        "ms": 180
+      },
+      {
+        "id": "UC24-S05",
+        "uc": 24,
+        "name": "Chủ không nhận thay",
+        "pass": true,
+        "ms": 171
+      },
+      {
+        "id": "UC25-S01",
+        "uc": 25,
+        "name": "Yêu cầu gia hạn",
+        "pass": true,
+        "ms": 191
+      },
+      {
+        "id": "UC25-S02",
+        "uc": 25,
+        "name": "Rút đề nghị",
+        "pass": true,
+        "ms": 292
+      },
+      {
+        "id": "UC25-S03",
+        "uc": 25,
+        "name": "Gửi lại đề nghị",
+        "pass": true,
+        "ms": 210
+      },
+      {
+        "id": "UC25-S04",
+        "uc": 25,
+        "name": "Chủ không tạo thay",
+        "pass": true,
+        "ms": 209
+      },
+      {
+        "id": "UC25-S05",
+        "uc": 25,
+        "name": "Ngày đề nghị đã qua",
+        "pass": true,
+        "ms": 199
+      },
+      {
+        "id": "UC18-S06",
+        "uc": 18,
+        "name": "Mời thiếu mã hồ sơ",
+        "pass": true,
+        "ms": 180
+      },
+      {
+        "id": "UC26-S01",
+        "uc": 26,
+        "name": "Phí nước cố định",
+        "pass": true,
+        "ms": 171
+      },
+      {
+        "id": "UC26-S02",
+        "uc": 26,
+        "name": "Tính điện theo người",
+        "pass": true,
+        "ms": 179
+      },
+      {
+        "id": "UC26-S03",
+        "uc": 26,
+        "name": "Đơn giá âm",
+        "pass": true,
+        "ms": 177
+      },
+      {
+        "id": "UC26-S04",
+        "uc": 26,
+        "name": "Phương pháp lạ",
+        "pass": true,
+        "ms": 183
+      },
+      {
+        "id": "UC26-S05",
+        "uc": 26,
+        "name": "Phí âm",
+        "pass": true,
+        "ms": 190
+      },
+      {
+        "id": "UC27-S01",
+        "uc": 27,
+        "name": "Chưa tự chốt",
+        "pass": true,
+        "ms": 180
+      },
+      {
+        "id": "UC27-S02",
+        "uc": 27,
+        "name": "Chốt sau kiểm tra",
+        "pass": true,
+        "ms": 208
+      },
+      {
+        "id": "UC27-S03",
+        "uc": 27,
+        "name": "Điện lùi",
+        "pass": true,
+        "ms": 185
+      },
+      {
+        "id": "UC27-S04",
+        "uc": 27,
+        "name": "Nước lùi",
+        "pass": true,
+        "ms": 187
+      },
+      {
+        "id": "UC27-S05",
+        "uc": 27,
+        "name": "Thiếu tháng",
+        "pass": true,
+        "ms": 173
+      },
+      {
+        "id": "UC28-S01",
+        "uc": 28,
+        "name": "Người thuê không duyệt",
+        "pass": true,
+        "ms": 286
+      },
+      {
+        "id": "UC28-S02",
+        "uc": 28,
+        "name": "Chưa xem ảnh",
+        "pass": true,
+        "ms": 302
+      },
+      {
+        "id": "UC28-S03",
+        "uc": 28,
+        "name": "Duyệt sai phiên bản",
+        "pass": true,
+        "ms": 346
+      },
+      {
+        "id": "UC28-S04",
+        "uc": 28,
+        "name": "Giá trị điện lùi",
+        "pass": true,
+        "ms": 284
+      },
+      {
+        "id": "UC28-S05",
+        "uc": 28,
+        "name": "Đã duyệt điện vẫn chờ nước",
+        "pass": true,
+        "ms": 293
+      },
+      {
+        "id": "UC28-S06",
+        "uc": 28,
+        "name": "Duyệt riêng nước",
+        "pass": true,
+        "ms": 296
+      },
+      {
+        "id": "UC29-S01",
+        "uc": 29,
+        "name": "Chỉ thấy phòng mình",
+        "pass": true,
+        "ms": 188
+      },
+      {
+        "id": "UC29-S02",
+        "uc": 29,
+        "name": "Bốn kỳ đã xác nhận",
+        "pass": true,
+        "ms": 177
+      },
+      {
+        "id": "UC29-S03",
+        "uc": 29,
+        "name": "Số điện cuối",
+        "pass": true,
+        "ms": 190
+      },
+      {
+        "id": "UC29-S04",
+        "uc": 29,
+        "name": "Số nước cuối",
+        "pass": true,
+        "ms": 191
+      },
+      {
+        "id": "UC29-S05",
+        "uc": 29,
+        "name": "Không xem chỉ số phòng khác",
+        "pass": true,
+        "ms": 182
+      },
+      {
+        "id": "UC30-S01",
+        "uc": 30,
+        "name": "Phụ phí gửi cùng lúc",
+        "pass": true,
+        "ms": 192
+      },
+      {
+        "id": "UC30-S02",
+        "uc": 30,
+        "name": "Không ghi đè mã phụ phí",
+        "pass": true,
+        "ms": 170
+      },
+      {
+        "id": "UC30-S03",
+        "uc": 30,
+        "name": "Phí âm",
+        "pass": true,
+        "ms": 184
+      },
+      {
+        "id": "UC30-S04",
+        "uc": 30,
+        "name": "Lý do trống",
+        "pass": true,
+        "ms": 191
+      },
+      {
+        "id": "UC30-S05",
+        "uc": 30,
+        "name": "Không khớp phòng",
+        "pass": true,
+        "ms": 179
+      },
+      {
+        "id": "UC31-S01",
+        "uc": 31,
+        "name": "Dịch vụ cùng nhà",
+        "pass": true,
+        "ms": 173
+      },
+      {
+        "id": "UC31-S02",
+        "uc": 31,
+        "name": "Internet 100 nghìn",
+        "pass": true,
+        "ms": 182
+      },
+      {
+        "id": "UC31-S03",
+        "uc": 31,
+        "name": "Vệ sinh theo người",
+        "pass": true,
+        "ms": 173
+      },
+      {
+        "id": "UC31-S04",
+        "uc": 31,
+        "name": "Chi phí đúng người nhận",
+        "pass": true,
+        "ms": 247
+      },
+      {
+        "id": "UC31-S05",
+        "uc": 31,
+        "name": "Dịch vụ cơ sở khác",
+        "pass": true,
+        "ms": 205
+      },
+      {
+        "id": "UC32-S01",
+        "uc": 32,
+        "name": "Không thêm phí",
+        "pass": true,
+        "ms": 258
+      },
+      {
+        "id": "UC32-S02",
+        "uc": 32,
+        "name": "Thêm điều chỉnh",
+        "pass": true,
+        "ms": 247
+      },
+      {
+        "id": "UC32-S03",
+        "uc": 32,
+        "name": "Giảm trừ",
+        "pass": true,
+        "ms": 259
+      },
+      {
+        "id": "UC32-S04",
+        "uc": 32,
+        "name": "Không tính thuê",
+        "pass": true,
+        "ms": 249
+      },
+      {
+        "id": "UC32-S05",
+        "uc": 32,
+        "name": "Chưa chốt công tơ",
+        "pass": true,
+        "ms": 189
+      },
+      {
+        "id": "UC33-S01",
+        "uc": 33,
+        "name": "Đúng nội dung",
+        "pass": true,
+        "ms": 300
+      },
+      {
+        "id": "UC33-S02",
+        "uc": 33,
+        "name": "Chênh một đồng",
+        "pass": true,
+        "ms": 341
+      },
+      {
+        "id": "UC33-S03",
+        "uc": 33,
+        "name": "Đổi lý do",
+        "pass": true,
+        "ms": 350
+      },
+      {
+        "id": "UC33-S04",
+        "uc": 33,
+        "name": "Giảm phí",
+        "pass": true,
+        "ms": 322
+      },
+      {
+        "id": "UC33-S05",
+        "uc": 33,
+        "name": "Đổi thành giảm trừ",
+        "pass": true,
+        "ms": 312
+      },
+      {
+        "id": "UC34-S01",
+        "uc": 34,
+        "name": "Tiền thuê",
+        "pass": true,
+        "ms": 175
+      },
+      {
+        "id": "UC34-S02",
+        "uc": 34,
+        "name": "Đã thu",
+        "pass": true,
+        "ms": 183
+      },
+      {
+        "id": "UC34-S03",
+        "uc": 34,
+        "name": "Tổng phát hành",
+        "pass": true,
+        "ms": 175
+      },
+      {
+        "id": "UC34-S04",
+        "uc": 34,
+        "name": "Đúng kỳ",
+        "pass": true,
+        "ms": 197
+      },
+      {
+        "id": "UC34-S05",
+        "uc": 34,
+        "name": "Không mở hóa đơn bên cạnh",
+        "pass": true,
+        "ms": 189
+      },
+      {
+        "id": "UC35-S01",
+        "uc": 35,
+        "name": "Yêu cầu rà soát",
+        "pass": true,
+        "ms": 191
+      },
+      {
+        "id": "UC35-S02",
+        "uc": 35,
+        "name": "Gửi lặp không thêm yêu cầu",
+        "pass": true,
+        "ms": 180
+      },
+      {
+        "id": "UC35-S03",
+        "uc": 35,
+        "name": "Từ chối HD-10-102",
+        "pass": true,
+        "ms": 167
+      },
+      {
+        "id": "UC35-S04",
+        "uc": 35,
+        "name": "Từ chối HD-00-000",
+        "pass": true,
+        "ms": 180
+      },
+      {
+        "id": "UC35-S05",
+        "uc": 35,
+        "name": "Nội dung rỗng",
+        "pass": true,
+        "ms": 188
+      },
+      {
+        "id": "UC36-S01",
+        "uc": 36,
+        "name": "Dữ liệu QR bankAccount",
+        "pass": true,
+        "ms": 201
+      },
+      {
+        "id": "UC36-S02",
+        "uc": 36,
+        "name": "Dữ liệu QR bankBin",
+        "pass": true,
+        "ms": 189
+      },
+      {
+        "id": "UC36-S03",
+        "uc": 36,
+        "name": "Dữ liệu QR bankOwner",
+        "pass": true,
+        "ms": 210
+      },
+      {
+        "id": "UC36-S04",
+        "uc": 36,
+        "name": "BIN thiếu chữ số",
+        "pass": true,
+        "ms": 178
+      },
+      {
+        "id": "UC36-S05",
+        "uc": 36,
+        "name": "Người thuê không sửa nơi nhận",
+        "pass": true,
+        "ms": 188
+      },
+      {
+        "id": "UC37-S01",
+        "uc": 37,
+        "name": "Đúng nợ",
+        "pass": true,
+        "ms": 221
+      },
+      {
+        "id": "UC37-S02",
+        "uc": 37,
+        "name": "Trả một phần",
+        "pass": true,
+        "ms": 247
+      },
+      {
+        "id": "UC37-S03",
+        "uc": 37,
+        "name": "Dư 10 đồng",
+        "pass": true,
+        "ms": 198
+      },
+      {
+        "id": "UC37-S04",
+        "uc": 37,
+        "name": "Người thuê không ghi thu",
+        "pass": true,
+        "ms": 223
+      },
+      {
+        "id": "UC37-S05",
+        "uc": 37,
+        "name": "Ghi thu bằng 0",
+        "pass": true,
+        "ms": 183
+      },
+      {
+        "id": "UC38-S01",
+        "uc": 38,
+        "name": "Nhắc nợ mở",
+        "pass": true,
+        "ms": 243
+      },
+      {
+        "id": "UC38-S02",
+        "uc": 38,
+        "name": "Chặn nhắc đã trả HD-09-101",
+        "pass": true,
+        "ms": 163
+      },
+      {
+        "id": "UC38-S03",
+        "uc": 38,
+        "name": "Chặn nhắc đã trả HD-10-201",
+        "pass": true,
+        "ms": 178
+      },
+      {
+        "id": "UC38-S04",
+        "uc": 38,
+        "name": "Không nhắc thay chủ",
+        "pass": true,
+        "ms": 178
+      },
+      {
+        "id": "UC38-S05",
+        "uc": 38,
+        "name": "Cơ sở khác không nhắc",
+        "pass": true,
+        "ms": 170
+      },
+      {
+        "id": "UC39-S01",
+        "uc": 39,
+        "name": "Chỉ chờ đối soát",
+        "pass": true,
+        "ms": 221
+      },
+      {
+        "id": "UC39-S02",
+        "uc": 39,
+        "name": "Báo lại sau mất kết nối",
+        "pass": true,
+        "ms": 181
+      },
+      {
+        "id": "UC39-S03",
+        "uc": 39,
+        "name": "Đã đủ tiền",
+        "pass": true,
+        "ms": 158
+      },
+      {
+        "id": "UC39-S04",
+        "uc": 39,
+        "name": "Không báo cho phòng khác",
+        "pass": true,
+        "ms": 169
+      },
+      {
+        "id": "UC39-S05",
+        "uc": 39,
+        "name": "Không báo số âm",
+        "pass": true,
+        "ms": 172
+      },
+      {
+        "id": "UC40-S01",
+        "uc": 40,
+        "name": "Gửi đồng thời receipt",
+        "pass": true,
+        "ms": 201
+      },
+      {
+        "id": "UC40-S02",
+        "uc": 40,
+        "name": "Gửi đồng thời deduction",
+        "pass": true,
+        "ms": 226
+      },
+      {
+        "id": "UC40-S03",
+        "uc": 40,
+        "name": "Gửi đồng thời refund",
+        "pass": true,
+        "ms": 235
+      },
+      {
+        "id": "UC40-S04",
+        "uc": 40,
+        "name": "Không hoàn quá số cọc",
+        "pass": true,
+        "ms": 170
+      },
+      {
+        "id": "UC40-S05",
+        "uc": 40,
+        "name": "Người thuê không tự hoàn",
+        "pass": true,
+        "ms": 165
+      },
+      {
+        "id": "UC41-S01",
+        "uc": 41,
+        "name": "Không quyết toán khi thiếu điều kiện create chu",
+        "pass": true,
+        "ms": 177
+      },
+      {
+        "id": "UC41-S02",
+        "uc": 41,
+        "name": "Không quyết toán khi thiếu điều kiện create thue",
+        "pass": true,
+        "ms": 182
+      },
+      {
+        "id": "UC41-S03",
+        "uc": 41,
+        "name": "Không quyết toán khi thiếu điều kiện create khac",
+        "pass": true,
+        "ms": 178
+      },
+      {
+        "id": "UC41-S04",
+        "uc": 41,
+        "name": "Không quyết toán khi thiếu điều kiện refund chu",
+        "pass": true,
+        "ms": 172
+      },
+      {
+        "id": "UC41-S05",
+        "uc": 41,
+        "name": "Không quyết toán khi thiếu điều kiện respond thue",
+        "pass": true,
+        "ms": 200
+      },
+      {
+        "id": "UC42-S01",
+        "uc": 42,
+        "name": "Ghi đè cũ",
+        "pass": true,
+        "ms": 212
+      },
+      {
+        "id": "UC42-S02",
+        "uc": 42,
+        "name": "Xóa bản cũ",
+        "pass": true,
+        "ms": 207
+      },
+      {
+        "id": "UC42-S03",
+        "uc": 42,
+        "name": "Xóa bản mới",
+        "pass": true,
+        "ms": 197
+      },
+      {
+        "id": "UC42-S04",
+        "uc": 42,
+        "name": "Sửa bản mới",
+        "pass": true,
+        "ms": 196
+      },
+      {
+        "id": "UC42-S05",
+        "uc": 42,
+        "name": "Bút toán tự động không sửa",
+        "pass": true,
+        "ms": 198
+      },
+      {
+        "id": "UC43-S01",
+        "uc": 43,
+        "name": "Đảo ngày",
+        "pass": true,
+        "ms": 1816,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC43-S02",
+        "uc": 43,
+        "name": "Không giao dịch",
+        "pass": true,
+        "ms": 1062,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC43-S03",
+        "uc": 43,
+        "name": "Đủ tháng",
+        "pass": true,
+        "ms": 1176,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC43-S04",
+        "uc": 43,
+        "name": "Đúng một ngày",
+        "pass": true,
+        "ms": 1117,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC43-S05",
+        "uc": 43,
+        "name": "Ranh giới tháng",
+        "pass": true,
+        "ms": 1136,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC44-S01",
+        "uc": 44,
+        "name": "Cổng người thuê 320",
+        "pass": true,
+        "ms": 1002,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC44-S02",
+        "uc": 44,
+        "name": "Cổng người thuê 390",
+        "pass": true,
+        "ms": 985,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC44-S03",
+        "uc": 44,
+        "name": "Cổng người thuê 768",
+        "pass": true,
+        "ms": 1062,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC44-S04",
+        "uc": 44,
+        "name": "Cổng người thuê 1280",
+        "pass": true,
+        "ms": 975,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC44-S05",
+        "uc": 44,
+        "name": "Cổng người thuê 1440",
+        "pass": true,
+        "ms": 1033,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC45-S01",
+        "uc": 45,
+        "name": "Gửi sự cố",
+        "pass": true,
+        "ms": 214
+      },
+      {
+        "id": "UC45-S02",
+        "uc": 45,
+        "name": "Mô tả ngắn",
+        "pass": true,
+        "ms": 198
+      },
+      {
+        "id": "UC45-S03",
+        "uc": 45,
+        "name": "Tên trống",
+        "pass": true,
+        "ms": 192
+      },
+      {
+        "id": "UC45-S04",
+        "uc": 45,
+        "name": "Mô tả quá dài",
+        "pass": true,
+        "ms": 184
+      },
+      {
+        "id": "UC45-S05",
+        "uc": 45,
+        "name": "Tiêu đề quá dài",
+        "pass": true,
+        "ms": 192
+      },
+      {
+        "id": "UC46-S01",
+        "uc": 46,
+        "name": "Cảnh báo ưu tiên",
+        "pass": true,
+        "ms": 226
+      },
+      {
+        "id": "UC46-S02",
+        "uc": 46,
+        "name": "Không tự sửa phiếu",
+        "pass": true,
+        "ms": 213
+      },
+      {
+        "id": "UC46-S03",
+        "uc": 46,
+        "name": "Sai tài sản",
+        "pass": true,
+        "ms": 204
+      },
+      {
+        "id": "UC46-S04",
+        "uc": 46,
+        "name": "Phòng khác",
+        "pass": true,
+        "ms": 196
+      },
+      {
+        "id": "UC46-S05",
+        "uc": 46,
+        "name": "Mô tả trống",
+        "pass": true,
+        "ms": 190
+      },
+      {
+        "id": "UC47-S01",
+        "uc": 47,
+        "name": "Hoàn tất sửa",
+        "pass": true,
+        "ms": 199
+      },
+      {
+        "id": "UC47-S02",
+        "uc": 47,
+        "name": "Ghi chi theo phiếu",
+        "pass": true,
+        "ms": 214
+      },
+      {
+        "id": "UC47-S03",
+        "uc": 47,
+        "name": "Chủ không đóng thay",
+        "pass": true,
+        "ms": 199
+      },
+      {
+        "id": "UC47-S04",
+        "uc": 47,
+        "name": "Người thuê không tự giải quyết",
+        "pass": true,
+        "ms": 214
+      },
+      {
+        "id": "UC47-S05",
+        "uc": 47,
+        "name": "Chi phí âm",
+        "pass": true,
+        "ms": 207
+      },
+      {
+        "id": "UC48-S01",
+        "uc": 48,
+        "name": "Đóng sự cố với điểm 0",
+        "pass": true,
+        "ms": 328
+      },
+      {
+        "id": "UC48-S02",
+        "uc": 48,
+        "name": "Đóng sự cố với điểm 1",
+        "pass": true,
+        "ms": 296
+      },
+      {
+        "id": "UC48-S03",
+        "uc": 48,
+        "name": "Đóng sự cố với điểm 5",
+        "pass": true,
+        "ms": 291
+      },
+      {
+        "id": "UC48-S04",
+        "uc": 48,
+        "name": "Đóng sự cố với điểm 6",
+        "pass": true,
+        "ms": 292
+      },
+      {
+        "id": "UC48-S05",
+        "uc": 48,
+        "name": "Đóng sự cố với điểm bỏ qua",
+        "pass": true,
+        "ms": 297
+      },
+      {
+        "id": "UC49-S01",
+        "uc": 49,
+        "name": "Lưu tài sản mới",
+        "pass": true,
+        "ms": 203
+      },
+      {
+        "id": "UC49-S02",
+        "uc": 49,
+        "name": "Thiếu mã",
+        "pass": true,
+        "ms": 224
+      },
+      {
+        "id": "UC49-S03",
+        "uc": 49,
+        "name": "Trùng mã khác hoa thường",
+        "pass": true,
+        "ms": 197
+      },
+      {
+        "id": "UC49-S04",
+        "uc": 49,
+        "name": "Sai cơ sở",
+        "pass": true,
+        "ms": 212
+      },
+      {
+        "id": "UC49-S05",
+        "uc": 49,
+        "name": "Giá âm",
+        "pass": true,
+        "ms": 216
+      },
+      {
+        "id": "UC50-S01",
+        "uc": 50,
+        "name": "Biên bản đã xác nhận",
+        "pass": true,
+        "ms": 208
+      },
+      {
+        "id": "UC50-S02",
+        "uc": 50,
+        "name": "Không đổi biên bản đã duyệt",
+        "pass": true,
+        "ms": 207
+      },
+      {
+        "id": "UC50-S03",
+        "uc": 50,
+        "name": "Cơ sở khác không xem",
+        "pass": true,
+        "ms": 220
+      },
+      {
+        "id": "UC50-S04",
+        "uc": 50,
+        "name": "Người thuê không tạo thay",
+        "pass": true,
+        "ms": 216
+      },
+      {
+        "id": "UC50-S05",
+        "uc": 50,
+        "name": "Thiếu tình trạng phòng",
+        "pass": true,
+        "ms": 225
+      },
+      {
+        "id": "UC51-S01",
+        "uc": 51,
+        "name": "Bàn giao ra · room",
+        "pass": true,
+        "ms": 215
+      },
+      {
+        "id": "UC51-S02",
+        "uc": 51,
+        "name": "Bàn giao ra · record",
+        "pass": true,
+        "ms": 296
+      },
+      {
+        "id": "UC51-S03",
+        "uc": 51,
+        "name": "Bàn giao ra · owner",
+        "pass": true,
+        "ms": 246
+      },
+      {
+        "id": "UC51-S04",
+        "uc": 51,
+        "name": "Bàn giao ra · tenant",
+        "pass": true,
+        "ms": 309
+      },
+      {
+        "id": "UC51-S05",
+        "uc": 51,
+        "name": "Bàn giao ra · feedback",
+        "pass": true,
+        "ms": 294
+      },
+      {
+        "id": "UC52-S01",
+        "uc": 52,
+        "name": "Kiểm tra điều kiện trả phòng · active",
+        "pass": true,
+        "ms": 276
+      },
+      {
+        "id": "UC52-S02",
+        "uc": 52,
+        "name": "Kiểm tra điều kiện trả phòng · pending",
+        "pass": true,
+        "ms": 292
+      },
+      {
+        "id": "UC52-S03",
+        "uc": 52,
+        "name": "Kiểm tra điều kiện trả phòng · handover",
+        "pass": true,
+        "ms": 337
+      },
+      {
+        "id": "UC52-S04",
+        "uc": 52,
+        "name": "Kiểm tra điều kiện trả phòng · unpaid",
+        "pass": true,
+        "ms": 338
+      },
+      {
+        "id": "UC52-S05",
+        "uc": 52,
+        "name": "Kiểm tra điều kiện trả phòng · complete",
+        "pass": true,
+        "ms": 419
+      },
+      {
+        "id": "UC53-S01",
+        "uc": 53,
+        "name": "Thông báo đúng phòng",
+        "pass": true,
+        "ms": 276
+      },
+      {
+        "id": "UC53-S02",
+        "uc": 53,
+        "name": "Danh sách trống",
+        "pass": true,
+        "ms": 206
+      },
+      {
+        "id": "UC53-S03",
+        "uc": 53,
+        "name": "Phòng khác cơ sở",
+        "pass": true,
+        "ms": 183
+      },
+      {
+        "id": "UC53-S04",
+        "uc": 53,
+        "name": "Nội dung rỗng",
+        "pass": true,
+        "ms": 192
+      },
+      {
+        "id": "UC53-S05",
+        "uc": 53,
+        "name": "Tiêu đề ngắn",
+        "pass": true,
+        "ms": 192
+      },
+      {
+        "id": "UC54-S01",
+        "uc": 54,
+        "name": "Tải lại không lặp nhắc lịch invoice chu",
+        "pass": true,
+        "ms": 210
+      },
+      {
+        "id": "UC54-S02",
+        "uc": 54,
+        "name": "Tải lại không lặp nhắc lịch invoice thue",
+        "pass": true,
+        "ms": 203
+      },
+      {
+        "id": "UC54-S03",
+        "uc": 54,
+        "name": "Tải lại không lặp nhắc lịch contract chu",
+        "pass": true,
+        "ms": 209
+      },
+      {
+        "id": "UC54-S04",
+        "uc": 54,
+        "name": "Tải lại không lặp nhắc lịch contract thue",
+        "pass": true,
+        "ms": 197
+      },
+      {
+        "id": "UC54-S05",
+        "uc": 54,
+        "name": "Tải lại không lặp nhắc lịch general thue",
+        "pass": true,
+        "ms": 201
+      },
+      {
+        "id": "UC55-S01",
+        "uc": 55,
+        "name": "Đọc lại thue notice_01",
+        "pass": true,
+        "ms": 195
+      },
+      {
+        "id": "UC55-S02",
+        "uc": 55,
+        "name": "Đọc lại thue notice_02",
+        "pass": true,
+        "ms": 219
+      },
+      {
+        "id": "UC55-S03",
+        "uc": 55,
+        "name": "Đọc lại chu notice_01",
+        "pass": true,
+        "ms": 233
+      },
+      {
+        "id": "UC55-S04",
+        "uc": 55,
+        "name": "Không đánh dấu thông báo ngoài cơ sở",
+        "pass": true,
+        "ms": 189
+      },
+      {
+        "id": "UC55-S05",
+        "uc": 55,
+        "name": "Mã không tồn tại",
+        "pass": true,
+        "ms": 195
+      },
+      {
+        "id": "UC56-S01",
+        "uc": 56,
+        "name": "Phiếu mới mở",
+        "pass": true,
+        "ms": 200
+      },
+      {
+        "id": "UC56-S02",
+        "uc": 56,
+        "name": "Phản hồi đầu tiên",
+        "pass": true,
+        "ms": 190
+      },
+      {
+        "id": "UC56-S03",
+        "uc": 56,
+        "name": "Chủ không tạo thay",
+        "pass": true,
+        "ms": 197
+      },
+      {
+        "id": "UC56-S04",
+        "uc": 56,
+        "name": "Thiếu nội dung",
+        "pass": true,
+        "ms": 201
+      },
+      {
+        "id": "UC56-S05",
+        "uc": 56,
+        "name": "Thiếu tiêu đề",
+        "pass": true,
+        "ms": 208
+      },
+      {
+        "id": "UC57-S01",
+        "uc": 57,
+        "name": "Trả lời một lần",
+        "pass": true,
+        "ms": 188
+      },
+      {
+        "id": "UC57-S02",
+        "uc": 57,
+        "name": "Thử gửi lại trả lời",
+        "pass": true,
+        "ms": 197
+      },
+      {
+        "id": "UC57-S03",
+        "uc": 57,
+        "name": "Bắt đầu xử lý",
+        "pass": true,
+        "ms": 201
+      },
+      {
+        "id": "UC57-S04",
+        "uc": 57,
+        "name": "Trả lời trống",
+        "pass": true,
+        "ms": 177
+      },
+      {
+        "id": "UC57-S05",
+        "uc": 57,
+        "name": "Chủ khác không trả lời",
+        "pass": true,
+        "ms": 193
+      },
+      {
+        "id": "UC58-S01",
+        "uc": 58,
+        "name": "Tài liệu mới",
+        "pass": true,
+        "ms": 181
+      },
+      {
+        "id": "UC58-S02",
+        "uc": 58,
+        "name": "Sửa thành bản hai",
+        "pass": true,
+        "ms": 188
+      },
+      {
+        "id": "UC58-S03",
+        "uc": 58,
+        "name": "Thiếu tên",
+        "pass": true,
+        "ms": 194
+      },
+      {
+        "id": "UC58-S04",
+        "uc": 58,
+        "name": "Nhóm không hợp lệ",
+        "pass": true,
+        "ms": 182
+      },
+      {
+        "id": "UC58-S05",
+        "uc": 58,
+        "name": "Phạm vi lạ",
+        "pass": true,
+        "ms": 178
+      },
+      {
+        "id": "UC59-S01",
+        "uc": 59,
+        "name": "Tài liệu chung",
+        "pass": true,
+        "ms": 179
+      },
+      {
+        "id": "UC59-S02",
+        "uc": 59,
+        "name": "Nội quy còn hiệu lực",
+        "pass": true,
+        "ms": 177
+      },
+      {
+        "id": "UC59-S03",
+        "uc": 59,
+        "name": "Hợp đồng cá nhân",
+        "pass": true,
+        "ms": 172
+      },
+      {
+        "id": "UC59-S04",
+        "uc": 59,
+        "name": "Ngoài cơ sở",
+        "pass": true,
+        "ms": 174
+      },
+      {
+        "id": "UC59-S05",
+        "uc": 59,
+        "name": "Ẩn tài liệu chủ nhà",
+        "pass": true,
+        "ms": 273
+      },
+      {
+        "id": "UC60-S01",
+        "uc": 60,
+        "name": "Xe chờ duyệt",
+        "pass": true,
+        "ms": 198
+      },
+      {
+        "id": "UC60-S02",
+        "uc": 60,
+        "name": "Xe do chủ thêm",
+        "pass": true,
+        "ms": 183
+      },
+      {
+        "id": "UC60-S03",
+        "uc": 60,
+        "name": "Ngừng xe từ kỳ sau",
+        "pass": true,
+        "ms": 193
+      },
+      {
+        "id": "UC60-S04",
+        "uc": 60,
+        "name": "Thiếu biển số",
+        "pass": true,
+        "ms": 188
+      },
+      {
+        "id": "UC60-S05",
+        "uc": 60,
+        "name": "Phí âm",
+        "pass": true,
+        "ms": 178
+      },
+      {
+        "id": "UC61-S01",
+        "uc": 61,
+        "name": "Đúng 60 phút",
+        "pass": true,
+        "ms": 185
+      },
+      {
+        "id": "UC61-S02",
+        "uc": 61,
+        "name": "Dư một phút",
+        "pass": true,
+        "ms": 196
+      },
+      {
+        "id": "UC61-S03",
+        "uc": 61,
+        "name": "Giờ đảo",
+        "pass": true,
+        "ms": 185
+      },
+      {
+        "id": "UC61-S04",
+        "uc": 61,
+        "name": "Giờ ngoài ngày",
+        "pass": true,
+        "ms": 183
+      },
+      {
+        "id": "UC61-S05",
+        "uc": 61,
+        "name": "Chồng một phút",
+        "pass": true,
+        "ms": 189
+      },
+      {
+        "id": "UC62-S01",
+        "uc": 62,
+        "name": "Tên cơ sở",
+        "pass": true,
+        "ms": 1227,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC62-S02",
+        "uc": 62,
+        "name": "Phân bổ",
+        "pass": true,
+        "ms": 1155,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC62-S03",
+        "uc": 62,
+        "name": "Dư nợ",
+        "pass": true,
+        "ms": 1209,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC62-S04",
+        "uc": 62,
+        "name": "Tệp đã lọc",
+        "pass": true,
+        "ms": 1252,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC62-S05",
+        "uc": 62,
+        "name": "Đảo ngày",
+        "pass": true,
+        "ms": 1116,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC63-S01",
+        "uc": 63,
+        "name": "Tháng 10 còn nợ",
+        "pass": true,
+        "ms": 200
+      },
+      {
+        "id": "UC63-S02",
+        "uc": 63,
+        "name": "Bốn kỳ",
+        "pass": true,
+        "ms": 184
+      },
+      {
+        "id": "UC63-S03",
+        "uc": 63,
+        "name": "Kỳ 9 đã thu đủ",
+        "pass": true,
+        "ms": 231
+      },
+      {
+        "id": "UC63-S04",
+        "uc": 63,
+        "name": "Chỉ phòng 101",
+        "pass": true,
+        "ms": 206
+      },
+      {
+        "id": "UC63-S05",
+        "uc": 63,
+        "name": "Không gộp hóa đơn nháp",
+        "pass": true,
+        "ms": 190
+      },
+      {
+        "id": "UC64-S01",
+        "uc": 64,
+        "name": "B05 chưa phát hành chu {}",
+        "pass": true,
+        "ms": 238
+      },
+      {
+        "id": "UC64-S02",
+        "uc": 64,
+        "name": "B05 chưa phát hành chu {\"propertyId\":\"property_01\"}",
+        "pass": true,
+        "ms": 246
+      },
+      {
+        "id": "UC64-S03",
+        "uc": 64,
+        "name": "B05 chưa phát hành chu {\"period\":\"2026-11\"}",
+        "pass": true,
+        "ms": 233
+      },
+      {
+        "id": "UC64-S04",
+        "uc": 64,
+        "name": "B05 chưa phát hành khac {}",
+        "pass": true,
+        "ms": 254
+      },
+      {
+        "id": "UC64-S05",
+        "uc": 64,
+        "name": "B05 chưa phát hành thue {\"roomId\":\"room_101\"}",
+        "pass": true,
+        "ms": 281
+      },
+      {
+        "id": "UC65-S01",
+        "uc": 65,
+        "name": "Đặt ngưỡng cảnh báo",
+        "pass": true,
+        "ms": 215
+      },
+      {
+        "id": "UC65-S02",
+        "uc": 65,
+        "name": "Đổi lịch nhắc",
+        "pass": true,
+        "ms": 187
+      },
+      {
+        "id": "UC65-S03",
+        "uc": 65,
+        "name": "Ngày âm",
+        "pass": true,
+        "ms": 179
+      },
+      {
+        "id": "UC65-S04",
+        "uc": 65,
+        "name": "Ngày chốt 0",
+        "pass": true,
+        "ms": 206
+      },
+      {
+        "id": "UC65-S05",
+        "uc": 65,
+        "name": "Ngưỡng âm",
+        "pass": true,
+        "ms": 199
+      },
+      {
+        "id": "UC66-S01",
+        "uc": 66,
+        "name": "Mã mới",
+        "pass": true,
+        "ms": 178
+      },
+      {
+        "id": "UC66-S02",
+        "uc": 66,
+        "name": "Mã đã có",
+        "pass": true,
+        "ms": 203
+      },
+      {
+        "id": "UC66-S03",
+        "uc": 66,
+        "name": "Giá âm",
+        "pass": true,
+        "ms": 213
+      },
+      {
+        "id": "UC66-S04",
+        "uc": 66,
+        "name": "Thiếu mã",
+        "pass": true,
+        "ms": 228
+      },
+      {
+        "id": "UC66-S05",
+        "uc": 66,
+        "name": "Nhập một lần",
+        "pass": true,
+        "ms": 216
+      },
+      {
+        "id": "UC67-S01",
+        "uc": 67,
+        "name": "Xuất 8 phòng",
+        "pass": true,
+        "ms": 234
+      },
+      {
+        "id": "UC67-S02",
+        "uc": 67,
+        "name": "Tệp chỉ có phòng",
+        "pass": true,
+        "ms": 212
+      },
+      {
+        "id": "UC67-S03",
+        "uc": 67,
+        "name": "Hết hạn khi sửa dữ liệu",
+        "pass": true,
+        "ms": 253
+      },
+      {
+        "id": "UC67-S04",
+        "uc": 67,
+        "name": "Chọn rỗng",
+        "pass": true,
+        "ms": 186
+      },
+      {
+        "id": "UC67-S05",
+        "uc": 67,
+        "name": "Không cho người thuê xuất",
+        "pass": true,
+        "ms": 194
+      },
+      {
+        "id": "UC68-S01",
+        "uc": 68,
+        "name": "Nhật ký sửa billingDay",
+        "pass": true,
+        "ms": 231
+      },
+      {
+        "id": "UC68-S02",
+        "uc": 68,
+        "name": "Nhật ký sửa anomalyThreshold",
+        "pass": true,
+        "ms": 218
+      },
+      {
+        "id": "UC68-S03",
+        "uc": 68,
+        "name": "Nhật ký sửa notificationDays",
+        "pass": true,
+        "ms": 228
+      },
+      {
+        "id": "UC68-S04",
+        "uc": 68,
+        "name": "Người thuê không xem nhật ký",
+        "pass": true,
+        "ms": 300
+      },
+      {
+        "id": "UC68-S05",
+        "uc": 68,
+        "name": "Chủ khác không xem nhật ký",
+        "pass": true,
+        "ms": 238
+      },
+      {
+        "id": "UC69-S01",
+        "uc": 69,
+        "name": "Số kỳ phân tích room_101",
+        "pass": true,
+        "ms": 225
+      },
+      {
+        "id": "UC69-S02",
+        "uc": 69,
+        "name": "Số kỳ phân tích room_102",
+        "pass": true,
+        "ms": 205
+      },
+      {
+        "id": "UC69-S03",
+        "uc": 69,
+        "name": "Số kỳ phân tích room_201",
+        "pass": true,
+        "ms": 200
+      },
+      {
+        "id": "UC69-S04",
+        "uc": 69,
+        "name": "Số kỳ phân tích room_301",
+        "pass": true,
+        "ms": 229
+      },
+      {
+        "id": "UC69-S05",
+        "uc": 69,
+        "name": "Số kỳ phân tích room_103",
+        "pass": true,
+        "ms": 231
+      },
+      {
+        "id": "UC70-S01",
+        "uc": 70,
+        "name": "Không có đột biến giả",
+        "pass": true,
+        "ms": 222
+      },
+      {
+        "id": "UC70-S02",
+        "uc": 70,
+        "name": "Không xem phòng khác",
+        "pass": true,
+        "ms": 205
+      },
+      {
+        "id": "UC70-S03",
+        "uc": 70,
+        "name": "Không dùng số chưa chốt",
+        "pass": true,
+        "ms": 208
+      },
+      {
+        "id": "UC70-S04",
+        "uc": 70,
+        "name": "Phát hiện tăng bất thường electric",
+        "pass": true,
+        "ms": 257
+      },
+      {
+        "id": "UC70-S05",
+        "uc": 70,
+        "name": "Phát hiện tăng bất thường water",
+        "pass": true,
+        "ms": 216
+      },
+      {
+        "id": "UC71-S01",
+        "uc": 71,
+        "name": "Giải thích hóa đơn mới nhất của tôi",
+        "pass": true,
+        "ms": 193
+      },
+      {
+        "id": "UC71-S02",
+        "uc": 71,
+        "name": "Công nợ phòng 101 tháng 10/2026",
+        "pass": true,
+        "ms": 194
+      },
+      {
+        "id": "UC71-S03",
+        "uc": 71,
+        "name": "Công nợ phòng 102 tháng 10/2026",
+        "pass": true,
+        "ms": 187
+      },
+      {
+        "id": "UC71-S04",
+        "uc": 71,
+        "name": "Công nợ tháng 09/2026",
+        "pass": true,
+        "ms": 181
+      },
+      {
+        "id": "UC71-S05",
+        "uc": 71,
+        "name": "Công nợ phòng 101 + 102",
+        "pass": true,
+        "ms": 190
+      },
+      {
+        "id": "UC72-S01",
+        "uc": 72,
+        "name": "Phòng nào còn trống?",
+        "pass": true,
+        "ms": 194
+      },
+      {
+        "id": "UC72-S02",
+        "uc": 72,
+        "name": "Công nợ P 101 tháng 10/2026",
+        "pass": true,
+        "ms": 186
+      },
+      {
+        "id": "UC72-S03",
+        "uc": 72,
+        "name": "Công nợ phòng 101 đến 102",
+        "pass": true,
+        "ms": 198
+      },
+      {
+        "id": "UC72-S04",
+        "uc": 72,
+        "name": "Công nợ phòng 101 T9/2026",
+        "pass": true,
+        "ms": 206
+      },
+      {
+        "id": "UC72-S05",
+        "uc": 72,
+        "name": "Công nợ phòng 101 09-2026",
+        "pass": true,
+        "ms": 194
+      },
+      {
+        "id": "UC72-S06",
+        "uc": 72,
+        "name": "Công nợ phòng 101 + 102",
+        "pass": true,
+        "ms": 192
+      },
+      {
+        "id": "UC72-S07",
+        "uc": 72,
+        "name": "Công nợ phòng 102 tháng 10/2026",
+        "pass": true,
+        "ms": 183
+      },
+      {
+        "id": "UC73-S01",
+        "uc": 73,
+        "name": "Soạn nhắc nợ phòng 101 tháng 10/2026 chu",
+        "pass": true,
+        "ms": 241
+      },
+      {
+        "id": "UC73-S02",
+        "uc": 73,
+        "name": "Soạn nhắc nợ tháng 09/2026 chu",
+        "pass": true,
+        "ms": 227
+      },
+      {
+        "id": "UC73-S03",
+        "uc": 73,
+        "name": "Soạn nhắc nợ phòng 101 tháng 10/2026 thue",
+        "pass": true,
+        "ms": 288
+      },
+      {
+        "id": "UC73-S04",
+        "uc": 73,
+        "name": "Soạn nhắc nợ phòng 101 đến 102 chu",
+        "pass": true,
+        "ms": 233
+      },
+      {
+        "id": "UC73-S05",
+        "uc": 73,
+        "name": "Soạn nhắc nợ phòng 102 tháng 10/2026 chu",
+        "pass": true,
+        "ms": 204
+      }
+    ],
+    "interface": [
+      {
+        "id": "UC15-S01",
+        "uc": 15,
+        "name": "Mở và hủy biểu mẫu tenants · chu",
+        "pass": true,
+        "ms": 3626,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC42-S01",
+        "uc": 42,
+        "name": "Mở và hủy biểu mẫu transactions · chu",
+        "pass": true,
+        "ms": 1360,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC08-S01",
+        "uc": 8,
+        "name": "Mở và hủy biểu mẫu properties · chu",
+        "pass": true,
+        "ms": 1753,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC33-S01",
+        "uc": 33,
+        "name": "Mở và hủy biểu mẫu invoices · chu",
+        "pass": true,
+        "ms": 2177,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC21-S01",
+        "uc": 21,
+        "name": "Mở và hủy biểu mẫu contracts · chu",
+        "pass": true,
+        "ms": 1595,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC30-S01",
+        "uc": 30,
+        "name": "Mở và hủy biểu mẫu services · chu",
+        "pass": true,
+        "ms": 2075,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC60-S01",
+        "uc": 60,
+        "name": "Mở và hủy biểu mẫu vehicles · chu",
+        "pass": true,
+        "ms": 1316,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC61-S01",
+        "uc": 61,
+        "name": "Mở và hủy biểu mẫu amenities · chu",
+        "pass": true,
+        "ms": 1441,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC50-S01",
+        "uc": 50,
+        "name": "Mở và hủy biểu mẫu handovers · chu",
+        "pass": true,
+        "ms": 1386,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC47-S01",
+        "uc": 47,
+        "name": "Mở và hủy biểu mẫu issues · chu",
+        "pass": true,
+        "ms": 1089,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC53-S01",
+        "uc": 53,
+        "name": "Mở và hủy biểu mẫu notifications · chu",
+        "pass": true,
+        "ms": 1327,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC58-S01",
+        "uc": 58,
+        "name": "Mở và hủy biểu mẫu documents · chu",
+        "pass": true,
+        "ms": 2115,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC49-S01",
+        "uc": 49,
+        "name": "Mở và hủy biểu mẫu assets · chu",
+        "pass": true,
+        "ms": 2124,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC40-S01",
+        "uc": 40,
+        "name": "Mở và hủy biểu mẫu deposits · chu",
+        "pass": true,
+        "ms": 1245,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC34-S01",
+        "uc": 34,
+        "name": "Mở và hủy biểu mẫu invoices · thue",
+        "pass": true,
+        "ms": 1123,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC24-S01",
+        "uc": 24,
+        "name": "Mở và hủy biểu mẫu contracts · thue",
+        "pass": true,
+        "ms": 1133,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC60-S02",
+        "uc": 60,
+        "name": "Mở và hủy biểu mẫu vehicles · thue",
+        "pass": true,
+        "ms": 1138,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC61-S02",
+        "uc": 61,
+        "name": "Mở và hủy biểu mẫu amenities · thue",
+        "pass": true,
+        "ms": 1182,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC50-S02",
+        "uc": 50,
+        "name": "Mở và hủy biểu mẫu handovers · thue",
+        "pass": true,
+        "ms": 1030,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC45-S01",
+        "uc": 45,
+        "name": "Mở và hủy biểu mẫu issues · thue",
+        "pass": true,
+        "ms": 1385,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC59-S01",
+        "uc": 59,
+        "name": "Mở và hủy biểu mẫu documents · thue",
+        "pass": true,
+        "ms": 1230,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC49-S02",
+        "uc": 49,
+        "name": "Mở và hủy biểu mẫu assets · thue",
+        "pass": true,
+        "ms": 1155,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC65-S01",
+        "uc": 65,
+        "name": "Phạm vi và bộ lọc settings chu",
+        "pass": true,
+        "ms": 1251,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC06-S01",
+        "uc": 6,
+        "name": "Phạm vi và bộ lọc profile chu",
+        "pass": true,
+        "ms": 1024,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC06-S02",
+        "uc": 6,
+        "name": "Phạm vi và bộ lọc profile thue",
+        "pass": true,
+        "ms": 1006,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC69-S01",
+        "uc": 69,
+        "name": "Phạm vi và bộ lọc insights chu",
+        "pass": true,
+        "ms": 1057,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC69-S02",
+        "uc": 69,
+        "name": "Phạm vi và bộ lọc insights thue",
+        "pass": true,
+        "ms": 1067,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC55-S01",
+        "uc": 55,
+        "name": "Phạm vi và bộ lọc notifications chu",
+        "pass": true,
+        "ms": 978,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC55-S02",
+        "uc": 55,
+        "name": "Phạm vi và bộ lọc notifications thue",
+        "pass": true,
+        "ms": 1068,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC27-S01",
+        "uc": 27,
+        "name": "Phạm vi và bộ lọc readings chu",
+        "pass": true,
+        "ms": 1148,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC27-S02",
+        "uc": 27,
+        "name": "Phạm vi và bộ lọc readings thue",
+        "pass": true,
+        "ms": 1105,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC14-S01",
+        "uc": 14,
+        "name": "Phạm vi và bộ lọc rooms chu",
+        "pass": true,
+        "ms": 990,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC57-S01",
+        "uc": 57,
+        "name": "Phạm vi và bộ lọc tickets chu",
+        "pass": true,
+        "ms": 953,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC57-S02",
+        "uc": 57,
+        "name": "Phạm vi và bộ lọc tickets thue",
+        "pass": true,
+        "ms": 932,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC37-S01",
+        "uc": 37,
+        "name": "Phạm vi và bộ lọc payments chu",
+        "pass": true,
+        "ms": 999,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC37-S02",
+        "uc": 37,
+        "name": "Phạm vi và bộ lọc payments thue",
+        "pass": true,
+        "ms": 1014,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC10-S01",
+        "uc": 10,
+        "name": "Phạm vi và bộ lọc dashboard chu",
+        "pass": true,
+        "ms": 964,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC10-S02",
+        "uc": 10,
+        "name": "Phạm vi và bộ lọc dashboard thue",
+        "pass": true,
+        "ms": 1030,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC62-S01",
+        "uc": 62,
+        "name": "Phạm vi và bộ lọc reports chu",
+        "pass": true,
+        "ms": 932,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC72-S01",
+        "uc": 72,
+        "name": "Phạm vi và bộ lọc assistant chu",
+        "pass": true,
+        "ms": 969,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC72-S02",
+        "uc": 72,
+        "name": "Phạm vi và bộ lọc assistant thue",
+        "pass": true,
+        "ms": 980,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC34-S02",
+        "uc": 34,
+        "name": "Nội dung dài chu 320",
+        "pass": true,
+        "ms": 1006,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC34-S03",
+        "uc": 34,
+        "name": "Nội dung dài chu 390",
+        "pass": true,
+        "ms": 983,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC34-S04",
+        "uc": 34,
+        "name": "Nội dung dài chu 1440",
+        "pass": true,
+        "ms": 1011,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC34-S05",
+        "uc": 34,
+        "name": "Nội dung dài thue 320",
+        "pass": true,
+        "ms": 969,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC34-S06",
+        "uc": 34,
+        "name": "Nội dung dài thue 390",
+        "pass": true,
+        "ms": 1022,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC34-S07",
+        "uc": 34,
+        "name": "Nội dung dài thue 1440",
+        "pass": true,
+        "ms": 973,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC62-S02",
+        "uc": 62,
+        "name": "In báo cáo dọc giữ đủ bảy cột và không tạo vùng cuộn",
+        "pass": true,
+        "ms": 1112,
+        "browser": "159.0.8154.113"
+      }
+    ],
+    "interface-webkit": [
+      {
+        "id": "UC15-S01",
+        "uc": 15,
+        "name": "Mở và hủy biểu mẫu tenants · chu",
+        "pass": true,
+        "ms": 3717,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC42-S01",
+        "uc": 42,
+        "name": "Mở và hủy biểu mẫu transactions · chu",
+        "pass": true,
+        "ms": 1796,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC08-S01",
+        "uc": 8,
+        "name": "Mở và hủy biểu mẫu properties · chu",
+        "pass": true,
+        "ms": 3453,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC33-S01",
+        "uc": 33,
+        "name": "Mở và hủy biểu mẫu invoices · chu",
+        "pass": true,
+        "ms": 4155,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC21-S01",
+        "uc": 21,
+        "name": "Mở và hủy biểu mẫu contracts · chu",
+        "pass": true,
+        "ms": 2992,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC30-S01",
+        "uc": 30,
+        "name": "Mở và hủy biểu mẫu services · chu",
+        "pass": true,
+        "ms": 3242,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC60-S01",
+        "uc": 60,
+        "name": "Mở và hủy biểu mẫu vehicles · chu",
+        "pass": true,
+        "ms": 2350,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC61-S01",
+        "uc": 61,
+        "name": "Mở và hủy biểu mẫu amenities · chu",
+        "pass": true,
+        "ms": 2548,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC50-S01",
+        "uc": 50,
+        "name": "Mở và hủy biểu mẫu handovers · chu",
+        "pass": true,
+        "ms": 2573,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC47-S01",
+        "uc": 47,
+        "name": "Mở và hủy biểu mẫu issues · chu",
+        "pass": true,
+        "ms": 2056,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC53-S01",
+        "uc": 53,
+        "name": "Mở và hủy biểu mẫu notifications · chu",
+        "pass": true,
+        "ms": 2212,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC58-S01",
+        "uc": 58,
+        "name": "Mở và hủy biểu mẫu documents · chu",
+        "pass": true,
+        "ms": 3348,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC49-S01",
+        "uc": 49,
+        "name": "Mở và hủy biểu mẫu assets · chu",
+        "pass": true,
+        "ms": 3425,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC40-S01",
+        "uc": 40,
+        "name": "Mở và hủy biểu mẫu deposits · chu",
+        "pass": true,
+        "ms": 2245,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC34-S01",
+        "uc": 34,
+        "name": "Mở và hủy biểu mẫu invoices · thue",
+        "pass": true,
+        "ms": 2020,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC24-S01",
+        "uc": 24,
+        "name": "Mở và hủy biểu mẫu contracts · thue",
+        "pass": true,
+        "ms": 2009,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC60-S02",
+        "uc": 60,
+        "name": "Mở và hủy biểu mẫu vehicles · thue",
+        "pass": true,
+        "ms": 2315,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC61-S02",
+        "uc": 61,
+        "name": "Mở và hủy biểu mẫu amenities · thue",
+        "pass": true,
+        "ms": 2082,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC50-S02",
+        "uc": 50,
+        "name": "Mở và hủy biểu mẫu handovers · thue",
+        "pass": true,
+        "ms": 2100,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC45-S01",
+        "uc": 45,
+        "name": "Mở và hủy biểu mẫu issues · thue",
+        "pass": true,
+        "ms": 2691,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC59-S01",
+        "uc": 59,
+        "name": "Mở và hủy biểu mẫu documents · thue",
+        "pass": true,
+        "ms": 1984,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC49-S02",
+        "uc": 49,
+        "name": "Mở và hủy biểu mẫu assets · thue",
+        "pass": true,
+        "ms": 1924,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC65-S01",
+        "uc": 65,
+        "name": "Phạm vi và bộ lọc settings chu",
+        "pass": true,
+        "ms": 2574,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC06-S01",
+        "uc": 6,
+        "name": "Phạm vi và bộ lọc profile chu",
+        "pass": true,
+        "ms": 1705,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC06-S02",
+        "uc": 6,
+        "name": "Phạm vi và bộ lọc profile thue",
+        "pass": true,
+        "ms": 1738,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC69-S01",
+        "uc": 69,
+        "name": "Phạm vi và bộ lọc insights chu",
+        "pass": true,
+        "ms": 2022,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC69-S02",
+        "uc": 69,
+        "name": "Phạm vi và bộ lọc insights thue",
+        "pass": true,
+        "ms": 1993,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC55-S01",
+        "uc": 55,
+        "name": "Phạm vi và bộ lọc notifications chu",
+        "pass": true,
+        "ms": 1680,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC55-S02",
+        "uc": 55,
+        "name": "Phạm vi và bộ lọc notifications thue",
+        "pass": true,
+        "ms": 1607,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC27-S01",
+        "uc": 27,
+        "name": "Phạm vi và bộ lọc readings chu",
+        "pass": true,
+        "ms": 1790,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC27-S02",
+        "uc": 27,
+        "name": "Phạm vi và bộ lọc readings thue",
+        "pass": true,
+        "ms": 1716,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC14-S01",
+        "uc": 14,
+        "name": "Phạm vi và bộ lọc rooms chu",
+        "pass": true,
+        "ms": 1839,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC57-S01",
+        "uc": 57,
+        "name": "Phạm vi và bộ lọc tickets chu",
+        "pass": true,
+        "ms": 1655,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC57-S02",
+        "uc": 57,
+        "name": "Phạm vi và bộ lọc tickets thue",
+        "pass": true,
+        "ms": 1635,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC37-S01",
+        "uc": 37,
+        "name": "Phạm vi và bộ lọc payments chu",
+        "pass": true,
+        "ms": 1685,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC37-S02",
+        "uc": 37,
+        "name": "Phạm vi và bộ lọc payments thue",
+        "pass": true,
+        "ms": 1707,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC10-S01",
+        "uc": 10,
+        "name": "Phạm vi và bộ lọc dashboard chu",
+        "pass": true,
+        "ms": 1626,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC10-S02",
+        "uc": 10,
+        "name": "Phạm vi và bộ lọc dashboard thue",
+        "pass": true,
+        "ms": 1706,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC62-S01",
+        "uc": 62,
+        "name": "Phạm vi và bộ lọc reports chu",
+        "pass": true,
+        "ms": 1613,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC72-S01",
+        "uc": 72,
+        "name": "Phạm vi và bộ lọc assistant chu",
+        "pass": true,
+        "ms": 1675,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC72-S02",
+        "uc": 72,
+        "name": "Phạm vi và bộ lọc assistant thue",
+        "pass": true,
+        "ms": 1764,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC34-S02",
+        "uc": 34,
+        "name": "Nội dung dài chu 320",
+        "pass": true,
+        "ms": 1702,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC34-S03",
+        "uc": 34,
+        "name": "Nội dung dài chu 390",
+        "pass": true,
+        "ms": 1696,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC34-S04",
+        "uc": 34,
+        "name": "Nội dung dài chu 1440",
+        "pass": true,
+        "ms": 1685,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC34-S05",
+        "uc": 34,
+        "name": "Nội dung dài thue 320",
+        "pass": true,
+        "ms": 1643,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC34-S06",
+        "uc": 34,
+        "name": "Nội dung dài thue 390",
+        "pass": true,
+        "ms": 1587,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC34-S07",
+        "uc": 34,
+        "name": "Nội dung dài thue 1440",
+        "pass": true,
+        "ms": 1647,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC62-S02",
+        "uc": 62,
+        "name": "In báo cáo dọc giữ đủ bảy cột và không tạo vùng cuộn",
+        "pass": true,
+        "ms": 1689,
+        "browser": "26.5"
+      }
+    ],
+    "journeys": [
+      {
+        "id": "UC08-S01",
+        "uc": 8,
+        "name": "Thêm cơ sở từ thanh công cụ",
+        "pass": true,
+        "ms": 2798,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC08-S02",
+        "uc": 8,
+        "name": "Quản lý cơ sở edit",
+        "pass": true,
+        "ms": 1286,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC08-S03",
+        "uc": 8,
+        "name": "Quản lý cơ sở archive",
+        "pass": true,
+        "ms": 1137,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC08-S04",
+        "uc": 8,
+        "name": "Quản lý cơ sở delete",
+        "pass": true,
+        "ms": 1148,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC12-S01",
+        "uc": 12,
+        "name": "Tạo phòng kèm ảnh",
+        "pass": true,
+        "ms": 1461,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC14-S01",
+        "uc": 14,
+        "name": "Xuất Excel phòng theo bộ lọc",
+        "pass": true,
+        "ms": 1464,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC26-S01",
+        "uc": 26,
+        "name": "Đăng ký công tơ mới",
+        "pass": true,
+        "ms": 1684,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC32-S01",
+        "uc": 32,
+        "name": "Tạo nháp hàng loạt không phát hành",
+        "pass": true,
+        "ms": 1269,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC33-S01",
+        "uc": 33,
+        "name": "Sau khi xung đột phải xem lại rồi mới phát hành",
+        "pass": true,
+        "ms": 1459,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC35-S01",
+        "uc": 35,
+        "name": "Tôi đã chuyển khoản",
+        "pass": true,
+        "ms": 1332,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC35-S02",
+        "uc": 35,
+        "name": "Yêu cầu rà soát",
+        "pass": true,
+        "ms": 1195,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC37-S01",
+        "uc": 37,
+        "name": "Nhắc thanh toán",
+        "pass": true,
+        "ms": 1113,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC37-S02",
+        "uc": 37,
+        "name": "Hoàn tiền hóa đơn",
+        "pass": true,
+        "ms": 1246,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC39-S01",
+        "uc": 39,
+        "name": "Đối chiếu đủ",
+        "pass": true,
+        "ms": 1164,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC39-S02",
+        "uc": 39,
+        "name": "Từ chối báo nhận",
+        "pass": true,
+        "ms": 1171,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC45-S01",
+        "uc": 45,
+        "name": "Báo sự cố có ảnh qua hai bước",
+        "pass": true,
+        "ms": 1233,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC56-S01",
+        "uc": 56,
+        "name": "Hai vai trao đổi trên cùng phiếu",
+        "pass": true,
+        "ms": 2147,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC58-S01",
+        "uc": 58,
+        "name": "Tạo tài liệu và sửa nội dung",
+        "pass": true,
+        "ms": 1380,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC73-S01",
+        "uc": 73,
+        "name": "Soạn nháp nhắc nợ và kiểm tra lại người nhận",
+        "pass": true,
+        "ms": 1377,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC19-S01",
+        "uc": 19,
+        "name": "Người thuê đề nghị và chủ kiểm tra xóa dữ liệu",
+        "pass": true,
+        "ms": 2182,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC66-S01",
+        "uc": 66,
+        "name": "Bảng nhập có dòng lỗi và sửa lại",
+        "pass": true,
+        "ms": 1097,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC68-S01",
+        "uc": 68,
+        "name": "Lịch sử sửa và đọc lại bộ lọc",
+        "pass": true,
+        "ms": 1224,
+        "browser": "159.0.8154.113"
+      }
+    ],
+    "journeys-webkit": [
+      {
+        "id": "UC08-S01",
+        "uc": 8,
+        "name": "Thêm cơ sở từ thanh công cụ",
+        "pass": true,
+        "ms": 2591,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC08-S02",
+        "uc": 8,
+        "name": "Quản lý cơ sở edit",
+        "pass": true,
+        "ms": 2422,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC08-S03",
+        "uc": 8,
+        "name": "Quản lý cơ sở archive",
+        "pass": true,
+        "ms": 2314,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC08-S04",
+        "uc": 8,
+        "name": "Quản lý cơ sở delete",
+        "pass": true,
+        "ms": 2264,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC12-S01",
+        "uc": 12,
+        "name": "Tạo phòng kèm ảnh",
+        "pass": true,
+        "ms": 2401,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC14-S01",
+        "uc": 14,
+        "name": "Xuất Excel phòng theo bộ lọc",
+        "pass": true,
+        "ms": 2224,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC26-S01",
+        "uc": 26,
+        "name": "Đăng ký công tơ mới",
+        "pass": true,
+        "ms": 2708,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC32-S01",
+        "uc": 32,
+        "name": "Tạo nháp hàng loạt không phát hành",
+        "pass": true,
+        "ms": 2444,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC33-S01",
+        "uc": 33,
+        "name": "Sau khi xung đột phải xem lại rồi mới phát hành",
+        "pass": true,
+        "ms": 2913,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC35-S01",
+        "uc": 35,
+        "name": "Tôi đã chuyển khoản",
+        "pass": true,
+        "ms": 2347,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC35-S02",
+        "uc": 35,
+        "name": "Yêu cầu rà soát",
+        "pass": true,
+        "ms": 2443,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC37-S01",
+        "uc": 37,
+        "name": "Nhắc thanh toán",
+        "pass": true,
+        "ms": 2155,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC37-S02",
+        "uc": 37,
+        "name": "Hoàn tiền hóa đơn",
+        "pass": true,
+        "ms": 2325,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC39-S01",
+        "uc": 39,
+        "name": "Đối chiếu đủ",
+        "pass": true,
+        "ms": 2034,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC39-S02",
+        "uc": 39,
+        "name": "Từ chối báo nhận",
+        "pass": true,
+        "ms": 1807,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC45-S01",
+        "uc": 45,
+        "name": "Báo sự cố có ảnh qua hai bước",
+        "pass": true,
+        "ms": 2335,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC56-S01",
+        "uc": 56,
+        "name": "Hai vai trao đổi trên cùng phiếu",
+        "pass": true,
+        "ms": 3842,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC58-S01",
+        "uc": 58,
+        "name": "Tạo tài liệu và sửa nội dung",
+        "pass": true,
+        "ms": 2585,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC73-S01",
+        "uc": 73,
+        "name": "Soạn nháp nhắc nợ và kiểm tra lại người nhận",
+        "pass": true,
+        "ms": 2793,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC19-S01",
+        "uc": 19,
+        "name": "Người thuê đề nghị và chủ kiểm tra xóa dữ liệu",
+        "pass": true,
+        "ms": 4681,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC66-S01",
+        "uc": 66,
+        "name": "Bảng nhập có dòng lỗi và sửa lại",
+        "pass": true,
+        "ms": 2169,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC68-S01",
+        "uc": 68,
+        "name": "Lịch sử sửa và đọc lại bộ lọc",
+        "pass": true,
+        "ms": 2457,
+        "browser": "26.5"
+      }
+    ],
+    "navigation": [
+      {
+        "id": "UC06-S01",
+        "uc": 6,
+        "name": "Mở tài khoản từ menu khi đang dùng bàn phím",
+        "pass": true,
+        "ms": 2583,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC10-S01",
+        "uc": 10,
+        "name": "Bấm mục khác sau khi mở menu nhanh bằng bàn phím",
+        "pass": true,
+        "ms": 1208,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC62-S01",
+        "uc": 62,
+        "name": "Xuất báo cáo Excel và đọc lại chữ ký tệp tải về",
+        "pass": true,
+        "ms": 1287,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC34-S01",
+        "uc": 34,
+        "name": "PDF máy chủ và bản dự phòng khi máy chủ không thể kết xuất",
+        "pass": true,
+        "ms": 3130,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC67-S01",
+        "uc": 67,
+        "name": "Mẫu nhập phòng tải nhẹ và đọc lại trong trình duyệt",
+        "pass": true,
+        "ms": 1644,
+        "browser": "159.0.8154.113"
+      }
+    ],
+    "navigation-webkit": [
+      {
+        "id": "UC06-S01",
+        "uc": 6,
+        "name": "Mở tài khoản từ menu khi đang dùng bàn phím",
+        "pass": true,
+        "ms": 2076,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC10-S01",
+        "uc": 10,
+        "name": "Bấm mục khác sau khi mở menu nhanh bằng bàn phím",
+        "pass": true,
+        "ms": 1838,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC62-S01",
+        "uc": 62,
+        "name": "Xuất báo cáo Excel và đọc lại chữ ký tệp tải về",
+        "pass": true,
+        "ms": 2238,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC34-S01",
+        "uc": 34,
+        "name": "PDF máy chủ và bản dự phòng khi máy chủ không thể kết xuất",
+        "pass": true,
+        "ms": 3591,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC67-S01",
+        "uc": 67,
+        "name": "Mẫu nhập phòng tải nhẹ và đọc lại trong trình duyệt",
+        "pass": true,
+        "ms": 2726,
+        "browser": "26.5"
+      }
+    ],
+    "recovery": [
+      {
+        "id": "UC29-S01",
+        "uc": 29,
+        "name": "Chặn chỉ số giảm, đổi cách nhập, mở khóa có lý do và lưu lại",
+        "pass": true,
+        "ms": 3743,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC29-S02",
+        "uc": 29,
+        "name": "Bỏ qua đề nghị chốt bất thường phải giữ nháp",
+        "pass": true,
+        "ms": 1126,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC67-S01",
+        "uc": 67,
+        "name": "Đổi phạm vi sau xem trước và thay đổi dữ liệu trước khi tải",
+        "pass": true,
+        "ms": 2316,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC03-S01",
+        "uc": 3,
+        "name": "Mất kết nối khi khởi động và kết nối lại không mất phiên",
+        "pass": true,
+        "ms": 1956,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC09-S01",
+        "uc": 9,
+        "name": "Lưu nội quy nhưng mất phản hồi tải lại không tạo thêm lần cập nhật",
+        "pass": true,
+        "ms": 1696,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC49-S01",
+        "uc": 49,
+        "name": "Gỡ ảnh vừa chọn rồi chọn lại trước khi cập nhật tài sản",
+        "pass": true,
+        "ms": 1223,
+        "browser": "159.0.8154.113"
+      }
+    ],
+    "recovery-webkit": [
+      {
+        "id": "UC29-S01",
+        "uc": 29,
+        "name": "Chặn chỉ số giảm, đổi cách nhập, mở khóa có lý do và lưu lại",
+        "pass": true,
+        "ms": 3755,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC29-S02",
+        "uc": 29,
+        "name": "Bỏ qua đề nghị chốt bất thường phải giữ nháp",
+        "pass": true,
+        "ms": 2203,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC67-S01",
+        "uc": 67,
+        "name": "Đổi phạm vi sau xem trước và thay đổi dữ liệu trước khi tải",
+        "pass": true,
+        "ms": 6348,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC03-S01",
+        "uc": 3,
+        "name": "Mất kết nối khi khởi động và kết nối lại không mất phiên",
+        "pass": true,
+        "ms": 2878,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC09-S01",
+        "uc": 9,
+        "name": "Lưu nội quy nhưng mất phản hồi tải lại không tạo thêm lần cập nhật",
+        "pass": true,
+        "ms": 2718,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC49-S01",
+        "uc": 49,
+        "name": "Gỡ ảnh vừa chọn rồi chọn lại trước khi cập nhật tài sản",
+        "pass": true,
+        "ms": 2326,
+        "browser": "26.5"
+      }
+    ],
+    "settlements": [
+      {
+        "id": "UC12-S01",
+        "uc": 12,
+        "name": "Đổi trạng thái bảo trì khi đang cho thuê vẫn giữ người ở",
+        "pass": true,
+        "ms": 3047,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC23-S01",
+        "uc": 23,
+        "name": "Nhắc hết hạn không mở hộp đồng ý thay người thuê",
+        "pass": true,
+        "ms": 2108,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC25-S01",
+        "uc": 25,
+        "name": "Đề nghị gia hạn và rút đề nghị",
+        "pass": true,
+        "ms": 1443,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC25-S02",
+        "uc": 25,
+        "name": "Đề nghị trả phòng và rút đề nghị",
+        "pass": true,
+        "ms": 1345,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC21-S01",
+        "uc": 21,
+        "name": "Gia hạn rồi đọc đúng phiên bản mới ở tài khoản thuê",
+        "pass": true,
+        "ms": 2111,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC33-S01",
+        "uc": 33,
+        "name": "Huỷ hóa đơn không có thanh toán, lưu lý do",
+        "pass": true,
+        "ms": 1233,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC37-S01",
+        "uc": 37,
+        "name": "Số dư sau khi ghi thu vượt hóa đơn fromBill",
+        "pass": true,
+        "ms": 1544,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC37-S02",
+        "uc": 37,
+        "name": "Số dư sau khi ghi thu vượt hóa đơn fromCredit",
+        "pass": true,
+        "ms": 2258,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC37-S03",
+        "uc": 37,
+        "name": "Số dư sau khi ghi thu vượt hóa đơn return",
+        "pass": true,
+        "ms": 2318,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC42-S01",
+        "uc": 42,
+        "name": "Đối chiếu lại thu gốc ngay trong sổ thu chi",
+        "pass": true,
+        "ms": 1465,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC43-S01",
+        "uc": 43,
+        "name": "Tệp Excel và CSV chỉ ghi đúng tháng, không trộn danh mục",
+        "pass": true,
+        "ms": 1667,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC42-S02",
+        "uc": 42,
+        "name": "Không cho xóa khi cửa sổ khác vừa sửa bút toán",
+        "pass": true,
+        "ms": 2384,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC41-S01",
+        "uc": 41,
+        "name": "Quyết toán có phản đối, sửa số tiền, đồng ý và hoàn phần còn lại",
+        "pass": true,
+        "ms": 5645,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC37-S04",
+        "uc": 37,
+        "name": "Hai lần ghi thu giống nhau phải đối chiếu trước khi ghi thêm",
+        "pass": true,
+        "ms": 1728,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC37-S05",
+        "uc": 37,
+        "name": "Cùng mã ngân hàng ở hai biểu mẫu không thể ghi thêm dù đổi số tiền hoặc ngày",
+        "pass": true,
+        "ms": 1690,
+        "browser": "159.0.8154.113"
+      }
+    ],
+    "settlements-webkit": [
+      {
+        "id": "UC12-S01",
+        "uc": 12,
+        "name": "Đổi trạng thái bảo trì khi đang cho thuê vẫn giữ người ở",
+        "pass": true,
+        "ms": 2696,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC23-S01",
+        "uc": 23,
+        "name": "Nhắc hết hạn không mở hộp đồng ý thay người thuê",
+        "pass": true,
+        "ms": 3193,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC25-S01",
+        "uc": 25,
+        "name": "Đề nghị gia hạn và rút đề nghị",
+        "pass": true,
+        "ms": 2913,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC25-S02",
+        "uc": 25,
+        "name": "Đề nghị trả phòng và rút đề nghị",
+        "pass": true,
+        "ms": 2909,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC21-S01",
+        "uc": 21,
+        "name": "Gia hạn rồi đọc đúng phiên bản mới ở tài khoản thuê",
+        "pass": true,
+        "ms": 3934,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC33-S01",
+        "uc": 33,
+        "name": "Huỷ hóa đơn không có thanh toán, lưu lý do",
+        "pass": true,
+        "ms": 2367,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC37-S01",
+        "uc": 37,
+        "name": "Số dư sau khi ghi thu vượt hóa đơn fromBill",
+        "pass": true,
+        "ms": 3018,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC37-S02",
+        "uc": 37,
+        "name": "Số dư sau khi ghi thu vượt hóa đơn fromCredit",
+        "pass": true,
+        "ms": 4376,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC37-S03",
+        "uc": 37,
+        "name": "Số dư sau khi ghi thu vượt hóa đơn return",
+        "pass": true,
+        "ms": 4221,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC42-S01",
+        "uc": 42,
+        "name": "Đối chiếu lại thu gốc ngay trong sổ thu chi",
+        "pass": true,
+        "ms": 2050,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC43-S01",
+        "uc": 43,
+        "name": "Tệp Excel và CSV chỉ ghi đúng tháng, không trộn danh mục",
+        "pass": true,
+        "ms": 2264,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC42-S02",
+        "uc": 42,
+        "name": "Không cho xóa khi cửa sổ khác vừa sửa bút toán",
+        "pass": true,
+        "ms": 3837,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC41-S01",
+        "uc": 41,
+        "name": "Quyết toán có phản đối, sửa số tiền, đồng ý và hoàn phần còn lại",
+        "pass": true,
+        "ms": 10349,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC37-S04",
+        "uc": 37,
+        "name": "Hai lần ghi thu giống nhau phải đối chiếu trước khi ghi thêm",
+        "pass": true,
+        "ms": 3513,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC37-S05",
+        "uc": 37,
+        "name": "Cùng mã ngân hàng ở hai biểu mẫu không thể ghi thêm dù đổi số tiền hoặc ngày",
+        "pass": true,
+        "ms": 3064,
+        "browser": "26.5"
+      }
+    ],
+    "workspace": [
+      {
+        "id": "UC05-S01",
+        "uc": 5,
+        "name": "Đổi mật khẩu bằng hộp thư thử rồi vào lại từ điện thoại",
+        "pass": true,
+        "ms": 2892,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC02-S01",
+        "uc": 2,
+        "name": "Đăng ký mới, gửi lại, xác minh và kiểm tra tài khoản chưa liên kết",
+        "pass": true,
+        "ms": 1598,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC04-S01",
+        "uc": 4,
+        "name": "Điện thoại đóng menu và đăng xuất mọi thiết bị chu",
+        "pass": true,
+        "ms": 1469,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC07-S01",
+        "uc": 7,
+        "name": "Cập nhật tùy chọn thư và hồ sơ chu",
+        "pass": true,
+        "ms": 1186,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC04-S02",
+        "uc": 4,
+        "name": "Điện thoại đóng menu và đăng xuất mọi thiết bị thue",
+        "pass": true,
+        "ms": 1393,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC07-S02",
+        "uc": 7,
+        "name": "Cập nhật tùy chọn thư và hồ sơ thue",
+        "pass": true,
+        "ms": 1115,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC05-S02",
+        "uc": 5,
+        "name": "Đổi mật khẩu rồi đăng nhập lại bằng mật khẩu mới",
+        "pass": true,
+        "ms": 1914,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC34-S01",
+        "uc": 34,
+        "name": "Tìm từ khóa bằng bàn phím, mở bản ghi rồi quay lại",
+        "pass": true,
+        "ms": 1540,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC08-S01",
+        "uc": 8,
+        "name": "Thu gọn thanh bên và chuyển cơ sở bằng bàn phím",
+        "pass": true,
+        "ms": 1355,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC17-S01",
+        "uc": 17,
+        "name": "Xem trước đổi phòng, đổi nội dung, lên lịch và hủy",
+        "pass": true,
+        "ms": 1489,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC30-S01",
+        "uc": 30,
+        "name": "Áp dụng một dịch vụ cho một phòng và hợp đồng",
+        "pass": true,
+        "ms": 1194,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC53-S01",
+        "uc": 53,
+        "name": "Chọn lại phạm vi, gửi kèm file, người thuê đánh dấu đã đọc",
+        "pass": true,
+        "ms": 2172,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC47-S01",
+        "uc": 47,
+        "name": "Báo đã xử lý kèm chi phí và nhận đánh giá",
+        "pass": true,
+        "ms": 2277,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC65-S01",
+        "uc": 65,
+        "name": "Đổi biểu giá và cấu hình nhắc lịch",
+        "pass": true,
+        "ms": 1253,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC66-S01",
+        "uc": 66,
+        "name": "Tải mẫu nhập rooms",
+        "pass": true,
+        "ms": 1231,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC66-S02",
+        "uc": 66,
+        "name": "Tải mẫu nhập tenants",
+        "pass": true,
+        "ms": 1145,
+        "browser": "159.0.8154.113"
+      },
+      {
+        "id": "UC36-S01",
+        "uc": 36,
+        "name": "Thử QR riêng trước khi lưu, hóa đơn người thuê dùng đúng STK và số dư",
+        "pass": true,
+        "ms": 2257,
+        "browser": "159.0.8154.113"
+      }
+    ],
+    "workspace-webkit": [
+      {
+        "id": "UC05-S01",
+        "uc": 5,
+        "name": "Đổi mật khẩu bằng hộp thư thử rồi vào lại từ điện thoại",
+        "pass": true,
+        "ms": 2701,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC02-S01",
+        "uc": 2,
+        "name": "Đăng ký mới, gửi lại, xác minh và kiểm tra tài khoản chưa liên kết",
+        "pass": true,
+        "ms": 2901,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC04-S01",
+        "uc": 4,
+        "name": "Điện thoại đóng menu và đăng xuất mọi thiết bị chu",
+        "pass": true,
+        "ms": 2899,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC07-S01",
+        "uc": 7,
+        "name": "Cập nhật tùy chọn thư và hồ sơ chu",
+        "pass": true,
+        "ms": 2067,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC04-S02",
+        "uc": 4,
+        "name": "Điện thoại đóng menu và đăng xuất mọi thiết bị thue",
+        "pass": true,
+        "ms": 2867,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC07-S02",
+        "uc": 7,
+        "name": "Cập nhật tùy chọn thư và hồ sơ thue",
+        "pass": true,
+        "ms": 2123,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC05-S02",
+        "uc": 5,
+        "name": "Đổi mật khẩu rồi đăng nhập lại bằng mật khẩu mới",
+        "pass": true,
+        "ms": 2952,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC34-S01",
+        "uc": 34,
+        "name": "Tìm từ khóa bằng bàn phím, mở bản ghi rồi quay lại",
+        "pass": true,
+        "ms": 2727,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC08-S01",
+        "uc": 8,
+        "name": "Thu gọn thanh bên và chuyển cơ sở bằng bàn phím",
+        "pass": true,
+        "ms": 2503,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC17-S01",
+        "uc": 17,
+        "name": "Xem trước đổi phòng, đổi nội dung, lên lịch và hủy",
+        "pass": true,
+        "ms": 3253,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC30-S01",
+        "uc": 30,
+        "name": "Áp dụng một dịch vụ cho một phòng và hợp đồng",
+        "pass": true,
+        "ms": 2304,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC53-S01",
+        "uc": 53,
+        "name": "Chọn lại phạm vi, gửi kèm file, người thuê đánh dấu đã đọc",
+        "pass": true,
+        "ms": 4334,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC47-S01",
+        "uc": 47,
+        "name": "Báo đã xử lý kèm chi phí và nhận đánh giá",
+        "pass": true,
+        "ms": 4359,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC65-S01",
+        "uc": 65,
+        "name": "Đổi biểu giá và cấu hình nhắc lịch",
+        "pass": true,
+        "ms": 2362,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC66-S01",
+        "uc": 66,
+        "name": "Tải mẫu nhập rooms",
+        "pass": true,
+        "ms": 2245,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC66-S02",
+        "uc": 66,
+        "name": "Tải mẫu nhập tenants",
+        "pass": true,
+        "ms": 2238,
+        "browser": "26.5"
+      },
+      {
+        "id": "UC36-S01",
+        "uc": 36,
+        "name": "Thử QR riêng trước khi lưu, hóa đơn người thuê dùng đúng STK và số dư",
+        "pass": true,
+        "ms": 4526,
+        "browser": "26.5"
+      }
+    ]
+  },
+  "http": {
+    "node": [
+      {
+        "name": "AI endpoints require authentication and advertise only implemented local capabilities",
+        "status": "Pass"
+      },
+      {
+        "name": "copilot validates selectors, narrows sources and keeps/clears history per authenticated user",
+        "status": "Pass"
+      },
+      {
+        "name": "repair classification returns urgent human-confirmed advice without creating or modifying an issue",
+        "status": "Pass"
+      },
+      {
+        "name": "removed meter recognition endpoints remain unavailable for every authenticated role",
+        "status": "Pass"
+      },
+      {
+        "name": "meter photo uploads and legacy previews preserve actual format and file access",
+        "status": "Pass"
+      },
+      {
+        "name": "UC70 finalization delivers scoped alerts before either user opens the dashboard",
+        "status": "Pass"
+      },
+      {
+        "name": "utility alerts respect scope, persist per-user review, deduplicate notifications and disappear after correction",
+        "status": "Pass"
+      },
+      {
+        "name": "a changed same-ID utility spike invalidates the old review and notification read state",
+        "status": "Pass"
+      },
+      {
+        "name": "a tenant with short permitted history cannot erase an owner utility warning during bootstrap",
+        "status": "Pass"
+      },
+      {
+        "name": "historical utility warnings can be reviewed only with a valid permitted room and period",
+        "status": "Pass"
+      },
+      {
+        "name": "separate electricity and water evidence is persisted, tenant-visible and owner-checked",
+        "status": "Pass"
+      },
+      {
+        "name": "resend refund, allocation and remaining credit concurrently across sessions",
+        "status": "Pass"
+      },
+      {
+        "name": "resend expense and reply without duplicating effects or accepting changed contents",
+        "status": "Pass"
+      },
+      {
+        "name": "past booking and duplicate bookings from one tenant do not consume capacity",
+        "status": "Pass"
+      },
+      {
+        "name": "stale reply cannot silently append to a resolved ticket",
+        "status": "Pass"
+      },
+      {
+        "name": "bulk alert sync reads each data set at most once and preserves existing alerts",
+        "status": "Pass"
+      },
+      {
+        "name": "two owner sessions cannot collect the same balance or reuse a receipt ID for another amount",
+        "status": "Pass"
+      },
+      {
+        "name": "cash amounts reject booleans, arrays, fractions and unsafe values without writing a journal",
+        "status": "Pass"
+      },
+      {
+        "name": "two sessions cannot refund the same cash surplus twice",
+        "status": "Pass"
+      },
+      {
+        "name": "two drafts for one room cannot both become active from concurrent owner sessions",
+        "status": "Pass"
+      },
+      {
+        "name": "tenant update signal follows changed payment destination only for the current property",
+        "status": "Pass"
+      },
+      {
+        "name": "owner summaries keep totals while audited detail, default API and personal costs retain lines",
+        "status": "Pass"
+      },
+      {
+        "name": "retry after losing a ticket response creates one ticket per submission, not per title",
+        "status": "Pass"
+      },
+      {
+        "name": "both roles observe payment changes but another tenant’s bill does not invalidate the current tenant",
+        "status": "Pass"
+      },
+      {
+        "name": "large scoped export completes in the background and its file belongs to the requesting landlord",
+        "status": "Pass"
+      },
+      {
+        "name": "verified tenant without a room can change password and invalidate the old session",
+        "status": "Pass"
+      },
+      {
+        "name": "support replies and status changes notify only the other party",
+        "status": "Pass"
+      },
+      {
+        "name": "UC67 Node exposes the linked requester’s result and retains contact data during an active tenancy",
+        "status": "Pass"
+      },
+      {
+        "name": "UC20 confirms future contracts without occupying a room early or promising it twice",
+        "status": "Pass"
+      },
+      {
+        "name": "UC21 prices invoices by the addendum effective date and requires agreement for split months",
+        "status": "Pass"
+      },
+      {
+        "name": "UC42 corrects the original receipt, invoice and ledger together and rejects stale confirmations",
+        "status": "Pass"
+      },
+      {
+        "name": "UC04 signs out all sessions of the current account only",
+        "status": "Pass"
+      },
+      {
+        "name": "UC25 duplicate tenancy requests return the pending ticket and withdrawing it allows a new request",
+        "status": "Pass"
+      },
+      {
+        "name": "strict owner and tenant data boundaries",
+        "status": "Pass"
+      },
+      {
+        "name": "invoice validation, duplicate prevention and concurrent partial payment",
+        "status": "Pass"
+      },
+      {
+        "name": "contract overlap, renewal acknowledgement and move-out settlement",
+        "status": "Pass"
+      },
+      {
+        "name": "two-party maintenance workflow, support ticket reopen and notification read state",
+        "status": "Pass"
+      },
+      {
+        "name": "only tenants create support tickets while landlords receive and respond within their own scope",
+        "status": "Pass"
+      },
+      {
+        "name": "invite linking, local mail tokens, reset invalidation and origin protection",
+        "status": "Pass"
+      },
+      {
+        "name": "UC18 Node registers with a different email and links only after scoped approval",
+        "status": "Pass"
+      },
+      {
+        "name": "authorized file association, atomic imports and amenity capacity",
+        "status": "Pass"
+      },
+      {
+        "name": "due reminders deduplicate, retain read state and follow remaining balances",
+        "status": "Pass"
+      },
+      {
+        "name": "itemized service quantities and vehicle fees persist in unpublished invoice drafts",
+        "status": "Pass"
+      },
+      {
+        "name": "profile image ownership, gallery ACL and persisted notification preferences",
+        "status": "Pass"
+      },
+      {
+        "name": "registration resend identifies the local outbox and keeps the response generic",
+        "status": "Pass"
+      },
+      {
+        "name": "SMTP delivery uses verified TLS config and local outbox stores success or failure safely",
+        "status": "Pass"
+      },
+      {
+        "name": "identity numbers encrypted at rest, persistent and recoverable from full backup",
+        "status": "Pass"
+      },
+      {
+        "name": "M06 non-meter billing accepts per-person and fixed rates without finalized readings",
+        "status": "Pass"
+      },
+      {
+        "name": "M06 meter replacement before reading entry preserves every meter segment in consumption",
+        "status": "Pass"
+      },
+      {
+        "name": "M09 tenant transfer reports remain pending until landlord confirmation",
+        "status": "Pass"
+      },
+      {
+        "name": "M10 deposit settlement requires cleared invoices, tenant agreement and payment of excess damage",
+        "status": "Pass"
+      },
+      {
+        "name": "one-time fees survive preview, draft, issue and adjustment exactly once",
+        "status": "Pass"
+      },
+      {
+        "name": "old meter closing reading cannot precede the last finalized reading",
+        "status": "Pass"
+      },
+      {
+        "name": "verified transfer overpayment creates one receipt and a usable credit",
+        "status": "Pass"
+      },
+      {
+        "name": "PA3 UC02/06/07 keeps the old email until the exact replacement is verified",
+        "status": "Pass"
+      },
+      {
+        "name": "PA3 UC20/24 contract PDF and acknowledgements follow the displayed version",
+        "status": "Pass"
+      },
+      {
+        "name": "PA3 UC45–48 saves a single repair report, tracks the proposal and tenant reopening",
+        "status": "Pass"
+      },
+      {
+        "name": "UC41 supplemental invoice can coexist with the monthly invoice of the same room",
+        "status": "Pass"
+      },
+      {
+        "name": "UC22 repeated termination opens the same inspection draft",
+        "status": "Pass"
+      },
+      {
+        "name": "UC47 repair damage links the same charge to a single invoice and retains evidence notes",
+        "status": "Pass"
+      },
+      {
+        "name": "UC58 active contract documents cannot be deleted and UC68 logs scoped downloads",
+        "status": "Pass"
+      },
+      {
+        "name": "UC34 downloads an issued invoice and keeps other tenancies and drafts private",
+        "status": "Pass"
+      },
+      {
+        "name": "UC52 carries an unissued incident charge once to the agreed final invoice",
+        "status": "Pass"
+      },
+      {
+        "name": "UC67 exports exactly the selected property and reviewed data types",
+        "status": "Pass"
+      },
+      {
+        "name": "UC15 creates separate member profiles, masks IDs and preserves membership identifiers on edit",
+        "status": "Pass"
+      },
+      {
+        "name": "UC16 paper OCR is scoped and fills only supported proposals, without saving the image or profile",
+        "status": "Pass"
+      },
+      {
+        "name": "UC17 checks a transfer again at confirmation and preserves account, old documents and contract versions",
+        "status": "Pass"
+      },
+      {
+        "name": "UC17 checks capacity, records member dates and activates the reviewed split contract",
+        "status": "Pass"
+      },
+      {
+        "name": "UC32 generates eligible drafts once and identifies rooms still missing readings",
+        "status": "Pass"
+      },
+      {
+        "name": "UC52 final billing in the same period retains the original payment and only bills remaining charges",
+        "status": "Pass"
+      },
+      {
+        "name": "UC66 import preview validates duplicates without saving, and UC68 records old and new values",
+        "status": "Pass"
+      },
+      {
+        "name": "UC51 preserves handover feedback, updates the agreed date and requires the same inspection to be confirmed again",
+        "status": "Pass"
+      },
+      {
+        "name": "automatic HTTP status/profile/retry are owner-only and jobs never leak into tenant receipt, bootstrap or export",
+        "status": "Pass"
+      },
+      {
+        "name": "owner photo upload schedules background reading without holding the upload or changing readings and invoices",
+        "status": "Pass"
+      },
+      {
+        "name": "profile updates require optimistic version and stale automatic proposals cannot be approved",
+        "status": "Pass"
+      },
+      {
+        "name": "tenant",
+        "status": "Pass"
+      },
+      {
+        "name": "owner",
+        "status": "Pass"
+      },
+      {
+        "name": "photo submissions and their durable jobs roll back together when queue persistence fails",
+        "status": "Pass"
+      },
+      {
+        "name": "shutdown stops accepting connections before waiting for the background worker to finish",
+        "status": "Pass"
+      },
+      {
+        "name": "the phone home-screen entry starts at the root and serves Android and Apple icons",
+        "status": "Pass"
+      },
+      {
+        "name": "same-owner tenants cannot read each other’s private document attachments",
+        "status": "Pass"
+      },
+      {
+        "name": "former tenants retain own invoices but cannot read newly shared documents or new room attachments",
+        "status": "Pass"
+      },
+      {
+        "name": "replaying a completed checkout cannot release a room rented to someone else",
+        "status": "Pass"
+      },
+      {
+        "name": "a future draft cannot create two current active tenancies in one room",
+        "status": "Pass"
+      },
+      {
+        "name": "tenant mass assignment cannot change owner, occupant or parking charges",
+        "status": "Pass"
+      },
+      {
+        "name": "cross-site mutation origins and unauthenticated reads are rejected",
+        "status": "Pass"
+      },
+      {
+        "name": "failed bulk import rolls back rows already processed",
+        "status": "Pass"
+      },
+      {
+        "name": "reworked repairs cannot silently diverge from the posted cashbook expense",
+        "status": "Pass"
+      },
+      {
+        "name": "multi-room notifications stay inside the chosen property and target rooms",
+        "status": "Pass"
+      },
+      {
+        "name": "maintenance asset links must identify equipment in the reported room",
+        "status": "Pass"
+      },
+      {
+        "name": "document templates retain version metadata and obey document visibility",
+        "status": "Pass"
+      },
+      {
+        "name": "overpayments, credit allocations and both refund paths preserve cash and invoice identities",
+        "status": "Pass"
+      },
+      {
+        "name": "issued invoice adjustments preserve receipts and turn excess allocations into spendable credit",
+        "status": "Pass"
+      },
+      {
+        "name": "production static handler serves SPA entry, CSS and reachable module chunks with proper MIME/cache",
+        "status": "Pass"
+      },
+      {
+        "name": "static and API responses keep security headers, private APIs require sessions and static writes are rejected",
+        "status": "Pass"
+      },
+      {
+        "name": "static paths cannot expose backend source, sibling files or traversal targets",
+        "status": "Pass"
+      },
+      {
+        "name": "malformed URL encoding is a client error rather than an internal server error",
+        "status": "Pass"
+      },
+      {
+        "name": "only compress sizable assets for clients accepting gzip, with separate cache variants",
+        "status": "Pass"
+      }
+    ],
+    "cloud": [
+      {
+        "name": "Worker D1 replays one expense across conflicting snapshots and isolates actors",
+        "status": "Pass"
+      },
+      {
+        "name": "Worker keeps update tokens in sync and deduplicates retries only within a ticket attempt",
+        "status": "Pass"
+      },
+      {
+        "name": "Worker publishes a tenant acknowledgement to that landlord’s contract revision",
+        "status": "Pass"
+      },
+      {
+        "name": "Worker finishes a queued export in its scheduler and privately serves its JSON",
+        "status": "Pass"
+      },
+      {
+        "name": "UC18 Worker serializes decisions, invalidates stale requests and consumes accepted codes",
+        "status": "Pass"
+      },
+      {
+        "name": "linked tenant sees their residence before a contract and detects changes to their own support thread",
+        "status": "Pass"
+      },
+      {
+        "name": "UC67 Worker scopes linked requests, preserves account email and commits a reviewed partial deletion once",
+        "status": "Pass"
+      },
+      {
+        "name": "UC70 Worker finalization saves private alerts and queues email once according to recipient preferences",
+        "status": "Pass"
+      },
+      {
+        "name": "UC37/39 concurrent retries return the persisted payment and one ledger entry per receipt",
+        "status": "Pass"
+      },
+      {
+        "name": "cloud receipt correction, authorized PDF and all-device logout use the same confirmed figures",
+        "status": "Pass"
+      },
+      {
+        "name": "cloud tenant submits a 4 MiB image, owner reviews, unrelated owner cannot read; expiry preserves history",
+        "status": "Pass"
+      },
+      {
+        "name": "expired evidence blocks approval, allows a retake and retains the receipt",
+        "status": "Pass"
+      },
+      {
+        "name": "mail verification uses a private delivery binding; OTP and reset grant are single use",
+        "status": "Pass"
+      },
+      {
+        "name": "landlord signup waits for mail, verifies the inbox once and opens an isolated workspace",
+        "status": "Pass"
+      },
+      {
+        "name": "a signup request never replaces an existing account or discloses a verification link",
+        "status": "Pass"
+      },
+      {
+        "name": "delivery failure retries later and resend works for an unfinished landlord signup",
+        "status": "Pass"
+      },
+      {
+        "name": "a failed resend keeps the previously delivered landlord link usable",
+        "status": "Pass"
+      },
+      {
+        "name": "notification dispatch uses the authorized recipient list and persists delivery",
+        "status": "Pass"
+      },
+      {
+        "name": "UC54 cloud reminders go to the linked tenant and owner once per phase and respect channel preferences",
+        "status": "Pass"
+      },
+      {
+        "name": "public binary upload enforces size and capacity before any KV write",
+        "status": "Pass"
+      },
+      {
+        "name": "UC16 rejects identity and unknown documents before Gemini and sends only screened contract text",
+        "status": "Pass"
+      },
+      {
+        "name": "Worker uses Gemini for scoped drafts and saved repair tickets and keeps review manual",
+        "status": "Pass"
+      },
+      {
+        "name": "Worker D1 · bảo vệ mốc bàn giao, giá nháp và tháng trả phòng",
+        "status": "Pass"
+      },
+      {
+        "name": "Worker D1 rejects stale preview and publishes the reviewed amount to the tenant only once",
+        "status": "Pass"
+      },
+      {
+        "name": "Worker D1 concurrent charges retries commit only one record",
+        "status": "Pass"
+      },
+      {
+        "name": "Worker D1 concurrent deposits retries commit only one record",
+        "status": "Pass"
+      },
+      {
+        "name": "Worker D1 refuses stale expense edits and stale deletions, accepts the current version",
+        "status": "Pass"
+      },
+      {
+        "name": "D1 tenant bootstrap loads only leased room histories and individual invoices, falling back for scheduled work",
+        "status": "Pass"
+      },
+      {
+        "name": "D1 simultaneous distinct payment forms warn before writing a second receipt",
+        "status": "Pass"
+      }
+    ],
+    "meter": [
+      {
+        "name": "HTTP routes expose manual submissions while removed recognition APIs cannot run",
+        "status": "Pass"
+      },
+      {
+        "name": "new HTTP reader endpoints are landlord-only and expose no proposals through tenant bootstrap/export",
+        "status": "Pass"
+      }
+    ]
+  },
+  "supplementCounts": {
+    "baseline": 1,
+    "paper2": 3,
+    "extra": 31,
+    "race": 6,
+    "exit": 3,
+    "wk": 6
+  }
+}

@@ -1,0 +1,2173 @@
+{
+  "engine": "chrome",
+  "version": "158.0.8127.108",
+  "errors": [],
+  "results": [
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 4,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 3,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 4,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 3,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 4,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 3,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 4,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 3,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 4,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 3,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 4,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 3,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 3,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "width": 390,
+      "height": 844,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 4,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 3,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 3,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "width": 320,
+      "height": 680,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 4,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 3,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 3,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "width": 640,
+      "height": 420,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 4,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 3,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 3,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "width": 768,
+      "height": 1024,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 4,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 3,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 2,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 3,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 1,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "width": 1440,
+      "height": 900,
+      "body": 0,
+      "tables": 0,
+      "scroll": 0,
+      "clip": []
+    }
+  ],
+  "largeList": {
+    "rooms": 2000,
+    "rowsPerPage": 20,
+    "filtered": 1,
+    "unbrokenText": 90
+  },
+  "network": {
+    "offlineDraft": true,
+    "lostResponse": true,
+    "delayMs": 1200,
+    "statuses": [
+      201,
+      201
+    ],
+    "records": 1
+  }
+}

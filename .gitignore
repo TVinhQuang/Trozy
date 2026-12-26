@@ -4,6 +4,7 @@
 !.env.example
 !.env.*.example
 /.secrets/
+/pa/PA5/Tai-khoan-va-ZIP-KHONG-NOP/
 /.dev.vars
 /.dev.vars.*
 /.wrangler/

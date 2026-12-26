@@ -1,0 +1,1828 @@
+{
+  "browsers": {
+    "Chrome": "158.0.8127.108",
+    "WebKit": "26.5"
+  },
+  "suites": {
+    "assistant": [
+      {
+        "id": "assistant/UC72-S01",
+        "name": "Sự cố chưa xong phòng 101",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 168,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S02",
+        "name": "Lịch sử sửa chữa phòng 102",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 120,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S03",
+        "name": "Hợp đồng phòng 101",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 119,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S04",
+        "name": "Hợp đồng sắp hết hạn",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 119,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S05",
+        "name": "Quy định về giờ giấc",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 116,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S06",
+        "name": "Tiền cọc phòng 101",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 130,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S07",
+        "name": "Thu chi tháng 10/2026",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 123,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S08",
+        "name": "Tiền trả dư phòng 101",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 122,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S09",
+        "name": "Số điện nước phòng 101 tháng 10/2026",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 122,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S10",
+        "name": "Số điện phòng 101 tháng 05/2025",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 115,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S11",
+        "name": "So sánh hóa đơn phòng 101 tháng 10/2026 và tháng 09/2026",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 121,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S12",
+        "name": "Tiêu thụ điện tháng 10/2026",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 117,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S13",
+        "name": "Công nợ tháng 13/2026",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 123,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S14",
+        "name": "Thực thu tháng 10/2026 và tháng 11/2026",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 120,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S15",
+        "name": "HD-10-101 và HD-10-102",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 120,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S16",
+        "name": "Giải thích hóa đơn HD-10-999",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 143,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S17",
+        "name": "Giải thích hóa đơn HD-10-101",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 119,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S18",
+        "name": "Tổng số phòng đang thuê",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 122,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S19",
+        "name": "Hóa đơn tháng 10/2026",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 117,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S20",
+        "name": "Thông tin sân vườn?",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 121,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC71-S01",
+        "name": "Hỏi tiếp theo kỳ của người thuê",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 134,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S21",
+        "name": "Tiền dư thực nhận không bị nhầm thành công nợ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 168,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC72-S22",
+        "name": "So sánh hai kỳ phát hành cùng lượt thuê",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 245,
+        "httpStatuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC71-S02",
+        "name": "Tra cứu khi dịch vụ hết lượt",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 133,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC71-S03",
+        "name": "Tra cứu khi dịch vụ bận",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 133,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC71-S04",
+        "name": "Tra cứu khi dịch vụ mất model",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 121,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC71-S05",
+        "name": "Tra cứu khi dịch vụ không có quyền",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 117,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC71-S06",
+        "name": "Tra cứu khi dịch vụ chuyển hướng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 147,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC71-S07",
+        "name": "Tra cứu khi dịch vụ không phải JSON",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 134,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC71-S08",
+        "name": "Tra cứu khi dịch vụ thiếu dữ liệu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 148,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC71-S09",
+        "name": "Tra cứu khi dịch vụ sai nguồn",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 136,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC71-S10",
+        "name": "Tra cứu khi dịch vụ sai tiền",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 114,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC71-S11",
+        "name": "Tra cứu khi dịch vụ lỗi mạng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 127,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC71-S12",
+        "name": "Tra cứu khi dịch vụ quá dài",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 123,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC71-S13",
+        "name": "Đổi mô hình khi hết lượt",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 161,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC71-S14",
+        "name": "Đổi mô hình khi bận",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 155,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC71-S15",
+        "name": "Đổi mô hình khi mất model",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 152,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC46-S01",
+        "name": "Phân loại bên ngoài không được hạ ưu tiên khẩn",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 123,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "assistant/UC73-S01",
+        "name": "Dịch vụ soạn sai loại thông báo không tự gửi",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 161,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "evidence/UC28-S01",
+        "name": "electric approve",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 2079,
+        "httpStatuses": [
+          201,
+          202,
+          200
+        ]
+      },
+      {
+        "id": "evidence/UC28-S02",
+        "name": "electric retake",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 945,
+        "httpStatuses": [
+          201,
+          202,
+          200
+        ]
+      },
+      {
+        "id": "evidence/UC28-S03",
+        "name": "electric reader",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1748,
+        "httpStatuses": [
+          201,
+          202,
+          200
+        ]
+      },
+      {
+        "id": "evidence/UC28-S04",
+        "name": "water approve",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1112,
+        "httpStatuses": [
+          201,
+          202,
+          200
+        ]
+      },
+      {
+        "id": "evidence/UC28-S05",
+        "name": "water retake",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1018,
+        "httpStatuses": [
+          201,
+          202,
+          200
+        ]
+      },
+      {
+        "id": "evidence/UC28-S06",
+        "name": "water reader",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1618,
+        "httpStatuses": [
+          201,
+          202,
+          200
+        ]
+      },
+      {
+        "id": "evidence/UC27-S01",
+        "name": "Người thuê gửi ảnh điện upload",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1174,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "evidence/UC27-S02",
+        "name": "Người thuê gửi ảnh nước upload",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1107,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "evidence/UC27-S03",
+        "name": "Người thuê gửi ảnh điện remove",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1021,
+        "httpStatuses": []
+      },
+      {
+        "id": "evidence/UC27-S04",
+        "name": "Người thuê gửi ảnh nước camera",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 2932,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "evidence/UC27-S05",
+        "name": "Người thuê gửi ảnh điện denied",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1300,
+        "httpStatuses": [
+          200
+        ]
+      }
+    ],
+    "interface": [
+      {
+        "id": "interface/UC15-S01",
+        "name": "Mở và hủy biểu mẫu tenants · chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 2116,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2885
+      },
+      {
+        "id": "interface/UC42-S01",
+        "name": "Mở và hủy biểu mẫu transactions · chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 903,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1834
+      },
+      {
+        "id": "interface/UC08-S01",
+        "name": "Mở và hủy biểu mẫu properties · chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1404,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2854
+      },
+      {
+        "id": "interface/UC33-S01",
+        "name": "Mở và hủy biểu mẫu invoices · chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1600,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2824
+      },
+      {
+        "id": "interface/UC21-S01",
+        "name": "Mở và hủy biểu mẫu contracts · chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1724,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2153
+      },
+      {
+        "id": "interface/UC30-S01",
+        "name": "Mở và hủy biểu mẫu services · chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1377,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2839
+      },
+      {
+        "id": "interface/UC60-S01",
+        "name": "Mở và hủy biểu mẫu vehicles · chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1009,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2086
+      },
+      {
+        "id": "interface/UC61-S01",
+        "name": "Mở và hủy biểu mẫu amenities · chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1674,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2042
+      },
+      {
+        "id": "interface/UC50-S01",
+        "name": "Mở và hủy biểu mẫu handovers · chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1110,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2056
+      },
+      {
+        "id": "interface/UC47-S01",
+        "name": "Mở và hủy biểu mẫu issues · chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 817,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1664
+      },
+      {
+        "id": "interface/UC53-S01",
+        "name": "Mở và hủy biểu mẫu notifications · chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1009,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1733
+      },
+      {
+        "id": "interface/UC58-S01",
+        "name": "Mở và hủy biểu mẫu documents · chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1443,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2665
+      },
+      {
+        "id": "interface/UC49-S01",
+        "name": "Mở và hủy biểu mẫu assets · chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1475,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2739
+      },
+      {
+        "id": "interface/UC40-S01",
+        "name": "Mở và hủy biểu mẫu deposits · chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1020,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1797
+      },
+      {
+        "id": "interface/UC34-S01",
+        "name": "Mở và hủy biểu mẫu invoices · thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 905,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1627
+      },
+      {
+        "id": "interface/UC24-S01",
+        "name": "Mở và hủy biểu mẫu contracts · thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 868,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1582
+      },
+      {
+        "id": "interface/UC60-S02",
+        "name": "Mở và hủy biểu mẫu vehicles · thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 922,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1673
+      },
+      {
+        "id": "interface/UC61-S02",
+        "name": "Mở và hủy biểu mẫu amenities · thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 906,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1682
+      },
+      {
+        "id": "interface/UC50-S02",
+        "name": "Mở và hủy biểu mẫu handovers · thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 862,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1441
+      },
+      {
+        "id": "interface/UC45-S01",
+        "name": "Mở và hủy biểu mẫu issues · thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1022,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1669
+      },
+      {
+        "id": "interface/UC59-S01",
+        "name": "Mở và hủy biểu mẫu documents · thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1308,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1471
+      },
+      {
+        "id": "interface/UC49-S02",
+        "name": "Mở và hủy biểu mẫu assets · thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 833,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1509
+      },
+      {
+        "id": "interface/UC65-S01",
+        "name": "Phạm vi và bộ lọc settings chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1414,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1969
+      },
+      {
+        "id": "interface/UC06-S01",
+        "name": "Phạm vi và bộ lọc profile chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 676,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1272
+      },
+      {
+        "id": "interface/UC06-S02",
+        "name": "Phạm vi và bộ lọc profile thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 718,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1266
+      },
+      {
+        "id": "interface/UC69-S01",
+        "name": "Phạm vi và bộ lọc insights chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 839,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1632
+      },
+      {
+        "id": "interface/UC69-S02",
+        "name": "Phạm vi và bộ lọc insights thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 826,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1636
+      },
+      {
+        "id": "interface/UC55-S01",
+        "name": "Phạm vi và bộ lọc notifications chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 728,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1363
+      },
+      {
+        "id": "interface/UC55-S02",
+        "name": "Phạm vi và bộ lọc notifications thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 757,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1285
+      },
+      {
+        "id": "interface/UC27-S01",
+        "name": "Phạm vi và bộ lọc readings chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 743,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1378
+      },
+      {
+        "id": "interface/UC27-S02",
+        "name": "Phạm vi và bộ lọc readings thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 790,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1283
+      },
+      {
+        "id": "interface/UC14-S01",
+        "name": "Phạm vi và bộ lọc rooms chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 768,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1323
+      },
+      {
+        "id": "interface/UC57-S01",
+        "name": "Phạm vi và bộ lọc tickets chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 750,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1261
+      },
+      {
+        "id": "interface/UC57-S02",
+        "name": "Phạm vi và bộ lọc tickets thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 786,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1259
+      },
+      {
+        "id": "interface/UC37-S01",
+        "name": "Phạm vi và bộ lọc payments chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 878,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1419
+      },
+      {
+        "id": "interface/UC37-S02",
+        "name": "Phạm vi và bộ lọc payments thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 824,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1347
+      },
+      {
+        "id": "interface/UC10-S01",
+        "name": "Phạm vi và bộ lọc dashboard chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1233,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1328
+      },
+      {
+        "id": "interface/UC10-S02",
+        "name": "Phạm vi và bộ lọc dashboard thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 727,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1306
+      },
+      {
+        "id": "interface/UC62-S01",
+        "name": "Phạm vi và bộ lọc reports chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 787,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1270
+      },
+      {
+        "id": "interface/UC72-S01",
+        "name": "Phạm vi và bộ lọc assistant chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 761,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1284
+      },
+      {
+        "id": "interface/UC72-S02",
+        "name": "Phạm vi và bộ lọc assistant thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 845,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1262
+      },
+      {
+        "id": "interface/UC34-S02",
+        "name": "Nội dung dài chu 320",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 758,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1304
+      },
+      {
+        "id": "interface/UC34-S03",
+        "name": "Nội dung dài chu 390",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 765,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1289
+      },
+      {
+        "id": "interface/UC34-S04",
+        "name": "Nội dung dài chu 1440",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 877,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1295
+      },
+      {
+        "id": "interface/UC34-S05",
+        "name": "Nội dung dài thue 320",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 850,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1377
+      },
+      {
+        "id": "interface/UC34-S06",
+        "name": "Nội dung dài thue 390",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 887,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1279
+      },
+      {
+        "id": "interface/UC34-S07",
+        "name": "Nội dung dài thue 1440",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 875,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1304
+      }
+    ],
+    "journeys": [
+      {
+        "id": "journeys/UC08-S01",
+        "name": "Thêm cơ sở từ thanh công cụ",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 2101,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2165
+      },
+      {
+        "id": "journeys/UC08-S02",
+        "name": "Quản lý cơ sở edit",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 923,
+        "httpStatuses": [
+          201,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2363
+      },
+      {
+        "id": "journeys/UC08-S03",
+        "name": "Quản lý cơ sở archive",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 887,
+        "httpStatuses": [
+          201,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2218
+      },
+      {
+        "id": "journeys/UC08-S04",
+        "name": "Quản lý cơ sở delete",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 904,
+        "httpStatuses": [
+          201,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2272
+      },
+      {
+        "id": "journeys/UC12-S01",
+        "name": "Tạo phòng kèm ảnh",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1078,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2022
+      },
+      {
+        "id": "journeys/UC14-S01",
+        "name": "Xuất Excel phòng theo bộ lọc",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1212,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1894
+      },
+      {
+        "id": "journeys/UC26-S01",
+        "name": "Đăng ký công tơ mới",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1043,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2323
+      },
+      {
+        "id": "journeys/UC32-S01",
+        "name": "Tạo nháp hàng loạt không phát hành",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1009,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2010
+      },
+      {
+        "id": "journeys/UC33-S01",
+        "name": "Sau khi xung đột phải xem lại rồi mới phát hành",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1070,
+        "httpStatuses": [
+          200,
+          201,
+          200,
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2598
+      },
+      {
+        "id": "journeys/UC35-S01",
+        "name": "Tôi đã chuyển khoản",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1051,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2190
+      },
+      {
+        "id": "journeys/UC35-S02",
+        "name": "Yêu cầu rà soát",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1019,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2309
+      },
+      {
+        "id": "journeys/UC37-S01",
+        "name": "Nhắc thanh toán",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 950,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2031
+      },
+      {
+        "id": "journeys/UC37-S02",
+        "name": "Hoàn tiền hóa đơn",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1143,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2212
+      },
+      {
+        "id": "journeys/UC39-S01",
+        "name": "Đối chiếu đủ",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1027,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2036
+      },
+      {
+        "id": "journeys/UC39-S02",
+        "name": "Từ chối báo nhận",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1009,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1310
+      },
+      {
+        "id": "journeys/UC45-S01",
+        "name": "Báo sự cố có ảnh qua hai bước",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1156,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2286
+      },
+      {
+        "id": "journeys/UC56-S01",
+        "name": "Hai vai trao đổi trên cùng phiếu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1797,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 4150
+      },
+      {
+        "id": "journeys/UC58-S01",
+        "name": "Tạo tài liệu và sửa nội dung",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1221,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2779
+      },
+      {
+        "id": "journeys/UC73-S01",
+        "name": "Soạn nháp nhắc nợ và kiểm tra lại người nhận",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1206,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2693
+      },
+      {
+        "id": "journeys/UC19-S01",
+        "name": "Người thuê đề nghị và chủ kiểm tra xóa dữ liệu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1951,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 4278
+      },
+      {
+        "id": "journeys/UC66-S01",
+        "name": "Bảng nhập có dòng lỗi và sửa lại",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1007,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1895
+      },
+      {
+        "id": "journeys/UC68-S01",
+        "name": "Lịch sử sửa và đọc lại bộ lọc",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1193,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2166
+      }
+    ],
+    "workspace": [
+      {
+        "id": "workspace/UC05-S01",
+        "name": "Đổi mật khẩu bằng hộp thư thử rồi vào lại từ điện thoại",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 3104,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 2014
+      },
+      {
+        "id": "workspace/UC02-S01",
+        "name": "Đăng ký mới, gửi lại, xác minh và kiểm tra tài khoản chưa liên kết",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1358,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 2236
+      },
+      {
+        "id": "workspace/UC04-S01",
+        "name": "Điện thoại đóng menu và đăng xuất mọi thiết bị chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1375,
+        "httpStatuses": [
+          401
+        ],
+        "webkitPass": true,
+        "webkitMs": 2632
+      },
+      {
+        "id": "workspace/UC07-S01",
+        "name": "Cập nhật tùy chọn thư và hồ sơ chu",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1088,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1855
+      },
+      {
+        "id": "workspace/UC04-S02",
+        "name": "Điện thoại đóng menu và đăng xuất mọi thiết bị thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1178,
+        "httpStatuses": [
+          401
+        ],
+        "webkitPass": true,
+        "webkitMs": 2575
+      },
+      {
+        "id": "workspace/UC07-S02",
+        "name": "Cập nhật tùy chọn thư và hồ sơ thue",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 929,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1796
+      },
+      {
+        "id": "workspace/UC05-S02",
+        "name": "Đổi mật khẩu rồi đăng nhập lại bằng mật khẩu mới",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1457,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 2527
+      },
+      {
+        "id": "workspace/UC34-S01",
+        "name": "Tìm từ khóa bằng bàn phím, mở bản ghi rồi quay lại",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1177,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 2356
+      },
+      {
+        "id": "workspace/UC08-S01",
+        "name": "Thu gọn thanh bên và chuyển cơ sở bằng bàn phím",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1027,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 2224
+      },
+      {
+        "id": "workspace/UC17-S01",
+        "name": "Xem trước đổi phòng, đổi nội dung, lên lịch và hủy",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1083,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2694
+      },
+      {
+        "id": "workspace/UC30-S01",
+        "name": "Áp dụng một dịch vụ cho một phòng và hợp đồng",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1094,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2323
+      },
+      {
+        "id": "workspace/UC53-S01",
+        "name": "Chọn lại phạm vi, gửi kèm file, người thuê đánh dấu đã đọc",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1748,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 4170
+      },
+      {
+        "id": "workspace/UC47-S01",
+        "name": "Báo đã xử lý kèm chi phí và nhận đánh giá",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1732,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 4120
+      },
+      {
+        "id": "workspace/UC65-S01",
+        "name": "Đổi biểu giá và cấu hình nhắc lịch",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1033,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2280
+      },
+      {
+        "id": "workspace/UC66-S01",
+        "name": "Tải mẫu nhập rooms",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1053,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 2090
+      },
+      {
+        "id": "workspace/UC66-S02",
+        "name": "Tải mẫu nhập tenants",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1058,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 2103
+      }
+    ],
+    "settlements": [
+      {
+        "id": "settlements/UC12-S01",
+        "name": "Đổi trạng thái bảo trì khi đang cho thuê vẫn giữ người ở",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1692,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2318
+      },
+      {
+        "id": "settlements/UC23-S01",
+        "name": "Nhắc hết hạn không mở hộp đồng ý thay người thuê",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1342,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2776
+      },
+      {
+        "id": "settlements/UC25-S01",
+        "name": "Đề nghị gia hạn và rút đề nghị",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1082,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2514
+      },
+      {
+        "id": "settlements/UC25-S02",
+        "name": "Đề nghị trả phòng và rút đề nghị",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1086,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2422
+      },
+      {
+        "id": "settlements/UC21-S01",
+        "name": "Gia hạn rồi đọc đúng phiên bản mới ở tài khoản thuê",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1632,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 3377
+      },
+      {
+        "id": "settlements/UC33-S01",
+        "name": "Huỷ hóa đơn không có thanh toán, lưu lý do",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 964,
+        "httpStatuses": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2010
+      },
+      {
+        "id": "settlements/UC37-S01",
+        "name": "Số dư sau khi ghi thu vượt hóa đơn fromBill",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1206,
+        "httpStatuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2462
+      },
+      {
+        "id": "settlements/UC37-S02",
+        "name": "Số dư sau khi ghi thu vượt hóa đơn fromCredit",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1801,
+        "httpStatuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 3722
+      },
+      {
+        "id": "settlements/UC37-S03",
+        "name": "Số dư sau khi ghi thu vượt hóa đơn return",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1788,
+        "httpStatuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 3605
+      },
+      {
+        "id": "settlements/UC42-S01",
+        "name": "Đối chiếu lại thu gốc ngay trong sổ thu chi",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 839,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1855
+      },
+      {
+        "id": "settlements/UC43-S01",
+        "name": "Tệp Excel và CSV chỉ ghi đúng tháng, không trộn danh mục",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1059,
+        "httpStatuses": [
+          201
+        ],
+        "webkitPass": true,
+        "webkitMs": 1836
+      },
+      {
+        "id": "settlements/UC42-S02",
+        "name": "Không cho xóa khi cửa sổ khác vừa sửa bút toán",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1490,
+        "httpStatuses": [
+          201,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 3210
+      },
+      {
+        "id": "settlements/UC41-S01",
+        "name": "Quyết toán có phản đối, sửa số tiền, đồng ý và hoàn phần còn lại",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 4255,
+        "httpStatuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 9121
+      }
+    ],
+    "navigation": [
+      {
+        "id": "navigation/UC06-S01",
+        "name": "Mở tài khoản từ menu khi đang dùng bàn phím",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1586,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1822
+      },
+      {
+        "id": "navigation/UC10-S01",
+        "name": "Bấm mục khác sau khi mở menu nhanh bằng bàn phím",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 843,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1618
+      },
+      {
+        "id": "navigation/UC62-S01",
+        "name": "Xuất báo cáo Excel và đọc lại chữ ký tệp tải về",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1086,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 1687
+      }
+    ],
+    "recovery": [
+      {
+        "id": "recovery/UC29-S01",
+        "name": "Chặn chỉ số giảm, đổi cách nhập, mở khóa có lý do và lưu lại",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 2250,
+        "httpStatuses": [
+          200,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 3006
+      },
+      {
+        "id": "recovery/UC29-S02",
+        "name": "Bỏ qua đề nghị chốt bất thường phải giữ nháp",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 827,
+        "httpStatuses": [
+          201,
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1778
+      },
+      {
+        "id": "recovery/UC67-S01",
+        "name": "Đổi phạm vi sau xem trước và thay đổi dữ liệu trước khi tải",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1744,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 6135
+      },
+      {
+        "id": "recovery/UC03-S01",
+        "name": "Mất kết nối khi khởi động và kết nối lại không mất phiên",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1743,
+        "httpStatuses": [],
+        "webkitPass": true,
+        "webkitMs": 2524
+      },
+      {
+        "id": "recovery/UC09-S01",
+        "name": "Lưu nội quy nhưng mất phản hồi tải lại không tạo thêm lần cập nhật",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1096,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 2549
+      },
+      {
+        "id": "recovery/UC49-S01",
+        "name": "Gỡ ảnh vừa chọn rồi chọn lại trước khi cập nhật tài sản",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 956,
+        "httpStatuses": [
+          200
+        ],
+        "webkitPass": true,
+        "webkitMs": 1908
+      }
+    ]
+  }
+}

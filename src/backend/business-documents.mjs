@@ -40,19 +40,24 @@ export function receiptDocument(store,user,id){
 export function invoiceDocument(store,user,id){
   const row=getRecord(store,user,'invoices',id);
   const room=store.get('rooms',row.roomId),property=store.get('properties',row.propertyId),tenant=store.get('tenants',row.tenantId);
-  const title='Hóa đơn tiền thuê',version=row.version||1;
+  const title=row.recoveryOf?'Phiếu truy thu':'Hóa đơn tiền thuê',version=row.version||1;
   const body=[[{text:'Khoản tính',bold:true},'Số lượng','Đơn giá','Thành tiền']];
   for(const item of invoiceLines(row)){
     const label=[item.name,item.formula,item.notes].filter(Boolean).join('\n');
     body.push([label,String(item.quantity??1),vnd(item.rate),vnd(item.amount??(item.quantity??1)*(item.rate||0))]);
   }
   const content=[{text:title,fontSize:20,bold:true},row.id+' · Phiên bản '+version,
-    'Cơ sở: '+(property?.name||'')+' · Phòng '+(room?.code||''),
+    'Cơ sở: '+(property?.name||'')+' · Phòng '+(row.roomCode||room?.code||''),
     'Người thuê: '+(tenant?.name||''),'Kỳ: '+row.period+' · Hạn thanh toán: '+row.dueDate,
     'Trạng thái: '+({draft:'Bản nháp',issued:'Đã phát hành',cancelled:'Đã hủy'}[row.status]||row.status),
     {table:{headerRows:1,widths:['*','auto','auto','auto'],body},layout:'lightHorizontalLines',margin:[0,12,0,8]},
     {text:'Tổng cộng: '+vnd(row.total),bold:true},'Đã thanh toán: '+vnd(row.paid),'Còn phải trả: '+vnd(row.status==='cancelled'?0:Math.max(0,row.total-(row.paid||0)))];
+  if(row.finalPeriodReason)content.push('Đã đối chiếu các khoản đến tháng trả phòng '+row.checkoutPeriod+'. Lý do khác kỳ: '+row.finalPeriodReason);
   if(row.note)content.push(row.note);
-  for(const change of row.adjustmentHistory||[])content.push('Điều chỉnh phiên bản '+change.version+': '+change.reason+' ('+vnd(change.oldTotal)+' → '+vnd(change.newTotal)+')');
+  const amount=value=>vnd(value).replace(' ₫','\u00a0₫');
+  for(const change of row.adjustmentHistory||[]){
+    content.push('Điều chỉnh phiên bản '+change.version+' · '+change.reason+
+      '\nTổng tiền từ '+amount(change.oldTotal)+' đến '+amount(change.newTotal));
+  }
   return {definition:{info:{title},pageSize:"A4",pageMargins:48,defaultStyle:{font:"Roboto",fontSize:11,lineHeight:1.35},content},version};
 }

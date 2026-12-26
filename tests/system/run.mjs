@@ -19,7 +19,7 @@ const env={...process.env,SMTP_HOST:'',SMTP_USER:'',SMTP_PASS:'',SMTP_FROM:'',
   PLAYWRIGHT_BROWSERS_PATH:projectDirectory('.cache/playwright'),PYTHONUTF8:'1',PYTHONDONTWRITEBYTECODE:'1'};
 const json=name=>JSON.parse(readFileSync(join(dir,name+'.json'),'utf8'));
 const extras=['extra','paper2','exit','baseline','race'];
-const suites=['interface','journeys','workspace','settlements','navigation','recovery'];
+const suites=['interface','journeys','workspace','settlements','navigation','recovery','billing-integrity'];
 const webkit=process.argv.includes('--webkit');
 function launch(exe,args,overrides={},label){
   const run=spawnSync(exe,args,{env:{...env,...overrides},windowsHide:true,encoding:'utf8',stdio:label?'pipe':'inherit'});

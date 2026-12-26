@@ -14,7 +14,7 @@ const sourceFiles=new Set(fs.readdirSync(root,{recursive:true})
 // Only use the suites in the system run, never a partial rerun or a Vitest report.
 const labels=[...load('drivers.json'),'extra','paper2','exit','baseline','race',
   'http-node','http-meter','http-cloud','independent','evidence','interface','journeys',
-  'assistant','workspace','settlements','navigation','recovery',
+  'assistant','workspace','settlements','navigation','recovery','billing-integrity',
   ...['flows','independent','retry','lifecycle','money','booking','ledger','draft','sync','bounds'].map(x=>'legacy-'+x)];
 const all=labels.flatMap(label=>[label+'-server.json',...(fs.existsSync(path.join(dir,label+'-ui.json'))?[label+'-ui.json']:[])]);
 const bundles=new Map();

@@ -1,0 +1,1783 @@
+{
+  "chrome": {
+    "version": "158.0.8127.108",
+    "retry": [
+      {
+        "path": "actions/payment-record",
+        "codes": [
+          200,
+          200
+        ],
+        "identical": true,
+        "keys": [
+          "amount",
+          "method",
+          "date",
+          "note",
+          "invoiceId",
+          "requestId",
+          "expectedBalance",
+          "expectedVersion"
+        ]
+      },
+      {
+        "id": "cash-receipt",
+        "pass": true,
+        "actual": 50000,
+        "expected": 50000
+      },
+      {
+        "path": "actions/payment-refund",
+        "codes": [
+          200,
+          200
+        ],
+        "identical": true,
+        "keys": [
+          "amount",
+          "date",
+          "method",
+          "note",
+          "invoiceId"
+        ]
+      },
+      {
+        "id": "cash-refund",
+        "pass": false,
+        "actual": [
+          50000,
+          2,
+          50000
+        ],
+        "expected": [
+          25000,
+          1,
+          25000
+        ]
+      },
+      {
+        "id": "ledger-labels",
+        "pass": false,
+        "actual": [
+          "propertyId",
+          "type",
+          "category",
+          "amount",
+          "date",
+          "roomId",
+          "description",
+          "file"
+        ],
+        "expected": []
+      },
+      {
+        "path": "transactions",
+        "codes": [
+          201,
+          201
+        ],
+        "identical": true,
+        "keys": [
+          "propertyId",
+          "type",
+          "category",
+          "amount",
+          "date",
+          "roomId",
+          "description",
+          "fileId"
+        ]
+      },
+      {
+        "id": "manual-expense",
+        "pass": false,
+        "actual": [
+          2,
+          160000
+        ],
+        "expected": [
+          1,
+          80000
+        ]
+      },
+      {
+        "path": "actions/ticket-reply",
+        "codes": [
+          200,
+          200
+        ],
+        "identical": true,
+        "keys": [
+          "id",
+          "body"
+        ]
+      },
+      {
+        "id": "reply",
+        "pass": false,
+        "actual": [
+          2,
+          2
+        ],
+        "expected": [
+          1,
+          1
+        ]
+      },
+      {
+        "path": "tickets",
+        "codes": [
+          201,
+          201
+        ],
+        "identical": true,
+        "keys": [
+          "title",
+          "category",
+          "body",
+          "submissionId",
+          "propertyId",
+          "roomId",
+          "tenantId",
+          "status",
+          "messages"
+        ]
+      },
+      {
+        "id": "ticket",
+        "pass": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "status": 201,
+        "count": 1,
+        "stored": "Vòi nước ở lavabo bị nhỏ giọt.",
+        "priority": "normal"
+      },
+      {
+        "id": "repair-edit",
+        "pass": false,
+        "actual": false,
+        "expected": true
+      },
+      {
+        "id": "one-escape",
+        "pass": false,
+        "actual": {
+          "dialogs": 0,
+          "overflow": "hidden"
+        },
+        "expected": {
+          "dialogs": 1,
+          "overflow": "hidden"
+        }
+      },
+      {
+        "id": "restore-scroll",
+        "pass": false,
+        "actual": "hidden",
+        "expected": ""
+      },
+      {
+        "id": "review-not-reopened",
+        "pass": false,
+        "actual": [
+          "Chi tiết hóa đơn",
+          "Yêu cầu rà soát hóa đơn"
+        ],
+        "expected": [
+          "Chi tiết hóa đơn"
+        ]
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ],
+    "flows": [
+      {
+        "offenders": [
+          [
+            "TR",
+            "",
+            "Phòng / kỳCần thanh to",
+            415
+          ],
+          [
+            "TH",
+            "",
+            "",
+            415
+          ]
+        ]
+      },
+      {
+        "id": "dashboard-width",
+        "pass": false,
+        "actual": 408,
+        "expected": 390
+      },
+      {
+        "source": "B01",
+        "engine": "local",
+        "answer": "Công nợ còn phải thu trong kỳ 2026-10: 12.424.500 ₫, từ 3 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 20"
+      },
+      {
+        "id": "http-assistant-room",
+        "pass": false,
+        "actual": [
+          "HD-10-101",
+          "HD-10-102",
+          "HD-10-301"
+        ],
+        "expected": [
+          "HD-10-101"
+        ]
+      },
+      {
+        "filename": "Trozy-bao-cao-2026-10-31-2026-10-01.csv",
+        "data": "\"Đang thuê\",\"Đã lập hóa đơn\",\"Đã thu thực tế\",\"Công nợ\",\"Chi phí\",\"Dòng tiền ròng\"\r\n\"Nhà trọ An Nhiên\",\"8\",\"4\",\"0\",\"0\",\"0\",\"0\",\"0\""
+      },
+      {
+        "id": "invalid-range-csv",
+        "pass": false,
+        "actual": false,
+        "expected": true
+      },
+      {
+        "id": "credit-retry",
+        "pass": false,
+        "actual": [
+          60000,
+          140000
+        ],
+        "expected": [
+          30000,
+          170000
+        ]
+      },
+      {
+        "id": "no-extra-cash",
+        "pass": true,
+        "actual": 15,
+        "expected": 15
+      },
+      {
+        "scroll": {
+          "value": "hidden",
+          "top": 0,
+          "span": 746
+        },
+        "afterWheel": 0
+      },
+      {
+        "before": "Yêu cầu này sẽ được liên kết với hóa đơn HD-10-101 và gửi đến chủ trọ.",
+        "after": "Yêu cầu này sẽ được liên kết với hóa đơn HD-09-101 và gửi đến chủ trọ.",
+        "typed": ""
+      },
+      {
+        "id": "no-wrong-review",
+        "pass": false,
+        "actual": 2,
+        "expected": 1
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ],
+    "lifecycle": [
+      {
+        "pastStatus": 201,
+        "pastConfirmed": 1
+      },
+      {
+        "id": "past-user-booking",
+        "pass": false,
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "id": "booking-retry",
+        "pass": false,
+        "actual": 2,
+        "expected": 1
+      },
+      {
+        "other": {
+          "code": 409,
+          "message": "Tiện ích đã đủ lượt đăng ký trong thời gian này. Khung giờ còn trống: 09:00–10:00."
+        }
+      },
+      {
+        "id": "available-second-slot",
+        "pass": false,
+        "actual": 409,
+        "expected": 201
+      },
+      {
+        "id": "adjacent-booking",
+        "pass": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "id": "cancel",
+        "pass": true,
+        "actual": "cancelled",
+        "expected": "cancelled"
+      },
+      {
+        "id": "released-slot",
+        "pass": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "id": "three-for-two",
+        "pass": true,
+        "actual": [
+          201,
+          201,
+          409
+        ],
+        "expected": [
+          201,
+          201,
+          409
+        ]
+      },
+      {
+        "id": "bad-clock",
+        "pass": true,
+        "actual": 400,
+        "expected": 400
+      },
+      {
+        "reply": 200,
+        "previous": 1,
+        "current": 2,
+        "state": "resolved"
+      },
+      {
+        "id": "closed-reply",
+        "pass": false,
+        "actual": false,
+        "expected": true
+      },
+      {
+        "id": "reopen",
+        "pass": true,
+        "actual": "open",
+        "expected": "open"
+      },
+      {
+        "id": "owner-response",
+        "pass": true,
+        "actual": [
+          200,
+          "owner_demo"
+        ],
+        "expected": [
+          200,
+          "owner_demo"
+        ]
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ]
+  },
+  "webkit": {
+    "version": "26.5",
+    "retry": [
+      {
+        "path": "actions/payment-record",
+        "codes": [
+          200,
+          200
+        ],
+        "identical": true,
+        "keys": [
+          "amount",
+          "method",
+          "date",
+          "note",
+          "invoiceId",
+          "requestId",
+          "expectedBalance",
+          "expectedVersion"
+        ]
+      },
+      {
+        "id": "cash-receipt",
+        "pass": true,
+        "actual": 50000,
+        "expected": 50000
+      },
+      {
+        "path": "actions/payment-refund",
+        "codes": [
+          200,
+          200
+        ],
+        "identical": true,
+        "keys": [
+          "amount",
+          "date",
+          "method",
+          "note",
+          "invoiceId"
+        ]
+      },
+      {
+        "id": "cash-refund",
+        "pass": false,
+        "actual": [
+          50000,
+          2,
+          50000
+        ],
+        "expected": [
+          25000,
+          1,
+          25000
+        ]
+      },
+      {
+        "id": "ledger-labels",
+        "pass": false,
+        "actual": [
+          "propertyId",
+          "type",
+          "category",
+          "amount",
+          "date",
+          "roomId",
+          "description",
+          "file"
+        ],
+        "expected": []
+      },
+      {
+        "path": "transactions",
+        "codes": [
+          201,
+          201
+        ],
+        "identical": true,
+        "keys": [
+          "propertyId",
+          "type",
+          "category",
+          "amount",
+          "date",
+          "roomId",
+          "description",
+          "fileId"
+        ]
+      },
+      {
+        "id": "manual-expense",
+        "pass": false,
+        "actual": [
+          2,
+          160000
+        ],
+        "expected": [
+          1,
+          80000
+        ]
+      },
+      {
+        "path": "actions/ticket-reply",
+        "codes": [
+          200,
+          200
+        ],
+        "identical": true,
+        "keys": [
+          "id",
+          "body"
+        ]
+      },
+      {
+        "id": "reply",
+        "pass": false,
+        "actual": [
+          2,
+          2
+        ],
+        "expected": [
+          1,
+          1
+        ]
+      },
+      {
+        "path": "tickets",
+        "codes": [
+          201,
+          201
+        ],
+        "identical": true,
+        "keys": [
+          "title",
+          "category",
+          "body",
+          "submissionId",
+          "propertyId",
+          "roomId",
+          "tenantId",
+          "status",
+          "messages"
+        ]
+      },
+      {
+        "id": "ticket",
+        "pass": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "status": 201,
+        "count": 1,
+        "stored": "Vòi nước ở lavabo bị nhỏ giọt.",
+        "priority": "normal"
+      },
+      {
+        "id": "repair-edit",
+        "pass": false,
+        "actual": false,
+        "expected": true
+      },
+      {
+        "id": "one-escape",
+        "pass": false,
+        "actual": {
+          "dialogs": 0,
+          "overflow": "hidden"
+        },
+        "expected": {
+          "dialogs": 1,
+          "overflow": "hidden"
+        }
+      },
+      {
+        "id": "restore-scroll",
+        "pass": false,
+        "actual": "hidden",
+        "expected": ""
+      },
+      {
+        "id": "review-not-reopened",
+        "pass": false,
+        "actual": [
+          "Chi tiết hóa đơn",
+          "Yêu cầu rà soát hóa đơn"
+        ],
+        "expected": [
+          "Chi tiết hóa đơn"
+        ]
+      },
+      {
+        "id": "page-errors",
+        "pass": false,
+        "actual": [
+          [
+            "chu",
+            "invoices",
+            "/127.0.0.1:55532/api/meter/updates due to access control checks."
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "flows": [
+      {
+        "offenders": [
+          [
+            "TR",
+            "",
+            "Phòng / kỳCần thanh to",
+            415
+          ],
+          [
+            "TH",
+            "",
+            "",
+            415
+          ]
+        ]
+      },
+      {
+        "id": "dashboard-width",
+        "pass": false,
+        "actual": 408,
+        "expected": 390
+      },
+      {
+        "source": "B01",
+        "engine": "local",
+        "answer": "Công nợ còn phải thu trong kỳ 2026-10: 12.424.500 ₫, từ 3 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 20"
+      },
+      {
+        "id": "http-assistant-room",
+        "pass": false,
+        "actual": [
+          "HD-10-101",
+          "HD-10-102",
+          "HD-10-301"
+        ],
+        "expected": [
+          "HD-10-101"
+        ]
+      },
+      {
+        "filename": "Trozy-bao-cao-2026-10-31-2026-10-01.csv",
+        "data": "\"Đang thuê\",\"Đã lập hóa đơn\",\"Đã thu thực tế\",\"Công nợ\",\"Chi phí\",\"Dòng tiền ròng\"\r\n\"Nhà trọ An Nhiên\",\"8\",\"4\",\"0\",\"0\",\"0\",\"0\",\"0\""
+      },
+      {
+        "id": "invalid-range-csv",
+        "pass": false,
+        "actual": false,
+        "expected": true
+      },
+      {
+        "id": "credit-retry",
+        "pass": false,
+        "actual": [
+          60000,
+          140000
+        ],
+        "expected": [
+          30000,
+          170000
+        ]
+      },
+      {
+        "id": "no-extra-cash",
+        "pass": true,
+        "actual": 15,
+        "expected": 15
+      },
+      {
+        "scroll": {
+          "value": "hidden",
+          "top": 121,
+          "span": 746
+        },
+        "afterWheel": 121
+      },
+      {
+        "before": "Yêu cầu này sẽ được liên kết với hóa đơn HD-10-101 và gửi đến chủ trọ.",
+        "after": "Yêu cầu này sẽ được liên kết với hóa đơn HD-09-101 và gửi đến chủ trọ.",
+        "typed": ""
+      },
+      {
+        "id": "no-wrong-review",
+        "pass": false,
+        "actual": 2,
+        "expected": 1
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ],
+    "lifecycle": [
+      {
+        "pastStatus": 201,
+        "pastConfirmed": 1
+      },
+      {
+        "id": "past-user-booking",
+        "pass": false,
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "id": "booking-retry",
+        "pass": false,
+        "actual": 2,
+        "expected": 1
+      },
+      {
+        "other": {
+          "code": 409,
+          "message": "Tiện ích đã đủ lượt đăng ký trong thời gian này. Khung giờ còn trống: 09:00–10:00."
+        }
+      },
+      {
+        "id": "available-second-slot",
+        "pass": false,
+        "actual": 409,
+        "expected": 201
+      },
+      {
+        "id": "adjacent-booking",
+        "pass": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "id": "cancel",
+        "pass": true,
+        "actual": "cancelled",
+        "expected": "cancelled"
+      },
+      {
+        "id": "released-slot",
+        "pass": true,
+        "actual": 201,
+        "expected": 201
+      },
+      {
+        "id": "three-for-two",
+        "pass": true,
+        "actual": [
+          201,
+          201,
+          409
+        ],
+        "expected": [
+          201,
+          201,
+          409
+        ]
+      },
+      {
+        "id": "bad-clock",
+        "pass": true,
+        "actual": 400,
+        "expected": 400
+      },
+      {
+        "reply": 200,
+        "previous": 1,
+        "current": 2,
+        "state": "resolved"
+      },
+      {
+        "id": "closed-reply",
+        "pass": false,
+        "actual": false,
+        "expected": true
+      },
+      {
+        "id": "reopen",
+        "pass": true,
+        "actual": "open",
+        "expected": "open"
+      },
+      {
+        "id": "owner-response",
+        "pass": true,
+        "actual": [
+          200,
+          "owner_demo"
+        ],
+        "expected": [
+          200,
+          "owner_demo"
+        ]
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ],
+    "priorPageError": {
+      "id": "page-errors",
+      "pass": false,
+      "actual": [
+        [
+          "thue",
+          "tickets",
+          "/127.0.0.1:56510/api/bootstrap due to access control checks."
+        ]
+      ],
+      "expected": []
+    }
+  },
+  "assistant": [
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 tháng 10/2026",
+      "last": null,
+      "answer": "Công nợ còn phải thu trong kỳ 2026-10: 2.037.500 ₫, từ 1 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.",
+      "sources": [
+        "HD-10-101"
+      ]
+    },
+    {
+      "id": "explicit-room",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "role": "tenant",
+      "question": "Công nợ phòng 102 tháng 10/2026",
+      "last": null,
+      "answer": "Mình không tìm thấy phòng này trong phạm vi dữ liệu bạn được phép xem.",
+      "sources": []
+    },
+    {
+      "id": "outside-room",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 tháng 13/2026",
+      "last": null,
+      "answer": "Bạn kiểm tra lại kỳ cần hỏi nhé. Hãy nhập tháng từ 1 đến 12 và năm có bốn chữ số, ví dụ tháng 10/2026.",
+      "sources": []
+    },
+    {
+      "id": "invalid-month",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ P.101 tháng 10/2026",
+      "last": null,
+      "answer": "Công nợ còn phải thu trong kỳ 2026-10: 12.424.500 ₫, từ 3 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.\n• Phòng 102 · Trần Thu Hà · kỳ 2026-10: còn 4.815.500 ₫, hạn 2026-10-05.\n• Phòng 301 · Phạm Ngọc Linh · kỳ 2026-10: còn 5.571.500 ₫, hạn 2026-10-05.",
+      "sources": [
+        "HD-10-101",
+        "HD-10-102",
+        "HD-10-301"
+      ]
+    },
+    {
+      "id": "shorthand",
+      "pass": false,
+      "actual": false,
+      "expected": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng: 101 tháng 10/2026",
+      "last": null,
+      "answer": "Công nợ còn phải thu trong kỳ 2026-10: 12.424.500 ₫, từ 3 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.\n• Phòng 102 · Trần Thu Hà · kỳ 2026-10: còn 4.815.500 ₫, hạn 2026-10-05.\n• Phòng 301 · Phạm Ngọc Linh · kỳ 2026-10: còn 5.571.500 ₫, hạn 2026-10-05.",
+      "sources": [
+        "HD-10-101",
+        "HD-10-102",
+        "HD-10-301"
+      ]
+    },
+    {
+      "id": "comma",
+      "pass": false,
+      "actual": false,
+      "expected": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng VIP tháng 10/2026",
+      "last": null,
+      "answer": "Công nợ còn phải thu trong kỳ 2026-10: 12.424.500 ₫, từ 3 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.\n• Phòng 102 · Trần Thu Hà · kỳ 2026-10: còn 4.815.500 ₫, hạn 2026-10-05.\n• Phòng 301 · Phạm Ngọc Linh · kỳ 2026-10: còn 5.571.500 ₫, hạn 2026-10-05.",
+      "sources": [
+        "HD-10-101",
+        "HD-10-102",
+        "HD-10-301"
+      ]
+    },
+    {
+      "id": "absent-language",
+      "pass": false,
+      "actual": false,
+      "expected": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 và 102 tháng 10/2026",
+      "last": null,
+      "answer": "Công nợ còn phải thu trong kỳ 2026-10: 2.037.500 ₫, từ 1 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.",
+      "sources": [
+        "HD-10-101"
+      ]
+    },
+    {
+      "id": "two-rooms",
+      "pass": false,
+      "actual": false,
+      "expected": true
+    },
+    {
+      "role": "landlord",
+      "question": "Giải thích hóa đơn HD-XYZ",
+      "last": null,
+      "answer": "Hóa đơn HD-10-101 · phòng 101 · kỳ 2026-10:\n• Tiền phòng: 1  × 3.500.000 ₫ = 3.500.000 ₫.\n• Điện: 95 kWh × 3.500 ₫ = 332.500 ₫.\n• Nước: 5 m³ × 15.000 ₫ = 75.000 ₫.\n• Dịch vụ: 1  × 130.000 ₫ = 130.000 ₫.\nTổng hóa đơn: 4.037.500 ₫. Đã phân bổ thanh toán: 2.000.000 ₫. Còn phải thu: 2.037.500 ₫.\nHạn thanh toán: 2026-10-05.",
+      "sources": [
+        "HD-10-101"
+      ]
+    },
+    {
+      "id": "unknown-bill",
+      "pass": false,
+      "actual": false,
+      "expected": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 kỳ 09/2026",
+      "last": null,
+      "answer": "Công nợ còn phải thu trong toàn bộ dữ liệu được cấp quyền: 2.037.500 ₫, từ 1 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.",
+      "sources": [
+        "HD-10-101"
+      ]
+    },
+    {
+      "id": "period-slash",
+      "pass": false,
+      "actual": false,
+      "expected": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 kỳ 13/2026",
+      "last": null,
+      "answer": "Công nợ còn phải thu trong toàn bộ dữ liệu được cấp quyền: 2.037.500 ₫, từ 1 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.",
+      "sources": [
+        "HD-10-101"
+      ]
+    },
+    {
+      "id": "month-invalid-slash",
+      "pass": false,
+      "actual": false,
+      "expected": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 tháng 2026/09",
+      "last": null,
+      "answer": "Công nợ còn phải thu trong toàn bộ dữ liệu được cấp quyền: 2.037.500 ₫, từ 1 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.",
+      "sources": [
+        "HD-10-101"
+      ]
+    },
+    {
+      "id": "iso-slash",
+      "pass": false,
+      "actual": false,
+      "expected": true
+    },
+    {
+      "role": "landlord",
+      "question": "Còn phòng 102 thì sao?",
+      "last": "Công nợ phòng 101 tháng 10/2026",
+      "answer": "Công nợ còn phải thu trong kỳ 2026-10: 4.815.500 ₫, từ 1 hóa đơn.\n• Phòng 102 · Trần Thu Hà · kỳ 2026-10: còn 4.815.500 ₫, hạn 2026-10-05.",
+      "sources": [
+        "HD-10-102"
+      ]
+    },
+    {
+      "id": "change-room",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "role": "landlord",
+      "question": "Thực thu của phòng 101 tháng 10/2026",
+      "last": null,
+      "answer": "Trong kỳ 2026-10:\n• Tiền thanh toán thực nhận: 2.000.000 ₫.\n• Tiền thanh toán đã hoàn: 0 ₫.\n• Thực thu ròng từ thanh toán: 2.000.000 ₫.\n• Phân bổ vào hóa đơn trong kỳ: 2.000.000 ₫ (phân bổ số dư không nhận thêm tiền).\n• Tổng hóa đơn đã phát hành: 4.037.500 ₫.\n• Thu vận hành khác: 0 ₫; chi vận hành: 2.650.000 ₫.\nTiền cọc và số dư trả trước được theo dõi riêng",
+      "sources": [
+        "payment_0_10",
+        "expense_01",
+        "expense_02"
+      ]
+    },
+    {
+      "id": "cash-scoped",
+      "pass": false,
+      "actual": 2,
+      "expected": 0
+    },
+    {
+      "role": "tenant",
+      "question": "Kỳ tháng 09/2026 phòng 101 còn nợ bao nhiêu?",
+      "last": null,
+      "answer": "Công nợ còn phải thu trong kỳ 2026-09: 0 ₫, từ 0 hóa đơn.\nKhông có bản ghi phù hợp trong phạm vi được cấp quyền.",
+      "sources": []
+    },
+    {
+      "id": "paid-period",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    }
+  ],
+  "history": [
+    {
+      "rooms": 400,
+      "withHistory": 4,
+      "readings": 13,
+      "user": "tenant",
+      "concurrent": 1,
+      "rounds": 3,
+      "timesMs": [
+        6,
+        11,
+        16
+      ],
+      "medianMs": 11,
+      "readingsListCalls": 6,
+      "readingRowsDecodedPerRequest": 78
+    },
+    {
+      "rooms": 400,
+      "withHistory": 4,
+      "readings": 13,
+      "user": "owner",
+      "concurrent": 1,
+      "rounds": 1,
+      "timesMs": [
+        34
+      ],
+      "medianMs": 34,
+      "readingsListCalls": 6,
+      "readingRowsDecodedPerRequest": 78
+    },
+    {
+      "rooms": 400,
+      "withHistory": 4,
+      "readings": 13,
+      "user": "mixed",
+      "concurrent": 10,
+      "rounds": 1,
+      "timesMs": [
+        47,
+        48,
+        48,
+        49,
+        49,
+        49,
+        49,
+        49,
+        50,
+        50
+      ],
+      "medianMs": 49,
+      "readingsListCalls": 6,
+      "readingRowsDecodedPerRequest": 78
+    },
+    {
+      "rooms": 400,
+      "withHistory": 50,
+      "readings": 197,
+      "user": "tenant",
+      "concurrent": 1,
+      "rounds": 3,
+      "timesMs": [
+        28,
+        30,
+        38
+      ],
+      "medianMs": 30,
+      "readingsListCalls": 52,
+      "readingRowsDecodedPerRequest": 10244
+    },
+    {
+      "rooms": 400,
+      "withHistory": 50,
+      "readings": 197,
+      "user": "owner",
+      "concurrent": 1,
+      "rounds": 1,
+      "timesMs": [
+        43
+      ],
+      "medianMs": 43,
+      "readingsListCalls": 52,
+      "readingRowsDecodedPerRequest": 10244
+    },
+    {
+      "rooms": 400,
+      "withHistory": 50,
+      "readings": 197,
+      "user": "mixed",
+      "concurrent": 10,
+      "rounds": 1,
+      "timesMs": [
+        262,
+        263,
+        263,
+        263,
+        263,
+        263,
+        264,
+        264,
+        264,
+        264
+      ],
+      "medianMs": 263,
+      "readingsListCalls": 52,
+      "readingRowsDecodedPerRequest": 10244
+    },
+    {
+      "rooms": 400,
+      "withHistory": 100,
+      "readings": 397,
+      "user": "tenant",
+      "concurrent": 1,
+      "rounds": 3,
+      "timesMs": [
+        72,
+        75,
+        85
+      ],
+      "medianMs": 75,
+      "readingsListCalls": 102,
+      "readingRowsDecodedPerRequest": 40494
+    },
+    {
+      "rooms": 400,
+      "withHistory": 100,
+      "readings": 397,
+      "user": "owner",
+      "concurrent": 1,
+      "rounds": 1,
+      "timesMs": [
+        100
+      ],
+      "medianMs": 100,
+      "readingsListCalls": 102,
+      "readingRowsDecodedPerRequest": 40494
+    },
+    {
+      "rooms": 400,
+      "withHistory": 100,
+      "readings": 397,
+      "user": "mixed",
+      "concurrent": 10,
+      "rounds": 1,
+      "timesMs": [
+        341,
+        342,
+        342,
+        342,
+        827,
+        827,
+        828,
+        828,
+        828,
+        828
+      ],
+      "medianMs": 827,
+      "readingsListCalls": 102,
+      "readingRowsDecodedPerRequest": 40494
+    },
+    {
+      "rooms": 400,
+      "withHistory": 200,
+      "readings": 797,
+      "user": "tenant",
+      "concurrent": 1,
+      "rounds": 3,
+      "timesMs": [
+        265,
+        268,
+        290
+      ],
+      "medianMs": 268,
+      "readingsListCalls": 202,
+      "readingRowsDecodedPerRequest": 160994
+    },
+    {
+      "rooms": 400,
+      "withHistory": 200,
+      "readings": 797,
+      "user": "owner",
+      "concurrent": 1,
+      "rounds": 1,
+      "timesMs": [
+        369
+      ],
+      "medianMs": 369,
+      "readingsListCalls": 202,
+      "readingRowsDecodedPerRequest": 160994
+    },
+    {
+      "rooms": 400,
+      "withHistory": 400,
+      "readings": 1597,
+      "user": "tenant",
+      "concurrent": 1,
+      "rounds": 3,
+      "timesMs": [
+        1399,
+        1516,
+        1543
+      ],
+      "medianMs": 1516,
+      "readingsListCalls": 402,
+      "readingRowsDecodedPerRequest": 641994
+    },
+    {
+      "rooms": 400,
+      "withHistory": 400,
+      "readings": 1597,
+      "user": "owner",
+      "concurrent": 1,
+      "rounds": 1,
+      "timesMs": [
+        1393
+      ],
+      "medianMs": 1393,
+      "readingsListCalls": 402,
+      "readingRowsDecodedPerRequest": 641994
+    }
+  ],
+  "extended": [
+    {
+      "rooms": 400,
+      "withHistory": 4,
+      "readings": 13,
+      "user": "tenant",
+      "concurrent": 1,
+      "rounds": 3,
+      "timesMs": [
+        3,
+        5,
+        11
+      ],
+      "medianMs": 5,
+      "readingsListCalls": 6,
+      "readingRowsDecodedPerRequest": 78
+    },
+    {
+      "rooms": 400,
+      "withHistory": 4,
+      "readings": 13,
+      "user": "owner",
+      "concurrent": 1,
+      "rounds": 1,
+      "timesMs": [
+        34
+      ],
+      "medianMs": 34,
+      "readingsListCalls": 6,
+      "readingRowsDecodedPerRequest": 78
+    },
+    {
+      "rooms": 400,
+      "withHistory": 4,
+      "readings": 13,
+      "user": "mixed",
+      "concurrent": 10,
+      "rounds": 1,
+      "timesMs": [
+        44,
+        45,
+        45,
+        45,
+        45,
+        45,
+        45,
+        46,
+        46,
+        46
+      ],
+      "medianMs": 45,
+      "readingsListCalls": 6,
+      "readingRowsDecodedPerRequest": 78
+    },
+    {
+      "rooms": 400,
+      "withHistory": 50,
+      "readings": 197,
+      "user": "tenant",
+      "concurrent": 1,
+      "rounds": 3,
+      "timesMs": [
+        31,
+        31,
+        37
+      ],
+      "medianMs": 31,
+      "readingsListCalls": 52,
+      "readingRowsDecodedPerRequest": 10244
+    },
+    {
+      "rooms": 400,
+      "withHistory": 50,
+      "readings": 197,
+      "user": "owner",
+      "concurrent": 1,
+      "rounds": 1,
+      "timesMs": [
+        42
+      ],
+      "medianMs": 42,
+      "readingsListCalls": 52,
+      "readingRowsDecodedPerRequest": 10244
+    },
+    {
+      "rooms": 400,
+      "withHistory": 50,
+      "readings": 197,
+      "user": "mixed",
+      "concurrent": 10,
+      "rounds": 1,
+      "timesMs": [
+        221,
+        222,
+        222,
+        222,
+        222,
+        223,
+        223,
+        223,
+        223,
+        223
+      ],
+      "medianMs": 222.5,
+      "readingsListCalls": 52,
+      "readingRowsDecodedPerRequest": 10244
+    },
+    {
+      "rooms": 400,
+      "withHistory": 100,
+      "readings": 397,
+      "user": "tenant",
+      "concurrent": 1,
+      "rounds": 3,
+      "timesMs": [
+        63,
+        66,
+        72
+      ],
+      "medianMs": 66,
+      "readingsListCalls": 102,
+      "readingRowsDecodedPerRequest": 40494
+    },
+    {
+      "rooms": 400,
+      "withHistory": 100,
+      "readings": 397,
+      "user": "owner",
+      "concurrent": 1,
+      "rounds": 1,
+      "timesMs": [
+        110
+      ],
+      "medianMs": 110,
+      "readingsListCalls": 102,
+      "readingRowsDecodedPerRequest": 40494
+    },
+    {
+      "rooms": 400,
+      "withHistory": 100,
+      "readings": 397,
+      "user": "mixed",
+      "concurrent": 10,
+      "rounds": 1,
+      "timesMs": [
+        641,
+        642,
+        642,
+        642,
+        642,
+        642,
+        642,
+        642,
+        643,
+        643
+      ],
+      "medianMs": 642,
+      "readingsListCalls": 102,
+      "readingRowsDecodedPerRequest": 40494
+    },
+    {
+      "rooms": 400,
+      "withHistory": 200,
+      "readings": 797,
+      "user": "tenant",
+      "concurrent": 1,
+      "rounds": 3,
+      "timesMs": [
+        230,
+        239,
+        252
+      ],
+      "medianMs": 239,
+      "readingsListCalls": 202,
+      "readingRowsDecodedPerRequest": 160994
+    },
+    {
+      "rooms": 400,
+      "withHistory": 200,
+      "readings": 797,
+      "user": "owner",
+      "concurrent": 1,
+      "rounds": 1,
+      "timesMs": [
+        239
+      ],
+      "medianMs": 239,
+      "readingsListCalls": 202,
+      "readingRowsDecodedPerRequest": 160994
+    },
+    {
+      "rooms": 400,
+      "withHistory": 200,
+      "readings": 797,
+      "user": "mixed",
+      "concurrent": 10,
+      "rounds": 1,
+      "timesMs": [
+        3085,
+        3085,
+        3085,
+        3085,
+        3086,
+        3086,
+        3086,
+        3087,
+        3087,
+        3087
+      ],
+      "medianMs": 3086,
+      "readingsListCalls": 202,
+      "readingRowsDecodedPerRequest": 160994
+    },
+    {
+      "rooms": 400,
+      "withHistory": 400,
+      "readings": 1597,
+      "user": "tenant",
+      "concurrent": 1,
+      "rounds": 3,
+      "timesMs": [
+        1197,
+        1362,
+        1481
+      ],
+      "medianMs": 1362,
+      "readingsListCalls": 402,
+      "readingRowsDecodedPerRequest": 641994
+    },
+    {
+      "rooms": 400,
+      "withHistory": 400,
+      "readings": 1597,
+      "user": "owner",
+      "concurrent": 1,
+      "rounds": 1,
+      "timesMs": [
+        1348
+      ],
+      "medianMs": 1348,
+      "readingsListCalls": 402,
+      "readingRowsDecodedPerRequest": 641994
+    },
+    {
+      "rooms": 400,
+      "withHistory": 400,
+      "readings": 1597,
+      "user": "mixed",
+      "concurrent": 10,
+      "rounds": 1,
+      "timesMs": [
+        12990,
+        12993,
+        12993,
+        12993,
+        12993,
+        12994,
+        12994,
+        12994,
+        12994,
+        12994
+      ],
+      "medianMs": 12993.5,
+      "readingsListCalls": 402,
+      "readingRowsDecodedPerRequest": 641994
+    }
+  ],
+  "independent": [
+    {
+      "rooms": 400,
+      "withHistory": 4,
+      "readings": 13,
+      "user": "tenant",
+      "concurrent": 1,
+      "rounds": 3,
+      "timesMs": [
+        5,
+        13,
+        15
+      ],
+      "medianMs": 13,
+      "readingsListCalls": 6,
+      "readingRowsDecodedPerRequest": 78
+    },
+    {
+      "rooms": 400,
+      "withHistory": 4,
+      "readings": 13,
+      "user": "owner",
+      "concurrent": 1,
+      "rounds": 1,
+      "timesMs": [
+        20
+      ],
+      "medianMs": 20,
+      "readingsListCalls": 6,
+      "readingRowsDecodedPerRequest": 78
+    },
+    {
+      "rooms": 400,
+      "withHistory": 4,
+      "readings": 13,
+      "user": "mixed",
+      "concurrent": 10,
+      "rounds": 1,
+      "timesMs": [
+        26,
+        26,
+        27,
+        28,
+        29,
+        32,
+        34,
+        35,
+        39,
+        44
+      ],
+      "medianMs": 30.5,
+      "readingsListCalls": 6,
+      "readingRowsDecodedPerRequest": 78
+    },
+    {
+      "rooms": 400,
+      "withHistory": 50,
+      "readings": 197,
+      "user": "tenant",
+      "concurrent": 1,
+      "rounds": 3,
+      "timesMs": [
+        21,
+        23,
+        31
+      ],
+      "medianMs": 23,
+      "readingsListCalls": 52,
+      "readingRowsDecodedPerRequest": 10244
+    },
+    {
+      "rooms": 400,
+      "withHistory": 50,
+      "readings": 197,
+      "user": "owner",
+      "concurrent": 1,
+      "rounds": 1,
+      "timesMs": [
+        45
+      ],
+      "medianMs": 45,
+      "readingsListCalls": 52,
+      "readingRowsDecodedPerRequest": 10244
+    },
+    {
+      "rooms": 400,
+      "withHistory": 50,
+      "readings": 197,
+      "user": "mixed",
+      "concurrent": 10,
+      "rounds": 1,
+      "timesMs": [
+        58,
+        61,
+        75,
+        94,
+        112,
+        131,
+        149,
+        168,
+        186,
+        206
+      ],
+      "medianMs": 121.5,
+      "readingsListCalls": 52,
+      "readingRowsDecodedPerRequest": 10244
+    },
+    {
+      "rooms": 400,
+      "withHistory": 100,
+      "readings": 397,
+      "user": "tenant",
+      "concurrent": 1,
+      "rounds": 3,
+      "timesMs": [
+        63,
+        70,
+        77
+      ],
+      "medianMs": 70,
+      "readingsListCalls": 102,
+      "readingRowsDecodedPerRequest": 40494
+    },
+    {
+      "rooms": 400,
+      "withHistory": 100,
+      "readings": 397,
+      "user": "owner",
+      "concurrent": 1,
+      "rounds": 1,
+      "timesMs": [
+        75
+      ],
+      "medianMs": 75,
+      "readingsListCalls": 102,
+      "readingRowsDecodedPerRequest": 40494
+    },
+    {
+      "rooms": 400,
+      "withHistory": 100,
+      "readings": 397,
+      "user": "mixed",
+      "concurrent": 10,
+      "rounds": 1,
+      "timesMs": [
+        102,
+        141,
+        203,
+        265,
+        328,
+        388,
+        449,
+        508,
+        566,
+        625
+      ],
+      "medianMs": 358,
+      "readingsListCalls": 102,
+      "readingRowsDecodedPerRequest": 40494
+    },
+    {
+      "rooms": 400,
+      "withHistory": 200,
+      "readings": 797,
+      "user": "tenant",
+      "concurrent": 1,
+      "rounds": 3,
+      "timesMs": [
+        222,
+        224,
+        232
+      ],
+      "medianMs": 224,
+      "readingsListCalls": 202,
+      "readingRowsDecodedPerRequest": 160994
+    },
+    {
+      "rooms": 400,
+      "withHistory": 200,
+      "readings": 797,
+      "user": "owner",
+      "concurrent": 1,
+      "rounds": 1,
+      "timesMs": [
+        228
+      ],
+      "medianMs": 228,
+      "readingsListCalls": 202,
+      "readingRowsDecodedPerRequest": 160994
+    },
+    {
+      "rooms": 400,
+      "withHistory": 200,
+      "readings": 797,
+      "user": "mixed",
+      "concurrent": 10,
+      "rounds": 1,
+      "timesMs": [
+        260,
+        583,
+        921,
+        1281,
+        1596,
+        1925,
+        2248,
+        2590,
+        2937,
+        3265
+      ],
+      "medianMs": 1760.5,
+      "readingsListCalls": 202,
+      "readingRowsDecodedPerRequest": 160994
+    },
+    {
+      "rooms": 400,
+      "withHistory": 400,
+      "readings": 1597,
+      "user": "tenant",
+      "concurrent": 1,
+      "rounds": 3,
+      "timesMs": [
+        1237,
+        1261,
+        1308
+      ],
+      "medianMs": 1261,
+      "readingsListCalls": 402,
+      "readingRowsDecodedPerRequest": 641994
+    },
+    {
+      "rooms": 400,
+      "withHistory": 400,
+      "readings": 1597,
+      "user": "owner",
+      "concurrent": 1,
+      "rounds": 1,
+      "timesMs": [
+        1401
+      ],
+      "medianMs": 1401,
+      "readingsListCalls": 402,
+      "readingRowsDecodedPerRequest": 641994
+    },
+    {
+      "rooms": 400,
+      "withHistory": 400,
+      "readings": 1597,
+      "user": "mixed",
+      "concurrent": 10,
+      "rounds": 1,
+      "timesMs": [
+        1352,
+        2595,
+        3892,
+        5284,
+        6653,
+        8015,
+        9275,
+        10539,
+        11850,
+        13105
+      ],
+      "medianMs": 7334,
+      "readingsListCalls": 402,
+      "readingRowsDecodedPerRequest": 641994
+    }
+  ]
+}

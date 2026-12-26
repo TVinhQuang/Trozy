@@ -1,0 +1,4056 @@
+{
+  "total": 369,
+  "release": 364,
+  "disabledExtension": "UC64",
+  "cases": {
+    "UC01": [
+      {
+        "id": "UC01-S01",
+        "name": "Đăng ký chưa mở phiên",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 187,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC01-S02",
+        "name": "Thiếu đồng ý",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 104,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC01-S03",
+        "name": "Trùng email",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 118,
+        "httpStatuses": [
+          409
+        ]
+      },
+      {
+        "id": "UC01-S04",
+        "name": "Thiếu tên",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 96,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC01-S05",
+        "name": "Email sai",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 89,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC02": [
+      {
+        "id": "UC02-S01",
+        "name": "Xác minh địa chỉ · valid",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 157,
+        "httpStatuses": [
+          201,
+          200,
+          401,
+          200
+        ]
+      },
+      {
+        "id": "UC02-S02",
+        "name": "Xác minh địa chỉ · replay",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 185,
+        "httpStatuses": [
+          201,
+          200,
+          200,
+          401,
+          200
+        ]
+      },
+      {
+        "id": "UC02-S03",
+        "name": "Xác minh địa chỉ · old",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 200,
+        "httpStatuses": [
+          201,
+          200,
+          400,
+          200,
+          401,
+          200
+        ]
+      },
+      {
+        "id": "UC02-S04",
+        "name": "Xác minh địa chỉ · invalid",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 113,
+        "httpStatuses": [
+          201,
+          400
+        ]
+      },
+      {
+        "id": "UC02-S05",
+        "name": "Xác minh địa chỉ · pending",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 154,
+        "httpStatuses": [
+          201,
+          403
+        ]
+      }
+    ],
+    "UC03": [
+      {
+        "id": "UC03-S01",
+        "name": "Phiên chu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 112,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC03-S02",
+        "name": "Phiên thue",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 132,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC03-S03",
+        "name": "Phiên khac",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 122,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC03-S04",
+        "name": "Chưa đăng nhập",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 108,
+        "httpStatuses": [
+          401
+        ]
+      },
+      {
+        "id": "UC03-S05",
+        "name": "Tài khoản chưa xác minh",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 165,
+        "httpStatuses": [
+          201,
+          403
+        ]
+      }
+    ],
+    "UC04": [
+      {
+        "id": "UC04-S01",
+        "name": "Kết thúc phiên chu hiện tại",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 180,
+        "httpStatuses": [
+          200,
+          401,
+          200
+        ]
+      },
+      {
+        "id": "UC04-S02",
+        "name": "Kết thúc phiên thue hiện tại hai lần",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 177,
+        "httpStatuses": [
+          200,
+          200,
+          401,
+          200
+        ]
+      },
+      {
+        "id": "UC04-S03",
+        "name": "Kết thúc phiên chu trên mọi máy",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 175,
+        "httpStatuses": [
+          200,
+          401,
+          200
+        ]
+      },
+      {
+        "id": "UC04-S04",
+        "name": "Kết thúc phiên thue trên mọi máy",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 201,
+        "httpStatuses": [
+          200,
+          401,
+          200
+        ]
+      },
+      {
+        "id": "UC04-S05",
+        "name": "Kết thúc phiên khac trên mọi máy hai lần",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 179,
+        "httpStatuses": [
+          200,
+          200,
+          401,
+          200
+        ]
+      }
+    ],
+    "UC05": [
+      {
+        "id": "UC05-S01",
+        "name": "Sai mật khẩu hiện tại",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 145,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC05-S02",
+        "name": "Xác nhận lệch",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 146,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC05-S03",
+        "name": "Mật khẩu ngắn",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 145,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC05-S04",
+        "name": "Đổi mật khẩu và đăng nhập lại",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 257,
+        "httpStatuses": [
+          200,
+          401,
+          200
+        ]
+      },
+      {
+        "id": "UC05-S05",
+        "name": "Đặt lại qua hộp thư cục bộ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 122,
+        "httpStatuses": [
+          200
+        ]
+      }
+    ],
+    "UC06": [
+      {
+        "id": "UC06-S01",
+        "name": "Đổi tên và đọc lại",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 163,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC06-S02",
+        "name": "Tên ngắn",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 149,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC06-S03",
+        "name": "Email sai",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 144,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC06-S04",
+        "name": "Trùng tài khoản",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 140,
+        "httpStatuses": [
+          409
+        ]
+      },
+      {
+        "id": "UC06-S05",
+        "name": "Điện thoại thiếu số",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 152,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC07": [
+      {
+        "id": "UC07-S01",
+        "name": "Tắt maintenance",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 202,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC07-S02",
+        "name": "Tắt general",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 167,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC07-S03",
+        "name": "Tắt email_invoices",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 170,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC07-S04",
+        "name": "Tắt emailNotifications",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 155,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC07-S05",
+        "name": "Từ chối chuỗi thay cho boolean",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 133,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC08": [
+      {
+        "id": "UC08-S01",
+        "name": "Tạo cơ sở hai tầng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 120,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC08-S02",
+        "name": "Tên trống",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 153,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC08-S03",
+        "name": "Địa chỉ trống",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 151,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC08-S04",
+        "name": "Tầng âm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 138,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC08-S05",
+        "name": "Người thuê không tạo cơ sở",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 157,
+        "httpStatuses": [
+          403
+        ]
+      }
+    ],
+    "UC09": [
+      {
+        "id": "UC09-S01",
+        "name": "Đổi nội quy",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 123,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC09-S02",
+        "name": "Đổi ngày chốt",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 124,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC09-S03",
+        "name": "Ngày 32",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 136,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC09-S04",
+        "name": "Người thuê không sửa nội quy",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 125,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC09-S05",
+        "name": "Cơ sở khác giữ cấu hình",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 192,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      }
+    ],
+    "UC10": [
+      {
+        "id": "UC10-S01",
+        "name": "Phòng đang thuê",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 154,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC10-S02",
+        "name": "Còn ba phòng trống An Nhiên",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 163,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC10-S03",
+        "name": "Phòng bảo trì",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 129,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC10-S04",
+        "name": "Bình Minh chỉ có B01",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 135,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC10-S05",
+        "name": "Không lẫn cơ sở ngoài danh sách",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 138,
+        "httpStatuses": [
+          200
+        ]
+      }
+    ],
+    "UC11": [
+      {
+        "id": "UC11-S01",
+        "name": "Đúng cơ sở",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 159,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC11-S02",
+        "name": "Địa chỉ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 150,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC11-S03",
+        "name": "Tên cơ sở",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 151,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC11-S04",
+        "name": "Nội quy",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 149,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC11-S05",
+        "name": "Cơ sở không thuê",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 148,
+        "httpStatuses": [
+          404
+        ]
+      }
+    ],
+    "UC12": [
+      {
+        "id": "UC12-S01",
+        "name": "Phòng mới ở trạng thái trống",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 134,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC12-S02",
+        "name": "Trùng mã",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 162,
+        "httpStatuses": [
+          409
+        ]
+      },
+      {
+        "id": "UC12-S03",
+        "name": "Giá âm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 213,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC12-S04",
+        "name": "Sức chứa 0",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 176,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC12-S05",
+        "name": "Thiếu mã",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 175,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC13": [
+      {
+        "id": "UC13-S01",
+        "name": "Đưa vào bảo trì",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 147,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC13-S02",
+        "name": "Mở lại phòng sửa xong",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 150,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC13-S03",
+        "name": "Trạng thái không hợp lệ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 146,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC13-S04",
+        "name": "Người thuê không đổi trạng thái",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 150,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC13-S05",
+        "name": "Đang có hợp đồng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 169,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC14": [
+      {
+        "id": "UC14-S01",
+        "name": "Xem đúng mã",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 170,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC14-S02",
+        "name": "Diện tích",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 148,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC14-S03",
+        "name": "Giá thuê",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 132,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC14-S04",
+        "name": "Lịch sử hợp đồng phòng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 148,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC14-S05",
+        "name": "Không xem phòng chủ khác",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 143,
+        "httpStatuses": [
+          404
+        ]
+      }
+    ],
+    "UC15": [
+      {
+        "id": "UC15-S01",
+        "name": "Hồ sơ mới chờ hợp đồng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 199,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC15-S02",
+        "name": "Thiếu tên",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 173,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC15-S03",
+        "name": "Thiếu phòng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 193,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC15-S04",
+        "name": "Cơ sở không khớp",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 163,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC15-S05",
+        "name": "Cập nhật người đại diện",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 167,
+        "httpStatuses": [
+          200
+        ]
+      }
+    ],
+    "UC16": [
+      {
+        "id": "UC16-S01",
+        "name": "Chưa đồng ý",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 193,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC16-S02",
+        "name": "Thiếu trang",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 194,
+        "httpStatuses": [
+          422
+        ]
+      },
+      {
+        "id": "UC16-S03",
+        "name": "Không đúng nguồn",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 143,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC16-S04",
+        "name": "Sai loại hồ sơ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 167,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC16-S05",
+        "name": "Người thuê không trích xuất",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 132,
+        "httpStatuses": [
+          403
+        ]
+      }
+    ],
+    "UC17": [
+      {
+        "id": "UC17-S01",
+        "name": "Xem trước không chuyển ngay",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 148,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC17-S02",
+        "name": "Phòng cũ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 167,
+        "httpStatuses": [
+          409
+        ]
+      },
+      {
+        "id": "UC17-S03",
+        "name": "Phòng khác đang thuê",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 189,
+        "httpStatuses": [
+          409
+        ]
+      },
+      {
+        "id": "UC17-S04",
+        "name": "Ngày không có thật",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 176,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC17-S05",
+        "name": "Không có người chuyển",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 150,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC18": [
+      {
+        "id": "UC18-S01",
+        "name": "Mời hồ sơ chưa liên kết",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 144,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC18-S02",
+        "name": "Người thuê không tự mời",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 153,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC18-S03",
+        "name": "Chủ khác không mời",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 174,
+        "httpStatuses": [
+          404
+        ]
+      },
+      {
+        "id": "UC18-S04",
+        "name": "Tài khoản đã gắn",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 201,
+        "httpStatuses": [
+          409
+        ]
+      },
+      {
+        "id": "UC18-S05",
+        "name": "Người thuê thấy đúng liên kết",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 173,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC18-S06",
+        "name": "Mời thiếu mã hồ sơ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 151,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC19": [
+      {
+        "id": "UC19-S01",
+        "name": "Đúng tên",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 159,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC19-S02",
+        "name": "Đúng ngày vào",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 133,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC19-S03",
+        "name": "Đang thuê",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 167,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC19-S04",
+        "name": "Hồ sơ khác",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 187,
+        "httpStatuses": [
+          404
+        ]
+      },
+      {
+        "id": "UC19-S05",
+        "name": "Không yêu cầu dữ liệu của người khác",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 186,
+        "httpStatuses": [
+          403
+        ]
+      }
+    ],
+    "UC20": [
+      {
+        "id": "UC20-S01",
+        "name": "Tạo hợp đồng nháp",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 181,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC20-S02",
+        "name": "Ngày đảo",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 138,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC20-S03",
+        "name": "Tiền cọc âm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 114,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC20-S04",
+        "name": "Tiền thuê âm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 124,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC20-S05",
+        "name": "Thiếu ngày nhận",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 119,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC21": [
+      {
+        "id": "UC21-S01",
+        "name": "Gia hạn tăng phiên bản",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 134,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC21-S02",
+        "name": "Thuê âm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 140,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC21-S03",
+        "name": "Ngày hết hạn sai",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 139,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC21-S04",
+        "name": "Ngày trước hợp đồng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 115,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC21-S05",
+        "name": "Người thuê không ký thay",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 140,
+        "httpStatuses": [
+          403
+        ]
+      }
+    ],
+    "UC22": [
+      {
+        "id": "UC22-S01",
+        "name": "Tạo biên bản khi chấm dứt",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 119,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC22-S02",
+        "name": "Thử lại không nhân biên bản",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 134,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC22-S03",
+        "name": "Người thuê không duyệt kết thúc",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 125,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC22-S04",
+        "name": "Lý do trống",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 145,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC22-S05",
+        "name": "Ngày sai",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 145,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC23": [
+      {
+        "id": "UC23-S01",
+        "name": "Nhận biết hạn gần nhất",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 134,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC23-S02",
+        "name": "Ba hồ sơ cùng hạn",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 155,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC23-S03",
+        "name": "Lọc tháng không có hạn",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 153,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC23-S04",
+        "name": "Cơ sở trống",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 151,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC23-S05",
+        "name": "Không hiện hợp đồng của chủ khác",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 144,
+        "httpStatuses": [
+          404
+        ]
+      }
+    ],
+    "UC24": [
+      {
+        "id": "UC24-S01",
+        "name": "Xác nhận đúng phiên bản",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 149,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC24-S02",
+        "name": "Thiếu phiên bản",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 146,
+        "httpStatuses": [
+          409
+        ]
+      },
+      {
+        "id": "UC24-S03",
+        "name": "Bản khác",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 137,
+        "httpStatuses": [
+          409
+        ]
+      },
+      {
+        "id": "UC24-S04",
+        "name": "Hợp đồng phòng bên",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 130,
+        "httpStatuses": [
+          404
+        ]
+      },
+      {
+        "id": "UC24-S05",
+        "name": "Chủ không nhận thay",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 140,
+        "httpStatuses": [
+          403
+        ]
+      }
+    ],
+    "UC25": [
+      {
+        "id": "UC25-S01",
+        "name": "Yêu cầu gia hạn",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 154,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC25-S02",
+        "name": "Rút đề nghị",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 187,
+        "httpStatuses": [
+          201,
+          200
+        ]
+      },
+      {
+        "id": "UC25-S03",
+        "name": "Gửi lại đề nghị",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 183,
+        "httpStatuses": [
+          201,
+          201
+        ]
+      },
+      {
+        "id": "UC25-S04",
+        "name": "Chủ không tạo thay",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 169,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC25-S05",
+        "name": "Ngày đề nghị đã qua",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 157,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC26": [
+      {
+        "id": "UC26-S01",
+        "name": "Phí nước cố định",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 134,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC26-S02",
+        "name": "Tính điện theo người",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 141,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC26-S03",
+        "name": "Đơn giá âm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 136,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC26-S04",
+        "name": "Phương pháp lạ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 161,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC26-S05",
+        "name": "Phí âm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 149,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC27": [
+      {
+        "id": "UC27-S01",
+        "name": "Chưa tự chốt",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 139,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC27-S02",
+        "name": "Chốt sau kiểm tra",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 141,
+        "httpStatuses": [
+          201,
+          200
+        ]
+      },
+      {
+        "id": "UC27-S03",
+        "name": "Điện lùi",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 165,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC27-S04",
+        "name": "Nước lùi",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 130,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC27-S05",
+        "name": "Thiếu tháng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 149,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC28": [
+      {
+        "id": "UC28-S01",
+        "name": "Người thuê không duyệt",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 229,
+        "httpStatuses": [
+          201,
+          202,
+          200,
+          403,
+          200
+        ]
+      },
+      {
+        "id": "UC28-S02",
+        "name": "Chưa xem ảnh",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 218,
+        "httpStatuses": [
+          201,
+          202,
+          200,
+          400,
+          200
+        ]
+      },
+      {
+        "id": "UC28-S03",
+        "name": "Duyệt sai phiên bản",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 262,
+        "httpStatuses": [
+          201,
+          202,
+          200,
+          409,
+          200
+        ]
+      },
+      {
+        "id": "UC28-S04",
+        "name": "Giá trị điện lùi",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 244,
+        "httpStatuses": [
+          201,
+          202,
+          200,
+          400,
+          200
+        ]
+      },
+      {
+        "id": "UC28-S05",
+        "name": "Đã duyệt điện vẫn chờ nước",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 236,
+        "httpStatuses": [
+          201,
+          202,
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC28-S06",
+        "name": "Duyệt riêng nước",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 211,
+        "httpStatuses": [
+          201,
+          202,
+          200,
+          200,
+          200
+        ]
+      }
+    ],
+    "UC29": [
+      {
+        "id": "UC29-S01",
+        "name": "Chỉ thấy phòng mình",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 163,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC29-S02",
+        "name": "Bốn kỳ đã xác nhận",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 151,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC29-S03",
+        "name": "Số điện cuối",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 159,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC29-S04",
+        "name": "Số nước cuối",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 160,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC29-S05",
+        "name": "Không xem chỉ số phòng khác",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 159,
+        "httpStatuses": [
+          404
+        ]
+      }
+    ],
+    "UC30": [
+      {
+        "id": "UC30-S01",
+        "name": "Phụ phí gửi cùng lúc",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 174,
+        "httpStatuses": [
+          201,
+          201,
+          201,
+          200
+        ]
+      },
+      {
+        "id": "UC30-S02",
+        "name": "Không ghi đè mã phụ phí",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 168,
+        "httpStatuses": [
+          201,
+          409
+        ]
+      },
+      {
+        "id": "UC30-S03",
+        "name": "Phí âm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 155,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC30-S04",
+        "name": "Lý do trống",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 159,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC30-S05",
+        "name": "Không khớp phòng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 152,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC31": [
+      {
+        "id": "UC31-S01",
+        "name": "Dịch vụ cùng nhà",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 176,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC31-S02",
+        "name": "Internet 100 nghìn",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 166,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC31-S03",
+        "name": "Vệ sinh theo người",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 169,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC31-S04",
+        "name": "Chi phí đúng người nhận",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 255,
+        "httpStatuses": [
+          201,
+          200
+        ]
+      },
+      {
+        "id": "UC31-S05",
+        "name": "Dịch vụ cơ sở khác",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 195,
+        "httpStatuses": [
+          404
+        ]
+      }
+    ],
+    "UC32": [
+      {
+        "id": "UC32-S01",
+        "name": "Không thêm phí",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 255,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC32-S02",
+        "name": "Thêm điều chỉnh",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 256,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC32-S03",
+        "name": "Giảm trừ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 213,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC32-S04",
+        "name": "Không tính thuê",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 199,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC32-S05",
+        "name": "Chưa chốt công tơ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 145,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC33": [
+      {
+        "id": "UC33-S01",
+        "name": "Đúng nội dung",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 272,
+        "httpStatuses": [
+          200,
+          201,
+          200,
+          200,
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC33-S02",
+        "name": "Chênh một đồng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 263,
+        "httpStatuses": [
+          200,
+          201,
+          200,
+          200,
+          200,
+          409,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC33-S03",
+        "name": "Đổi lý do",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 293,
+        "httpStatuses": [
+          200,
+          201,
+          200,
+          200,
+          200,
+          409,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC33-S04",
+        "name": "Giảm phí",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 246,
+        "httpStatuses": [
+          200,
+          201,
+          200,
+          200,
+          200,
+          409,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC33-S05",
+        "name": "Đổi thành giảm trừ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 245,
+        "httpStatuses": [
+          200,
+          201,
+          200,
+          200,
+          200,
+          409,
+          200,
+          200
+        ]
+      }
+    ],
+    "UC34": [
+      {
+        "id": "UC34-S01",
+        "name": "Tiền thuê",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 117,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC34-S02",
+        "name": "Đã thu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 140,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC34-S03",
+        "name": "Tổng phát hành",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 157,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC34-S04",
+        "name": "Đúng kỳ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 149,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC34-S05",
+        "name": "Không mở hóa đơn bên cạnh",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 154,
+        "httpStatuses": [
+          404
+        ]
+      }
+    ],
+    "UC35": [
+      {
+        "id": "UC35-S01",
+        "name": "Yêu cầu rà soát",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 157,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC35-S02",
+        "name": "Gửi lặp không thêm yêu cầu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 146,
+        "httpStatuses": [
+          201,
+          201
+        ]
+      },
+      {
+        "id": "UC35-S03",
+        "name": "Từ chối HD-10-102",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 157,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC35-S04",
+        "name": "Từ chối HD-00-000",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 154,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC35-S05",
+        "name": "Nội dung rỗng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 166,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC36": [
+      {
+        "id": "UC36-S01",
+        "name": "Dữ liệu QR bankAccount",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 161,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC36-S02",
+        "name": "Dữ liệu QR bankBin",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 168,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC36-S03",
+        "name": "Dữ liệu QR bankOwner",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 170,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC36-S04",
+        "name": "BIN thiếu chữ số",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 159,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC36-S05",
+        "name": "Người thuê không sửa nơi nhận",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 157,
+        "httpStatuses": [
+          403
+        ]
+      }
+    ],
+    "UC37": [
+      {
+        "id": "UC37-S01",
+        "name": "Đúng nợ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 131,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC37-S02",
+        "name": "Trả một phần",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 141,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC37-S03",
+        "name": "Dư 10 đồng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 155,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC37-S04",
+        "name": "Người thuê không ghi thu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 132,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC37-S05",
+        "name": "Ghi thu bằng 0",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 117,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC38": [
+      {
+        "id": "UC38-S01",
+        "name": "Nhắc nợ mở",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 171,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC38-S02",
+        "name": "Chặn nhắc đã trả HD-09-101",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 111,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC38-S03",
+        "name": "Chặn nhắc đã trả HD-10-201",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 122,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC38-S04",
+        "name": "Không nhắc thay chủ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 133,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC38-S05",
+        "name": "Cơ sở khác không nhắc",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 132,
+        "httpStatuses": [
+          404
+        ]
+      }
+    ],
+    "UC39": [
+      {
+        "id": "UC39-S01",
+        "name": "Chỉ chờ đối soát",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 214,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC39-S02",
+        "name": "Báo lại sau mất kết nối",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 139,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC39-S03",
+        "name": "Đã đủ tiền",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 124,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC39-S04",
+        "name": "Không báo cho phòng khác",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 136,
+        "httpStatuses": [
+          404
+        ]
+      },
+      {
+        "id": "UC39-S05",
+        "name": "Không báo số âm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 122,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC40": [
+      {
+        "id": "UC40-S01",
+        "name": "Gửi đồng thời receipt",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 128,
+        "httpStatuses": [
+          200,
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC40-S02",
+        "name": "Gửi đồng thời deduction",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 187,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC40-S03",
+        "name": "Gửi đồng thời refund",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 168,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC40-S04",
+        "name": "Không hoàn quá số cọc",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 121,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC40-S05",
+        "name": "Người thuê không tự hoàn",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 185,
+        "httpStatuses": [
+          403
+        ]
+      }
+    ],
+    "UC41": [
+      {
+        "id": "UC41-S01",
+        "name": "Không quyết toán khi thiếu điều kiện create chu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 157,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC41-S02",
+        "name": "Không quyết toán khi thiếu điều kiện create thue",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 161,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC41-S03",
+        "name": "Không quyết toán khi thiếu điều kiện create khac",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 152,
+        "httpStatuses": [
+          404
+        ]
+      },
+      {
+        "id": "UC41-S04",
+        "name": "Không quyết toán khi thiếu điều kiện refund chu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 163,
+        "httpStatuses": [
+          404
+        ]
+      },
+      {
+        "id": "UC41-S05",
+        "name": "Không quyết toán khi thiếu điều kiện respond thue",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 129,
+        "httpStatuses": [
+          404
+        ]
+      }
+    ],
+    "UC42": [
+      {
+        "id": "UC42-S01",
+        "name": "Ghi đè cũ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 160,
+        "httpStatuses": [
+          200,
+          409,
+          200
+        ]
+      },
+      {
+        "id": "UC42-S02",
+        "name": "Xóa bản cũ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 173,
+        "httpStatuses": [
+          200,
+          409,
+          200
+        ]
+      },
+      {
+        "id": "UC42-S03",
+        "name": "Xóa bản mới",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 153,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC42-S04",
+        "name": "Sửa bản mới",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 184,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC42-S05",
+        "name": "Bút toán tự động không sửa",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 164,
+        "httpStatuses": [
+          200,
+          200,
+          400
+        ]
+      }
+    ],
+    "UC43": [
+      {
+        "id": "UC43-S01",
+        "name": "Đảo ngày",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1230,
+        "httpStatuses": []
+      },
+      {
+        "id": "UC43-S02",
+        "name": "Không giao dịch",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 790,
+        "httpStatuses": []
+      },
+      {
+        "id": "UC43-S03",
+        "name": "Đủ tháng",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 926,
+        "httpStatuses": []
+      },
+      {
+        "id": "UC43-S04",
+        "name": "Đúng một ngày",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 866,
+        "httpStatuses": []
+      },
+      {
+        "id": "UC43-S05",
+        "name": "Ranh giới tháng",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 881,
+        "httpStatuses": []
+      }
+    ],
+    "UC44": [
+      {
+        "id": "UC44-S01",
+        "name": "Cổng người thuê 320",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 783,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC44-S02",
+        "name": "Cổng người thuê 390",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 780,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC44-S03",
+        "name": "Cổng người thuê 768",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 745,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC44-S04",
+        "name": "Cổng người thuê 1280",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 1207,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC44-S05",
+        "name": "Cổng người thuê 1440",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 761,
+        "httpStatuses": [
+          201
+        ]
+      }
+    ],
+    "UC45": [
+      {
+        "id": "UC45-S01",
+        "name": "Gửi sự cố",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 163,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC45-S02",
+        "name": "Mô tả ngắn",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 158,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC45-S03",
+        "name": "Tên trống",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 156,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC45-S04",
+        "name": "Mô tả quá dài",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 142,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC45-S05",
+        "name": "Tiêu đề quá dài",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 202,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC46": [
+      {
+        "id": "UC46-S01",
+        "name": "Cảnh báo ưu tiên",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 181,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC46-S02",
+        "name": "Không tự sửa phiếu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 174,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC46-S03",
+        "name": "Sai tài sản",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 179,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC46-S04",
+        "name": "Phòng khác",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 153,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC46-S05",
+        "name": "Mô tả trống",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 144,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC47": [
+      {
+        "id": "UC47-S01",
+        "name": "Hoàn tất sửa",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 136,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC47-S02",
+        "name": "Ghi chi theo phiếu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 173,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC47-S03",
+        "name": "Chủ không đóng thay",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 143,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC47-S04",
+        "name": "Người thuê không tự giải quyết",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 161,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC47-S05",
+        "name": "Chi phí âm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 161,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC48": [
+      {
+        "id": "UC48-S01",
+        "name": "Đóng sự cố với điểm 0",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 195,
+        "httpStatuses": [
+          200,
+          400,
+          200
+        ]
+      },
+      {
+        "id": "UC48-S02",
+        "name": "Đóng sự cố với điểm 1",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 169,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC48-S03",
+        "name": "Đóng sự cố với điểm 5",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 200,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC48-S04",
+        "name": "Đóng sự cố với điểm 6",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 169,
+        "httpStatuses": [
+          200,
+          400,
+          200
+        ]
+      },
+      {
+        "id": "UC48-S05",
+        "name": "Đóng sự cố với điểm bỏ qua",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 215,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      }
+    ],
+    "UC49": [
+      {
+        "id": "UC49-S01",
+        "name": "Lưu tài sản mới",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 111,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC49-S02",
+        "name": "Thiếu mã",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 123,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC49-S03",
+        "name": "Trùng mã khác hoa thường",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 138,
+        "httpStatuses": [
+          409
+        ]
+      },
+      {
+        "id": "UC49-S04",
+        "name": "Sai cơ sở",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 140,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC49-S05",
+        "name": "Giá âm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 132,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC50": [
+      {
+        "id": "UC50-S01",
+        "name": "Biên bản đã xác nhận",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 154,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC50-S02",
+        "name": "Không đổi biên bản đã duyệt",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 162,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC50-S03",
+        "name": "Cơ sở khác không xem",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 166,
+        "httpStatuses": [
+          404
+        ]
+      },
+      {
+        "id": "UC50-S04",
+        "name": "Người thuê không tạo thay",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 174,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC50-S05",
+        "name": "Thiếu tình trạng phòng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 117,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC51": [
+      {
+        "id": "UC51-S01",
+        "name": "Bàn giao ra · room",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 151,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC51-S02",
+        "name": "Bàn giao ra · record",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 217,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC51-S03",
+        "name": "Bàn giao ra · owner",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 187,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC51-S04",
+        "name": "Bàn giao ra · tenant",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 215,
+        "httpStatuses": [
+          200,
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC51-S05",
+        "name": "Bàn giao ra · feedback",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 230,
+        "httpStatuses": [
+          200,
+          200,
+          200,
+          200
+        ]
+      }
+    ],
+    "UC52": [
+      {
+        "id": "UC52-S01",
+        "name": "Kiểm tra điều kiện trả phòng · active",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 200,
+        "httpStatuses": [
+          409
+        ]
+      },
+      {
+        "id": "UC52-S02",
+        "name": "Kiểm tra điều kiện trả phòng · pending",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 201,
+        "httpStatuses": [
+          200,
+          200,
+          409
+        ]
+      },
+      {
+        "id": "UC52-S03",
+        "name": "Kiểm tra điều kiện trả phòng · handover",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 289,
+        "httpStatuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          409
+        ]
+      },
+      {
+        "id": "UC52-S04",
+        "name": "Kiểm tra điều kiện trả phòng · unpaid",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 338,
+        "httpStatuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          409
+        ]
+      },
+      {
+        "id": "UC52-S05",
+        "name": "Kiểm tra điều kiện trả phòng · complete",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 355,
+        "httpStatuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ]
+      }
+    ],
+    "UC53": [
+      {
+        "id": "UC53-S01",
+        "name": "Thông báo đúng phòng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 203,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC53-S02",
+        "name": "Danh sách trống",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 152,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC53-S03",
+        "name": "Phòng khác cơ sở",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 175,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC53-S04",
+        "name": "Nội dung rỗng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 167,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC53-S05",
+        "name": "Tiêu đề ngắn",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 150,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC54": [
+      {
+        "id": "UC54-S01",
+        "name": "Tải lại không lặp nhắc lịch invoice chu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 173,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC54-S02",
+        "name": "Tải lại không lặp nhắc lịch invoice thue",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 199,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC54-S03",
+        "name": "Tải lại không lặp nhắc lịch contract chu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 184,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC54-S04",
+        "name": "Tải lại không lặp nhắc lịch contract thue",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 168,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC54-S05",
+        "name": "Tải lại không lặp nhắc lịch general thue",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 170,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      }
+    ],
+    "UC55": [
+      {
+        "id": "UC55-S01",
+        "name": "Đọc lại thue notice_01",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 168,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC55-S02",
+        "name": "Đọc lại thue notice_02",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 186,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC55-S03",
+        "name": "Đọc lại chu notice_01",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 167,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC55-S04",
+        "name": "Không đánh dấu thông báo ngoài cơ sở",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 139,
+        "httpStatuses": [
+          404
+        ]
+      },
+      {
+        "id": "UC55-S05",
+        "name": "Mã không tồn tại",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 131,
+        "httpStatuses": [
+          404
+        ]
+      }
+    ],
+    "UC56": [
+      {
+        "id": "UC56-S01",
+        "name": "Phiếu mới mở",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 145,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC56-S02",
+        "name": "Phản hồi đầu tiên",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 150,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC56-S03",
+        "name": "Chủ không tạo thay",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 155,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC56-S04",
+        "name": "Thiếu nội dung",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 160,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC56-S05",
+        "name": "Thiếu tiêu đề",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 155,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC57": [
+      {
+        "id": "UC57-S01",
+        "name": "Trả lời một lần",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 144,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC57-S02",
+        "name": "Thử gửi lại trả lời",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 211,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC57-S03",
+        "name": "Bắt đầu xử lý",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 190,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC57-S04",
+        "name": "Trả lời trống",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 177,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC57-S05",
+        "name": "Chủ khác không trả lời",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 171,
+        "httpStatuses": [
+          404
+        ]
+      }
+    ],
+    "UC58": [
+      {
+        "id": "UC58-S01",
+        "name": "Tài liệu mới",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 155,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC58-S02",
+        "name": "Sửa thành bản hai",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 150,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC58-S03",
+        "name": "Thiếu tên",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 165,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC58-S04",
+        "name": "Nhóm không hợp lệ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 168,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC58-S05",
+        "name": "Phạm vi lạ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 177,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC59": [
+      {
+        "id": "UC59-S01",
+        "name": "Tài liệu chung",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 163,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC59-S02",
+        "name": "Nội quy còn hiệu lực",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 159,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC59-S03",
+        "name": "Hợp đồng cá nhân",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 176,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC59-S04",
+        "name": "Ngoài cơ sở",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 151,
+        "httpStatuses": [
+          404
+        ]
+      },
+      {
+        "id": "UC59-S05",
+        "name": "Ẩn tài liệu chủ nhà",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 197,
+        "httpStatuses": [
+          201,
+          404
+        ]
+      }
+    ],
+    "UC60": [
+      {
+        "id": "UC60-S01",
+        "name": "Xe chờ duyệt",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 161,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC60-S02",
+        "name": "Xe do chủ thêm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 189,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC60-S03",
+        "name": "Ngừng xe từ kỳ sau",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 183,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC60-S04",
+        "name": "Thiếu biển số",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 171,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC60-S05",
+        "name": "Phí âm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 156,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC61": [
+      {
+        "id": "UC61-S01",
+        "name": "Đúng 60 phút",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 146,
+        "httpStatuses": [
+          201
+        ]
+      },
+      {
+        "id": "UC61-S02",
+        "name": "Dư một phút",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 166,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC61-S03",
+        "name": "Giờ đảo",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 168,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC61-S04",
+        "name": "Giờ ngoài ngày",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 174,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC61-S05",
+        "name": "Chồng một phút",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 157,
+        "httpStatuses": [
+          201,
+          409
+        ]
+      }
+    ],
+    "UC62": [
+      {
+        "id": "UC62-S01",
+        "name": "Tên cơ sở",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 977,
+        "httpStatuses": []
+      },
+      {
+        "id": "UC62-S02",
+        "name": "Phân bổ",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 981,
+        "httpStatuses": []
+      },
+      {
+        "id": "UC62-S03",
+        "name": "Dư nợ",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 867,
+        "httpStatuses": []
+      },
+      {
+        "id": "UC62-S04",
+        "name": "Tệp đã lọc",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 837,
+        "httpStatuses": []
+      },
+      {
+        "id": "UC62-S05",
+        "name": "Đảo ngày",
+        "passTest": true,
+        "channel": "browser",
+        "ms": 752,
+        "httpStatuses": []
+      }
+    ],
+    "UC63": [
+      {
+        "id": "UC63-S01",
+        "name": "Tháng 10 còn nợ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 154,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC63-S02",
+        "name": "Bốn kỳ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 150,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC63-S03",
+        "name": "Kỳ 9 đã thu đủ",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 136,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC63-S04",
+        "name": "Chỉ phòng 101",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 130,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC63-S05",
+        "name": "Không gộp hóa đơn nháp",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 128,
+        "httpStatuses": [
+          200
+        ]
+      }
+    ],
+    "UC64": [
+      {
+        "id": "UC64-S01",
+        "name": "B05 chưa phát hành chu {}",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 145,
+        "httpStatuses": [
+          200,
+          501,
+          200
+        ]
+      },
+      {
+        "id": "UC64-S02",
+        "name": "B05 chưa phát hành chu {\"propertyId\":\"property_01\"}",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 173,
+        "httpStatuses": [
+          200,
+          501,
+          200
+        ]
+      },
+      {
+        "id": "UC64-S03",
+        "name": "B05 chưa phát hành chu {\"period\":\"2026-11\"}",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 196,
+        "httpStatuses": [
+          200,
+          501,
+          200
+        ]
+      },
+      {
+        "id": "UC64-S04",
+        "name": "B05 chưa phát hành khac {}",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 153,
+        "httpStatuses": [
+          200,
+          501,
+          200
+        ]
+      },
+      {
+        "id": "UC64-S05",
+        "name": "B05 chưa phát hành thue {\"roomId\":\"room_101\"}",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 171,
+        "httpStatuses": [
+          200,
+          501,
+          200
+        ]
+      }
+    ],
+    "UC65": [
+      {
+        "id": "UC65-S01",
+        "name": "Đặt ngưỡng cảnh báo",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 174,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC65-S02",
+        "name": "Đổi lịch nhắc",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 171,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC65-S03",
+        "name": "Ngày âm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 173,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC65-S04",
+        "name": "Ngày chốt 0",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 153,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC65-S05",
+        "name": "Ngưỡng âm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 118,
+        "httpStatuses": [
+          400
+        ]
+      }
+    ],
+    "UC66": [
+      {
+        "id": "UC66-S01",
+        "name": "Mã mới",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 144,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC66-S02",
+        "name": "Mã đã có",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 154,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC66-S03",
+        "name": "Giá âm",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 170,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC66-S04",
+        "name": "Thiếu mã",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 146,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC66-S05",
+        "name": "Nhập một lần",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 172,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      }
+    ],
+    "UC67": [
+      {
+        "id": "UC67-S01",
+        "name": "Xuất 8 phòng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 164,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC67-S02",
+        "name": "Tệp chỉ có phòng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 179,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC67-S03",
+        "name": "Hết hạn khi sửa dữ liệu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 186,
+        "httpStatuses": [
+          200,
+          200,
+          409
+        ]
+      },
+      {
+        "id": "UC67-S04",
+        "name": "Chọn rỗng",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 181,
+        "httpStatuses": [
+          400
+        ]
+      },
+      {
+        "id": "UC67-S05",
+        "name": "Không cho người thuê xuất",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 179,
+        "httpStatuses": [
+          403
+        ]
+      }
+    ],
+    "UC68": [
+      {
+        "id": "UC68-S01",
+        "name": "Nhật ký sửa billingDay",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 180,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC68-S02",
+        "name": "Nhật ký sửa anomalyThreshold",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 182,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC68-S03",
+        "name": "Nhật ký sửa notificationDays",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 156,
+        "httpStatuses": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC68-S04",
+        "name": "Người thuê không xem nhật ký",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 147,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC68-S05",
+        "name": "Chủ khác không xem nhật ký",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 146,
+        "httpStatuses": [
+          200
+        ]
+      }
+    ],
+    "UC69": [
+      {
+        "id": "UC69-S01",
+        "name": "Số kỳ phân tích room_101",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 175,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC69-S02",
+        "name": "Số kỳ phân tích room_102",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 131,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC69-S03",
+        "name": "Số kỳ phân tích room_201",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 156,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC69-S04",
+        "name": "Số kỳ phân tích room_301",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 162,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC69-S05",
+        "name": "Số kỳ phân tích room_103",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 166,
+        "httpStatuses": [
+          200
+        ]
+      }
+    ],
+    "UC70": [
+      {
+        "id": "UC70-S01",
+        "name": "Không có đột biến giả",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 161,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC70-S02",
+        "name": "Không xem phòng khác",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 125,
+        "httpStatuses": [
+          403
+        ]
+      },
+      {
+        "id": "UC70-S03",
+        "name": "Không dùng số chưa chốt",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 133,
+        "httpStatuses": [
+          201,
+          200
+        ]
+      },
+      {
+        "id": "UC70-S04",
+        "name": "Phát hiện tăng bất thường electric",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 173,
+        "httpStatuses": [
+          201,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC70-S05",
+        "name": "Phát hiện tăng bất thường water",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 180,
+        "httpStatuses": [
+          201,
+          200,
+          200
+        ]
+      }
+    ],
+    "UC71": [
+      {
+        "id": "UC71-S01",
+        "name": "Giải thích hóa đơn mới nhất của tôi",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 148,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC71-S02",
+        "name": "Công nợ phòng 101 tháng 10/2026",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 163,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC71-S03",
+        "name": "Công nợ phòng 102 tháng 10/2026",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 172,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC71-S04",
+        "name": "Công nợ tháng 09/2026",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 168,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC71-S05",
+        "name": "Công nợ phòng 101 + 102",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 153,
+        "httpStatuses": [
+          200
+        ]
+      }
+    ],
+    "UC72": [
+      {
+        "id": "UC72-S01",
+        "name": "Phòng nào còn trống?",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 167,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC72-S02",
+        "name": "Công nợ P 101 tháng 10/2026",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 145,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC72-S03",
+        "name": "Công nợ phòng 101 đến 102",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 117,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC72-S04",
+        "name": "Công nợ phòng 101 T9/2026",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 162,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC72-S05",
+        "name": "Công nợ phòng 101 09-2026",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 152,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC72-S06",
+        "name": "Công nợ phòng 101 + 102",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 169,
+        "httpStatuses": [
+          200
+        ]
+      },
+      {
+        "id": "UC72-S07",
+        "name": "Công nợ phòng 102 tháng 10/2026",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 154,
+        "httpStatuses": [
+          200
+        ]
+      }
+    ],
+    "UC73": [
+      {
+        "id": "UC73-S01",
+        "name": "Soạn nhắc nợ phòng 101 tháng 10/2026 chu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 185,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC73-S02",
+        "name": "Soạn nhắc nợ tháng 09/2026 chu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 189,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC73-S03",
+        "name": "Soạn nhắc nợ phòng 101 tháng 10/2026 thue",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 228,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC73-S04",
+        "name": "Soạn nhắc nợ phòng 101 đến 102 chu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 198,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "id": "UC73-S05",
+        "name": "Soạn nhắc nợ phòng 102 tháng 10/2026 chu",
+        "passTest": true,
+        "channel": "HTTP",
+        "ms": 171,
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ]
+      }
+    ]
+  }
+}

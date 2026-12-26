@@ -76,4 +76,20 @@ for(const role of ['chu','thue']){
   });
  }
 }
+scenario(62,'In báo cáo dọc giữ đủ bảy cột và không tạo vùng cuộn',async({page})=>{
+  const p=await page('chu','reports',740);
+  await p.emulateMedia({media:'print'});
+  const region=p.locator('.report-print .table-scroll');
+  await region.locator('tbody tr').first().waitFor();
+  const sizes=await region.evaluate(el=>{
+    const bounds=el.getBoundingClientRect();
+    const cells=[...el.querySelectorAll('tr:first-child th,td')];
+    return {
+      columns:el.querySelectorAll('thead th').length,
+      overflow:el.scrollWidth-el.clientWidth,
+      clipped:cells.filter(c=>c.getBoundingClientRect().right>bounds.right+1||c.scrollWidth>c.clientWidth+1).length,
+    };
+  });
+  assert.deepEqual(sizes,{columns:7,overflow:0,clipped:0});
+});
 await run('interface');

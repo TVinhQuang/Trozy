@@ -1,0 +1,3230 @@
+{
+  "date": "2026-12-12",
+  "chrome": "158.0.8127.108",
+  "ghiChu": "Thời gian trong detail tính bằng ms. Ba số tiền QR theo thứ tự ban đầu, đổi tài khoản nhận, nhận thêm một triệu. Hai số 13 là số chỉ số và hóa đơn sau khi chụp lại.",
+  "flows": [
+    {
+      "name": "Mỗi vai chỉ tải bootstrap một lần sau xác thực, không bật hướng dẫn"
+    },
+    {
+      "name": "Đang mở QR, chủ đổi tài khoản nhận thì mã đổi theo"
+    },
+    {
+      "name": "Trả một phần và quá hạn đồng thời, mất mạng ẩn QR, nối lại đúng số dư",
+      "detail": [
+        "2037500",
+        "2037500",
+        "1037500"
+      ]
+    },
+    {
+      "name": "Hai kỳ, chọn riêng kỳ 11, huỷ kỳ đang mở thì QR biến mất"
+    },
+    {
+      "name": "Báo chuyển tự tới chủ và không làm tăng số đã trả",
+      "detail": 4217
+    },
+    {
+      "name": "Thu đủ khi hộp QR còn mở, tự cập nhật và bỏ QR",
+      "detail": 1058
+    },
+    {
+      "name": "Mất phản hồi sau khi máy chủ lưu, gửi lại một lần, chủ chỉ nhận một phiếu"
+    },
+    {
+      "name": "Chủ động tạo phiếu mới giống nội dung, mất bootstrap, phục hồi không nhân đôi"
+    },
+    {
+      "name": "Mở lại cùng kết quả sau khi đóng cửa sổ"
+    },
+    {
+      "name": "Tìm 101 mở đúng kỳ, 102 ngoài phạm vi không thấy, chi tiết có so sánh"
+    },
+    {
+      "name": "Mở nguồn từ trợ lý, đúng kỳ và trở lại câu hỏi"
+    },
+    {
+      "name": "Chủ mở đúng chi tiết, tải kỳ trước khi mở so sánh và vào điều chỉnh"
+    },
+    {
+      "name": "Ghi thu bằng biểu mẫu cũ sau khi có người vừa thu tiền bị chặn"
+    },
+    {
+      "name": "Người thuê thấy lý do trên thẻ, đúng kỳ chụp lại, không thể nhập chỉ số",
+      "detail": 5006
+    },
+    {
+      "name": "Gửi bộ ảnh thay thế xong, ẩn yêu cầu cũ, chỉ số và hóa đơn giữ nguyên",
+      "detail": [
+        13,
+        13
+      ]
+    },
+    {
+      "name": "Vừa tạo cơ sở đã lưu được phòng mới ngay, thông báo không chặn nút",
+      "detail": 51
+    },
+    {
+      "name": "Đổi cơ sở ẩn hóa đơn cơ sở cũ khi tìm"
+    }
+  ],
+  "worker": {
+    "results": [
+      "Hai vị trí cùng đếm hai yêu cầu",
+      "Worker D1 mô phỏng, thu đủ khi QR mở, số dư về 0, không còn mã"
+    ],
+    "tenant": [
+      [
+        "GET",
+        "/api/bootstrap",
+        200
+      ],
+      [
+        "GET",
+        "/api/tenant/updates",
+        200
+      ],
+      [
+        "GET",
+        "/api/bootstrap",
+        200
+      ],
+      [
+        "GET",
+        "/api/bootstrap",
+        200
+      ],
+      [
+        "GET",
+        "/api/tenant/updates",
+        200
+      ]
+    ],
+    "owner": [
+      [
+        "GET",
+        "/api/bootstrap",
+        200
+      ],
+      [
+        "GET",
+        "/api/meter/updates",
+        200
+      ],
+      [
+        "POST",
+        "/api/actions/payment-record",
+        200
+      ],
+      [
+        "GET",
+        "/api/bootstrap",
+        200
+      ],
+      [
+        "GET",
+        "/api/meter/updates",
+        200
+      ]
+    ],
+    "errors": []
+  },
+  "layout": [
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "w": 390,
+      "title": "Tổng quan",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "w": 390,
+      "title": "Phòng của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "w": 390,
+      "title": "Điện nước phòng của tôi",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "w": 390,
+      "title": "Hóa đơn của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "w": 390,
+      "title": "Thanh toán & số dư",
+      "over": 0,
+      "tables": 4,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "w": 390,
+      "title": "Hợp đồng thuê",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "w": 390,
+      "title": "Bảo trì & sự cố",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "w": 390,
+      "title": "Dịch vụ & phụ phí",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "w": 390,
+      "title": "Tài sản & thiết bị",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "w": 390,
+      "title": "Phương tiện & chỗ đỗ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "w": 390,
+      "title": "Tiện ích dùng chung",
+      "over": 0,
+      "tables": 2,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "w": 390,
+      "title": "Bàn giao & trả phòng",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "w": 390,
+      "title": "Tiền cọc & hoàn cọc",
+      "over": 0,
+      "tables": 3,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "w": 390,
+      "title": "Tiêu thụ điện nước",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "w": 390,
+      "title": "Thông báo",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "w": 390,
+      "title": "Yêu cầu hỗ trợ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "w": 390,
+      "title": "Tài liệu & nội quy",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "w": 390,
+      "title": "Trợ lý Trozy",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "w": 390,
+      "title": "Tài khoản của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "w": 320,
+      "title": "Tổng quan",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "w": 320,
+      "title": "Phòng của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "w": 320,
+      "title": "Điện nước phòng của tôi",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "w": 320,
+      "title": "Hóa đơn của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "w": 320,
+      "title": "Thanh toán & số dư",
+      "over": 0,
+      "tables": 4,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "w": 320,
+      "title": "Hợp đồng thuê",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "w": 320,
+      "title": "Bảo trì & sự cố",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "w": 320,
+      "title": "Dịch vụ & phụ phí",
+      "over": 0,
+      "tables": 2,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "w": 320,
+      "title": "Tài sản & thiết bị",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "w": 320,
+      "title": "Phương tiện & chỗ đỗ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "w": 320,
+      "title": "Tiện ích dùng chung",
+      "over": 0,
+      "tables": 2,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "w": 320,
+      "title": "Bàn giao & trả phòng",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "w": 320,
+      "title": "Tiền cọc & hoàn cọc",
+      "over": 0,
+      "tables": 3,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "w": 320,
+      "title": "Tiêu thụ điện nước",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "w": 320,
+      "title": "Thông báo",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "w": 320,
+      "title": "Yêu cầu hỗ trợ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "w": 320,
+      "title": "Tài liệu & nội quy",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "w": 320,
+      "title": "Trợ lý Trozy",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "w": 320,
+      "title": "Tài khoản của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "w": 640,
+      "title": "Tổng quan",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "w": 640,
+      "title": "Phòng của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "w": 640,
+      "title": "Điện nước phòng của tôi",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "w": 640,
+      "title": "Hóa đơn của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "w": 640,
+      "title": "Thanh toán & số dư",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "w": 640,
+      "title": "Hợp đồng thuê",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "w": 640,
+      "title": "Bảo trì & sự cố",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "w": 640,
+      "title": "Dịch vụ & phụ phí",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "w": 640,
+      "title": "Tài sản & thiết bị",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "w": 640,
+      "title": "Phương tiện & chỗ đỗ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "w": 640,
+      "title": "Tiện ích dùng chung",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "w": 640,
+      "title": "Bàn giao & trả phòng",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "w": 640,
+      "title": "Tiền cọc & hoàn cọc",
+      "over": 0,
+      "tables": 3,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "w": 640,
+      "title": "Tiêu thụ điện nước",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "w": 640,
+      "title": "Thông báo",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "w": 640,
+      "title": "Yêu cầu hỗ trợ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "w": 640,
+      "title": "Tài liệu & nội quy",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "w": 640,
+      "title": "Trợ lý Trozy",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "w": 640,
+      "title": "Tài khoản của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "w": 768,
+      "title": "Tổng quan",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "w": 768,
+      "title": "Phòng của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "w": 768,
+      "title": "Điện nước phòng của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "w": 768,
+      "title": "Hóa đơn của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "w": 768,
+      "title": "Thanh toán & số dư",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "w": 768,
+      "title": "Hợp đồng thuê",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "w": 768,
+      "title": "Bảo trì & sự cố",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "w": 768,
+      "title": "Dịch vụ & phụ phí",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "w": 768,
+      "title": "Tài sản & thiết bị",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "w": 768,
+      "title": "Phương tiện & chỗ đỗ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "w": 768,
+      "title": "Tiện ích dùng chung",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "w": 768,
+      "title": "Bàn giao & trả phòng",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "w": 768,
+      "title": "Tiền cọc & hoàn cọc",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "w": 768,
+      "title": "Tiêu thụ điện nước",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "w": 768,
+      "title": "Thông báo",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "w": 768,
+      "title": "Yêu cầu hỗ trợ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "w": 768,
+      "title": "Tài liệu & nội quy",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "w": 768,
+      "title": "Trợ lý Trozy",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "w": 768,
+      "title": "Tài khoản của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "w": 1440,
+      "title": "Tổng quan",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "w": 1440,
+      "title": "Phòng của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "w": 1440,
+      "title": "Điện nước phòng của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "w": 1440,
+      "title": "Hóa đơn của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "w": 1440,
+      "title": "Thanh toán & số dư",
+      "over": 0,
+      "tables": 1,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "w": 1440,
+      "title": "Hợp đồng thuê",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "w": 1440,
+      "title": "Bảo trì & sự cố",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "w": 1440,
+      "title": "Dịch vụ & phụ phí",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "w": 1440,
+      "title": "Tài sản & thiết bị",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "w": 1440,
+      "title": "Phương tiện & chỗ đỗ",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "w": 1440,
+      "title": "Tiện ích dùng chung",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "w": 1440,
+      "title": "Bàn giao & trả phòng",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "w": 1440,
+      "title": "Tiền cọc & hoàn cọc",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "w": 1440,
+      "title": "Tiêu thụ điện nước",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "w": 1440,
+      "title": "Thông báo",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "w": 1440,
+      "title": "Yêu cầu hỗ trợ",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "w": 1440,
+      "title": "Tài liệu & nội quy",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "w": 1440,
+      "title": "Trợ lý Trozy",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "w": 1440,
+      "title": "Tài khoản của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "w": 390,
+      "title": "Tổng quan",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "w": 390,
+      "title": "Quản lý phòng trọ",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "w": 390,
+      "title": "Chỉ số điện nước",
+      "over": 0,
+      "tables": 2,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "w": 390,
+      "title": "Hóa đơn & thu tiền",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "w": 390,
+      "title": "Thanh toán & số dư",
+      "over": 0,
+      "tables": 4,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "w": 390,
+      "title": "Hợp đồng thuê",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "w": 390,
+      "title": "Bảo trì & sự cố",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "w": 390,
+      "title": "Dịch vụ & phụ phí",
+      "over": 0,
+      "tables": 2,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "w": 390,
+      "title": "Tài sản & thiết bị",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "w": 390,
+      "title": "Phương tiện & chỗ đỗ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "w": 390,
+      "title": "Tiện ích dùng chung",
+      "over": 0,
+      "tables": 2,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "w": 390,
+      "title": "Bàn giao & trả phòng",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "w": 390,
+      "title": "Tiền cọc & hoàn cọc",
+      "over": 0,
+      "tables": 3,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "w": 390,
+      "title": "Tiêu thụ điện nước",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "w": 390,
+      "title": "Thông báo",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "w": 390,
+      "title": "Yêu cầu hỗ trợ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "w": 390,
+      "title": "Tài liệu & nội quy",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "w": 390,
+      "title": "Trợ lý Trozy",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "w": 390,
+      "title": "Tài khoản của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "w": 390,
+      "title": "Cơ sở nhà trọ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "w": 390,
+      "title": "Người thuê",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "w": 390,
+      "title": "Sổ thu chi",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "w": 390,
+      "title": "Báo cáo tổng hợp",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "w": 390,
+      "title": "Cài đặt",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "w": 320,
+      "title": "Tổng quan",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "w": 320,
+      "title": "Quản lý phòng trọ",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "w": 320,
+      "title": "Chỉ số điện nước",
+      "over": 0,
+      "tables": 2,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "w": 320,
+      "title": "Hóa đơn & thu tiền",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "w": 320,
+      "title": "Thanh toán & số dư",
+      "over": 0,
+      "tables": 4,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "w": 320,
+      "title": "Hợp đồng thuê",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "w": 320,
+      "title": "Bảo trì & sự cố",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "w": 320,
+      "title": "Dịch vụ & phụ phí",
+      "over": 0,
+      "tables": 2,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "w": 320,
+      "title": "Tài sản & thiết bị",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "w": 320,
+      "title": "Phương tiện & chỗ đỗ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "w": 320,
+      "title": "Tiện ích dùng chung",
+      "over": 0,
+      "tables": 2,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "w": 320,
+      "title": "Bàn giao & trả phòng",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "w": 320,
+      "title": "Tiền cọc & hoàn cọc",
+      "over": 0,
+      "tables": 3,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "w": 320,
+      "title": "Tiêu thụ điện nước",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "w": 320,
+      "title": "Thông báo",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "w": 320,
+      "title": "Yêu cầu hỗ trợ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "w": 320,
+      "title": "Tài liệu & nội quy",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "w": 320,
+      "title": "Trợ lý Trozy",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "w": 320,
+      "title": "Tài khoản của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "w": 320,
+      "title": "Cơ sở nhà trọ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "w": 320,
+      "title": "Người thuê",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "w": 320,
+      "title": "Sổ thu chi",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "w": 320,
+      "title": "Báo cáo tổng hợp",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "w": 320,
+      "title": "Cài đặt",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 121,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "w": 640,
+      "title": "Tổng quan",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "w": 640,
+      "title": "Quản lý phòng trọ",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "w": 640,
+      "title": "Chỉ số điện nước",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "w": 640,
+      "title": "Hóa đơn & thu tiền",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "w": 640,
+      "title": "Thanh toán & số dư",
+      "over": 0,
+      "tables": 2,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "w": 640,
+      "title": "Hợp đồng thuê",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "w": 640,
+      "title": "Bảo trì & sự cố",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "w": 640,
+      "title": "Dịch vụ & phụ phí",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "w": 640,
+      "title": "Tài sản & thiết bị",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "w": 640,
+      "title": "Phương tiện & chỗ đỗ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "w": 640,
+      "title": "Tiện ích dùng chung",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "w": 640,
+      "title": "Bàn giao & trả phòng",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "w": 640,
+      "title": "Tiền cọc & hoàn cọc",
+      "over": 0,
+      "tables": 3,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "w": 640,
+      "title": "Tiêu thụ điện nước",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "w": 640,
+      "title": "Thông báo",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "w": 640,
+      "title": "Yêu cầu hỗ trợ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "w": 640,
+      "title": "Tài liệu & nội quy",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "w": 640,
+      "title": "Trợ lý Trozy",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "w": 640,
+      "title": "Tài khoản của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "w": 640,
+      "title": "Cơ sở nhà trọ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "w": 640,
+      "title": "Người thuê",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "w": 640,
+      "title": "Sổ thu chi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "w": 640,
+      "title": "Báo cáo tổng hợp",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "w": 640,
+      "title": "Cài đặt",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 133,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "w": 768,
+      "title": "Tổng quan",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "w": 768,
+      "title": "Quản lý phòng trọ",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "w": 768,
+      "title": "Chỉ số điện nước",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "w": 768,
+      "title": "Hóa đơn & thu tiền",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "w": 768,
+      "title": "Thanh toán & số dư",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "w": 768,
+      "title": "Hợp đồng thuê",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "w": 768,
+      "title": "Bảo trì & sự cố",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "w": 768,
+      "title": "Dịch vụ & phụ phí",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "w": 768,
+      "title": "Tài sản & thiết bị",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "w": 768,
+      "title": "Phương tiện & chỗ đỗ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "w": 768,
+      "title": "Tiện ích dùng chung",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "w": 768,
+      "title": "Bàn giao & trả phòng",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "w": 768,
+      "title": "Tiền cọc & hoàn cọc",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "w": 768,
+      "title": "Tiêu thụ điện nước",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "w": 768,
+      "title": "Thông báo",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "w": 768,
+      "title": "Yêu cầu hỗ trợ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "w": 768,
+      "title": "Tài liệu & nội quy",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "w": 768,
+      "title": "Trợ lý Trozy",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "w": 768,
+      "title": "Tài khoản của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "w": 768,
+      "title": "Cơ sở nhà trọ",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "w": 768,
+      "title": "Người thuê",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "w": 768,
+      "title": "Sổ thu chi",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "w": 768,
+      "title": "Báo cáo tổng hợp",
+      "over": 0,
+      "tables": 1,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "w": 768,
+      "title": "Cài đặt",
+      "over": 0,
+      "tables": 0,
+      "more": [
+        55,
+        55
+      ],
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "w": 1440,
+      "title": "Tổng quan",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "w": 1440,
+      "title": "Quản lý phòng trọ",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "w": 1440,
+      "title": "Chỉ số điện nước",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "w": 1440,
+      "title": "Hóa đơn & thu tiền",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "w": 1440,
+      "title": "Thanh toán & số dư",
+      "over": 0,
+      "tables": 1,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "w": 1440,
+      "title": "Hợp đồng thuê",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "w": 1440,
+      "title": "Bảo trì & sự cố",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "w": 1440,
+      "title": "Dịch vụ & phụ phí",
+      "over": 0,
+      "tables": 1,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "w": 1440,
+      "title": "Tài sản & thiết bị",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "w": 1440,
+      "title": "Phương tiện & chỗ đỗ",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "w": 1440,
+      "title": "Tiện ích dùng chung",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "w": 1440,
+      "title": "Bàn giao & trả phòng",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "w": 1440,
+      "title": "Tiền cọc & hoàn cọc",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "w": 1440,
+      "title": "Tiêu thụ điện nước",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "w": 1440,
+      "title": "Thông báo",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "w": 1440,
+      "title": "Yêu cầu hỗ trợ",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "w": 1440,
+      "title": "Tài liệu & nội quy",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "w": 1440,
+      "title": "Trợ lý Trozy",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "w": 1440,
+      "title": "Tài khoản của tôi",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "w": 1440,
+      "title": "Cơ sở nhà trọ",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "w": 1440,
+      "title": "Người thuê",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "w": 1440,
+      "title": "Sổ thu chi",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "w": 1440,
+      "title": "Báo cáo tổng hợp",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "w": 1440,
+      "title": "Cài đặt",
+      "over": 0,
+      "tables": 0,
+      "more": null,
+      "header": 147,
+      "dialog": false,
+      "billOverflow": false
+    }
+  ]
+}

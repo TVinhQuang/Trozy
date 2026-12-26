@@ -1,0 +1,1359 @@
+{
+  "projectUnit": {
+    "tests": 543,
+    "suites": {
+      "tests/unit/ai-ui.spec.mjs": 1,
+      "tests/unit/application-routes.spec.mjs": 39,
+      "tests/unit/assistant-boundaries.spec.mjs": 6,
+      "tests/unit/auth-screen.spec.mjs": 6,
+      "tests/unit/billing.spec.mjs": 44,
+      "tests/unit/checkout.spec.mjs": 9,
+      "tests/unit/copilot-answers.spec.mjs": 11,
+      "tests/unit/copilot-scope.spec.mjs": 24,
+      "tests/unit/evidence-formats.spec.mjs": 9,
+      "tests/unit/finance.spec.mjs": 27,
+      "tests/unit/financial-consistency.spec.mjs": 10,
+      "tests/unit/forms-consistency.spec.mjs": 34,
+      "tests/unit/frontend.spec.mjs": 40,
+      "tests/unit/gemini-provider.spec.mjs": 10,
+      "tests/unit/invoice-editor.spec.mjs": 4,
+      "tests/unit/lease-lifecycle.spec.mjs": 16,
+      "tests/unit/local-admin-tools.spec.mjs": 3,
+      "tests/unit/mail.spec.mjs": 17,
+      "tests/unit/meter-ai.spec.mjs": 34,
+      "tests/unit/meter-process.spec.mjs": 12,
+      "tests/unit/meter-queue.spec.mjs": 5,
+      "tests/unit/meter-reader-outcomes.spec.mjs": 9,
+      "tests/unit/meter-replacement.spec.mjs": 2,
+      "tests/unit/occupancy-transfer.spec.mjs": 5,
+      "tests/unit/ollama-transport.spec.mjs": 16,
+      "tests/unit/operations.spec.mjs": 21,
+      "tests/unit/property-management-ui.spec.mjs": 1,
+      "tests/unit/readings-entry.spec.mjs": 1,
+      "tests/unit/record-table.spec.mjs": 1,
+      "tests/unit/role-workflows.spec.mjs": 57,
+      "tests/unit/room-workbook.spec.mjs": 3,
+      "tests/unit/rooms-ui.spec.mjs": 1,
+      "tests/unit/scroll-navigation.spec.mjs": 1,
+      "tests/unit/shell-ui.spec.mjs": 1,
+      "tests/unit/storage.spec.mjs": 16,
+      "tests/unit/support-tickets-ui.spec.mjs": 1,
+      "tests/unit/tenancy.spec.mjs": 26,
+      "tests/unit/tenant-snapshot.spec.mjs": 1,
+      "tests/unit/vision-proposals.spec.mjs": 14,
+      "tests/unit/worker-signup.spec.mjs": 5
+    },
+    "summary": {
+      "statements": {
+        "total": 13515,
+        "covered": 10861,
+        "skipped": 0,
+        "pct": 80.36
+      },
+      "functions": {
+        "total": 3579,
+        "covered": 2685,
+        "skipped": 0,
+        "pct": 75.02
+      },
+      "lines": {
+        "total": 6923,
+        "covered": 6278,
+        "skipped": 0,
+        "pct": 90.68
+      },
+      "branches": {
+        "total": 14368,
+        "covered": 10422,
+        "skipped": 0,
+        "pct": 72.53
+      }
+    },
+    "files": {
+      "src/ai/anomalies.mjs": {
+        "statements": 94.11,
+        "functions": 92,
+        "lines": 97.56,
+        "branches": 70
+      },
+      "src/ai/copilot-engine.mjs": {
+        "statements": 79.69,
+        "functions": 77.95,
+        "lines": 87.8,
+        "branches": 68.97
+      },
+      "src/ai/copilot.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 50
+      },
+      "src/ai/gemini.mjs": {
+        "statements": 82.92,
+        "functions": 78.26,
+        "lines": 85.07,
+        "branches": 73.2
+      },
+      "src/ai/llm.mjs": {
+        "statements": 88.46,
+        "functions": 75,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/ai/maintenance-engine.mjs": {
+        "statements": 84.7,
+        "functions": 100,
+        "lines": 100,
+        "branches": 80.31
+      },
+      "src/ai/maintenance.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 50
+      },
+      "src/ai/meter-reader.mjs": {
+        "statements": 83.25,
+        "functions": 78.78,
+        "lines": 97.19,
+        "branches": 85.66
+      },
+      "src/ai/model-text.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/ai/ollama.mjs": {
+        "statements": 96.55,
+        "functions": 91.66,
+        "lines": 97.87,
+        "branches": 90.52
+      },
+      "src/ai/register.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/backend/access-log.mjs": {
+        "statements": 84.21,
+        "functions": 100,
+        "lines": 100,
+        "branches": 75
+      },
+      "src/backend/ai-scope.mjs": {
+        "statements": 68.46,
+        "functions": 75,
+        "lines": 70.17,
+        "branches": 75.52
+      },
+      "src/backend/ai-service.mjs": {
+        "statements": 86.66,
+        "functions": 93.33,
+        "lines": 96.42,
+        "branches": 79.06
+      },
+      "src/backend/backup.mjs": {
+        "statements": 92,
+        "functions": 100,
+        "lines": 100,
+        "branches": 68.75
+      },
+      "src/backend/business-documents.mjs": {
+        "statements": 89.74,
+        "functions": 80,
+        "lines": 100,
+        "branches": 57.89
+      },
+      "src/backend/business-pdf.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/backend/contract-confirmation.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/backend/db.mjs": {
+        "statements": 92.91,
+        "functions": 92.85,
+        "lines": 96.82,
+        "branches": 88.6
+      },
+      "src/backend/domain.mjs": {
+        "statements": 84.2,
+        "functions": 74,
+        "lines": 91.89,
+        "branches": 71.74
+      },
+      "src/backend/extensions.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 90.9
+      },
+      "src/backend/files.mjs": {
+        "statements": 85.41,
+        "functions": 85.71,
+        "lines": 100,
+        "branches": 88.75
+      },
+      "src/backend/mail.mjs": {
+        "statements": 94.64,
+        "functions": 100,
+        "lines": 100,
+        "branches": 76.36
+      },
+      "src/backend/meter-automatic.mjs": {
+        "statements": 86,
+        "functions": 95.23,
+        "lines": 95.2,
+        "branches": 75.48
+      },
+      "src/backend/meter-profile.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/backend/meter-reader-service.mjs": {
+        "statements": 92.46,
+        "functions": 96.47,
+        "lines": 96.02,
+        "branches": 80.71
+      },
+      "src/backend/meter-submissions.mjs": {
+        "statements": 83.33,
+        "functions": 100,
+        "lines": 75,
+        "branches": 60
+      },
+      "src/backend/meter-visibility.mjs": {
+        "statements": 94.44,
+        "functions": 85.71,
+        "lines": 100,
+        "branches": 68.18
+      },
+      "src/backend/meter-workflow.mjs": {
+        "statements": 94.63,
+        "functions": 85.71,
+        "lines": 100,
+        "branches": 87.64
+      },
+      "src/backend/model.mjs": {
+        "statements": 94.28,
+        "functions": 100,
+        "lines": 100,
+        "branches": 81.25
+      },
+      "src/backend/occupancy.mjs": {
+        "statements": 98.22,
+        "functions": 97.72,
+        "lines": 100,
+        "branches": 90.34
+      },
+      "src/backend/outbox.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 70
+      },
+      "src/backend/paper-contract.mjs": {
+        "statements": 88.23,
+        "functions": 100,
+        "lines": 100,
+        "branches": 78.57
+      },
+      "src/backend/privacy-requests.mjs": {
+        "statements": 87.41,
+        "functions": 75.67,
+        "lines": 94.84,
+        "branches": 80.85
+      },
+      "src/backend/scoped-export.mjs": {
+        "statements": 91.37,
+        "functions": 94.11,
+        "lines": 100,
+        "branches": 90.24
+      },
+      "src/backend/seed.mjs": {
+        "statements": 98.48,
+        "functions": 100,
+        "lines": 100,
+        "branches": 94.44
+      },
+      "src/backend/server.mjs": {
+        "statements": 81.51,
+        "functions": 85.52,
+        "lines": 93.76,
+        "branches": 70.58
+      },
+      "src/backend/tenant-link.mjs": {
+        "statements": 85.13,
+        "functions": 100,
+        "lines": 94.33,
+        "branches": 78.68
+      },
+      "src/backend/tenant-updates.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 58.33
+      },
+      "src/cloudflare/auth.mjs": {
+        "statements": 87.3,
+        "functions": 100,
+        "lines": 95.62,
+        "branches": 78.62
+      },
+      "src/cloudflare/files.mjs": {
+        "statements": 81.57,
+        "functions": 100,
+        "lines": 100,
+        "branches": 73.8
+      },
+      "src/cloudflare/mail.mjs": {
+        "statements": 85.96,
+        "functions": 100,
+        "lines": 97.82,
+        "branches": 75.6
+      },
+      "src/cloudflare/pdf.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/cloudflare/store.mjs": {
+        "statements": 94.44,
+        "functions": 90.9,
+        "lines": 96.61,
+        "branches": 85.71
+      },
+      "src/cloudflare/worker.mjs": {
+        "statements": 81.08,
+        "functions": 100,
+        "lines": 89.53,
+        "branches": 77.88
+      },
+      "src/frontend/App.tsx": {
+        "statements": 81.08,
+        "functions": 71.84,
+        "lines": 89.2,
+        "branches": 76.95
+      },
+      "src/frontend/account-menu.tsx": {
+        "statements": 92.3,
+        "functions": 90,
+        "lines": 95,
+        "branches": 52.63
+      },
+      "src/frontend/ai-ui.tsx": {
+        "statements": 55.55,
+        "functions": 40.74,
+        "lines": 78.26,
+        "branches": 37.77
+      },
+      "src/frontend/api.ts": {
+        "statements": 59.52,
+        "functions": 80,
+        "lines": 68.18,
+        "branches": 59.45
+      },
+      "src/frontend/auth.tsx": {
+        "statements": 70.79,
+        "functions": 44.44,
+        "lines": 75.8,
+        "branches": 76.85
+      },
+      "src/frontend/brand-logo.tsx": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 50
+      },
+      "src/frontend/business-pdf-link.tsx": {
+        "statements": 9.67,
+        "functions": 25,
+        "lines": 12,
+        "branches": 5.26
+      },
+      "src/frontend/context.tsx": {
+        "statements": 87.5,
+        "functions": 100,
+        "lines": 100,
+        "branches": 80
+      },
+      "src/frontend/contract-ocr.ts": {
+        "statements": 0,
+        "functions": 0,
+        "lines": 0,
+        "branches": 0
+      },
+      "src/frontend/dashboard-date.tsx": {
+        "statements": 92.3,
+        "functions": 80,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/frontend/install-help.tsx": {
+        "statements": 96.42,
+        "functions": 100,
+        "lines": 94.73,
+        "branches": 92.85
+      },
+      "src/frontend/main.tsx": {
+        "statements": 0,
+        "functions": 0,
+        "lines": 0,
+        "branches": 0
+      },
+      "src/frontend/meter-automatic-panel.tsx": {
+        "statements": 94.17,
+        "functions": 91.42,
+        "lines": 98.13,
+        "branches": 90.15
+      },
+      "src/frontend/meter-camera.tsx": {
+        "statements": 85.09,
+        "functions": 78.26,
+        "lines": 95.31,
+        "branches": 79.77
+      },
+      "src/frontend/meter-capture-quality.ts": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/frontend/meter-evidence-capture.tsx": {
+        "statements": 82.4,
+        "functions": 78.37,
+        "lines": 88.88,
+        "branches": 71.42
+      },
+      "src/frontend/meter-owner-updates.ts": {
+        "statements": 95.08,
+        "functions": 90.9,
+        "lines": 100,
+        "branches": 87.5
+      },
+      "src/frontend/meter-reader-panel.tsx": {
+        "statements": 80.18,
+        "functions": 79.66,
+        "lines": 93.4,
+        "branches": 80.08
+      },
+      "src/frontend/meter-reading-entry.tsx": {
+        "statements": 97.56,
+        "functions": 95,
+        "lines": 100,
+        "branches": 88
+      },
+      "src/frontend/meter-submissions-panel.tsx": {
+        "statements": 82.71,
+        "functions": 75.72,
+        "lines": 90.16,
+        "branches": 74.69
+      },
+      "src/frontend/navigation.ts": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/frontend/occupancy-dialog.tsx": {
+        "statements": 85.54,
+        "functions": 66.66,
+        "lines": 92,
+        "branches": 70.68
+      },
+      "src/frontend/paper-contract-input.tsx": {
+        "statements": 78.07,
+        "functions": 78.26,
+        "lines": 89.47,
+        "branches": 63.88
+      },
+      "src/frontend/privacy-requests.tsx": {
+        "statements": 87.87,
+        "functions": 79.16,
+        "lines": 87.71,
+        "branches": 81.57
+      },
+      "src/frontend/property-manager.tsx": {
+        "statements": 91.66,
+        "functions": 93.33,
+        "lines": 97.14,
+        "branches": 85.05
+      },
+      "src/frontend/property-workspace.tsx": {
+        "statements": 90.62,
+        "functions": 93.93,
+        "lines": 97.05,
+        "branches": 79.84
+      },
+      "src/frontend/receipt-correction.tsx": {
+        "statements": 96.15,
+        "functions": 85.71,
+        "lines": 94.44,
+        "branches": 100
+      },
+      "src/frontend/room-export.ts": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 89.28
+      },
+      "src/frontend/room-summary.ts": {
+        "statements": 95.31,
+        "functions": 89.65,
+        "lines": 97.43,
+        "branches": 69.66
+      },
+      "src/frontend/tenant-link.tsx": {
+        "statements": 91.66,
+        "functions": 100,
+        "lines": 96.66,
+        "branches": 83.87
+      },
+      "src/frontend/tenant-updates.ts": {
+        "statements": 76.47,
+        "functions": 77.77,
+        "lines": 85,
+        "branches": 60
+      },
+      "src/frontend/types.ts": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/frontend/ui.tsx": {
+        "statements": 63.3,
+        "functions": 76.92,
+        "lines": 83.01,
+        "branches": 69.14
+      },
+      "src/frontend/use-scroll-navigation.ts": {
+        "statements": 97.77,
+        "functions": 100,
+        "lines": 100,
+        "branches": 92
+      },
+      "src/frontend/workspace-navigation.tsx": {
+        "statements": 94.21,
+        "functions": 96.07,
+        "lines": 98.9,
+        "branches": 84.1
+      },
+      "src/frontend/workspace-shell.ts": {
+        "statements": 97.43,
+        "functions": 100,
+        "lines": 98.14,
+        "branches": 89.79
+      },
+      "src/frontend/pages/Assistant.tsx": {
+        "statements": 69.93,
+        "functions": 64.15,
+        "lines": 80,
+        "branches": 56.88
+      },
+      "src/frontend/pages/Core.tsx": {
+        "statements": 61.39,
+        "functions": 60.56,
+        "lines": 80.92,
+        "branches": 61.17
+      },
+      "src/frontend/pages/Dashboard.tsx": {
+        "statements": 81.38,
+        "functions": 69.02,
+        "lines": 83.17,
+        "branches": 72.53
+      },
+      "src/frontend/pages/Operations.tsx": {
+        "statements": 68.33,
+        "functions": 63.63,
+        "lines": 87.64,
+        "branches": 61.07
+      },
+      "src/frontend/pages/Tenancy.tsx": {
+        "statements": 63.46,
+        "functions": 64.71,
+        "lines": 76.45,
+        "branches": 58.73
+      },
+      "src/frontend/pages/billing-details.tsx": {
+        "statements": 65.62,
+        "functions": 65.62,
+        "lines": 73.46,
+        "branches": 52.99
+      },
+      "src/shared/contract-rent.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/shared/contract-screen.mjs": {
+        "statements": 94.73,
+        "functions": 100,
+        "lines": 100,
+        "branches": 93.75
+      },
+      "src/shared/file-policy.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/shared/invoice-comparison.mjs": {
+        "statements": 85,
+        "functions": 100,
+        "lines": 100,
+        "branches": 75.71
+      },
+      "src/shared/invoice-lines.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 90
+      },
+      "src/shared/meter-consumption.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/shared/meter-image-quality.mjs": {
+        "statements": 90.19,
+        "functions": 100,
+        "lines": 100,
+        "branches": 68.75
+      },
+      "src/shared/meter-layout-evidence.mjs": {
+        "statements": 93.54,
+        "functions": 100,
+        "lines": 94.44,
+        "branches": 97.7
+      },
+      "src/shared/notification-preferences.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/shared/privacy-policy.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/shared/project-paths.mjs": {
+        "statements": 81.25,
+        "functions": 100,
+        "lines": 100,
+        "branches": 70.58
+      },
+      "src/shared/raster-image.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/shared/service-pricing.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 97.05
+      },
+      "src/shared/utility-pricing.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      }
+    }
+  },
+  "withoutRequestHandlers": {
+    "tests": 504,
+    "suites": {
+      "tests/unit/ai-ui.spec.mjs": 1,
+      "tests/unit/assistant-boundaries.spec.mjs": 6,
+      "tests/unit/auth-screen.spec.mjs": 6,
+      "tests/unit/billing.spec.mjs": 44,
+      "tests/unit/checkout.spec.mjs": 9,
+      "tests/unit/copilot-answers.spec.mjs": 11,
+      "tests/unit/copilot-scope.spec.mjs": 24,
+      "tests/unit/evidence-formats.spec.mjs": 9,
+      "tests/unit/finance.spec.mjs": 27,
+      "tests/unit/financial-consistency.spec.mjs": 10,
+      "tests/unit/forms-consistency.spec.mjs": 34,
+      "tests/unit/frontend.spec.mjs": 40,
+      "tests/unit/gemini-provider.spec.mjs": 10,
+      "tests/unit/invoice-editor.spec.mjs": 4,
+      "tests/unit/lease-lifecycle.spec.mjs": 16,
+      "tests/unit/local-admin-tools.spec.mjs": 3,
+      "tests/unit/mail.spec.mjs": 17,
+      "tests/unit/meter-ai.spec.mjs": 34,
+      "tests/unit/meter-process.spec.mjs": 12,
+      "tests/unit/meter-queue.spec.mjs": 5,
+      "tests/unit/meter-reader-outcomes.spec.mjs": 9,
+      "tests/unit/meter-replacement.spec.mjs": 2,
+      "tests/unit/occupancy-transfer.spec.mjs": 5,
+      "tests/unit/ollama-transport.spec.mjs": 16,
+      "tests/unit/operations.spec.mjs": 21,
+      "tests/unit/property-management-ui.spec.mjs": 1,
+      "tests/unit/readings-entry.spec.mjs": 1,
+      "tests/unit/record-table.spec.mjs": 1,
+      "tests/unit/role-workflows.spec.mjs": 57,
+      "tests/unit/room-workbook.spec.mjs": 3,
+      "tests/unit/rooms-ui.spec.mjs": 1,
+      "tests/unit/scroll-navigation.spec.mjs": 1,
+      "tests/unit/shell-ui.spec.mjs": 1,
+      "tests/unit/storage.spec.mjs": 16,
+      "tests/unit/support-tickets-ui.spec.mjs": 1,
+      "tests/unit/tenancy.spec.mjs": 26,
+      "tests/unit/tenant-snapshot.spec.mjs": 1,
+      "tests/unit/vision-proposals.spec.mjs": 14,
+      "tests/unit/worker-signup.spec.mjs": 5
+    },
+    "summary": {
+      "statements": {
+        "total": 13515,
+        "covered": 9229,
+        "skipped": 0,
+        "pct": 68.28
+      },
+      "functions": {
+        "total": 3579,
+        "covered": 2457,
+        "skipped": 0,
+        "pct": 68.65
+      },
+      "lines": {
+        "total": 6923,
+        "covered": 5227,
+        "skipped": 0,
+        "pct": 75.5
+      },
+      "branches": {
+        "total": 14368,
+        "covered": 8808,
+        "skipped": 0,
+        "pct": 61.3
+      }
+    },
+    "files": {
+      "src/ai/anomalies.mjs": {
+        "statements": 70.58,
+        "functions": 56,
+        "lines": 87.8,
+        "branches": 49.09
+      },
+      "src/ai/copilot-engine.mjs": {
+        "statements": 77.75,
+        "functions": 74.8,
+        "lines": 86.58,
+        "branches": 68.08
+      },
+      "src/ai/copilot.mjs": {
+        "statements": 0,
+        "functions": 0,
+        "lines": 0,
+        "branches": 0
+      },
+      "src/ai/gemini.mjs": {
+        "statements": 82.64,
+        "functions": 78.26,
+        "lines": 84.77,
+        "branches": 72.45
+      },
+      "src/ai/llm.mjs": {
+        "statements": 80.76,
+        "functions": 58.33,
+        "lines": 94.11,
+        "branches": 87.5
+      },
+      "src/ai/maintenance-engine.mjs": {
+        "statements": 83.52,
+        "functions": 100,
+        "lines": 100,
+        "branches": 77.16
+      },
+      "src/ai/maintenance.mjs": {
+        "statements": 0,
+        "functions": 0,
+        "lines": 0,
+        "branches": 0
+      },
+      "src/ai/meter-reader.mjs": {
+        "statements": 83.25,
+        "functions": 78.78,
+        "lines": 97.19,
+        "branches": 85.66
+      },
+      "src/ai/model-text.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/ai/ollama.mjs": {
+        "statements": 96.55,
+        "functions": 91.66,
+        "lines": 97.87,
+        "branches": 90.52
+      },
+      "src/ai/register.mjs": {
+        "statements": 0,
+        "functions": 0,
+        "lines": 0,
+        "branches": 100
+      },
+      "src/backend/access-log.mjs": {
+        "statements": 63.15,
+        "functions": 33.33,
+        "lines": 60,
+        "branches": 52.77
+      },
+      "src/backend/ai-scope.mjs": {
+        "statements": 60.36,
+        "functions": 66.66,
+        "lines": 59.64,
+        "branches": 71.32
+      },
+      "src/backend/ai-service.mjs": {
+        "statements": 0,
+        "functions": 0,
+        "lines": 0,
+        "branches": 0
+      },
+      "src/backend/backup.mjs": {
+        "statements": 92,
+        "functions": 100,
+        "lines": 100,
+        "branches": 68.75
+      },
+      "src/backend/business-documents.mjs": {
+        "statements": 64.1,
+        "functions": 60,
+        "lines": 64.28,
+        "branches": 35.52
+      },
+      "src/backend/business-pdf.mjs": {
+        "statements": 0,
+        "functions": 0,
+        "lines": 0,
+        "branches": 100
+      },
+      "src/backend/contract-confirmation.mjs": {
+        "statements": 0,
+        "functions": 0,
+        "lines": 0,
+        "branches": 0
+      },
+      "src/backend/db.mjs": {
+        "statements": 79.52,
+        "functions": 67.85,
+        "lines": 87.3,
+        "branches": 73.41
+      },
+      "src/backend/domain.mjs": {
+        "statements": 71.41,
+        "functions": 63.91,
+        "lines": 81.49,
+        "branches": 60.07
+      },
+      "src/backend/extensions.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 81.81
+      },
+      "src/backend/files.mjs": {
+        "statements": 85.41,
+        "functions": 85.71,
+        "lines": 100,
+        "branches": 87.5
+      },
+      "src/backend/mail.mjs": {
+        "statements": 94.64,
+        "functions": 100,
+        "lines": 100,
+        "branches": 76.36
+      },
+      "src/backend/meter-automatic.mjs": {
+        "statements": 84.4,
+        "functions": 92.85,
+        "lines": 95.2,
+        "branches": 72.76
+      },
+      "src/backend/meter-profile.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/backend/meter-reader-service.mjs": {
+        "statements": 92.23,
+        "functions": 96.47,
+        "lines": 96.02,
+        "branches": 80.03
+      },
+      "src/backend/meter-submissions.mjs": {
+        "statements": 83.33,
+        "functions": 100,
+        "lines": 75,
+        "branches": 60
+      },
+      "src/backend/meter-visibility.mjs": {
+        "statements": 94.44,
+        "functions": 85.71,
+        "lines": 100,
+        "branches": 59.09
+      },
+      "src/backend/meter-workflow.mjs": {
+        "statements": 76.58,
+        "functions": 71.42,
+        "lines": 79.85,
+        "branches": 67.72
+      },
+      "src/backend/model.mjs": {
+        "statements": 57.14,
+        "functions": 75,
+        "lines": 60.86,
+        "branches": 56.25
+      },
+      "src/backend/occupancy.mjs": {
+        "statements": 98.22,
+        "functions": 97.72,
+        "lines": 100,
+        "branches": 90.34
+      },
+      "src/backend/outbox.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 70
+      },
+      "src/backend/paper-contract.mjs": {
+        "statements": 72.05,
+        "functions": 92.3,
+        "lines": 80,
+        "branches": 62.85
+      },
+      "src/backend/privacy-requests.mjs": {
+        "statements": 87.41,
+        "functions": 75.67,
+        "lines": 94.84,
+        "branches": 80.85
+      },
+      "src/backend/scoped-export.mjs": {
+        "statements": 91.37,
+        "functions": 94.11,
+        "lines": 100,
+        "branches": 87.8
+      },
+      "src/backend/seed.mjs": {
+        "statements": 98.48,
+        "functions": 100,
+        "lines": 100,
+        "branches": 94.44
+      },
+      "src/backend/server.mjs": {
+        "statements": 0,
+        "functions": 0,
+        "lines": 0,
+        "branches": 0
+      },
+      "src/backend/tenant-link.mjs": {
+        "statements": 63.51,
+        "functions": 53.33,
+        "lines": 71.69,
+        "branches": 67.21
+      },
+      "src/backend/tenant-updates.mjs": {
+        "statements": 0,
+        "functions": 0,
+        "lines": 0,
+        "branches": 0
+      },
+      "src/cloudflare/auth.mjs": {
+        "statements": 30.55,
+        "functions": 41.66,
+        "lines": 34.97,
+        "branches": 22.41
+      },
+      "src/cloudflare/files.mjs": {
+        "statements": 21.05,
+        "functions": 50,
+        "lines": 25,
+        "branches": 0
+      },
+      "src/cloudflare/mail.mjs": {
+        "statements": 19.29,
+        "functions": 25,
+        "lines": 19.56,
+        "branches": 21.95
+      },
+      "src/cloudflare/pdf.mjs": {
+        "statements": 0,
+        "functions": 0,
+        "lines": 0,
+        "branches": 100
+      },
+      "src/cloudflare/store.mjs": {
+        "statements": 71.11,
+        "functions": 54.54,
+        "lines": 77.96,
+        "branches": 41.55
+      },
+      "src/cloudflare/worker.mjs": {
+        "statements": 0,
+        "functions": 0,
+        "lines": 0,
+        "branches": 0
+      },
+      "src/frontend/App.tsx": {
+        "statements": 81.08,
+        "functions": 71.84,
+        "lines": 89.2,
+        "branches": 76.95
+      },
+      "src/frontend/account-menu.tsx": {
+        "statements": 92.3,
+        "functions": 90,
+        "lines": 95,
+        "branches": 52.63
+      },
+      "src/frontend/ai-ui.tsx": {
+        "statements": 55.55,
+        "functions": 40.74,
+        "lines": 78.26,
+        "branches": 37.77
+      },
+      "src/frontend/api.ts": {
+        "statements": 59.52,
+        "functions": 80,
+        "lines": 68.18,
+        "branches": 59.45
+      },
+      "src/frontend/auth.tsx": {
+        "statements": 71.68,
+        "functions": 44.44,
+        "lines": 75.8,
+        "branches": 77.77
+      },
+      "src/frontend/brand-logo.tsx": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 50
+      },
+      "src/frontend/business-pdf-link.tsx": {
+        "statements": 9.67,
+        "functions": 25,
+        "lines": 12,
+        "branches": 5.26
+      },
+      "src/frontend/context.tsx": {
+        "statements": 87.5,
+        "functions": 100,
+        "lines": 100,
+        "branches": 80
+      },
+      "src/frontend/contract-ocr.ts": {
+        "statements": 0,
+        "functions": 0,
+        "lines": 0,
+        "branches": 0
+      },
+      "src/frontend/dashboard-date.tsx": {
+        "statements": 92.3,
+        "functions": 80,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/frontend/install-help.tsx": {
+        "statements": 96.42,
+        "functions": 100,
+        "lines": 94.73,
+        "branches": 92.85
+      },
+      "src/frontend/main.tsx": {
+        "statements": 0,
+        "functions": 0,
+        "lines": 0,
+        "branches": 0
+      },
+      "src/frontend/meter-automatic-panel.tsx": {
+        "statements": 94.17,
+        "functions": 91.42,
+        "lines": 98.13,
+        "branches": 90.15
+      },
+      "src/frontend/meter-camera.tsx": {
+        "statements": 85.09,
+        "functions": 78.26,
+        "lines": 95.31,
+        "branches": 79.77
+      },
+      "src/frontend/meter-capture-quality.ts": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/frontend/meter-evidence-capture.tsx": {
+        "statements": 82.4,
+        "functions": 78.37,
+        "lines": 88.88,
+        "branches": 71.42
+      },
+      "src/frontend/meter-owner-updates.ts": {
+        "statements": 95.08,
+        "functions": 90.9,
+        "lines": 100,
+        "branches": 87.5
+      },
+      "src/frontend/meter-reader-panel.tsx": {
+        "statements": 80.18,
+        "functions": 79.66,
+        "lines": 93.4,
+        "branches": 80.08
+      },
+      "src/frontend/meter-reading-entry.tsx": {
+        "statements": 97.56,
+        "functions": 95,
+        "lines": 100,
+        "branches": 88
+      },
+      "src/frontend/meter-submissions-panel.tsx": {
+        "statements": 82.71,
+        "functions": 75.72,
+        "lines": 90.16,
+        "branches": 74.69
+      },
+      "src/frontend/navigation.ts": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/frontend/occupancy-dialog.tsx": {
+        "statements": 85.54,
+        "functions": 66.66,
+        "lines": 92,
+        "branches": 70.68
+      },
+      "src/frontend/paper-contract-input.tsx": {
+        "statements": 78.07,
+        "functions": 78.26,
+        "lines": 89.47,
+        "branches": 63.88
+      },
+      "src/frontend/privacy-requests.tsx": {
+        "statements": 87.87,
+        "functions": 79.16,
+        "lines": 87.71,
+        "branches": 81.57
+      },
+      "src/frontend/property-manager.tsx": {
+        "statements": 91.66,
+        "functions": 93.33,
+        "lines": 97.14,
+        "branches": 85.05
+      },
+      "src/frontend/property-workspace.tsx": {
+        "statements": 90.62,
+        "functions": 93.93,
+        "lines": 97.05,
+        "branches": 79.84
+      },
+      "src/frontend/receipt-correction.tsx": {
+        "statements": 96.15,
+        "functions": 85.71,
+        "lines": 94.44,
+        "branches": 100
+      },
+      "src/frontend/room-export.ts": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 89.28
+      },
+      "src/frontend/room-summary.ts": {
+        "statements": 95.31,
+        "functions": 89.65,
+        "lines": 97.43,
+        "branches": 69.66
+      },
+      "src/frontend/tenant-link.tsx": {
+        "statements": 91.66,
+        "functions": 100,
+        "lines": 96.66,
+        "branches": 83.87
+      },
+      "src/frontend/tenant-updates.ts": {
+        "statements": 76.47,
+        "functions": 77.77,
+        "lines": 85,
+        "branches": 60
+      },
+      "src/frontend/types.ts": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/frontend/ui.tsx": {
+        "statements": 63.3,
+        "functions": 76.92,
+        "lines": 83.01,
+        "branches": 69.14
+      },
+      "src/frontend/use-scroll-navigation.ts": {
+        "statements": 97.77,
+        "functions": 100,
+        "lines": 100,
+        "branches": 92
+      },
+      "src/frontend/workspace-navigation.tsx": {
+        "statements": 94.21,
+        "functions": 96.07,
+        "lines": 98.9,
+        "branches": 84.1
+      },
+      "src/frontend/workspace-shell.ts": {
+        "statements": 97.43,
+        "functions": 100,
+        "lines": 98.14,
+        "branches": 89.79
+      },
+      "src/frontend/pages/Assistant.tsx": {
+        "statements": 69.93,
+        "functions": 64.15,
+        "lines": 80,
+        "branches": 56.88
+      },
+      "src/frontend/pages/Core.tsx": {
+        "statements": 61.39,
+        "functions": 60.56,
+        "lines": 80.92,
+        "branches": 61.17
+      },
+      "src/frontend/pages/Dashboard.tsx": {
+        "statements": 81.38,
+        "functions": 69.02,
+        "lines": 83.17,
+        "branches": 72.53
+      },
+      "src/frontend/pages/Operations.tsx": {
+        "statements": 68.33,
+        "functions": 63.63,
+        "lines": 87.64,
+        "branches": 61.07
+      },
+      "src/frontend/pages/Tenancy.tsx": {
+        "statements": 63.46,
+        "functions": 64.71,
+        "lines": 76.45,
+        "branches": 58.73
+      },
+      "src/frontend/pages/billing-details.tsx": {
+        "statements": 65.62,
+        "functions": 65.62,
+        "lines": 73.46,
+        "branches": 52.99
+      },
+      "src/shared/contract-rent.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/shared/contract-screen.mjs": {
+        "statements": 94.73,
+        "functions": 100,
+        "lines": 100,
+        "branches": 93.75
+      },
+      "src/shared/file-policy.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/shared/invoice-comparison.mjs": {
+        "statements": 85,
+        "functions": 100,
+        "lines": 100,
+        "branches": 75.71
+      },
+      "src/shared/invoice-lines.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 90
+      },
+      "src/shared/meter-consumption.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/shared/meter-image-quality.mjs": {
+        "statements": 90.19,
+        "functions": 100,
+        "lines": 100,
+        "branches": 68.75
+      },
+      "src/shared/meter-layout-evidence.mjs": {
+        "statements": 93.54,
+        "functions": 100,
+        "lines": 94.44,
+        "branches": 97.7
+      },
+      "src/shared/notification-preferences.mjs": {
+        "statements": 94.11,
+        "functions": 75,
+        "lines": 91.66,
+        "branches": 100
+      },
+      "src/shared/privacy-policy.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/shared/project-paths.mjs": {
+        "statements": 81.25,
+        "functions": 100,
+        "lines": 100,
+        "branches": 70.58
+      },
+      "src/shared/raster-image.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      },
+      "src/shared/service-pricing.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 97.05
+      },
+      "src/shared/utility-pricing.mjs": {
+        "statements": 100,
+        "functions": 100,
+        "lines": 100,
+        "branches": 100
+      }
+    }
+  }
+}

@@ -1,0 +1,891 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="416" failures="0" errors="0" time="13.586088">
+    <testsuite name="tests/anomalies.test.mjs" timestamp="2026-12-09T14:24:08.583Z" hostname="LAPTOP-0S1O4ALB" tests="9" failures="0" errors="0" skipped="0" time="0.0234159">
+        <testcase classname="tests/anomalies.test.mjs" name="UC69/70 meter replacements contribute every device to consumption and anomaly history" time="0.0179557">
+        </testcase>
+        <testcase classname="tests/anomalies.test.mjs" name="B02 normalizes monthly lengths and uses median rather than an outlier-sensitive mean" time="0.0007052">
+        </testcase>
+        <testcase classname="tests/anomalies.test.mjs" name="B02 respects configurable percentage thresholds and absolute materiality" time="0.0005011">
+        </testcase>
+        <testcase classname="tests/anomalies.test.mjs" name="B02 insufficient-history summary counts rooms rather than each utility" time="0.000278">
+        </testcase>
+        <testcase classname="tests/anomalies.test.mjs" name="B02 zero baselines produce finite absolute alerts without fabricated percentages" time="0.0003892">
+        </testcase>
+        <testcase classname="tests/anomalies.test.mjs" name="B02 detects material drops and invalid index/continuity but never rewrites source readings" time="0.0006473">
+        </testcase>
+        <testcase classname="tests/anomalies.test.mjs" name="B02 ignores unconfirmed/future data and maintains property, room and requested-period scopes" time="0.0004141">
+        </testcase>
+        <testcase classname="tests/anomalies.test.mjs" name="B02 robust spread suppresses noisy baselines instead of treating every fluctuation as anomalous" time="0.0002538">
+        </testcase>
+        <testcase classname="tests/anomalies.test.mjs" name="B02 missing calendar periods do not pretend a multi-month accumulated meter span is one month" time="0.0002436">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/meter-image-quality.test.mjs" timestamp="2026-12-09T14:24:08.587Z" hostname="LAPTOP-0S1O4ALB" tests="3" failures="0" errors="0" skipped="0" time="0.1610735">
+        <testcase classname="tests/meter-image-quality.test.mjs" name="technical camera quality rejects blank, dark and tiny crops without claiming a reading" time="0.01599">
+        </testcase>
+        <testcase classname="tests/meter-image-quality.test.mjs" name="technical camera quality distinguishes visible edges from blur and tolerates printed white backgrounds" time="0.139234">
+        </testcase>
+        <testcase classname="tests/meter-image-quality.test.mjs" name="quality calculations are deterministic and reject malformed pixel inputs" time="0.0032587">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/application-routes.spec.mjs" timestamp="2026-12-09T14:24:08.588Z" hostname="LAPTOP-0S1O4ALB" tests="39" failures="0" errors="0" skipped="0" time="5.4267778">
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Mã đặt lại chỉ dùng một lần, sau đổi mật khẩu phải đăng nhập lại" time="0.408896">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; UC30/31/32/60 · ngừng xe và lập hóa đơn nối tiếp qua hai tài khoản" time="0.287989">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Xem trước báo đúng dòng trùng, nhập lỗi giữa tệp hoàn tác toàn bộ rồi nhập lại được" time="0.1061659">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Sửa rồi xóa phòng trống, tệp xuất phản ánh đúng lần xem trước" time="0.1197474">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; 999 bản ghi tải ngay, đủ 1.000 bản ghi tạo tác vụ và tải được đúng ảnh chụp dữ liệu" time="0.2201886">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Tệp đính kèm giữ nguyên nội dung UTF-8 và xuất hiện trong nhật ký tải của đúng cơ sở" time="0.0980455">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Đổi email có bước xác minh, hủy yêu cầu làm liên kết cũ mất hiệu lực" time="0.1904942">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Đổi mật khẩu cấp phiên mới, thu hồi cả hai phiên trước đó" time="0.2073429">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Tìm phòng trống theo cơ sở, lưu đúng nguồn và xóa được lịch sử trợ lý" time="0.1026238">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Lưu thành viên, sửa hồ sơ đã che CCCD và phát hiện trùng mà không tạo bản ghi thừa" time="0.0936075">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Từ chỉ số đã chốt đến hóa đơn, gửi lại cùng yêu cầu thu tiền chỉ ghi một khoản" time="0.4840549">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Liên kết cần đối chiếu email, chủ duyệt rồi người thuê mới xem được hợp đồng" time="0.2331405">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Người thuê báo sửa, chủ ghi chi phí một lần qua hai lượt xử lý và người thuê đánh giá" time="0.1763737">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Yêu cầu gửi lại thư khi đăng ký tài khoản thuê thay thế liên kết chưa dùng" time="0.0744341">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Người thuê gửi ảnh đồng hồ, chủ mở ảnh trước khi duyệt chỉ số và giữ kỳ ở trạng thái nháp" time="0.21835">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Chủ nhà tự ghi nhận ảnh phòng trống, từ chối ảnh mờ rồi thay ảnh và duyệt cho cùng kỳ" time="0.1189496">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Phục vụ ảnh tĩnh và trả trạng thái API khi chưa có bản dựng giao diện" time="0.1116442">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Cảnh báo điện tăng đột biến theo lịch sử phòng, từng người có trạng thái đối chiếu riêng" time="0.1754008">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Node &gt; Nhập hợp đồng giấy chỉ dành cho bản nháp, khi dịch vụ đọc tắt người dùng vẫn sửa tay được" time="0.0897139">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Mã đặt lại chỉ dùng một lần, sau đổi mật khẩu phải đăng nhập lại" time="0.1132145">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; UC30/31/32/60 · ngừng xe và lập hóa đơn nối tiếp qua hai tài khoản" time="0.1178652">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Xem trước báo đúng dòng trùng, nhập lỗi giữa tệp hoàn tác toàn bộ rồi nhập lại được" time="0.0451974">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Sửa rồi xóa phòng trống, tệp xuất phản ánh đúng lần xem trước" time="0.0468367">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; 999 bản ghi tải ngay, đủ 1.000 bản ghi tạo tác vụ và tải được đúng ảnh chụp dữ liệu" time="0.1059917">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Tệp đính kèm giữ nguyên nội dung UTF-8 và xuất hiện trong nhật ký tải của đúng cơ sở" time="0.0439753">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Đổi email có bước xác minh, hủy yêu cầu làm liên kết cũ mất hiệu lực" time="0.0778053">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Đổi mật khẩu cấp phiên mới, thu hồi cả hai phiên trước đó" time="0.0935152">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Tìm phòng trống theo cơ sở, lưu đúng nguồn và xóa được lịch sử trợ lý" time="0.0514616">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Lưu thành viên, sửa hồ sơ đã che CCCD và phát hiện trùng mà không tạo bản ghi thừa" time="0.0540175">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Từ chỉ số đã chốt đến hóa đơn, gửi lại cùng yêu cầu thu tiền chỉ ghi một khoản" time="0.3915448">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Liên kết cần đối chiếu email, chủ duyệt rồi người thuê mới xem được hợp đồng" time="0.1716402">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Người thuê báo sửa, chủ ghi chi phí một lần qua hai lượt xử lý và người thuê đánh giá" time="0.0922005">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Yêu cầu gửi lại thư khi đăng ký tài khoản thuê thay thế liên kết chưa dùng" time="0.0408306">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Người thuê gửi ảnh đồng hồ, chủ mở ảnh trước khi duyệt chỉ số và giữ kỳ ở trạng thái nháp" time="0.0965495">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Chủ nhà tự ghi nhận ảnh phòng trống, từ chối ảnh mờ rồi thay ảnh và duyệt cho cùng kỳ" time="0.0742726">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Tải biên bản dạng nhị phân rồi tải lại đủ byte cùng tên tiếng Việt" time="0.0437726">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Tác vụ định kỳ gửi đúng một thư có đính kèm cho người thuê đã bật email" time="0.0947883">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Cảnh báo điện tăng đột biến theo lịch sử phòng, từng người có trạng thái đối chiếu riêng" time="0.1014763">
+        </testcase>
+        <testcase classname="tests/unit/application-routes.spec.mjs" name="Các luồng qua bộ xử lý yêu cầu Worker &gt; Nhập hợp đồng giấy chỉ dành cho bản nháp, khi dịch vụ đọc tắt người dùng vẫn sửa tay được" time="0.0497406">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/assistant-boundaries.spec.mjs" timestamp="2026-12-09T14:24:08.595Z" hostname="LAPTOP-0S1O4ALB" tests="6" failures="0" errors="0" skipped="0" time="0.1808738">
+        <testcase classname="tests/unit/assistant-boundaries.spec.mjs" name="Phạm vi dữ liệu và gợi ý của trợ lý &gt; Chọn cơ sở và phòng giới hạn phòng, tài sản, hóa đơn và giữ đúng lịch sử hội thoại" time="0.0084647">
+        </testcase>
+        <testcase classname="tests/unit/assistant-boundaries.spec.mjs" name="Phạm vi dữ liệu và gợi ý của trợ lý &gt; Phiếu bảo trì yêu cầu tài sản thuộc phòng và gợi ý hợp lệ phải chờ chủ nhà xác nhận" time="0.0017144">
+        </testcase>
+        <testcase classname="tests/unit/assistant-boundaries.spec.mjs" name="Phạm vi dữ liệu và gợi ý của trợ lý &gt; Nguồn trích dẫn chỉ xuất hiện một lần, thông báo nháp chỉ nhắm đến phòng trong phạm vi" time="0.0015388">
+        </testcase>
+        <testcase classname="tests/unit/assistant-boundaries.spec.mjs" name="Phạm vi dữ liệu và gợi ý của trợ lý &gt; Model có thể gợi ý tiêu đề nhưng ưu tiên của phiếu có tia lửa vẫn là khẩn cấp" time="0.0048403">
+        </testcase>
+        <testcase classname="tests/unit/assistant-boundaries.spec.mjs" name="Phạm vi dữ liệu và gợi ý của trợ lý &gt; Worker gửi yêu cầu văn bản và ảnh hợp đồng qua cùng cấu hình Gemini, dừng gọi khi tắt" time="0.0432173">
+        </testcase>
+        <testcase classname="tests/unit/assistant-boundaries.spec.mjs" name="Phạm vi dữ liệu và gợi ý của trợ lý &gt; Nhà cung cấp mở rộng chỉ nhận bản sao dữ liệu, tệp và tham số đã cấp quyền" time="0.1186831">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/auth-screen.spec.mjs" timestamp="2026-12-09T14:24:08.596Z" hostname="LAPTOP-0S1O4ALB" tests="6" failures="0" errors="0" skipped="0" time="0.7485088">
+        <testcase classname="tests/unit/auth-screen.spec.mjs" name="UC03 · người chưa có phiên vào được biểu mẫu đăng nhập" time="0.2346552">
+        </testcase>
+        <testcase classname="tests/unit/auth-screen.spec.mjs" name="UC05 · khi gửi thư khả dụng, người dùng mở đúng bước yêu cầu mã OTP" time="0.1003402">
+        </testcase>
+        <testcase classname="tests/unit/auth-screen.spec.mjs" name="Tải ứng dụng · lỗi máy chủ hiển thị nút thử lại, lần thử thành công trở về đăng nhập" time="0.0573272">
+        </testcase>
+        <testcase classname="tests/unit/auth-screen.spec.mjs" name="UC01 · chủ trọ thấy thời hạn chờ và có thể để lại email khi Worker chưa có kênh thư" time="0.1098814">
+        </testcase>
+        <testcase classname="tests/unit/auth-screen.spec.mjs" name="UC01 · mở liên kết chủ trọ, sửa mật khẩu xác nhận và hoàn tất đúng một lần" time="0.0862181">
+        </testcase>
+        <testcase classname="tests/unit/auth-screen.spec.mjs" name="UC05 · OTP và mật khẩu mới đi theo hai bước riêng và quay lại đăng nhập" time="0.1577896">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/billing.spec.mjs" timestamp="2026-12-09T14:24:08.598Z" hostname="LAPTOP-0S1O4ALB" tests="44" failures="0" errors="0" skipped="0" time="0.0843177">
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32 · tổng nháp 4.000.000 có năm dòng tiền và chưa ghi hóa đơn" time="0.0088782">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC27/32 · điện giữ nguyên" time="0.0007798">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC27/32 · điện một kWh" time="0.0003554">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC27/32 · điện 80 kWh" time="0.0004">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC27/32 · từ chối chỉ số đi lùi" time="0.0015193">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32 · chưa chốt ảnh và số thì chưa lập được nháp tính theo đồng hồ" time="0.0003949">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32 · từ chối kỳ 2026-00" time="0.0003722">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32 · từ chối kỳ 2026-13" time="0.0002148">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32 · từ chối kỳ 11/2026" time="0.0002448">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32 · tính theo người đang ở và phí cố định, không đòi chốt công tơ" time="0.0005412">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32 · thay công tơ không làm mất sản lượng trước khi thay" time="0.0005165">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32 · hợp đồng sai kỳ và vai người thuê không thể tạo hóa đơn" time="0.0006105">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC30/32 · dịch vụ đúng phòng" time="0.0004103">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC30/32 · dịch vụ phòng khác" time="0.0003074">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC30/32 · dịch vụ hợp đồng khác" time="0.0002698">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC30/32 · dịch vụ ngừng từ tháng lập" time="0.0002893">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC30/32 · dịch vụ có hiệu lực từ tháng lập" time="0.0002879">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC30/32 · dịch vụ chưa có hiệu lực" time="0.0002043">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32 · dùng giá dịch vụ của kỳ cũ khi đã có lịch sử đổi giá" time="0.0004902">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32 · biểu mẫu không thể đưa dịch vụ tương lai vào kỳ đang lập" time="0.0008758">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32 · giữ đơn giá nhập tay cho dịch vụ hợp lệ và khoản tùy chỉnh" time="0.0005978">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32 · chỉ thu tiền xe đã xác nhận" time="0.0007429">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC26/32 · cấu hình đầu tiên có ngày tương lai không thay phương thức của kỳ trước" time="0.0010113">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC31 · danh mục theo hợp đồng chỉ lấy lượt thuê đang ở" time="0.0008401">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC60/32 · dừng gửi xe giữ phí kỳ hiện tại, bỏ cả phí xe và số xe từ kỳ sau" time="0.027154">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC60 · chủ trọ ngừng xe trên biểu mẫu và người thuê hủy đăng ký đang chờ" time="0.0045283">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC60 · xe mới được duyệt tháng 12 không xuất hiện khi lập lại kỳ tháng 11" time="0.0016806">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC33/60 · điều chỉnh tiền thuê giữ các dòng xe của hóa đơn đã phát hành" time="0.0116006">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32 · không chấp nhận dòng dịch vụ trùng trong một hóa đơn" time="0.0007616">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC21 · giá kỳ 2026-10" time="0.0004377">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC21 · giá kỳ 2026-11" time="0.0001748">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC21 · giá kỳ 2026-12" time="0.000169">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32-TC07 · phụ lục giữa kỳ đòi thỏa thuận và tôn trọng 1.800.000 đã nhập" time="0.0007113">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32 · tổng bằng 0 hợp lệ, tổng âm bị từ chối" time="0.0008419">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC32 · chạy lại theo cơ sở nhận đúng ID nháp cũ" time="0.0025788">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC34 · hóa đơn quyết toán rỗng không sinh thêm tiền phòng" time="0.000725">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC33/34 · phát hành, điều chỉnh và thể hiện cả phiên bản lẫn số tiền trên chứng từ" time="0.0055498">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC33 · không thể dời roomId khi điều chỉnh" time="0.0008076">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC33 · không thể dời period khi điều chỉnh" time="0.0007139">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC33 · chặn phát hành trùng, hủy khi chưa thu và giữ lý do" time="0.0011362">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC34 · hiển thị lại hóa đơn cũ tính đúng tiền dịch vụ và giảm trừ" time="0.000366">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC69 · không suy diễn chỉ số còn thiếu (null) là số 0" time="0.0003545">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC69 · không suy diễn chỉ số còn thiếu () là số 0" time="0.0001467">
+        </testcase>
+        <testcase classname="tests/unit/billing.spec.mjs" name="Hóa đơn, giá thuê và điện nước | UC26–UC35 &gt; UC69 · không suy diễn chỉ số còn thiếu (không rõ) là số 0" time="0.0001066">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/checkout.spec.mjs" timestamp="2026-12-09T14:24:08.605Z" hostname="LAPTOP-0S1O4ALB" tests="9" failures="0" errors="0" skipped="0" time="0.0644189">
+        <testcase classname="tests/unit/checkout.spec.mjs" name="Trả phòng và quyết toán cọc &gt; Chấp thuận trả phòng hai lần chỉ mở một biên bản, chốt danh sách tài sản của phòng và giải quyết đúng phiếu" time="0.0117438">
+        </testcase>
+        <testcase classname="tests/unit/checkout.spec.mjs" name="Trả phòng và quyết toán cọc &gt; Chặn quyết toán khi hóa đơn cuối chưa phát hành, giữ nguyên cọc đã thu" time="0.0025492">
+        </testcase>
+        <testcase classname="tests/unit/checkout.spec.mjs" name="Trả phòng và quyết toán cọc &gt; Chặn quyết toán khi hóa đơn kỳ cũ còn nợ, giữ nguyên cọc đã thu" time="0.0008379">
+        </testcase>
+        <testcase classname="tests/unit/checkout.spec.mjs" name="Trả phòng và quyết toán cọc &gt; Chặn quyết toán khi báo chuyển đang chờ, giữ nguyên cọc đã thu" time="0.0008134">
+        </testcase>
+        <testcase classname="tests/unit/checkout.spec.mjs" name="Trả phòng và quyết toán cọc &gt; Chặn quyết toán khi phí hư hỏng đang chờ, giữ nguyên cọc đã thu" time="0.0007412">
+        </testcase>
+        <testcase classname="tests/unit/checkout.spec.mjs" name="Trả phòng và quyết toán cọc &gt; Hai khoản khấu trừ chỉ lập hóa đơn cho phần vượt cọc, điều chỉnh xuống dưới cọc hủy nháp cũ" time="0.0308004">
+        </testcase>
+        <testcase classname="tests/unit/checkout.spec.mjs" name="Trả phòng và quyết toán cọc &gt; Cùng một hư hỏng xuất hiện hai lần bị từ chối trước khi ghi quyết toán hoặc phần vượt cọc" time="0.0019903">
+        </testcase>
+        <testcase classname="tests/unit/checkout.spec.mjs" name="Trả phòng và quyết toán cọc &gt; Hoàn đúng một lần rồi đóng lượt thuê khi cần bảo trì = false" time="0.0087388">
+        </testcase>
+        <testcase classname="tests/unit/checkout.spec.mjs" name="Trả phòng và quyết toán cọc &gt; Hoàn đúng một lần rồi đóng lượt thuê khi cần bảo trì = true" time="0.0031695">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/copilot-answers.spec.mjs" timestamp="2026-12-09T14:24:08.607Z" hostname="LAPTOP-0S1O4ALB" tests="11" failures="0" errors="0" skipped="0" time="0.1648544">
+        <testcase classname="tests/unit/copilot-answers.spec.mjs" name="Đối chiếu câu trả lời của trợ lý với sổ phòng &gt; Thiết bị hỏng ở phòng 101?" time="0.0304212">
+        </testcase>
+        <testcase classname="tests/unit/copilot-answers.spec.mjs" name="Đối chiếu câu trả lời của trợ lý với sổ phòng &gt; Tháng 11/2026 còn nợ bao nhiêu?" time="0.0283867">
+        </testcase>
+        <testcase classname="tests/unit/copilot-answers.spec.mjs" name="Đối chiếu câu trả lời của trợ lý với sổ phòng &gt; Thực thu tháng 11/2026?" time="0.0104231">
+        </testcase>
+        <testcase classname="tests/unit/copilot-answers.spec.mjs" name="Đối chiếu câu trả lời của trợ lý với sổ phòng &gt; Giải thích hóa đơn mới nhất" time="0.0093364">
+        </testcase>
+        <testcase classname="tests/unit/copilot-answers.spec.mjs" name="Đối chiếu câu trả lời của trợ lý với sổ phòng &gt; Cọc đang giữ bao nhiêu?" time="0.003081">
+        </testcase>
+        <testcase classname="tests/unit/copilot-answers.spec.mjs" name="Đối chiếu câu trả lời của trợ lý với sổ phòng &gt; Nội quy về giờ giấc?" time="0.0015731">
+        </testcase>
+        <testcase classname="tests/unit/copilot-answers.spec.mjs" name="Đối chiếu câu trả lời của trợ lý với sổ phòng &gt; Thông tin hợp đồng phòng 101" time="0.0019753">
+        </testcase>
+        <testcase classname="tests/unit/copilot-answers.spec.mjs" name="Đối chiếu câu trả lời của trợ lý với sổ phòng &gt; Kỳ trong câu hỏi nối tiếp có thể thay đổi kỳ trước đó, giữ đúng khoản nợ" time="0.0127665">
+        </testcase>
+        <testcase classname="tests/unit/copilot-answers.spec.mjs" name="Đối chiếu câu trả lời của trợ lý với sổ phòng &gt; Bản nháp nhắc nợ chỉ chọn phòng có hóa đơn chưa thanh toán" time="0.01043">
+        </testcase>
+        <testcase classname="tests/unit/copilot-answers.spec.mjs" name="Đối chiếu câu trả lời của trợ lý với sổ phòng &gt; Người thuê hỏi thông tin trong tài liệu, chỉ trả trích dẫn mà người đó được xem" time="0.0086167">
+        </testcase>
+        <testcase classname="tests/unit/copilot-answers.spec.mjs" name="Đối chiếu câu trả lời của trợ lý với sổ phòng &gt; Lời dẫn của model bổ sung cho kết quả tra cứu nếu đúng nguồn, sai số liệu thì dùng kết quả tại máy" time="0.0306682">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/evidence-formats.spec.mjs" timestamp="2026-12-09T14:24:08.609Z" hostname="LAPTOP-0S1O4ALB" tests="9" failures="0" errors="0" skipped="0" time="0.0246169">
+        <testcase classname="tests/unit/evidence-formats.spec.mjs" name="Bằng chứng ảnh và quyền mở tệp &gt; Dấu thập phân in trên mặt số cần hai quan sát độc lập cùng giá trị và vị trí" time="0.0043261">
+        </testcase>
+        <testcase classname="tests/unit/evidence-formats.spec.mjs" name="Bằng chứng ảnh và quyền mở tệp &gt; Ô số màu đỏ chỉ xác định phần thập phân khi phần nguyên đủ rõ" time="0.0006888">
+        </testcase>
+        <testcase classname="tests/unit/evidence-formats.spec.mjs" name="Bằng chứng ảnh và quyền mở tệp &gt; Nhận dạng WebP VP8  trong một đoạn bộ đệm dù tên tệp có đuôi JPG" time="0.0026122">
+        </testcase>
+        <testcase classname="tests/unit/evidence-formats.spec.mjs" name="Bằng chứng ảnh và quyền mở tệp &gt; Nhận dạng WebP VP8L trong một đoạn bộ đệm dù tên tệp có đuôi JPG" time="0.0006545">
+        </testcase>
+        <testcase classname="tests/unit/evidence-formats.spec.mjs" name="Bằng chứng ảnh và quyền mở tệp &gt; Nhận dạng WebP VP8X trong một đoạn bộ đệm dù tên tệp có đuôi JPG" time="0.000466">
+        </testcase>
+        <testcase classname="tests/unit/evidence-formats.spec.mjs" name="Bằng chứng ảnh và quyền mở tệp &gt; Phân biệt JPEG, đầu tệp chưa đủ và định dạng ngoài danh sách" time="0.0003051">
+        </testcase>
+        <testcase classname="tests/unit/evidence-formats.spec.mjs" name="Bằng chứng ảnh và quyền mở tệp &gt; Ảnh đính trong yêu cầu, tin nhắn và biên bản chỉ mở được từ hồ sơ mà người thuê được xem" time="0.0035587">
+        </testcase>
+        <testcase classname="tests/unit/evidence-formats.spec.mjs" name="Bằng chứng ảnh và quyền mở tệp &gt; Chủ nhà tải tệp gắn đúng hồ sơ, từ chối cơ sở khác hoặc tệp rỗng" time="0.003216">
+        </testcase>
+        <testcase classname="tests/unit/evidence-formats.spec.mjs" name="Bằng chứng ảnh và quyền mở tệp &gt; Dọn lần tải bị gián đoạn hơn một giờ, giữ tệp mới và tệp hoàn tất trong cả D1 và KV" time="0.0061526">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/finance.spec.mjs" timestamp="2026-12-09T14:24:08.611Z" hostname="LAPTOP-0S1O4ALB" tests="27" failures="0" errors="0" skipped="0" time="0.1516091">
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; Sửa khoản thu vượt tiền hóa đơn cập nhật một bút toán và đúng phiên bản biên nhận" time="0.0723399">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; Đã hoàn một phần số dư thì không thể sửa giảm biên nhận dưới số tiền đã phân bổ hoặc hoàn" time="0.0112703">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; Hoàn một phần tiền đã phân bổ mở lại số còn phải thu và giữ bút toán thu gốc" time="0.0023147">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · ghi thu 125000 khớp cả số dư, sổ thu và khoản trả dư" time="0.0008801">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · ghi thu 4000000 khớp cả số dư, sổ thu và khoản trả dư" time="0.0006434">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · ghi thu 4000001 khớp cả số dư, sổ thu và khoản trả dư" time="0.0388652">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · gửi lại cùng mã ghi thu chỉ tạo một giao dịch, một biên nhận" time="0.0009725">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · số tiền bằng 0 bị từ chối trước khi ghi sổ" time="0.0005397">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · âm bị từ chối trước khi ghi sổ" time="0.0004176">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · lẻ đồng bị từ chối trước khi ghi sổ" time="0.0003707">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · số dư cũ bị từ chối trước khi ghi sổ" time="0.0003883">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · phiên bản cũ bị từ chối trước khi ghi sổ" time="0.0003336">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · ngày không có thật bị từ chối trước khi ghi sổ" time="0.0003418">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · phương thức lạ bị từ chối trước khi ghi sổ" time="0.0003637">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · không ghi thu hóa đơn draft" time="0.0004234">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · không ghi thu hóa đơn cancelled" time="0.0002529">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · phân bổ tiền dư cho hóa đơn thứ hai không làm tăng thực thu lần hai" time="0.003505">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · biên nhận thực thu thuộc đúng hóa đơn và đúng số tiền" time="0.0009921">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; KT-10 · báo chuyển 125.000 đ, chủ xử lý confirm" time="0.0018086">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; KT-10 · báo chuyển 125.000 đ, chủ xử lý reject" time="0.0035377">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · khoản báo chuyển pending chưa có biên nhận" time="0.0007587">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; UC37 · khoản báo chuyển rejected chưa có biên nhận" time="0.0002812">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; Cọc · nhận đúng trần hợp đồng rồi hoàn một phần" time="0.0009229">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; Cọc · chặn receipt 3500001" time="0.0035946">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; Cọc · chặn refund 1" time="0.001048">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; Cọc · chặn receipt 0" time="0.000512">
+        </testcase>
+        <testcase classname="tests/unit/finance.spec.mjs" name="Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 &gt; Cọc · khấu trừ cần có lý do và giữ số đã nhận khi thao tác bị từ chối" time="0.0007028">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/frontend.spec.mjs" timestamp="2026-12-09T14:24:08.615Z" hostname="LAPTOP-0S1O4ALB" tests="40" failures="0" errors="0" skipped="0" time="0.8715204">
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; rooms · landlord · Quản lý phòng trọ" time="0.0307678">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; rooms · tenant · Phòng của tôi" time="0.011506">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; invoices · landlord · Hóa đơn &amp; thu tiền" time="0.0125069">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; invoices · tenant · Hóa đơn của tôi" time="0.0077036">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; properties · landlord · Cơ sở nhà trọ" time="0.011645">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; tenants · landlord · Người thuê" time="0.0099987">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; contracts · tenant · Hợp đồng thuê" time="0.0111214">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; services · landlord · Dịch vụ &amp; phụ phí" time="0.009383">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; handovers · landlord · Bàn giao &amp; trả phòng" time="0.0078031">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; vehicles · tenant · Phương tiện &amp; chỗ đỗ" time="0.0063125">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; amenities · tenant · Tiện ích dùng chung" time="0.0064853">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; assets · landlord · Tài sản &amp; thiết bị" time="0.0044592">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; settings · landlord · Cài đặt" time="0.007212">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; readings · landlord · Chỉ số điện nước" time="0.0135963">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; readings · tenant · Điện nước phòng của tôi" time="0.012698">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; payments · landlord · Thanh toán &amp; số dư" time="0.0180973">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; reports · landlord · Báo cáo tổng hợp" time="0.0104365">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; profile · tenant · Tài khoản của tôi" time="0.0125024">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; deposits · landlord · Tiền cọc &amp; hoàn cọc" time="0.0102678">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; transactions · landlord · Sổ thu chi" time="0.0090295">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; issues · tenant · Bảo trì &amp; sự cố" time="0.0096346">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; notifications · landlord · Thông báo" time="0.0042549">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; tickets · tenant · Yêu cầu hỗ trợ" time="0.0049734">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; documents · tenant · Tài liệu &amp; nội quy" time="0.0044726">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; insights · landlord · Tiêu thụ điện nước" time="0.0116578">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; assistant · landlord · Trợ lý Trozy" time="0.0107557">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; Hồ sơ người thuê hiển thị đúng cơ sở và phòng trước khi hợp đồng được kích hoạt" time="0.0027062">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; Hóa đơn draft · tổng 100 · đã trả 0" time="0.0004032">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; Hóa đơn cancelled · tổng 100 · đã trả 0" time="0.000106">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; Hóa đơn issued · tổng 0 · đã trả 0" time="0.0000602">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; Hóa đơn issued · tổng 100 · đã trả 100" time="0.0000347">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; Hóa đơn issued · tổng 100 · đã trả 50" time="0.0003127">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; Hóa đơn issued · tổng 100 · đã trả 0" time="0.0003187">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; Phòng 101 · tổng hợp chỉ lấy công nợ đã phát hành và chỉ số đã xác nhận" time="0.5548508">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; API · chuyển đúng đường dẫn, trả nguyên kết quả thành công" time="0.0347148">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; API · bảo toàn mã 401 và nội dung lỗi do server trả" time="0.0023924">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; API · bảo toàn mã 404 và nội dung lỗi do server trả" time="0.000595">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; API · bảo toàn mã 409 và nội dung lỗi do server trả" time="0.0006529">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; API · bảo toàn mã 500 và nội dung lỗi do server trả" time="0.000554">
+        </testcase>
+        <testcase classname="tests/unit/frontend.spec.mjs" name="Màn hình nghiệp vụ với dữ liệu và API thay thế &gt; API · mất mạng hiển thị trạng thái riêng" time="0.0007935">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/gemini-provider.spec.mjs" timestamp="2026-12-09T14:24:08.622Z" hostname="LAPTOP-0S1O4ALB" tests="10" failures="0" errors="0" skipped="0" time="0.0650035">
+        <testcase classname="tests/unit/gemini-provider.spec.mjs" name="Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập &gt; Hết hạn mức theo số giây, chờ đủ thời gian trước khi dùng lại model" time="0.0540467">
+        </testcase>
+        <testcase classname="tests/unit/gemini-provider.spec.mjs" name="Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập &gt; Hết hạn mức theo ngày HTTP, chờ đủ thời gian trước khi dùng lại model" time="0.0011353">
+        </testcase>
+        <testcase classname="tests/unit/gemini-provider.spec.mjs" name="Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập &gt; Hết hạn mức theo nội dung phản hồi, chờ đủ thời gian trước khi dùng lại model" time="0.0010941">
+        </testcase>
+        <testcase classname="tests/unit/gemini-provider.spec.mjs" name="Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập &gt; Khôi phục sau 404 (404), lưu thứ tự thử và chỉ trả dữ liệu hoàn chỉnh" time="0.0012251">
+        </testcase>
+        <testcase classname="tests/unit/gemini-provider.spec.mjs" name="Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập &gt; Khôi phục sau 503 (503), lưu thứ tự thử và chỉ trả dữ liệu hoàn chỉnh" time="0.0007159">
+        </testcase>
+        <testcase classname="tests/unit/gemini-provider.spec.mjs" name="Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập &gt; Khôi phục sau 200 (incomplete), lưu thứ tự thử và chỉ trả dữ liệu hoàn chỉnh" time="0.0006673">
+        </testcase>
+        <testcase classname="tests/unit/gemini-provider.spec.mjs" name="Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập &gt; Khôi phục sau 200 (invalid_json), lưu thứ tự thử và chỉ trả dữ liệu hoàn chỉnh" time="0.000585">
+        </testcase>
+        <testcase classname="tests/unit/gemini-provider.spec.mjs" name="Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập &gt; Khóa bị từ chối trên model đầu được tạm dừng cho tất cả model" time="0.0009395">
+        </testcase>
+        <testcase classname="tests/unit/gemini-provider.spec.mjs" name="Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập &gt; Một yêu cầu sai không cần gọi lại model khác, yêu cầu sau vẫn sử dụng được" time="0.0010413">
+        </testcase>
+        <testcase classname="tests/unit/gemini-provider.spec.mjs" name="Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập &gt; Hủy từ phía người dùng trong lúc gửi không kích hoạt lần thử tiếp theo" time="0.0012211">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/invoice-editor.spec.mjs" timestamp="2026-12-09T14:24:08.623Z" hostname="LAPTOP-0S1O4ALB" tests="4" failures="0" errors="0" skipped="0" time="0.5341959">
+        <testcase classname="tests/unit/invoice-editor.spec.mjs" name="UC60 · người thuê xác nhận ngừng gửi xe rồi mới gửi yêu cầu" time="0.2718438">
+        </testcase>
+        <testcase classname="tests/unit/invoice-editor.spec.mjs" name="UC26/32 · trình soạn hiển thị giá mặc định trước cấu hình đầu tiên" time="0.0899984">
+        </testcase>
+        <testcase classname="tests/unit/invoice-editor.spec.mjs" name="UC31 · người thuê xem giá, số lượng và phụ phí đúng tháng sau khi đã hẹn đổi giá" time="0.0828451">
+        </testcase>
+        <testcase classname="tests/unit/invoice-editor.spec.mjs" name="UC30/32 · đổi kỳ hóa đơn chỉ hiện dịch vụ có hiệu lực cùng đơn giá của kỳ" time="0.0873241">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/lease-lifecycle.spec.mjs" timestamp="2026-12-09T14:24:08.624Z" hostname="LAPTOP-0S1O4ALB" tests="16" failures="0" errors="0" skipped="0" time="0.1122541">
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; Rút đề nghị gia hạn rồi gửi lại, chủ lập phụ lục và người thuê chỉ xác nhận phiên bản mới" time="0.0652014">
+        </testcase>
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; Đổi lịch bàn giao và chỉnh hư hỏng giữ đúng chứng cứ, chi phí và lịch hẹn đã thỏa thuận" time="0.0019145">
+        </testcase>
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; Hợp đồng có ngày bắt đầu tương lai chỉ nhận phòng đúng hạn, chạy lại lịch giữ nguyên thông báo" time="0.0051418">
+        </testcase>
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; Sức chứa giảm trước ngày nhận phòng đưa hợp đồng về nháp và báo cho chủ trọ" time="0.0035118">
+        </testcase>
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; UC50 · cần cả hai bên xác nhận để lấy chỉ số mở đầu" time="0.0016082">
+        </testcase>
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; UC50/51 · phản hồi sai hiện trạng đưa biên bản về nháp và lưu lý do" time="0.0008894">
+        </testcase>
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; UC17 · xem trước, đặt lịch rồi hủy chuyển phòng, giữ lượt thuê ban đầu" time="0.0031821">
+        </testcase>
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; UC23/54 · nhắc hạn hợp đồng ở đúng biên ba ngày, không nhắc sớm" time="0.0020682">
+        </testcase>
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; UC38/54 · quá hạn chuyển trạng thái nhắc, hóa đơn trả đủ gỡ nhắc" time="0.0085001">
+        </testcase>
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; UC16 · đọc bản giấy chỉ đề xuất số tiền, ngày và đúng người đang chọn" time="0.0054444">
+        </testcase>
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; UC16 · bác ngày hoặc dữ liệu mâu thuẫn (Ngày bắt đầu: 31/02/2026)" time="0.0005958">
+        </testcase>
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; UC16 · bác ngày hoặc dữ liệu mâu thuẫn (Giá thuê: 1.000.000)" time="0.0006468">
+        </testcase>
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; UC67 · xử lý yêu cầu khi đã tất toán = true" time="0.0046186">
+        </testcase>
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; UC67 · xử lý yêu cầu khi đã tất toán = false" time="0.0015267">
+        </testcase>
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; UC67 · yêu cầu ủy quyền cho thành viên đã rời phòng, phải xem lại khi thông tin liên hệ thay đổi" time="0.0030546">
+        </testcase>
+        <testcase classname="tests/unit/lease-lifecycle.spec.mjs" name="Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn &gt; UC36 · cấu hình tài khoản nhận cần đầy đủ BIN và tên chủ tài khoản" time="0.0009542">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/local-admin-tools.spec.mjs" timestamp="2026-12-09T14:24:08.626Z" hostname="LAPTOP-0S1O4ALB" tests="3" failures="0" errors="0" skipped="0" time="0.2984433">
+        <testcase classname="tests/unit/local-admin-tools.spec.mjs" name="Công cụ quản trị dữ liệu trên máy &gt; Khôi phục được cơ sở dữ liệu sao lưu và ghi đúng nguồn khóa (khóa môi trường = true)" time="0.0880217">
+        </testcase>
+        <testcase classname="tests/unit/local-admin-tools.spec.mjs" name="Công cụ quản trị dữ liệu trên máy &gt; Khôi phục được cơ sở dữ liệu sao lưu và ghi đúng nguồn khóa (khóa môi trường = false)" time="0.0765022">
+        </testcase>
+        <testcase classname="tests/unit/local-admin-tools.spec.mjs" name="Công cụ quản trị dữ liệu trên máy &gt; Hộp thư phát triển lọc đúng địa chỉ, hiển thị OTP, liên kết thử và trạng thái rỗng" time="0.1313013">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/mail.spec.mjs" timestamp="2026-12-09T14:24:08.627Z" hostname="LAPTOP-0S1O4ALB" tests="17" failures="0" errors="0" skipped="0" time="0.1426391">
+        <testcase classname="tests/unit/mail.spec.mjs" name="Trạng thái giao thư tại máy chủ Node &gt; Thất bại tạm thời khi gửi thư xác minh được ghi nhận, lần thử sau thành công và đóng kết nối" time="0.0162921">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Trạng thái giao thư tại máy chủ Node &gt; Gửi lại thông báo có tệp giữ nguyên nội dung và tăng số lần thử đúng một lần mỗi lượt" time="0.0066154">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Chọn kênh gửi liên kết và OTP &gt; Cấu hình SMTP cục bộ 0" time="0.0002231">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Chọn kênh gửi liên kết và OTP &gt; Cấu hình SMTP cục bộ 1" time="0.0000941">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Chọn kênh gửi liên kết và OTP &gt; Cấu hình SMTP cục bộ 2" time="0.0000913">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Chọn kênh gửi liên kết và OTP &gt; Cấu hình SMTP cục bộ 3" time="0.0000847">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Chọn kênh gửi liên kết và OTP &gt; Cấu hình SMTP cục bộ 4" time="0.0000875">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Chọn kênh gửi liên kết và OTP &gt; Cấu hình SMTP cục bộ 5" time="0.0000948">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Chọn kênh gửi liên kết và OTP &gt; Thư verify mở đúng trang xác thực của máy chủ" time="0.0004882">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Chọn kênh gửi liên kết và OTP &gt; Thư change-email mở đúng trang xác thực của máy chủ" time="0.0002097">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Chọn kênh gửi liên kết và OTP &gt; OTP vẫn tạo được thư khi không cần URL của giao diện" time="0.0003492">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Chọn kênh gửi liên kết và OTP &gt; Worker thiếu cấu hình thì không gọi nhà cung cấp (0)" time="0.0020386">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Chọn kênh gửi liên kết và OTP &gt; Worker thiếu cấu hình thì không gọi nhà cung cấp (1)" time="0.0003813">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Chọn kênh gửi liên kết và OTP &gt; Worker thiếu cấu hình thì không gọi nhà cung cấp (2)" time="0.000269">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Chọn kênh gửi liên kết và OTP &gt; Worker chuyển đúng nội dung sang Brevo (0)" time="0.1120582">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Chọn kênh gửi liên kết và OTP &gt; Worker chuyển đúng nội dung sang Brevo (1)" time="0.000434">
+        </testcase>
+        <testcase classname="tests/unit/mail.spec.mjs" name="Chọn kênh gửi liên kết và OTP &gt; Worker chuyển đúng nội dung sang Brevo (2)" time="0.0003128">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/meter-ai.spec.mjs" timestamp="2026-12-09T14:24:08.629Z" hostname="LAPTOP-0S1O4ALB" tests="34" failures="0" errors="0" skipped="0" time="0.1431043">
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC27–29 · hai ảnh do người thuê gửi, chủ tự xác minh từng loại rồi mới chốt" time="0.0297625">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; KT-07 · từ chối ảnh có lý do, cho gửi lại, giữ chỉ số đã chốt" time="0.0038116">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC27 · trả lý do chụp lại cho người gửi qua phiếu hoặc thông báo cá nhân" time="0.00116">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC27 · bác chưa xem ảnh trước khi cập nhật" time="0.0014566">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC27 · bác giá trị âm trước khi cập nhật" time="0.0007311">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC27 · bác số vượt 9 chữ số trước khi cập nhật" time="0.0006221">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC27 · bác phiên bản cũ trước khi cập nhật" time="0.0006376">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC28 · người thuê chỉ gửi ảnh, không thể tự nhập kết quả chốt" time="0.0009554">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC28 · xem trước đề xuất 1522 chỉ so với số đã chốt" time="0.0009125">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC28 · xem trước đề xuất 1532 chỉ so với số đã chốt" time="0.0005364">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC28 · xem trước đề xuất 1500 chỉ so với số đã chốt" time="0.0003544">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC28 · bố cục 6 chữ số, 1 số lẻ" time="0.0002854">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC28 · bố cục 1 chữ số, 0 số lẻ" time="0.0001715">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC28 · bố cục 0 chữ số, 0 số lẻ" time="0.0001707">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC28 · bố cục 12 chữ số, 4 số lẻ" time="0.0001959">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC28 · bố cục 12 chữ số, 0 số lẻ" time="0.0001995">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC28 · bố cục 6 chữ số, 6 số lẻ" time="0.0001931">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC28 · bố cục 3 chữ số, 1 số lẻ" time="0.0001497">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; Ảnh hết hạn cùng giờ Việt Nam một tháng sau, kể cả năm nhuận 2024-01-30T20:00:00Z" time="0.0002742">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; Ảnh hết hạn cùng giờ Việt Nam một tháng sau, kể cả năm nhuận 2025-01-30T20:00:00Z" time="0.0001898">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC69/70 · dữ liệu một tháng được ghi là thiếu lịch sử để so sánh" time="0.0005153">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC46 · kết quả từ mô hình lỗi dùng phân loại dự phòng và đòi người duyệt" time="0.0329577">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC46 · bác mô tả ngoài giới hạn (0)" time="0.0105069">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC46 · bác mô tả ngoài giới hạn (1)" time="0.0006775">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC46 · bác mô tả ngoài giới hạn (2)" time="0.0002716">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC72 · công nợ loại hóa đơn nháp và trừ phần đã trả" time="0.0254472">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC73 · soạn nháp không gửi thông báo và giữ giờ người dùng cung cấp" time="0.0024034">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC73 · đối chiếu lịch trong nháp Ngày 29/10 cắt nước từ 09:00 đến 11:00." time="0.0060211">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC73 · đối chiếu lịch trong nháp Ngày 29/10 cắt nước từ 09:30 đến 11:00." time="0.0024639">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC73 · đối chiếu lịch trong nháp Ngày 29/10 cắt nước từ 11:00 đến 09:00." time="0.0008564">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC73 · đối chiếu lịch trong nháp Ngày 30/10 cắt nước từ 09:00 đến 11:00." time="0.0007378">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC73 · đối chiếu lịch trong nháp Ngày 29/10 cắt nước từ 09:00 đến 11:00. Phí 29 đồng." time="0.0113277">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC73 · đối chiếu lịch trong nháp Ngày 29/10 cắt nước từ 09:00 đến 11:00. Phí 29đ." time="0.0009283">
+        </testcase>
+        <testcase classname="tests/unit/meter-ai.spec.mjs" name="Ảnh điện nước, cảnh báo và trợ lý &gt; UC73 · số ngày trong yêu cầu không thể trở thành một khoản phí trong tiêu đề" time="0.0009622">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/meter-process.spec.mjs" timestamp="2026-12-09T14:24:08.635Z" hostname="LAPTOP-0S1O4ALB" tests="12" failures="0" errors="0" skipped="0" time="0.4928671">
+        <testcase classname="tests/unit/meter-process.spec.mjs" name="Giao thức xử lý ảnh giữa Node và tiến trình OCR &gt; Truyền khung camera, nhận JSON qua nhiều khối và dọn thư mục đọc water" time="0.0621754">
+        </testcase>
+        <testcase classname="tests/unit/meter-process.spec.mjs" name="Giao thức xử lý ảnh giữa Node và tiến trình OCR &gt; Truyền khung camera, nhận JSON qua nhiều khối và dọn thư mục đọc electric" time="0.0092192">
+        </testcase>
+        <testcase classname="tests/unit/meter-process.spec.mjs" name="Giao thức xử lý ảnh giữa Node và tiến trình OCR &gt; Dọn tiến trình khi ảnh không đọc được và tiếp nhận được yêu cầu đọc mới" time="0.0191152">
+        </testcase>
+        <testcase classname="tests/unit/meter-process.spec.mjs" name="Giao thức xử lý ảnh giữa Node và tiến trình OCR &gt; Dọn tiến trình khi đầu ra bị cắt và tiếp nhận được yêu cầu đọc mới" time="0.0818435">
+        </testcase>
+        <testcase classname="tests/unit/meter-process.spec.mjs" name="Giao thức xử lý ảnh giữa Node và tiến trình OCR &gt; Dọn tiến trình khi thiếu thông tin model và tiếp nhận được yêu cầu đọc mới" time="0.0373059">
+        </testcase>
+        <testcase classname="tests/unit/meter-process.spec.mjs" name="Giao thức xử lý ảnh giữa Node và tiến trình OCR &gt; Dọn tiến trình khi đầu ra quá dài và tiếp nhận được yêu cầu đọc mới" time="0.0260947">
+        </testcase>
+        <testcase classname="tests/unit/meter-process.spec.mjs" name="Giao thức xử lý ảnh giữa Node và tiến trình OCR &gt; Đang đọc thì báo bận, người dùng hủy chỉ kết thúc lượt đọc hiện hành" time="0.0212836">
+        </testcase>
+        <testcase classname="tests/unit/meter-process.spec.mjs" name="Giao thức xử lý ảnh giữa Node và tiến trình OCR &gt; Loại ảnh sai, vùng số thiếu và bộ đọc bị tắt được báo trước khi tạo tiến trình" time="0.0100764">
+        </testcase>
+        <testcase classname="tests/unit/meter-process.spec.mjs" name="Giao thức xử lý ảnh giữa Node và tiến trình OCR &gt; Tìm vùng trên đồng hồ electric và chuyển đúng tọa độ đã chọn sang lượt đọc" time="0.0158474">
+        </testcase>
+        <testcase classname="tests/unit/meter-process.spec.mjs" name="Giao thức xử lý ảnh giữa Node và tiến trình OCR &gt; Tìm vùng trên đồng hồ water và chuyển đúng tọa độ đã chọn sang lượt đọc" time="0.017514">
+        </testcase>
+        <testcase classname="tests/unit/meter-process.spec.mjs" name="Giao thức xử lý ảnh giữa Node và tiến trình OCR &gt; Báo khả năng tự động theo bộ định vị và bộ đọc electric đã cài" time="0.077807">
+        </testcase>
+        <testcase classname="tests/unit/meter-process.spec.mjs" name="Giao thức xử lý ảnh giữa Node và tiến trình OCR &gt; Báo khả năng tự động theo bộ định vị và bộ đọc water đã cài" time="0.1119766">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/meter-queue.spec.mjs" timestamp="2026-12-09T14:24:08.637Z" hostname="LAPTOP-0S1O4ALB" tests="5" failures="0" errors="0" skipped="0" time="0.9158207">
+        <testcase classname="tests/unit/meter-queue.spec.mjs" name="Hàng đợi đọc ảnh của chủ trọ &gt; Chỉ chủ được lưu bố cục, lưu lặp giữ phiên bản và sửa theo phiên bản cũ bị chặn" time="0.1761179">
+        </testcase>
+        <testcase classname="tests/unit/meter-queue.spec.mjs" name="Hàng đợi đọc ảnh của chủ trọ &gt; Lỗi bộ đọc 422 giữ cả ảnh lẫn dữ liệu nghiệp vụ và trả về retake" time="0.169997">
+        </testcase>
+        <testcase classname="tests/unit/meter-queue.spec.mjs" name="Hàng đợi đọc ảnh của chủ trọ &gt; Lỗi bộ đọc 409 giữ cả ảnh lẫn dữ liệu nghiệp vụ và trả về needs_review" time="0.1622844">
+        </testcase>
+        <testcase classname="tests/unit/meter-queue.spec.mjs" name="Hàng đợi đọc ảnh của chủ trọ &gt; Lỗi bộ đọc 503 giữ cả ảnh lẫn dữ liệu nghiệp vụ và trả về unavailable" time="0.1606225">
+        </testcase>
+        <testcase classname="tests/unit/meter-queue.spec.mjs" name="Hàng đợi đọc ảnh của chủ trọ &gt; Bộ đọc đang bận không mất lượt thử và bấm thử lại trong lúc xếp hàng giữ một tác vụ" time="0.244034">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/meter-reader-outcomes.spec.mjs" timestamp="2026-12-09T14:24:08.638Z" hostname="LAPTOP-0S1O4ALB" tests="9" failures="0" errors="0" skipped="0" time="2.1815796">
+        <testcase classname="tests/unit/meter-reader-outcomes.spec.mjs" name="Bằng chứng đọc đồng hồ và thao tác duyệt ảnh &gt; Kết quả electric tại máy ghi đúng bằng chứng và không gọi bộ đọc dự phòng" time="0.2429977">
+        </testcase>
+        <testcase classname="tests/unit/meter-reader-outcomes.spec.mjs" name="Bằng chứng đọc đồng hồ và thao tác duyệt ảnh &gt; Kết quả water tại máy ghi đúng bằng chứng và không gọi bộ đọc dự phòng" time="0.2479389">
+        </testcase>
+        <testcase classname="tests/unit/meter-reader-outcomes.spec.mjs" name="Bằng chứng đọc đồng hồ và thao tác duyệt ảnh &gt; Chọn vùng tay cho điện và đối chiếu phần lẻ trước khi dùng đề xuất" time="0.2961662">
+        </testcase>
+        <testcase classname="tests/unit/meter-reader-outcomes.spec.mjs" name="Bằng chứng đọc đồng hồ và thao tác duyệt ảnh &gt; Hàng đợi chỉ ghi nhớ cấu hình suy ra từ ảnh sau khi chủ nhà đối chiếu và duyệt thành công" time="0.4156489">
+        </testcase>
+        <testcase classname="tests/unit/meter-reader-outcomes.spec.mjs" name="Bằng chứng đọc đồng hồ và thao tác duyệt ảnh &gt; Bộ định vị trả vùng sai hình học không tạo đề xuất" time="0.1684028">
+        </testcase>
+        <testcase classname="tests/unit/meter-reader-outcomes.spec.mjs" name="Bằng chứng đọc đồng hồ và thao tác duyệt ảnh &gt; Luồng duyệt tay kết thúc trong lúc bộ đọc chạy thì kết quả đến sau bị bỏ" time="0.2009895">
+        </testcase>
+        <testcase classname="tests/unit/meter-reader-outcomes.spec.mjs" name="Bằng chứng đọc đồng hồ và thao tác duyệt ảnh &gt; Chỉ khi chủ nhà duyệt ảnh mới ghi đề xuất số nguyên của dịch vụ dự phòng vào kỳ nước" time="0.1949509">
+        </testcase>
+        <testcase classname="tests/unit/meter-reader-outcomes.spec.mjs" name="Bằng chứng đọc đồng hồ và thao tác duyệt ảnh &gt; Ảnh không rõ ở dịch vụ dự phòng chuyển cho chủ nhà kiểm tra thủ công" time="0.1608132">
+        </testcase>
+        <testcase classname="tests/unit/meter-reader-outcomes.spec.mjs" name="Bằng chứng đọc đồng hồ và thao tác duyệt ảnh &gt; Cả hai bộ đọc mất kết nối vẫn cho xem ảnh gốc và nhập tay" time="0.1825658">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/meter-replacement.spec.mjs" timestamp="2026-12-09T14:24:08.640Z" hostname="LAPTOP-0S1O4ALB" tests="2" failures="0" errors="0" skipped="0" time="0.0352434">
+        <testcase classname="tests/unit/meter-replacement.spec.mjs" name="Thay đồng hồ trong kỳ đang ghi chỉ số &gt; Thay hai lần trong một kỳ bảo toàn từng đoạn tiêu thụ và chỉ vô hiệu ảnh của đồng hồ cũ" time="0.0304495">
+        </testcase>
+        <testcase classname="tests/unit/meter-replacement.spec.mjs" name="Thay đồng hồ trong kỳ đang ghi chỉ số &gt; Kỳ sau đã chốt hoặc số tháo thấp hơn số đầu đều giữ nguyên đồng hồ cũ" time="0.0025504">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/occupancy-transfer.spec.mjs" timestamp="2026-12-09T14:24:08.641Z" hostname="LAPTOP-0S1O4ALB" tests="5" failures="0" errors="0" skipped="0" time="0.0926306">
+        <testcase classname="tests/unit/occupancy-transfer.spec.mjs" name="Chuyển phòng và lịch sử lưu trú &gt; Tách nhóm khi t1 chuyển đi, hai hợp đồng gắn đúng người và phòng" time="0.0355188">
+        </testcase>
+        <testcase classname="tests/unit/occupancy-transfer.spec.mjs" name="Chuyển phòng và lịch sử lưu trú &gt; Tách nhóm khi binh chuyển đi, hai hợp đồng gắn đúng người và phòng" time="0.0279833">
+        </testcase>
+        <testcase classname="tests/unit/occupancy-transfer.spec.mjs" name="Chuyển phòng và lịch sử lưu trú &gt; Lịch đến hạn chuyển cả nhóm một lần và ghi lịch sử phòng cũ đang chờ bảo trì" time="0.0133163">
+        </testcase>
+        <testcase classname="tests/unit/occupancy-transfer.spec.mjs" name="Chuyển phòng và lịch sử lưu trú &gt; Sửa hợp đồng sau khi đặt lịch yêu cầu đối chiếu lại và giữ phòng ban đầu" time="0.0043416">
+        </testcase>
+        <testcase classname="tests/unit/occupancy-transfer.spec.mjs" name="Chuyển phòng và lịch sử lưu trú &gt; Người đại diện và thành viên ra vào lại theo sức chứa, giữ đúng lịch sử từng người" time="0.0090547">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/ollama-transport.spec.mjs" timestamp="2026-12-09T14:24:08.642Z" hostname="LAPTOP-0S1O4ALB" tests="16" failures="0" errors="0" skipped="0" time="0.1333397">
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Nhận diện model đã cài theo tag latest, chỉ báo các model cục bộ" time="0.0790369">
+        </testcase>
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Cấu hình sai báo lỗi ngay cả khi kiểm tra trạng thái, không gửi yêu cầu" time="0.0031109">
+        </testcase>
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Gửi đúng schema, vai trò và giới hạn token cho yêu cầu 10" time="0.0015436">
+        </testcase>
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Gửi đúng schema, vai trò và giới hạn token cho yêu cầu 2500" time="0.0008752">
+        </testcase>
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Phân loại lỗi thiếu model" time="0.0009387">
+        </testcase>
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Phân loại lỗi lỗi dịch vụ" time="0.0008646">
+        </testcase>
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Phân loại lỗi JSON ngoài hỏng" time="0.0009914">
+        </testcase>
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Phân loại lỗi phản hồi lỗi" time="0.0012026">
+        </testcase>
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Phân loại lỗi hết token" time="0.0235999">
+        </testcase>
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Phân loại lỗi thiếu phần cuối" time="0.000986">
+        </testcase>
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Phân loại lỗi JSON nội dung hỏng" time="0.0008903">
+        </testcase>
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Phân loại lỗi mảng thay cho object" time="0.0007515">
+        </testcase>
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Phân loại lỗi khai báo quá dài" time="0.0022295">
+        </testcase>
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Phân loại lỗi dữ liệu thực quá dài" time="0.0017783">
+        </testcase>
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Chặn thiếu schema và yêu cầu vượt giới hạn byte trước khi gửi" time="0.0029152">
+        </testcase>
+        <testcase classname="tests/unit/ollama-transport.spec.mjs" name="Kết nối bộ trợ lý Ollama trên máy &gt; Phân biệt ngắt kết nối với quá thời gian chờ cấu hình" time="0.0077232">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/operations.spec.mjs" timestamp="2026-12-09T14:24:08.644Z" hostname="LAPTOP-0S1O4ALB" tests="19" failures="0" errors="0" skipped="0" time="0.0410121">
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; UC61 · một chỗ, đặt trùng giờ bị chặn, hủy rồi có thể đặt lại" time="0.0153833">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; UC61 · hai khung giờ tiếp giáp không chiếm chỗ của nhau" time="0.0006547">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; UC61 · bác khung giờ 10:00–10:00" time="0.0005752">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; UC61 · bác khung giờ 12:00–11:00" time="0.0004244">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; UC61 · bác khung giờ 24:01–24:35" time="0.0004159">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; UC61 · sức chứa 0" time="0.000589">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; UC61 · sức chứa 1" time="0.0002988">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; UC61 · sức chứa 100" time="0.0003262">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; UC61 · sức chứa 101" time="0.0015852">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; UC45 · gửi lại cùng phiếu chỉ tạo một sự cố và một thông báo" time="0.0019634">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; UC47 · không thể đóng ngay một phiếu mới" time="0.0005205">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; Phiếu hỗ trợ · người thuê gửi, chủ phản hồi, người thuê mở lại sau giải quyết" time="0.0012394">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; Thông báo · đánh dấu đọc hai lần chỉ có một người đọc" time="0.000553">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; Tài sản · ghi nhận một thiết bị tại đúng phòng và đọc lại trạng thái sau cập nhật" time="0.0025127">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; Cài đặt · không nhận ngày thu thứ 29 của tháng" time="0.0007806">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; UC66 · xem trước nhập 2 dòng trùng, báo đúng số dòng Excel và không lưu phòng" time="0.0021194">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; UC67 · bản xuất thay đổi sau xem trước yêu cầu tạo bản xem trước mới" time="0.0048815">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; UC67 · yêu cầu xóa lặp giữ một mã; hủy không xóa dữ liệu liên hệ" time="0.0018829">
+        </testcase>
+        <testcase classname="tests/unit/operations.spec.mjs" name="Tiện ích, hỗ trợ và vận hành cơ sở &gt; Lưu trú · không nhận phòng đích đang có người ở" time="0.0011865">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/storage.spec.mjs" timestamp="2026-12-09T14:24:08.646Z" hostname="LAPTOP-0S1O4ALB" tests="16" failures="0" errors="0" skipped="0" time="0.1402408">
+        <testcase classname="tests/unit/storage.spec.mjs" name="UC67 · xuất dữ liệu theo cơ sở &gt; Tệp nhỏ khớp bản xem trước, loại mã mời và phòng thuộc cơ sở khác" time="0.0098817">
+        </testcase>
+        <testcase classname="tests/unit/storage.spec.mjs" name="UC67 · xuất dữ liệu theo cơ sở &gt; Tệp lớn · trạng thái và người nhận khi dữ liệu thay đổi = false" time="0.045445">
+        </testcase>
+        <testcase classname="tests/unit/storage.spec.mjs" name="UC67 · xuất dữ liệu theo cơ sở &gt; Tệp lớn · trạng thái và người nhận khi dữ liệu thay đổi = true" time="0.0276952">
+        </testcase>
+        <testcase classname="tests/unit/storage.spec.mjs" name="Lưu dữ liệu và nhật ký &gt; Đọc đối tượng độc lập, sửa bản sao không sửa dữ liệu lưu" time="0.002475">
+        </testcase>
+        <testcase classname="tests/unit/storage.spec.mjs" name="Lưu dữ liệu và nhật ký &gt; Xem trước và giao dịch thất bại hoàn nguyên thay đổi" time="0.0011829">
+        </testcase>
+        <testcase classname="tests/unit/storage.spec.mjs" name="Lưu dữ liệu và nhật ký &gt; Lưu thay đổi có số phiên bản nguồn và thông báo 409 khi dữ liệu đã đổi" time="0.0031504">
+        </testcase>
+        <testcase classname="tests/unit/storage.spec.mjs" name="Lưu dữ liệu và nhật ký &gt; UC68 · lọc cùng ngày quy ra ranh giới UTC theo giờ Việt Nam" time="0.0007944">
+        </testcase>
+        <testcase classname="tests/unit/storage.spec.mjs" name="Lưu dữ liệu và nhật ký &gt; UC68 · bác khoảng ngày 2026-02-30 đến 2026-03-01" time="0.0004735">
+        </testcase>
+        <testcase classname="tests/unit/storage.spec.mjs" name="Lưu dữ liệu và nhật ký &gt; UC68 · bác khoảng ngày 2026-12-05 đến 2026-12-01" time="0.0015677">
+        </testcase>
+        <testcase classname="tests/unit/storage.spec.mjs" name="Bộ điều khiển liên kết hồ sơ và giao diện gửi thư &gt; UC18 · email hồ sơ new@example.test" time="0.0015708">
+        </testcase>
+        <testcase classname="tests/unit/storage.spec.mjs" name="Bộ điều khiển liên kết hồ sơ và giao diện gửi thư &gt; UC18 · email hồ sơ different@example.test" time="0.0004171">
+        </testcase>
+        <testcase classname="tests/unit/storage.spec.mjs" name="Bộ điều khiển liên kết hồ sơ và giao diện gửi thư &gt; UC18 · mã mời hết hạn không tạo yêu cầu liên kết" time="0.0006861">
+        </testcase>
+        <testcase classname="tests/unit/storage.spec.mjs" name="Bộ điều khiển liên kết hồ sơ và giao diện gửi thư &gt; UC18 · tiếp nhận quyết định approve và lưu kết quả" time="0.0023441">
+        </testcase>
+        <testcase classname="tests/unit/storage.spec.mjs" name="Bộ điều khiển liên kết hồ sơ và giao diện gửi thư &gt; UC18 · tiếp nhận quyết định reject và lưu kết quả" time="0.0002684">
+        </testcase>
+        <testcase classname="tests/unit/storage.spec.mjs" name="Bộ điều khiển liên kết hồ sơ và giao diện gửi thư &gt; UC02 · thư xác thực giữ đúng người nhận khi nhà cung cấp chấp nhận" time="0.0374902">
+        </testcase>
+        <testcase classname="tests/unit/storage.spec.mjs" name="Bộ điều khiển liên kết hồ sơ và giao diện gửi thư &gt; UC02 · gửi thất bại phải báo lỗi" time="0.0006084">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/tenancy.spec.mjs" timestamp="2026-12-09T14:24:08.650Z" hostname="LAPTOP-0S1O4ALB" tests="26" failures="0" errors="0" skipped="0" time="0.1489172">
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC03 · mật khẩu đúng được nhận, mật khẩu khác và hash cũ hỏng bị từ chối" time="0.1245568">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC06/07 · hồ sơ trả về có tùy chọn mặc định và giữ lựa chọn người dùng" time="0.0021882">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC07 · tùy chọn theo kênh (app, {&quot;automatic&quot;:true,&quot;kind&quot;:&quot;invoice&quot;}, {&quot;invoices&quot;:false})" time="0.0008612">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC07 · tùy chọn theo kênh (email, {&quot;automatic&quot;:true,&quot;kind&quot;:&quot;invoice&quot;}, {&quot;invoices&quot;:false})" time="0.0002253">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC07 · tùy chọn theo kênh (email, {&quot;kind&quot;:&quot;maintenance&quot;}, {&quot;emailNotifications&quot;:false})" time="0.0001734">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC07 · tùy chọn theo kênh (email, {&quot;kind&quot;:&quot;maintenance&quot;}, {&quot;maintenance&quot;:false,&quot;email_maintenance&quot;:true})" time="0.0001708">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC07 · tùy chọn theo kênh (app, {&quot;kind&quot;:&quot;support&quot;}, {&quot;general&quot;:false})" time="0.0001674">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC07 · tùy chọn theo kênh (app, {&quot;source&quot;:&quot;utility-ai&quot;}, {&quot;general&quot;:false,&quot;alerts&quot;:true})" time="0.0001381">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; Dữ liệu người thuê · invoices {&quot;status&quot;:&quot;issued&quot;}" time="0.0006836">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; Dữ liệu người thuê · invoices {&quot;status&quot;:&quot;draft&quot;}" time="0.0001902">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; Dữ liệu người thuê · contracts {&quot;status&quot;:&quot;draft&quot;}" time="0.0001527">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; Dữ liệu người thuê · documents {&quot;visibility&quot;:&quot;landlord&quot;}" time="0.0001331">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; Dữ liệu người thuê · readings {&quot;confirmed&quot;:false,&quot;period&quot;:&quot;2026-11&quot;}" time="0.0001281">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; Dữ liệu người thuê · readings {&quot;confirmed&quot;:true,&quot;period&quot;:&quot;2026-11&quot;}" time="0.0002393">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; Dữ liệu người thuê · readings {&quot;confirmed&quot;:true,&quot;period&quot;:&quot;2025-12&quot;}" time="0.0001585">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC44 · người đã trả vẫn xem hóa đơn cũ nhưng không còn thấy tiện ích hiện hành" time="0.0003767">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC15 · thông tin đại diện và thành viên cũ vẫn đọc được và chỉ hiện số đã che" time="0.0007236">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC16 · lọc chữ trước khi đọc hợp đồng &quot;HỢP ĐỒNG THUÊ\nPhòng: 101\nCCCD: 000000001234&quot;" time="0.0016618">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC16 · lọc chữ trước khi đọc hợp đồng &quot;THẺ CĂN CƯỚC\nPhòng 101&quot;" time="0.000468">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC16 · lọc chữ trước khi đọc hợp đồng &quot;HỢP ĐỒNG THUÊ&quot;" time="0.0002098">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC16 · lọc chữ trước khi đọc hợp đồng &quot;&quot;" time="0.0001955">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC24 · xác nhận đúng phiên bản một lần, dù nhấn lại" time="0.0065878">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC24 · không ghi xác nhận của phiên bản đã hết hiệu lực" time="0.0009916">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC08 · tạo cơ sở cũng khởi tạo bộ cấu hình riêng cho cơ sở mới" time="0.0026528">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC12 · cho phép cùng số phòng ở cơ sở khác và chặn trùng trong cùng cơ sở" time="0.0019164">
+        </testcase>
+        <testcase classname="tests/unit/tenancy.spec.mjs" name="Tài khoản, hồ sơ, lưu trú và hợp đồng &gt; UC67 · người thuê xem kết quả yêu cầu riêng tư, dữ liệu duyệt nội bộ được lọc" time="0.0004429">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/vision-proposals.spec.mjs" timestamp="2026-12-09T14:24:08.655Z" hostname="LAPTOP-0S1O4ALB" tests="14" failures="0" errors="0" skipped="0" time="0.053657">
+        <testcase classname="tests/unit/vision-proposals.spec.mjs" name="UC28 · giữ phần nguyên ở biên cho water" time="0.0364801">
+        </testcase>
+        <testcase classname="tests/unit/vision-proposals.spec.mjs" name="UC28 · giữ phần nguyên ở biên cho electric" time="0.0051822">
+        </testcase>
+        <testcase classname="tests/unit/vision-proposals.spec.mjs" name="UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({&quot;readable&quot;:false})" time="0.0010889">
+        </testcase>
+        <testcase classname="tests/unit/vision-proposals.spec.mjs" name="UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({&quot;uncertain&quot;:true})" time="0.0005328">
+        </testcase>
+        <testcase classname="tests/unit/vision-proposals.spec.mjs" name="UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({})" time="0.0004555">
+        </testcase>
+        <testcase classname="tests/unit/vision-proposals.spec.mjs" name="UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({&quot;uncertain&quot;:&quot;false&quot;})" time="0.0004075">
+        </testcase>
+        <testcase classname="tests/unit/vision-proposals.spec.mjs" name="UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({&quot;unit&quot;:&quot;kWh&quot;})" time="0.0004101">
+        </testcase>
+        <testcase classname="tests/unit/vision-proposals.spec.mjs" name="UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({&quot;reading&quot;:123.5})" time="0.0012587">
+        </testcase>
+        <testcase classname="tests/unit/vision-proposals.spec.mjs" name="UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({&quot;reading&quot;:-1})" time="0.000857">
+        </testcase>
+        <testcase classname="tests/unit/vision-proposals.spec.mjs" name="UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({&quot;reading&quot;:1000000000})" time="0.0011223">
+        </testcase>
+        <testcase classname="tests/unit/vision-proposals.spec.mjs" name="UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({&quot;reading&quot;:&quot;123&quot;})" time="0.0009523">
+        </testcase>
+        <testcase classname="tests/unit/vision-proposals.spec.mjs" name="UC28 · đầu vào sai bị chặn trước khi gọi mô hình (0)" time="0.0015423">
+        </testcase>
+        <testcase classname="tests/unit/vision-proposals.spec.mjs" name="UC28 · đầu vào sai bị chặn trước khi gọi mô hình (1)" time="0.0003293">
+        </testcase>
+        <testcase classname="tests/unit/vision-proposals.spec.mjs" name="UC28 · đầu vào sai bị chặn trước khi gọi mô hình (2)" time="0.0002462">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/worker-signup.spec.mjs" timestamp="2026-12-09T14:24:08.657Z" hostname="LAPTOP-0S1O4ALB" tests="5" failures="0" errors="0" skipped="0" time="0.1531524">
+        <testcase classname="tests/unit/worker-signup.spec.mjs" name="Đăng ký trên Worker và giao thư đang chờ &gt; Giữ yêu cầu chủ trọ khi chưa có mail, báo đúng trạng thái khi người thuê đăng ký" time="0.0366955">
+        </testcase>
+        <testcase classname="tests/unit/worker-signup.spec.mjs" name="Đăng ký trên Worker và giao thư đang chờ &gt; Lịch gửi xử lý năm yêu cầu đến hạn trước và bỏ qua yêu cầu đủ bảy ngày" time="0.0078515">
+        </testcase>
+        <testcase classname="tests/unit/worker-signup.spec.mjs" name="Đăng ký trên Worker và giao thư đang chờ &gt; Lịch chạy chồng nhau chỉ giao một thư cho cùng yêu cầu" time="0.004072">
+        </testcase>
+        <testcase classname="tests/unit/worker-signup.spec.mjs" name="Đăng ký trên Worker và giao thư đang chờ &gt; Liên kết được kiểm theo thời điểm mở sau 86399999 ms" time="0.0966771">
+        </testcase>
+        <testcase classname="tests/unit/worker-signup.spec.mjs" name="Đăng ký trên Worker và giao thư đang chờ &gt; Liên kết được kiểm theo thời điểm mở sau 86400000 ms" time="0.0052868">
+        </testcase>
+    </testsuite>
+</testsuites>

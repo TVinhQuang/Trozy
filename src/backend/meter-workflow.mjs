@@ -71,7 +71,7 @@ export function meterSubmissionUsage(store,row,proposal){
 
 function assertOpenPeriod(store,owner,roomId,targetPeriod,current){
   must(!current?.confirmed,'Kỳ này đã chốt chỉ số. Hãy sử dụng quy trình điều chỉnh hiện có.',409);
-  must(!store.list('invoices',owner).some(row=>row.roomId===roomId&&row.period===targetPeriod&&row.status!=='cancelled'),'Kỳ này đã có hóa đơn; cần xử lý hóa đơn trước khi xác minh ảnh mới.',409);
+  must(!store.list('invoices',owner).some(row=>!row.recoveryOf&&row.roomId===roomId&&row.period===targetPeriod&&row.status!=='cancelled'),'Kỳ này đã có hóa đơn; cần xử lý hóa đơn trước khi xác minh ảnh mới.',409);
   must(!store.list('readings',owner).some(row=>row.roomId===roomId&&row.period>targetPeriod&&row.confirmed),'Kỳ sau đã chốt chỉ số; không thể thay đổi kỳ trước.',409);
 }
 

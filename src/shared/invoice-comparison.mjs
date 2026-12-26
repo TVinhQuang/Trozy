@@ -16,8 +16,8 @@ export function billedUsage(row,utility) {
 
 // Compare issued snapshots, never today's service rates or a previous occupant.
 export function compareInvoice(current, invoices, period=previousPeriod(current.period)) {
-  if(current.status!=='issued'||current.settlementId||current.finalInvoice||!period||period===current.period)return null;
-  const matches=invoices.filter(row=>row.period===period && row.status==='issued' && !row.settlementId && !row.finalInvoice &&
+  if(current.status!=='issued'||current.settlementId||current.recoveryOf||current.finalInvoice||!period||period===current.period)return null;
+  const matches=invoices.filter(row=>row.period===period && row.status==='issued' && !row.settlementId && !row.recoveryOf && !row.finalInvoice &&
     ['propertyId','roomId','tenantId','contractId'].every(key=>(row[key]??null)===(current[key]??null)));
   if(matches.length!==1)return null;
   const previous=matches[0];

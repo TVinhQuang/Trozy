@@ -563,6 +563,25 @@ test('Worker uses Gemini for scoped drafts and saved repair tickets and keeps re
   assert.equal(calls,3);
 });
 
+test('Worker D1 · bảo vệ mốc bàn giao, giá nháp và tháng trả phòng', async t=>{
+  const send=await billingFixture(t);
+  const handover={contractId:'c',tenantId:'tenant',roomId:'r',propertyId:'p',type:'move_in',
+    date:'2026-11-01',condition:'Đã kiểm tra',electricReading:1000,waterReading:100};
+  const {id}=await send('handovers',handover,201);
+  await send('actions/handover-confirm',{id});
+  await send('actions/handover-confirm',{id},200,'POST','t');
+  await send('handovers',handover,409);
+  const draft=await send('actions/invoice-draft',{roomId:'r',period:'2026-11'});
+  await send('actions/contract-renew',{id:'c',endDate:'2099-12-31',effectiveDate:'2026-11-01',rent:3600000});
+  await send('actions/invoice-issue',{id:draft.id},409);
+  const preview=await send('actions/invoice-preview',{id:draft.id,rent:3600000});
+  assert.equal(preview.total,draft.total+100000);
+  await send('actions/contract-end',{id:'c',endDate:'2026-11-30',reason:'Đã thống nhất lịch'});
+  await send('actions/invoice-draft',{roomId:'r',period:'2026-12'},409);
+  const issued=await send('actions/invoice-issue',{id:draft.id,rent:3600000,previewToken:preview.previewToken});
+  assert.equal(issued.total,preview.total);
+});
+
 async function billingFixture(t){
   const {request,env}=fixture(t);
   const store=await openOwnerStore(env,{id:'o',role:'landlord'});
@@ -578,6 +597,31 @@ async function billingFixture(t){
   };
 }
 const nov={roomId:'r',period:'2026-11'};
+test('Worker D1 · closed lease keeps its paid final bill and an independent, idempotent recovery for an already billed month',async t=>{
+  const {request,env}=fixture(t);
+  const store=await openOwnerStore(env,{id:'o',role:'landlord'});
+  store.put('contracts',{...store.get('contracts','c'),status:'ended',agreedEndDate:'2026-12-31'});
+  const common={ownerId:'o',propertyId:'p',roomId:'r',tenantId:'tenant',contractId:'c',status:'issued',total:0,paid:0};
+  store.put('invoices',{...common,id:'paid',period:'2026-11'});
+  store.put('invoices',{...common,id:'final',period:'2026-12',finalInvoice:true});
+  await store.commit();
+  const claim={id:'final',period:'2026-11',dueDate:'2099-01-01',reason:'Tiền gửi xe bổ sung',amount:50000,confirmed:true,requestId:'claim-001'};
+  const path='/actions/invoice-recover';
+  assert.equal((await request('t',path,claim)).status,403);
+  assert.equal((await request('other',path,claim)).status,404);
+  const sent=await request('o',path,claim);
+  assert.equal(sent.status,200);
+  const bill=await sent.json();
+  assert.equal((await (await request('o',path,claim)).json()).id,bill.id);
+  assert.equal((await request('o',path,{...claim,requestId:'request-2'})).status,409);
+  assert.equal((await request('o','/actions/invoice-issue',nov)).status,409);
+  assert.equal((await request('neighbor','/invoices/'+bill.id)).status,404);
+  const tenant=(await (await request('t','/bootstrap')).json()).data;
+  assert.equal(tenant.invoices.find(x=>x.recoveryOf==='final').total,50000);
+  assert.equal(tenant.notifications.filter(n=>n.body.includes(claim.reason)).length,1);
+  assert.equal(tenant.invoices.find(i=>i.id==='paid').total,0);
+});
+
 const cost={...nov,propertyId:'p',tenantId:'tenant',type:'charge',amount:60000,reason:'Sửa vòi nước',requestId:'charge-nov'};
 test('Worker D1 rejects stale preview and publishes the reviewed amount to the tenant only once',async t=>{
   const call=await billingFixture(t);

@@ -1,0 +1,3628 @@
+{
+  "chrome": [
+    {
+      "engine": "chrome",
+      "version": "158.0.8127.108"
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [
+        [
+          "DIV",
+          "table-scroll",
+          83,
+          "Hóa đơnNgười thuêTổng tiềnCòn phải thuHạ"
+        ]
+      ],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "width": 320,
+      "text": 100,
+      "overflow": 221,
+      "far": [
+        [
+          "TR",
+          "",
+          0,
+          "Phòng / kỳCần thanh toánTrạng thái"
+        ],
+        [
+          "TH",
+          "",
+          0,
+          ""
+        ],
+        [
+          "svg",
+          "[object SVGAnimatedString]",
+          0,
+          ""
+        ]
+      ],
+      "tables": [],
+      "clipped": [
+        [
+          "BUTTON",
+          "text-button",
+          256,
+          "Hỗ trợ · Vui lòng xem lại chứng từ ThamC"
+        ]
+      ]
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "width": 390,
+      "text": 150,
+      "overflow": 393,
+      "far": [
+        [
+          "TR",
+          "",
+          0,
+          "Phòng / kỳCần thanh toánTrạng thái"
+        ],
+        [
+          "TH",
+          "",
+          0,
+          ""
+        ],
+        [
+          "svg",
+          "[object SVGAnimatedString]",
+          0,
+          ""
+        ]
+      ],
+      "tables": [],
+      "clipped": [
+        [
+          "BUTTON",
+          "text-button",
+          428,
+          "Hỗ trợ · Vui lòng xem lại chứng từ ThamC"
+        ]
+      ]
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "width": 1440,
+      "text": 100,
+      "overflow": 51,
+      "far": [
+        [
+          "svg",
+          "[object SVGAnimatedString]",
+          0,
+          ""
+        ]
+      ],
+      "tables": [],
+      "clipped": [
+        [
+          "BUTTON",
+          "text-button",
+          108,
+          "Hỗ trợ · Vui lòng xem lại chứng từ ThamC"
+        ]
+      ]
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [
+        [
+          "DIV",
+          "table-scroll",
+          6,
+          "Hóa đơnNgười thuêTổng tiềnCòn phải trảHạ"
+        ]
+      ],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "count": 172,
+      "page": 3,
+      "table": 2,
+      "controls": 3,
+      "errors": []
+    }
+  ],
+  "webkit": [
+    {
+      "engine": "webkit",
+      "version": "26.5"
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "dashboard",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "rooms",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "readings",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "invoices",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [
+        [
+          "DIV",
+          "table-scroll",
+          83,
+          "Hóa đơnNgười thuêTổng tiềnCòn phải thuHạ"
+        ]
+      ],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "payments",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "contracts",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "issues",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "services",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assets",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "vehicles",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "amenities",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "handovers",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "deposits",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "insights",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "notifications",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tickets",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "documents",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "assistant",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "profile",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "properties",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "tenants",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "transactions",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "reports",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "chu",
+      "route": "settings",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "width": 320,
+      "text": 100,
+      "overflow": 221,
+      "far": [
+        [
+          "TR",
+          "",
+          0,
+          "Phòng / kỳCần thanh toánTrạng thái"
+        ],
+        [
+          "TH",
+          "",
+          0,
+          ""
+        ],
+        [
+          "svg",
+          "[object SVGAnimatedString]",
+          0,
+          ""
+        ]
+      ],
+      "tables": [],
+      "clipped": [
+        [
+          "BUTTON",
+          "text-button",
+          256,
+          "Hỗ trợ · Vui lòng xem lại chứng từ ThamC"
+        ]
+      ]
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "width": 320,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "width": 390,
+      "text": 150,
+      "overflow": 393,
+      "far": [
+        [
+          "TR",
+          "",
+          0,
+          "Phòng / kỳCần thanh toánTrạng thái"
+        ],
+        [
+          "TH",
+          "",
+          0,
+          ""
+        ],
+        [
+          "svg",
+          "[object SVGAnimatedString]",
+          0,
+          ""
+        ]
+      ],
+      "tables": [],
+      "clipped": [
+        [
+          "BUTTON",
+          "text-button",
+          428,
+          "Hỗ trợ · Vui lòng xem lại chứng từ ThamC"
+        ]
+      ]
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "width": 390,
+      "text": 150,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "width": 1024,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "dashboard",
+      "width": 1440,
+      "text": 100,
+      "overflow": 51,
+      "far": [
+        [
+          "svg",
+          "[object SVGAnimatedString]",
+          0,
+          ""
+        ]
+      ],
+      "tables": [],
+      "clipped": [
+        [
+          "BUTTON",
+          "text-button",
+          108,
+          "Hỗ trợ · Vui lòng xem lại chứng từ ThamC"
+        ]
+      ]
+    },
+    {
+      "role": "thue",
+      "route": "rooms",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "readings",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "invoices",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [
+        [
+          "DIV",
+          "table-scroll",
+          6,
+          "Hóa đơnNgười thuêTổng tiềnCòn phải trảHạ"
+        ]
+      ],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "payments",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "contracts",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "issues",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "services",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assets",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "vehicles",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "amenities",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "handovers",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "deposits",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "insights",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "notifications",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "tickets",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "documents",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "assistant",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "role": "thue",
+      "route": "profile",
+      "width": 1440,
+      "text": 100,
+      "overflow": 0,
+      "far": [],
+      "tables": [],
+      "clipped": []
+    },
+    {
+      "count": 172,
+      "page": 3,
+      "table": 2,
+      "controls": 3,
+      "errors": []
+    }
+  ]
+}

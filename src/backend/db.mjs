@@ -45,7 +45,8 @@ export function openStore(path='data/trozy.sqlite') {
   db.exec(`BEGIN IMMEDIATE;
     DROP INDEX IF EXISTS invoice_period_unique;
     DROP INDEX IF EXISTS invoice_regular_period;
-    CREATE UNIQUE INDEX IF NOT EXISTS invoice_periodic_bill ON records(owner_id,json_extract(data,'$.roomId'),json_extract(data,'$.period')) WHERE collection='invoices' AND json_extract(data,'$.status')!='cancelled' AND json_extract(data,'$.settlementId') IS NULL AND COALESCE(json_extract(data,'$.finalInvoice'),0)=0;
+    ${db.prepare('SELECT 1 FROM schema_migrations WHERE version=6').get()?'':readFileSync(new URL('../../cloudflare/migrations/0006_recovery_invoices.sql',import.meta.url),'utf8')}
+    INSERT OR IGNORE INTO schema_migrations VALUES(6,strftime('%Y-%m-%dT%H:%M:%fZ','now'));
     CREATE UNIQUE INDEX IF NOT EXISTS invoice_final_bill ON records(owner_id,json_extract(data,'$.contractId')) WHERE collection='invoices' AND json_extract(data,'$.finalInvoice')=1 AND json_extract(data,'$.status')!='cancelled';
     CREATE UNIQUE INDEX IF NOT EXISTS invoice_settlement ON records(owner_id,json_extract(data,'$.settlementId')) WHERE collection='invoices' AND json_extract(data,'$.settlementId') IS NOT NULL AND json_extract(data,'$.status')!='cancelled';
     COMMIT;`);

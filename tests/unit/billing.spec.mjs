@@ -190,6 +190,8 @@ describe('Hóa đơn, giá thuê và điện nước | UC26–UC35', () => {
     expect(pdf.version).toBe(2);
     expect(JSON.stringify(pdf.definition.content)).toContain('3.770.000');
     expect(JSON.stringify(pdf.definition.content)).toContain('Giảm theo thỏa thuận');
+    expect(JSON.stringify(pdf.definition.content)).toMatch(/từ 3\.870\.000.*đến 3\.770\.000/);
+    expect(pdf.definition.content.at(-1)).toContain('\nTổng tiền từ 3.870.000\u00a0₫ đến 3.770.000\u00a0₫');
   });
   it.each([['roomId', 'r2'], ['period', '2026-12']])('UC33 · không thể dời %s khi điều chỉnh', (key, value) => {
     const bill = performAction(store, owner, 'invoice-issue', billing);

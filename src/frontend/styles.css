@@ -681,7 +681,21 @@ tbody tr:hover { background: var(--surface-hover); }
   .sidebar, .workspace-chrome, .topbar, .scopebar, .app-footer, .main-content, .toast, .form-actions { display: none !important; }
   .main-content:has(.report-print) { display: block !important; max-width: none; margin: 0; padding: 0; }
   .report-print .header-actions, .report-print .report-filters { display: none !important; }
-  .report-print .card { box-shadow: none; break-inside: avoid; }
+  .report-print .card { box-shadow: none; overflow: visible; break-inside: auto; }
+  .report-print .card-header { break-after: avoid; }
+  .report-print .table-scroll { overflow: visible; }
+  .report-print .record-table {
+    table-layout: fixed; width: 100%; min-width: 0; white-space: normal;
+    font-size: 9pt; line-height: 1.35;
+  }
+  .report-print .record-table thead { display: table-header-group; }
+  .report-print .record-table tr { break-inside: avoid; }
+  .report-print .record-table :is(th,td) {
+    position: static; padding: 6pt 3pt; vertical-align: top;
+    font-size: inherit; white-space: normal; overflow-wrap: anywhere;
+  }
+  .report-print .record-table .money { white-space: normal; }
+  .report-print .record-table :is(th,td):nth-child(n+3) { text-align: right; }
   .report-print .page-header { margin-bottom: 12px; }
   .main-shell { margin: 0; }
   .modal-backdrop { position: static; background: white; display: block; padding: 0; }

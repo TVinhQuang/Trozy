@@ -1,0 +1,222 @@
+{
+  "firstOptimization": [
+    {
+      "rooms": 108,
+      "concurrent": 1,
+      "rounds": 1,
+      "role": "tenant",
+      "passed": 1,
+      "failed": 0,
+      "p50ms": 51,
+      "p95ms": 51,
+      "maxMs": 51,
+      "elapsedMs": 51
+    },
+    {
+      "rooms": 108,
+      "concurrent": 10,
+      "rounds": 3,
+      "role": "mixed",
+      "passed": 30,
+      "failed": 0,
+      "p50ms": 82,
+      "p95ms": 102,
+      "maxMs": 102,
+      "elapsedMs": 269
+    },
+    {
+      "rooms": 108,
+      "concurrent": 25,
+      "rounds": 3,
+      "role": "mixed",
+      "passed": 75,
+      "failed": 0,
+      "p50ms": 240,
+      "p95ms": 301,
+      "maxMs": 303,
+      "elapsedMs": 787
+    },
+    {
+      "rooms": 108,
+      "concurrent": 50,
+      "rounds": 3,
+      "role": "mixed",
+      "passed": 150,
+      "failed": 0,
+      "p50ms": 360,
+      "p95ms": 522,
+      "maxMs": 523,
+      "elapsedMs": 1288
+    },
+    {
+      "rooms": 108,
+      "concurrent": 100,
+      "rounds": 3,
+      "role": "mixed",
+      "passed": 300,
+      "failed": 0,
+      "p50ms": 727,
+      "p95ms": 1360,
+      "maxMs": 1360,
+      "elapsedMs": 2808
+    },
+    {
+      "rooms": 2000,
+      "concurrent": 1,
+      "rounds": 3,
+      "role": "owner",
+      "passed": 3,
+      "failed": 0,
+      "p50ms": 171,
+      "p95ms": 195,
+      "maxMs": 195,
+      "elapsedMs": 528
+    },
+    {
+      "rooms": 2000,
+      "concurrent": 1,
+      "rounds": 3,
+      "role": "tenant",
+      "passed": 3,
+      "failed": 0,
+      "p50ms": 85,
+      "p95ms": 89,
+      "maxMs": 89,
+      "elapsedMs": 259
+    },
+    {
+      "rooms": 2000,
+      "concurrent": 10,
+      "rounds": 2,
+      "role": "mixed",
+      "passed": 20,
+      "failed": 0,
+      "p50ms": 895,
+      "p95ms": 1128,
+      "maxMs": 1129,
+      "elapsedMs": 2026
+    },
+    {
+      "rooms": 2000,
+      "concurrent": 100,
+      "rounds": 1,
+      "role": "mixed",
+      "passed": 100,
+      "failed": 0,
+      "p50ms": 11062,
+      "p95ms": 11099,
+      "maxMs": 11102,
+      "elapsedMs": 11105
+    }
+  ],
+  "indexed": [
+    {
+      "rooms": 108,
+      "concurrent": 1,
+      "rounds": 1,
+      "role": "tenant",
+      "passed": 1,
+      "failed": 0,
+      "p50ms": 42,
+      "p95ms": 42,
+      "maxMs": 42,
+      "elapsedMs": 42
+    },
+    {
+      "rooms": 108,
+      "concurrent": 10,
+      "rounds": 3,
+      "role": "mixed",
+      "passed": 30,
+      "failed": 0,
+      "p50ms": 45,
+      "p95ms": 53,
+      "maxMs": 53,
+      "elapsedMs": 144
+    },
+    {
+      "rooms": 108,
+      "concurrent": 25,
+      "rounds": 3,
+      "role": "mixed",
+      "passed": 75,
+      "failed": 0,
+      "p50ms": 76,
+      "p95ms": 81,
+      "maxMs": 81,
+      "elapsedMs": 233
+    },
+    {
+      "rooms": 108,
+      "concurrent": 50,
+      "rounds": 3,
+      "role": "mixed",
+      "passed": 150,
+      "failed": 0,
+      "p50ms": 130,
+      "p95ms": 136,
+      "maxMs": 137,
+      "elapsedMs": 396
+    },
+    {
+      "rooms": 108,
+      "concurrent": 100,
+      "rounds": 3,
+      "role": "mixed",
+      "passed": 300,
+      "failed": 0,
+      "p50ms": 245,
+      "p95ms": 274,
+      "maxMs": 276,
+      "elapsedMs": 778
+    },
+    {
+      "rooms": 2000,
+      "concurrent": 1,
+      "rounds": 3,
+      "role": "owner",
+      "passed": 3,
+      "failed": 0,
+      "p50ms": 185,
+      "p95ms": 205,
+      "maxMs": 205,
+      "elapsedMs": 574
+    },
+    {
+      "rooms": 2000,
+      "concurrent": 1,
+      "rounds": 3,
+      "role": "tenant",
+      "passed": 3,
+      "failed": 0,
+      "p50ms": 15,
+      "p95ms": 17,
+      "maxMs": 17,
+      "elapsedMs": 44
+    },
+    {
+      "rooms": 2000,
+      "concurrent": 10,
+      "rounds": 2,
+      "role": "mixed",
+      "passed": 20,
+      "failed": 0,
+      "p50ms": 276,
+      "p95ms": 378,
+      "maxMs": 391,
+      "elapsedMs": 667
+    },
+    {
+      "rooms": 2000,
+      "concurrent": 100,
+      "rounds": 1,
+      "role": "mixed",
+      "passed": 100,
+      "failed": 0,
+      "p50ms": 655,
+      "p95ms": 850,
+      "maxMs": 852,
+      "elapsedMs": 853
+    }
+  ]
+}

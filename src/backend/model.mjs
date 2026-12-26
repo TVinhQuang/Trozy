@@ -12,7 +12,7 @@ export const auditFields={
     assets:'code name assetType roomId status warrantyDate note',
     contracts:'roomId tenantId status startDate endDate agreedEndDate rent deposit terms version acceptedVersion',
     services:'name rate unit active effectiveFrom roomIds contractIds',settings:'billingDay invoiceNote contractTerms electricMethod waterMethod electricRate waterRate electricFixedFee waterFixedFee electricPersonRate waterPersonRate effectiveFrom notificationDays anomalyThreshold bankName bankBin',
-    invoices:'period status total paid rent adjustment dueDate version items',payments:'invoiceId kind status amount appliedAmount creditAmount date method',
+    invoices:'period status total paid rent adjustment dueDate version items finalInvoice checkoutPeriod finalPeriodReason remainingChargesConfirmed recoveryOf recoveryReason',payments:'invoiceId kind status amount appliedAmount creditAmount date method',
     deposits:'contractId type amount date',depositSettlements:'contractId status depositHeld refundAmount deductionTotal excessAmount deductions',charges:'reason amount period invoiceId status',transactions:'type category amount date description'
   };
 

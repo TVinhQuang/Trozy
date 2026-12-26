@@ -1,0 +1,40 @@
+{
+  "files": 48,
+  "tests": 601,
+  "passed": 601,
+  "threshold": {
+    "statements": 80
+  },
+  "coverage": {
+    "lines": {
+      "total": 6735,
+      "covered": 6146,
+      "skipped": 0,
+      "pct": 91.25
+    },
+    "statements": {
+      "total": 13299,
+      "covered": 10713,
+      "skipped": 0,
+      "pct": 80.55
+    },
+    "functions": {
+      "total": 3541,
+      "covered": 2556,
+      "skipped": 0,
+      "pct": 72.18
+    },
+    "branches": {
+      "total": 14070,
+      "covered": 10542,
+      "skipped": 0,
+      "pct": 74.92
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

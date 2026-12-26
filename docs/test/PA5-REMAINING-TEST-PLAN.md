@@ -7,7 +7,7 @@ Nguyên tắc Mỗi ca phải có bước thành công, đầu vào sai hoặc t
 
 ## Kết quả tự động ngày 08/12/2026
 
-Kết quả mới nhất ngày 09/12 và danh sách luồng cần thử lại của cả nhóm nằm trong [bàn giao kiểm thử nhóm](PA5-KIEM-THU-NHOM.md).
+[Kết quả ngày 09/12](PA5-KET-QUA-20261209.md) được lưu riêng. Kế hoạch này dành cho bộ cá nhân. Năm thành viên dùng phiếu thử ngày 25/12 trong gói riêng đã chia theo người.
 
 | Phép kiểm | Kết quả trên mã nguồn cục bộ |
 | --- | --- |

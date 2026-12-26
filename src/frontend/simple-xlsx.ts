@@ -29,7 +29,7 @@ export async function reportBytes(sheets:Sheet[]) {
   const parts:string[] = [];
   function part(id:string, target:string, kind:string, content:string) {
     zip.file('xl/'+target,content);
-    types.push(`<Override PartName="/xl/${target}" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.${kind}.xml"/>`);
+    types.push(`<Override PartName="/xl/${target}" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.${kind}+xml"/>`);
     parts.push(`<Relationship Id="${id}" Type="${relationships}/${kind}" Target="${target}"/>`);
   }
   zip.file('_rels/.rels',links(`<Relationship Id="doc" Type="${relationships}/officeDocument" Target="xl/workbook.xml"/>`));

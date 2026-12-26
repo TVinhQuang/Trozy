@@ -268,7 +268,7 @@ async function api(request,env,url,path,ctx) {
     const create=post&&((path==='/tickets'&&input.submissionId)||(['/transactions','/bookings','/charges'].includes(path)&&input.requestId));
     const replayable=create||['/actions/payment-report-transfer','/actions/payment-confirm-transfer'].includes(path)
       ||post&&input.requestId&&['/actions/deposit-record','/actions/payment-record','/actions/payment-refund','/actions/credit-refund',
-        '/actions/payment-apply-credit','/actions/credit-apply','/actions/ticket-reply','/actions/invoice-issue','/actions/invoice-adjust','/actions/deposit-settlement-refund'].includes(path);
+        '/actions/payment-apply-credit','/actions/credit-apply','/actions/ticket-reply','/actions/invoice-issue','/actions/invoice-recover','/actions/invoice-adjust','/actions/deposit-settlement-refund'].includes(path);
     if(error.status!==409||!replayable)throw error;
     const fresh=await openOwnerStore(env,user);
     result=create?createRecord(fresh,user,path.slice(1),input):performAction(fresh,user,path.slice(9),input);

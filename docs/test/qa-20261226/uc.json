@@ -1,0 +1,5027 @@
+{
+  "UC01": {
+    "title": "Register Account",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC01-S01",
+        "name": "Đăng ký chưa mở phiên",
+        "passed": true
+      },
+      {
+        "id": "UC01-S02",
+        "name": "Thiếu đồng ý",
+        "passed": true
+      },
+      {
+        "id": "UC01-S03",
+        "name": "Trùng email",
+        "passed": true
+      },
+      {
+        "id": "UC01-S04",
+        "name": "Thiếu tên",
+        "passed": true
+      },
+      {
+        "id": "UC01-S05",
+        "name": "Email sai",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC01-TC01",
+        "name": "Create a local account and verify the registered address",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC01-TC02",
+        "name": "Exercise alternative flow 1 – Email already exists, data is invalid, or consent is missing",
+        "status": "Pass"
+      },
+      {
+        "id": "UC01-TC03",
+        "name": "Exercise alternative flow 2 – Tenant registers with a link code issued by the Landlord",
+        "status": "Pass"
+      },
+      {
+        "id": "UC01-TC04",
+        "name": "Enforce account ownership and challenge/session binding",
+        "status": "Pass"
+      },
+      {
+        "id": "UC01-TC05",
+        "name": "Verify duplicate registration is rejected",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC01-TC06",
+        "name": "Cloud landlord registers through the email-first flow",
+        "status": "Blocked"
+      }
+    ],
+    "note": "Chưa có thư thật"
+  },
+  "UC02": {
+    "title": "Verify Email",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scenarios": [
+      {
+        "id": "UC02-S01",
+        "name": "Xác minh địa chỉ · valid",
+        "passed": true
+      },
+      {
+        "id": "UC02-S02",
+        "name": "Xác minh địa chỉ · replay",
+        "passed": true
+      },
+      {
+        "id": "UC02-S03",
+        "name": "Xác minh địa chỉ · old",
+        "passed": true
+      },
+      {
+        "id": "UC02-S04",
+        "name": "Xác minh địa chỉ · invalid",
+        "passed": true
+      },
+      {
+        "id": "UC02-S05",
+        "name": "Xác minh địa chỉ · pending",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC02-TC01",
+        "name": "Verify registration using the appropriate challenge",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC02-TC02",
+        "name": "Exercise alternative flow 1 – Verify a pending replacement email",
+        "status": "Pass"
+      },
+      {
+        "id": "UC02-TC03",
+        "name": "Exercise alternative flow 2 – Invalid, expired or previously used challenge",
+        "status": "Pass"
+      },
+      {
+        "id": "UC02-TC04",
+        "name": "Enforce account ownership and challenge/session binding",
+        "status": "Pass"
+      },
+      {
+        "id": "UC02-TC05",
+        "name": "Verify a verification challenge cannot be reused",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC02-TC06",
+        "name": "AF3 · Email unavailable or pending request replaced",
+        "status": "Pass"
+      },
+      {
+        "id": "UC02-TC07",
+        "name": "AF4 · Already verified registration",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC02-TC08",
+        "name": "AF5 · Cancel, delivery failure or processing failure",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC03": {
+    "title": "Log In",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC03-S01",
+        "name": "Phiên chu",
+        "passed": true
+      },
+      {
+        "id": "UC03-S02",
+        "name": "Phiên thue",
+        "passed": true
+      },
+      {
+        "id": "UC03-S03",
+        "name": "Phiên khac",
+        "passed": true
+      },
+      {
+        "id": "UC03-S04",
+        "name": "Chưa đăng nhập",
+        "passed": true
+      },
+      {
+        "id": "UC03-S05",
+        "name": "Tài khoản chưa xác minh",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC03-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC03-TC02",
+        "name": "Exercise alternative flow 1 – Wrong email or password",
+        "status": "Pass"
+      },
+      {
+        "id": "UC03-TC03",
+        "name": "AF2 · Unverified account cannot sign in",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC03-TC04",
+        "name": "Enforce account ownership and challenge/session binding",
+        "status": "Pass"
+      },
+      {
+        "id": "UC03-TC05",
+        "name": "Verify login remains consistent after logout and re-login",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC04": {
+    "title": "Log Out",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC04-S01",
+        "name": "Kết thúc phiên chu hiện tại",
+        "passed": true
+      },
+      {
+        "id": "UC04-S02",
+        "name": "Kết thúc phiên thue hiện tại hai lần",
+        "passed": true
+      },
+      {
+        "id": "UC04-S03",
+        "name": "Kết thúc phiên chu trên mọi máy",
+        "passed": true
+      },
+      {
+        "id": "UC04-S04",
+        "name": "Kết thúc phiên thue trên mọi máy",
+        "passed": true
+      },
+      {
+        "id": "UC04-S05",
+        "name": "Kết thúc phiên khac trên mọi máy hai lần",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC04-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC04-TC02",
+        "name": "Exercise alternative flow 1 – Login session expires",
+        "status": "Pass"
+      },
+      {
+        "id": "UC04-TC03",
+        "name": "Exercise alternative flow 2 – Log out from all devices",
+        "status": "Pass"
+      },
+      {
+        "id": "UC04-TC04",
+        "name": "Enforce account ownership and challenge/session binding",
+        "status": "Pass"
+      },
+      {
+        "id": "UC04-TC05",
+        "name": "Verify repeated logout does not restore the session",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC05": {
+    "title": "Change and Reset Password",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scenarios": [
+      {
+        "id": "UC05-S01",
+        "name": "Sai mật khẩu hiện tại",
+        "passed": true
+      },
+      {
+        "id": "UC05-S02",
+        "name": "Xác nhận lệch",
+        "passed": true
+      },
+      {
+        "id": "UC05-S03",
+        "name": "Mật khẩu ngắn",
+        "passed": true
+      },
+      {
+        "id": "UC05-S04",
+        "name": "Đổi mật khẩu và đăng nhập lại",
+        "passed": true
+      },
+      {
+        "id": "UC05-S05",
+        "name": "Đặt lại qua hộp thư cục bộ",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC05-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC05-TC02",
+        "name": "Exercise alternative flow 1 – Recover a forgotten password with email OTP",
+        "status": "Pass"
+      },
+      {
+        "id": "UC05-TC03",
+        "name": "Exercise alternative flow 2 – Invalid password or confirmation",
+        "status": "Pass"
+      },
+      {
+        "id": "UC05-TC04",
+        "name": "Enforce account ownership and challenge/session binding",
+        "status": "Pass"
+      },
+      {
+        "id": "UC05-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC05-TC06",
+        "name": "AF3 · OTP invalid, expired or used, or attempt limit reached",
+        "status": "Pass"
+      },
+      {
+        "id": "UC05-TC07",
+        "name": "AF4 · No eligible verified recovery email",
+        "status": "Pass"
+      },
+      {
+        "id": "UC05-TC08",
+        "name": "AF5 · Authorization expires, delivery fails or user cancels",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC06": {
+    "title": "Manage Personal Information",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC06-S01",
+        "name": "Đổi tên và đọc lại",
+        "passed": true
+      },
+      {
+        "id": "UC06-S02",
+        "name": "Tên ngắn",
+        "passed": true
+      },
+      {
+        "id": "UC06-S03",
+        "name": "Email sai",
+        "passed": true
+      },
+      {
+        "id": "UC06-S04",
+        "name": "Trùng tài khoản",
+        "passed": true
+      },
+      {
+        "id": "UC06-S05",
+        "name": "Điện thoại thiếu số",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC06-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC06-TC02",
+        "name": "Exercise alternative flow 1 – Invalid input",
+        "status": "Pass"
+      },
+      {
+        "id": "UC06-TC03",
+        "name": "Exercise alternative flow 2 – Request or complete an email change",
+        "status": "Pass"
+      },
+      {
+        "id": "UC06-TC04",
+        "name": "Enforce account ownership and challenge/session binding",
+        "status": "Pass"
+      },
+      {
+        "id": "UC06-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC07": {
+    "title": "Configure Notification Preferences",
+    "alternateFlowNumbers": [
+      1
+    ],
+    "scenarios": [
+      {
+        "id": "UC07-S01",
+        "name": "Tắt maintenance",
+        "passed": true
+      },
+      {
+        "id": "UC07-S02",
+        "name": "Tắt general",
+        "passed": true
+      },
+      {
+        "id": "UC07-S03",
+        "name": "Tắt email_invoices",
+        "passed": true
+      },
+      {
+        "id": "UC07-S04",
+        "name": "Tắt emailNotifications",
+        "passed": true
+      },
+      {
+        "id": "UC07-S05",
+        "name": "Từ chối chuỗi thay cho boolean",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC07-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC07-TC02",
+        "name": "Exercise alternative flow 1 – Mandatory notification type",
+        "status": "Pass"
+      },
+      {
+        "id": "UC07-TC03",
+        "name": "Mandatory invoice reminders",
+        "status": "Pass"
+      },
+      {
+        "id": "UC07-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC07-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC08": {
+    "title": "Manage Properties and Buildings",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3
+    ],
+    "scenarios": [
+      {
+        "id": "UC08-S01",
+        "name": "Tạo cơ sở hai tầng",
+        "passed": true
+      },
+      {
+        "id": "UC08-S02",
+        "name": "Tên trống",
+        "passed": true
+      },
+      {
+        "id": "UC08-S03",
+        "name": "Địa chỉ trống",
+        "passed": true
+      },
+      {
+        "id": "UC08-S04",
+        "name": "Tầng âm",
+        "passed": true
+      },
+      {
+        "id": "UC08-S05",
+        "name": "Người thuê không tạo cơ sở",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC08-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC08-TC02",
+        "name": "Exercise alternative flow 1 – Edit a property or building",
+        "status": "Pass"
+      },
+      {
+        "id": "UC08-TC03",
+        "name": "Exercise alternative flow 2 – Archive a property",
+        "status": "Pass"
+      },
+      {
+        "id": "UC08-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC08-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC08-TC06",
+        "name": "AF3 · Property still has active contracts",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC09": {
+    "title": "Configure House Rules, Billing Day and Shared Services",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC09-S01",
+        "name": "Đổi nội quy",
+        "passed": true
+      },
+      {
+        "id": "UC09-S02",
+        "name": "Đổi ngày chốt",
+        "passed": true
+      },
+      {
+        "id": "UC09-S03",
+        "name": "Ngày 32",
+        "passed": true
+      },
+      {
+        "id": "UC09-S04",
+        "name": "Người thuê không sửa nội quy",
+        "passed": true
+      },
+      {
+        "id": "UC09-S05",
+        "name": "Cơ sở khác giữ cấu hình",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC09-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC09-TC02",
+        "name": "Exercise alternative flow 1 – Invalid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC09-TC03",
+        "name": "Exercise alternative flow 2 – House rules changed",
+        "status": "Pass"
+      },
+      {
+        "id": "UC09-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC09-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC10": {
+    "title": "View Room Overview by Property",
+    "alternateFlowNumbers": [
+      1
+    ],
+    "scenarios": [
+      {
+        "id": "UC10-S01",
+        "name": "Phòng đang thuê",
+        "passed": true
+      },
+      {
+        "id": "UC10-S02",
+        "name": "Còn ba phòng trống An Nhiên",
+        "passed": true
+      },
+      {
+        "id": "UC10-S03",
+        "name": "Phòng bảo trì",
+        "passed": true
+      },
+      {
+        "id": "UC10-S04",
+        "name": "Bình Minh chỉ có B01",
+        "passed": true
+      },
+      {
+        "id": "UC10-S05",
+        "name": "Không lẫn cơ sở ngoài danh sách",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC10-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC10-TC02",
+        "name": "Exercise alternative flow 1 – No property or room yet",
+        "status": "Pass"
+      },
+      {
+        "id": "UC10-TC03",
+        "name": "Empty property overview",
+        "status": "Pass"
+      },
+      {
+        "id": "UC10-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC10-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC11": {
+    "title": "View Property Information and House Rules",
+    "alternateFlowNumbers": [
+      1
+    ],
+    "scenarios": [
+      {
+        "id": "UC11-S01",
+        "name": "Đúng cơ sở",
+        "passed": true
+      },
+      {
+        "id": "UC11-S02",
+        "name": "Địa chỉ",
+        "passed": true
+      },
+      {
+        "id": "UC11-S03",
+        "name": "Tên cơ sở",
+        "passed": true
+      },
+      {
+        "id": "UC11-S04",
+        "name": "Nội quy",
+        "passed": true
+      },
+      {
+        "id": "UC11-S05",
+        "name": "Cơ sở không thuê",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC11-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC11-TC02",
+        "name": "Exercise alternative flow 1 – Tenant is not linked to a contract",
+        "status": "Pass"
+      },
+      {
+        "id": "UC11-TC03",
+        "name": "Read the rules for the linked property",
+        "status": "Pass"
+      },
+      {
+        "id": "UC11-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC11-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC12": {
+    "title": "Manage Rooms",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3
+    ],
+    "scenarios": [
+      {
+        "id": "UC12-S01",
+        "name": "Phòng mới ở trạng thái trống",
+        "passed": true
+      },
+      {
+        "id": "UC12-S02",
+        "name": "Trùng mã",
+        "passed": true
+      },
+      {
+        "id": "UC12-S03",
+        "name": "Giá âm",
+        "passed": true
+      },
+      {
+        "id": "UC12-S04",
+        "name": "Sức chứa 0",
+        "passed": true
+      },
+      {
+        "id": "UC12-S05",
+        "name": "Thiếu mã",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC12-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC12-TC02",
+        "name": "Exercise alternative flow 1 – Edit room information",
+        "status": "Pass"
+      },
+      {
+        "id": "UC12-TC03",
+        "name": "Exercise alternative flow 2 – Deactivate a room",
+        "status": "Pass"
+      },
+      {
+        "id": "UC12-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC12-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC12-TC06",
+        "name": "AF3 · Duplicate code, invalid data or access denied",
+        "status": "Pass"
+      },
+      {
+        "id": "UC12-TC07",
+        "name": "Duplicate room code across scopes",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC13": {
+    "title": "Update Room Status",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC13-S01",
+        "name": "Đưa vào bảo trì",
+        "passed": true
+      },
+      {
+        "id": "UC13-S02",
+        "name": "Mở lại phòng sửa xong",
+        "passed": true
+      },
+      {
+        "id": "UC13-S03",
+        "name": "Trạng thái không hợp lệ",
+        "passed": true
+      },
+      {
+        "id": "UC13-S04",
+        "name": "Người thuê không đổi trạng thái",
+        "passed": true
+      },
+      {
+        "id": "UC13-S05",
+        "name": "Đang có hợp đồng",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC13-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC13-TC02",
+        "name": "Exercise alternative flow 1 – Occupied room moved to maintenance",
+        "status": "Pass"
+      },
+      {
+        "id": "UC13-TC03",
+        "name": "Exercise alternative flow 2 – Invalid status transition",
+        "status": "Pass"
+      },
+      {
+        "id": "UC13-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC13-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC14": {
+    "title": "Search Rooms and View Rental History",
+    "alternateFlowNumbers": [
+      1
+    ],
+    "scenarios": [
+      {
+        "id": "UC14-S01",
+        "name": "Xem đúng mã",
+        "passed": true
+      },
+      {
+        "id": "UC14-S02",
+        "name": "Diện tích",
+        "passed": true
+      },
+      {
+        "id": "UC14-S03",
+        "name": "Giá thuê",
+        "passed": true
+      },
+      {
+        "id": "UC14-S04",
+        "name": "Lịch sử hợp đồng phòng",
+        "passed": true
+      },
+      {
+        "id": "UC14-S05",
+        "name": "Không xem phòng chủ khác",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC14-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC14-TC02",
+        "name": "Exercise alternative flow 1 – No room matches the criteria",
+        "status": "Pass"
+      },
+      {
+        "id": "UC14-TC03",
+        "name": "Search returns an empty list",
+        "status": "Pass"
+      },
+      {
+        "id": "UC14-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC14-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      },
+      {
+        "id": "UC14-TC06",
+        "name": "Preserve room filters across views",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC15": {
+    "title": "Manage Tenant Profiles",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "scenarios": [
+      {
+        "id": "UC15-S01",
+        "name": "Hồ sơ mới chờ hợp đồng",
+        "passed": true
+      },
+      {
+        "id": "UC15-S02",
+        "name": "Thiếu tên",
+        "passed": true
+      },
+      {
+        "id": "UC15-S03",
+        "name": "Thiếu phòng",
+        "passed": true
+      },
+      {
+        "id": "UC15-S04",
+        "name": "Cơ sở không khớp",
+        "passed": true
+      },
+      {
+        "id": "UC15-S05",
+        "name": "Cập nhật người đại diện",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC15-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC15-TC02",
+        "name": "Exercise alternative flow 1 – Edit an existing profile",
+        "status": "Pass"
+      },
+      {
+        "id": "UC15-TC03",
+        "name": "Exercise alternative flow 2 – Possible duplicate profile",
+        "status": "Pass"
+      },
+      {
+        "id": "UC15-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC15-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC15-TC06",
+        "name": "AF3 · Fill information from a paper contract",
+        "status": "Pass"
+      },
+      {
+        "id": "UC15-TC07",
+        "name": "AF4 · Invalid data or inconsistent room association",
+        "status": "Pass"
+      },
+      {
+        "id": "UC15-TC08",
+        "name": "AF5 · Access is denied or changes before saving",
+        "status": "Pass"
+      },
+      {
+        "id": "UC15-TC09",
+        "name": "AF6 · Cancel or saving fails",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC16": {
+    "title": "Extract Document Information with OCR",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "scenarios": [
+      {
+        "id": "UC16-S01",
+        "name": "Chưa đồng ý",
+        "passed": true
+      },
+      {
+        "id": "UC16-S02",
+        "name": "Thiếu trang",
+        "passed": true
+      },
+      {
+        "id": "UC16-S03",
+        "name": "Không đúng nguồn",
+        "passed": true
+      },
+      {
+        "id": "UC16-S04",
+        "name": "Sai loại hồ sơ",
+        "passed": true
+      },
+      {
+        "id": "UC16-S05",
+        "name": "Người thuê không trích xuất",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC16-TC01",
+        "name": "Extract selected fields from a consented paper contract",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC16-TC02",
+        "name": "Exercise alternative flow 1 – Unsupported, oversized or unreadable contract image",
+        "status": "Pass"
+      },
+      {
+        "id": "UC16-TC03",
+        "name": "Exercise alternative flow 2 – OCR unavailable or extraction fails",
+        "status": "Pass"
+      },
+      {
+        "id": "UC16-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC16-TC05",
+        "name": "Verify fallback behavior when the external or local AI service is unavailable",
+        "status": "Pass"
+      },
+      {
+        "id": "UC16-TC06",
+        "name": "AF3 · Partial or uncertain results",
+        "status": "Pass"
+      },
+      {
+        "id": "UC16-TC07",
+        "name": "AF4 · Reject or cancel the extraction",
+        "status": "Pass"
+      },
+      {
+        "id": "UC16-TC08",
+        "name": "AF5 · Refuse identity-card or unrelated content locally",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC16-TC09",
+        "name": "AF6 · Authorization is denied or changes during processing",
+        "status": "Pass"
+      },
+      {
+        "id": "UC16-TC10",
+        "name": "Consent controls external extraction",
+        "status": "Not replayed"
+      }
+    ],
+    "note": ""
+  },
+  "UC17": {
+    "title": "Manage Occupancy",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scenarios": [
+      {
+        "id": "UC17-S01",
+        "name": "Xem trước không chuyển ngay",
+        "passed": true
+      },
+      {
+        "id": "UC17-S02",
+        "name": "Phòng cũ",
+        "passed": true
+      },
+      {
+        "id": "UC17-S03",
+        "name": "Phòng khác đang thuê",
+        "passed": true
+      },
+      {
+        "id": "UC17-S04",
+        "name": "Ngày không có thật",
+        "passed": true
+      },
+      {
+        "id": "UC17-S05",
+        "name": "Không có người chuyển",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC17-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC17-TC02",
+        "name": "Exercise alternative flow 1 – Record move-out",
+        "status": "Pass"
+      },
+      {
+        "id": "UC17-TC03",
+        "name": "Exercise alternative flow 2 – Transfer room with information and documents",
+        "status": "Pass"
+      },
+      {
+        "id": "UC17-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC17-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC17-TC06",
+        "name": "AF3 · Capacity, contract or occupancy conflict",
+        "status": "Pass"
+      },
+      {
+        "id": "UC17-TC07",
+        "name": "AF4 · Future effective transfer date",
+        "status": "Pass"
+      },
+      {
+        "id": "UC17-TC08",
+        "name": "AF5 · Cancel, authorization change or execution failure",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC18": {
+    "title": "Invite and Link Tenant Account",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC18-S01",
+        "name": "Mời hồ sơ chưa liên kết",
+        "passed": true
+      },
+      {
+        "id": "UC18-S02",
+        "name": "Người thuê không tự mời",
+        "passed": true
+      },
+      {
+        "id": "UC18-S03",
+        "name": "Chủ khác không mời",
+        "passed": true
+      },
+      {
+        "id": "UC18-S04",
+        "name": "Tài khoản đã gắn",
+        "passed": true
+      },
+      {
+        "id": "UC18-S05",
+        "name": "Người thuê thấy đúng liên kết",
+        "passed": true
+      },
+      {
+        "id": "UC18-S06",
+        "name": "Mời thiếu mã hồ sơ",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC18-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC18-TC02",
+        "name": "Exercise alternative flow 1 – Code expired or already used",
+        "status": "Pass"
+      },
+      {
+        "id": "UC18-TC03",
+        "name": "AF2 · Owner reviews mismatched profile email",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC18-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC18-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC18-TC06",
+        "name": "Reject an invitation and require a new code",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC18-TC07",
+        "name": "Invitation at sign-up and after sign-in",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC19": {
+    "title": "View Residency Profile and Request Information Update",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC19-S01",
+        "name": "Đúng tên",
+        "passed": true
+      },
+      {
+        "id": "UC19-S02",
+        "name": "Đúng ngày vào",
+        "passed": true
+      },
+      {
+        "id": "UC19-S03",
+        "name": "Đang thuê",
+        "passed": true
+      },
+      {
+        "id": "UC19-S04",
+        "name": "Hồ sơ khác",
+        "passed": true
+      },
+      {
+        "id": "UC19-S05",
+        "name": "Không yêu cầu dữ liệu của người khác",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC19-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC19-TC02",
+        "name": "Exercise alternative flow 1 – Landlord rejects the request",
+        "status": "Pass"
+      },
+      {
+        "id": "UC19-TC03",
+        "name": "Exercise alternative flow 2 – Tenant only views the information",
+        "status": "Pass"
+      },
+      {
+        "id": "UC19-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC19-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC20": {
+    "title": "Create Rental Contract",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scenarios": [
+      {
+        "id": "UC20-S01",
+        "name": "Tạo hợp đồng nháp",
+        "passed": true
+      },
+      {
+        "id": "UC20-S02",
+        "name": "Ngày đảo",
+        "passed": true
+      },
+      {
+        "id": "UC20-S03",
+        "name": "Tiền cọc âm",
+        "passed": true
+      },
+      {
+        "id": "UC20-S04",
+        "name": "Tiền thuê âm",
+        "passed": true
+      },
+      {
+        "id": "UC20-S05",
+        "name": "Thiếu ngày nhận",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC20-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC20-TC02",
+        "name": "Exercise alternative flow 1 – Contract overlaps or input is invalid",
+        "status": "Pass"
+      },
+      {
+        "id": "UC20-TC03",
+        "name": "Exercise alternative flow 2 – Save a draft",
+        "status": "Pass"
+      },
+      {
+        "id": "UC20-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC20-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC20-TC06",
+        "name": "AF3 · Create the tenant profile first",
+        "status": "Pass"
+      },
+      {
+        "id": "UC20-TC07",
+        "name": "AF4 · Open and continue a saved draft",
+        "status": "Pass"
+      },
+      {
+        "id": "UC20-TC08",
+        "name": "AF5 · Cancel or saving fails",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC21": {
+    "title": "Extend Contract and Create Addendum",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC21-S01",
+        "name": "Gia hạn tăng phiên bản",
+        "passed": true
+      },
+      {
+        "id": "UC21-S02",
+        "name": "Thuê âm",
+        "passed": true
+      },
+      {
+        "id": "UC21-S03",
+        "name": "Ngày hết hạn sai",
+        "passed": true
+      },
+      {
+        "id": "UC21-S04",
+        "name": "Ngày trước hợp đồng",
+        "passed": true
+      },
+      {
+        "id": "UC21-S05",
+        "name": "Người thuê không ký thay",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC21-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC21-TC02",
+        "name": "Exercise alternative flow 1 – Handle an extension request submitted by the Tenant",
+        "status": "Pass"
+      },
+      {
+        "id": "UC21-TC03",
+        "name": "Exercise alternative flow 2 – Rent or terms change during a billing period",
+        "status": "Pass"
+      },
+      {
+        "id": "UC21-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC21-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC21-TC06",
+        "name": "Rent amendment effective within a month",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC22": {
+    "title": "Terminate Contract",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "scenarios": [
+      {
+        "id": "UC22-S01",
+        "name": "Tạo biên bản khi chấm dứt",
+        "passed": true
+      },
+      {
+        "id": "UC22-S02",
+        "name": "Thử lại không nhân biên bản",
+        "passed": true
+      },
+      {
+        "id": "UC22-S03",
+        "name": "Người thuê không duyệt kết thúc",
+        "passed": true
+      },
+      {
+        "id": "UC22-S04",
+        "name": "Lý do trống",
+        "passed": true
+      },
+      {
+        "id": "UC22-S05",
+        "name": "Ngày sai",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC22-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC22-TC02",
+        "name": "Exercise alternative flow 1 – Review a Tenant termination request",
+        "status": "Pass"
+      },
+      {
+        "id": "UC22-TC03",
+        "name": "Exercise alternative flow 2 – Reject or cancel before approval",
+        "status": "Pass"
+      },
+      {
+        "id": "UC22-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC22-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC22-TC06",
+        "name": "AF3 · Termination already approved or contract ineligible",
+        "status": "Pass"
+      },
+      {
+        "id": "UC22-TC07",
+        "name": "AF4 · Invalid date, authorization change or save failure",
+        "status": "Pass"
+      }
+    ],
+    "note": "F04, F05"
+  },
+  "UC23": {
+    "title": "Track Expiring Contracts",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC23-S01",
+        "name": "Nhận biết hạn gần nhất",
+        "passed": true
+      },
+      {
+        "id": "UC23-S02",
+        "name": "Ba hồ sơ cùng hạn",
+        "passed": true
+      },
+      {
+        "id": "UC23-S03",
+        "name": "Lọc tháng không có hạn",
+        "passed": true
+      },
+      {
+        "id": "UC23-S04",
+        "name": "Cơ sở trống",
+        "passed": true
+      },
+      {
+        "id": "UC23-S05",
+        "name": "Không hiện hợp đồng của chủ khác",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC23-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC23-TC02",
+        "name": "Exercise alternative flow 1 – No expiring contracts",
+        "status": "Pass"
+      },
+      {
+        "id": "UC23-TC03",
+        "name": "Exercise alternative flow 2 – Landlord chooses to remind the Tenant",
+        "status": "Pass"
+      },
+      {
+        "id": "UC23-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC23-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC24": {
+    "title": "View, Download and Confirm Contract",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC24-S01",
+        "name": "Xác nhận đúng phiên bản",
+        "passed": true
+      },
+      {
+        "id": "UC24-S02",
+        "name": "Thiếu phiên bản",
+        "passed": true
+      },
+      {
+        "id": "UC24-S03",
+        "name": "Bản khác",
+        "passed": true
+      },
+      {
+        "id": "UC24-S04",
+        "name": "Hợp đồng phòng bên",
+        "passed": true
+      },
+      {
+        "id": "UC24-S05",
+        "name": "Chủ không nhận thay",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC24-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC24-TC02",
+        "name": "Exercise alternative flow 1 – A new addendum or version exists",
+        "status": "Pass"
+      },
+      {
+        "id": "UC24-TC03",
+        "name": "Exercise alternative flow 2 – Tenant does not agree with the content",
+        "status": "Pass"
+      },
+      {
+        "id": "UC24-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC24-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      },
+      {
+        "id": "UC24-TC06",
+        "name": "Acknowledge the displayed version",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC25": {
+    "title": "Submit Contract Extension or Termination Request",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC25-S01",
+        "name": "Yêu cầu gia hạn",
+        "passed": true
+      },
+      {
+        "id": "UC25-S02",
+        "name": "Rút đề nghị",
+        "passed": true
+      },
+      {
+        "id": "UC25-S03",
+        "name": "Gửi lại đề nghị",
+        "passed": true
+      },
+      {
+        "id": "UC25-S04",
+        "name": "Chủ không tạo thay",
+        "passed": true
+      },
+      {
+        "id": "UC25-S05",
+        "name": "Ngày đề nghị đã qua",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC25-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC25-TC02",
+        "name": "Exercise alternative flow 1 – A request is already pending",
+        "status": "Pass"
+      },
+      {
+        "id": "UC25-TC03",
+        "name": "Exercise alternative flow 2 – Tenant cancels the request",
+        "status": "Pass"
+      },
+      {
+        "id": "UC25-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC25-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC26": {
+    "title": "Configure Meters and Utility Rates",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC26-S01",
+        "name": "Phí nước cố định",
+        "passed": true
+      },
+      {
+        "id": "UC26-S02",
+        "name": "Tính điện theo người",
+        "passed": true
+      },
+      {
+        "id": "UC26-S03",
+        "name": "Đơn giá âm",
+        "passed": true
+      },
+      {
+        "id": "UC26-S04",
+        "name": "Phương pháp lạ",
+        "passed": true
+      },
+      {
+        "id": "UC26-S05",
+        "name": "Phí âm",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC26-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC26-TC02",
+        "name": "Exercise alternative flow 1 – Replace a meter",
+        "status": "Pass"
+      },
+      {
+        "id": "UC26-TC03",
+        "name": "Exercise alternative flow 2 – Invalid configuration or replacement data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC26-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC26-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC27": {
+    "title": "Record and Finalize Meter Readings",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "scenarios": [
+      {
+        "id": "UC27-S01",
+        "name": "Chưa tự chốt",
+        "passed": true
+      },
+      {
+        "id": "UC27-S02",
+        "name": "Chốt sau kiểm tra",
+        "passed": true
+      },
+      {
+        "id": "UC27-S03",
+        "name": "Điện lùi",
+        "passed": true
+      },
+      {
+        "id": "UC27-S04",
+        "name": "Nước lùi",
+        "passed": true
+      },
+      {
+        "id": "UC27-S05",
+        "name": "Thiếu tháng",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC27-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC27-TC02",
+        "name": "Exercise alternative flow 1 – Lower reading or genuine replacement",
+        "status": "Pass"
+      },
+      {
+        "id": "UC27-TC03",
+        "name": "AF2 · Review a local OCR proposal",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC27-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC27-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC27-TC06",
+        "name": "AF3 · Edit finalized readings",
+        "status": "Pass"
+      },
+      {
+        "id": "UC27-TC07",
+        "name": "AF4 · Abnormal readings",
+        "status": "Pass"
+      },
+      {
+        "id": "UC27-TC08",
+        "name": "Tenant supplies two originals and owner verifies each utility",
+        "status": "Not replayed"
+      }
+    ],
+    "note": "F02, F03"
+  },
+  "UC28": {
+    "title": "Recognize Meter Readings with OCR",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC28-S01",
+        "name": "Người thuê không duyệt",
+        "passed": true
+      },
+      {
+        "id": "UC28-S02",
+        "name": "Chưa xem ảnh",
+        "passed": true
+      },
+      {
+        "id": "UC28-S03",
+        "name": "Duyệt sai phiên bản",
+        "passed": true
+      },
+      {
+        "id": "UC28-S04",
+        "name": "Giá trị điện lùi",
+        "passed": true
+      },
+      {
+        "id": "UC28-S05",
+        "name": "Đã duyệt điện vẫn chờ nước",
+        "passed": true
+      },
+      {
+        "id": "UC28-S06",
+        "name": "Duyệt riêng nước",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC28-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC28-TC02",
+        "name": "Exercise alternative flow 1 – Image quality check fails, OCR cannot read, or confidence is low",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC28-TC03",
+        "name": "Exercise alternative flow 2 – Recognized reading is lower than the previous period",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC28-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC28-TC05",
+        "name": "Verify fallback behavior when the external or local AI service is unavailable",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC28-TC06",
+        "name": "Manual Worker review and calendar-month expiry",
+        "status": "Pass"
+      },
+      {
+        "id": "UC28-TC07",
+        "name": "Score local OCR before manual correction",
+        "status": "Blocked"
+      }
+    ],
+    "note": "Thiếu 100 ảnh chuẩn"
+  },
+  "UC29": {
+    "title": "View Utility Readings and Charges",
+    "alternateFlowNumbers": [
+      1
+    ],
+    "scenarios": [
+      {
+        "id": "UC29-S01",
+        "name": "Chỉ thấy phòng mình",
+        "passed": true
+      },
+      {
+        "id": "UC29-S02",
+        "name": "Bốn kỳ đã xác nhận",
+        "passed": true
+      },
+      {
+        "id": "UC29-S03",
+        "name": "Số điện cuối",
+        "passed": true
+      },
+      {
+        "id": "UC29-S04",
+        "name": "Số nước cuối",
+        "passed": true
+      },
+      {
+        "id": "UC29-S05",
+        "name": "Không xem chỉ số phòng khác",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC29-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC29-TC02",
+        "name": "Exercise alternative flow 1 – Meter-based period awaiting finalization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC29-TC03",
+        "name": "Period with no final readings",
+        "status": "Pass"
+      },
+      {
+        "id": "UC29-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC29-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      },
+      {
+        "id": "UC29-TC06",
+        "name": "Tenant cannot finalize a meter submission",
+        "status": "Not replayed"
+      }
+    ],
+    "note": "F02"
+  },
+  "UC30": {
+    "title": "Manage Services and Surcharges",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3
+    ],
+    "scenarios": [
+      {
+        "id": "UC30-S01",
+        "name": "Phụ phí gửi cùng lúc",
+        "passed": true
+      },
+      {
+        "id": "UC30-S02",
+        "name": "Không ghi đè mã phụ phí",
+        "passed": true
+      },
+      {
+        "id": "UC30-S03",
+        "name": "Phí âm",
+        "passed": true
+      },
+      {
+        "id": "UC30-S04",
+        "name": "Lý do trống",
+        "passed": true
+      },
+      {
+        "id": "UC30-S05",
+        "name": "Không khớp phòng",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC30-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC30-TC02",
+        "name": "Exercise alternative flow 1 – Edit a service rate",
+        "status": "Pass"
+      },
+      {
+        "id": "UC30-TC03",
+        "name": "Exercise alternative flow 2 – Add an extra charge or deduction",
+        "status": "Pass"
+      },
+      {
+        "id": "UC30-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC30-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC30-TC06",
+        "name": "AF3 · Discontinue a service",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC31": {
+    "title": "View Services and Applicable Charges",
+    "alternateFlowNumbers": [
+      1
+    ],
+    "scenarios": [
+      {
+        "id": "UC31-S01",
+        "name": "Dịch vụ cùng nhà",
+        "passed": true
+      },
+      {
+        "id": "UC31-S02",
+        "name": "Internet 100 nghìn",
+        "passed": true
+      },
+      {
+        "id": "UC31-S03",
+        "name": "Vệ sinh theo người",
+        "passed": true
+      },
+      {
+        "id": "UC31-S04",
+        "name": "Chi phí đúng người nhận",
+        "passed": true
+      },
+      {
+        "id": "UC31-S05",
+        "name": "Dịch vụ cơ sở khác",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC31-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC31-TC02",
+        "name": "Exercise alternative flow 1 – Room has no services applied",
+        "status": "Pass"
+      },
+      {
+        "id": "UC31-TC03",
+        "name": "Room-specific service applicability",
+        "status": "Pass"
+      },
+      {
+        "id": "UC31-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC31-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC32": {
+    "title": "Generate Periodic Invoices",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scenarios": [
+      {
+        "id": "UC32-S01",
+        "name": "Không thêm phí",
+        "passed": true
+      },
+      {
+        "id": "UC32-S02",
+        "name": "Thêm điều chỉnh",
+        "passed": true
+      },
+      {
+        "id": "UC32-S03",
+        "name": "Giảm trừ",
+        "passed": true
+      },
+      {
+        "id": "UC32-S04",
+        "name": "Không tính thuê",
+        "passed": true
+      },
+      {
+        "id": "UC32-S05",
+        "name": "Chưa chốt công tơ",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC32-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC32-TC02",
+        "name": "Exercise alternative flow 1 – Missing finalized meter readings",
+        "status": "Pass"
+      },
+      {
+        "id": "UC32-TC03",
+        "name": "Exercise alternative flow 2 – Periodic invoice already exists",
+        "status": "Pass"
+      },
+      {
+        "id": "UC32-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC32-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC32-TC06",
+        "name": "AF3 · Generate one room's invoice",
+        "status": "Pass"
+      },
+      {
+        "id": "UC32-TC07",
+        "name": "AF4 · Privately agreed partial-period rent",
+        "status": "Pass"
+      },
+      {
+        "id": "UC32-TC08",
+        "name": "AF5 · Move-out precedes the next damage-charge invoice",
+        "status": "Pass"
+      }
+    ],
+    "note": "F01, F02, F05"
+  },
+  "UC33": {
+    "title": "Adjust and Issue Invoices",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "scenarios": [
+      {
+        "id": "UC33-S01",
+        "name": "Đúng nội dung",
+        "passed": true
+      },
+      {
+        "id": "UC33-S02",
+        "name": "Chênh một đồng",
+        "passed": true
+      },
+      {
+        "id": "UC33-S03",
+        "name": "Đổi lý do",
+        "passed": true
+      },
+      {
+        "id": "UC33-S04",
+        "name": "Giảm phí",
+        "passed": true
+      },
+      {
+        "id": "UC33-S05",
+        "name": "Đổi thành giảm trừ",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC33-TC01",
+        "name": "Issue a reviewed invoice",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC33-TC02",
+        "name": "AF1 · Adjust an issued invoice",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC33-TC03",
+        "name": "AF2 · Export the adjusted invoice PDF",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC33-TC04",
+        "name": "Other landlord cannot see this invoice",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC33-TC05",
+        "name": "Retry issuance of the same draft",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC33-TC06",
+        "name": "AF3 · Withdraw an unissued draft",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC33-TC07",
+        "name": "AF4 · Reject a negative adjusted total",
+        "status": "Not replayed"
+      }
+    ],
+    "note": "F01, F02"
+  },
+  "UC34": {
+    "title": "View and Download Invoices",
+    "alternateFlowNumbers": [
+      1
+    ],
+    "scenarios": [
+      {
+        "id": "UC34-S01",
+        "name": "Tiền thuê",
+        "passed": true
+      },
+      {
+        "id": "UC34-S02",
+        "name": "Đã thu",
+        "passed": true
+      },
+      {
+        "id": "UC34-S03",
+        "name": "Tổng phát hành",
+        "passed": true
+      },
+      {
+        "id": "UC34-S04",
+        "name": "Đúng kỳ",
+        "passed": true
+      },
+      {
+        "id": "UC34-S05",
+        "name": "Không mở hóa đơn bên cạnh",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC34-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC34-TC02",
+        "name": "Exercise alternative flow 1 – No invoices yet",
+        "status": "Pass"
+      },
+      {
+        "id": "UC34-TC03",
+        "name": "Download the correct issued invoice",
+        "status": "Pass"
+      },
+      {
+        "id": "UC34-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC34-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC35": {
+    "title": "Submit Invoice Review Request",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC35-S01",
+        "name": "Yêu cầu rà soát",
+        "passed": true
+      },
+      {
+        "id": "UC35-S02",
+        "name": "Gửi lặp không thêm yêu cầu",
+        "passed": true
+      },
+      {
+        "id": "UC35-S03",
+        "name": "Từ chối HD-10-102",
+        "passed": true
+      },
+      {
+        "id": "UC35-S04",
+        "name": "Từ chối HD-00-000",
+        "passed": true
+      },
+      {
+        "id": "UC35-S05",
+        "name": "Nội dung rỗng",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC35-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC35-TC02",
+        "name": "Exercise alternative flow 1 – Invoice is wrong",
+        "status": "Pass"
+      },
+      {
+        "id": "UC35-TC03",
+        "name": "Exercise alternative flow 2 – Invoice is correct",
+        "status": "Pass"
+      },
+      {
+        "id": "UC35-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC35-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC36": {
+    "title": "Configure Receiving Account and Generate VietQR Code",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3
+    ],
+    "scenarios": [
+      {
+        "id": "UC36-S01",
+        "name": "Dữ liệu QR bankAccount",
+        "passed": true
+      },
+      {
+        "id": "UC36-S02",
+        "name": "Dữ liệu QR bankBin",
+        "passed": true
+      },
+      {
+        "id": "UC36-S03",
+        "name": "Dữ liệu QR bankOwner",
+        "passed": true
+      },
+      {
+        "id": "UC36-S04",
+        "name": "BIN thiếu chữ số",
+        "passed": true
+      },
+      {
+        "id": "UC36-S05",
+        "name": "Người thuê không sửa nơi nhận",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC36-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Blocked"
+      },
+      {
+        "id": "UC36-TC02",
+        "name": "Exercise alternative flow 1 – Receiving account missing or QR generation fails",
+        "status": "Pass"
+      },
+      {
+        "id": "UC36-TC03",
+        "name": "Exercise alternative flow 2 – Receiving account updated",
+        "status": "Pass"
+      },
+      {
+        "id": "UC36-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC36-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC36-TC06",
+        "name": "AF3 · Amount due or invoice version changes",
+        "status": "Pass"
+      }
+    ],
+    "note": "Chưa đối soát ngân hàng thật"
+  },
+  "UC37": {
+    "title": "Confirm Payment",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scenarios": [
+      {
+        "id": "UC37-S01",
+        "name": "Đúng nợ",
+        "passed": true
+      },
+      {
+        "id": "UC37-S02",
+        "name": "Trả một phần",
+        "passed": true
+      },
+      {
+        "id": "UC37-S03",
+        "name": "Dư 10 đồng",
+        "passed": true
+      },
+      {
+        "id": "UC37-S04",
+        "name": "Người thuê không ghi thu",
+        "passed": true
+      },
+      {
+        "id": "UC37-S05",
+        "name": "Ghi thu bằng 0",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC37-TC01",
+        "name": "Confirm a full matching receipt",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC37-TC02",
+        "name": "AF1 · Confirm a partial receipt",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC37-TC03",
+        "name": "AF2 · Account separately for overpayment",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC37-TC04",
+        "name": "Other landlord cannot confirm a receipt",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC37-TC05",
+        "name": "Retry a confirmed receipt",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC37-TC06",
+        "name": "AF3 · Tenant reports funds before verification",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC37-TC07",
+        "name": "AF4 · Reject an unmatched transfer reference",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC37-TC08",
+        "name": "AF5 · Changed balance requires review",
+        "status": "Not replayed"
+      }
+    ],
+    "note": "A08, A13"
+  },
+  "UC38": {
+    "title": "Track Debts and Send Payment Reminders",
+    "alternateFlowNumbers": [
+      1
+    ],
+    "scenarios": [
+      {
+        "id": "UC38-S01",
+        "name": "Nhắc nợ mở",
+        "passed": true
+      },
+      {
+        "id": "UC38-S02",
+        "name": "Chặn nhắc đã trả HD-09-101",
+        "passed": true
+      },
+      {
+        "id": "UC38-S03",
+        "name": "Chặn nhắc đã trả HD-10-201",
+        "passed": true
+      },
+      {
+        "id": "UC38-S04",
+        "name": "Không nhắc thay chủ",
+        "passed": true
+      },
+      {
+        "id": "UC38-S05",
+        "name": "Cơ sở khác không nhắc",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC38-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC38-TC02",
+        "name": "Exercise alternative flow 1 – No outstanding debts",
+        "status": "Pass"
+      },
+      {
+        "id": "UC38-TC03",
+        "name": "Remind only for an outstanding balance",
+        "status": "Pass"
+      },
+      {
+        "id": "UC38-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC38-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC39": {
+    "title": "Pay via QR and View Payment History",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scenarios": [
+      {
+        "id": "UC39-S01",
+        "name": "Chỉ chờ đối soát",
+        "passed": true
+      },
+      {
+        "id": "UC39-S02",
+        "name": "Báo lại sau mất kết nối",
+        "passed": true
+      },
+      {
+        "id": "UC39-S03",
+        "name": "Đã đủ tiền",
+        "passed": true
+      },
+      {
+        "id": "UC39-S04",
+        "name": "Không báo cho phòng khác",
+        "passed": true
+      },
+      {
+        "id": "UC39-S05",
+        "name": "Không báo số âm",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC39-TC01",
+        "name": "Open VietQR and follow a reported payment to receipt",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC39-TC02",
+        "name": "AF1 · QR unavailable on an issued invoice",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC39-TC03",
+        "name": "AF2 · Pay in cash",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC39-TC04",
+        "name": "Tenant histories stay within tenancy",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC39-TC05",
+        "name": "Retry reporting and confirmation",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC39-TC06",
+        "name": "AF3 · Refresh changed invoice balance",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC39-TC07",
+        "name": "AF4 · Inspect a pending transfer",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC39-TC08",
+        "name": "AF5 · Settled invoice has no payment due",
+        "status": "Not replayed"
+      }
+    ],
+    "note": "A08, A13"
+  },
+  "UC40": {
+    "title": "Record and Track Security Deposit",
+    "alternateFlowNumbers": [
+      1
+    ],
+    "scenarios": [
+      {
+        "id": "UC40-S01",
+        "name": "Gửi đồng thời receipt",
+        "passed": true
+      },
+      {
+        "id": "UC40-S02",
+        "name": "Gửi đồng thời deduction",
+        "passed": true
+      },
+      {
+        "id": "UC40-S03",
+        "name": "Gửi đồng thời refund",
+        "passed": true
+      },
+      {
+        "id": "UC40-S04",
+        "name": "Không hoàn quá số cọc",
+        "passed": true
+      },
+      {
+        "id": "UC40-S05",
+        "name": "Người thuê không tự hoàn",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC40-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC40-TC02",
+        "name": "Exercise alternative flow 1 – Add or adjust the deposit",
+        "status": "Pass"
+      },
+      {
+        "id": "UC40-TC03",
+        "name": "Record a positive deposit",
+        "status": "Pass"
+      },
+      {
+        "id": "UC40-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC40-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC41": {
+    "title": "Settle and Refund Security Deposit",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scenarios": [
+      {
+        "id": "UC41-S01",
+        "name": "Không quyết toán khi thiếu điều kiện create chu",
+        "passed": true
+      },
+      {
+        "id": "UC41-S02",
+        "name": "Không quyết toán khi thiếu điều kiện create thue",
+        "passed": true
+      },
+      {
+        "id": "UC41-S03",
+        "name": "Không quyết toán khi thiếu điều kiện create khac",
+        "passed": true
+      },
+      {
+        "id": "UC41-S04",
+        "name": "Không quyết toán khi thiếu điều kiện refund chu",
+        "passed": true
+      },
+      {
+        "id": "UC41-S05",
+        "name": "Không quyết toán khi thiếu điều kiện respond thue",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC41-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC41-TC02",
+        "name": "Exercise alternative flow 1 – An existing invoice is still outstanding",
+        "status": "Pass"
+      },
+      {
+        "id": "UC41-TC03",
+        "name": "Exercise alternative flow 2 – Move-out damage exceeds the deposit",
+        "status": "Pass"
+      },
+      {
+        "id": "UC41-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC41-TC05",
+        "name": "Verify duplicate submission and transaction consistency",
+        "status": "Pass"
+      },
+      {
+        "id": "UC41-TC06",
+        "name": "AF3 · Tenant disagrees or the damage proposal changes",
+        "status": "Pass"
+      },
+      {
+        "id": "UC41-TC07",
+        "name": "AF4 · Damage was previously assigned to billing",
+        "status": "Pass"
+      },
+      {
+        "id": "UC41-TC08",
+        "name": "AF5 · Zero refund, cancellation or failed finalization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC41-TC09",
+        "name": "Refund zero after agreed damage",
+        "status": "Pass"
+      }
+    ],
+    "note": "F04, F05"
+  },
+  "UC42": {
+    "title": "Record Income and Expenses",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "scenarios": [
+      {
+        "id": "UC42-S01",
+        "name": "Ghi đè cũ",
+        "passed": true
+      },
+      {
+        "id": "UC42-S02",
+        "name": "Xóa bản cũ",
+        "passed": true
+      },
+      {
+        "id": "UC42-S03",
+        "name": "Xóa bản mới",
+        "passed": true
+      },
+      {
+        "id": "UC42-S04",
+        "name": "Sửa bản mới",
+        "passed": true
+      },
+      {
+        "id": "UC42-S05",
+        "name": "Bút toán tự động không sửa",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC42-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC42-TC02",
+        "name": "Exercise alternative flow 1 – Add manual income or expense",
+        "status": "Pass"
+      },
+      {
+        "id": "UC42-TC03",
+        "name": "Exercise alternative flow 2 – Edit or delete a manual entry",
+        "status": "Pass"
+      },
+      {
+        "id": "UC42-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC42-TC05",
+        "name": "Verify duplicate submission and transaction consistency",
+        "status": "Pass"
+      },
+      {
+        "id": "UC42-TC06",
+        "name": "AF3 · Correct payment-linked income",
+        "status": "Pass"
+      },
+      {
+        "id": "UC42-TC07",
+        "name": "AF4 · Invalid input, unconfirmed payment or failed save",
+        "status": "Pass"
+      },
+      {
+        "id": "UC42-TC08",
+        "name": "Correct the original receipt and ledger together",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC43": {
+    "title": "View and Export Income-Expense Reports",
+    "alternateFlowNumbers": [
+      1
+    ],
+    "scenarios": [
+      {
+        "id": "UC43-S01",
+        "name": "Đảo ngày",
+        "passed": true
+      },
+      {
+        "id": "UC43-S02",
+        "name": "Không giao dịch",
+        "passed": true
+      },
+      {
+        "id": "UC43-S03",
+        "name": "Đủ tháng",
+        "passed": true
+      },
+      {
+        "id": "UC43-S04",
+        "name": "Đúng một ngày",
+        "passed": true
+      },
+      {
+        "id": "UC43-S05",
+        "name": "Ranh giới tháng",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC43-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC43-TC02",
+        "name": "Exercise alternative flow 1 – No data in the selected period",
+        "status": "Pass"
+      },
+      {
+        "id": "UC43-TC03",
+        "name": "Export a filtered cashbook",
+        "status": "Pass"
+      },
+      {
+        "id": "UC43-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC43-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC44": {
+    "title": "View Tenant Portal Dashboard",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC44-S01",
+        "name": "Cổng người thuê 320",
+        "passed": true
+      },
+      {
+        "id": "UC44-S02",
+        "name": "Cổng người thuê 390",
+        "passed": true
+      },
+      {
+        "id": "UC44-S03",
+        "name": "Cổng người thuê 768",
+        "passed": true
+      },
+      {
+        "id": "UC44-S04",
+        "name": "Cổng người thuê 1280",
+        "passed": true
+      },
+      {
+        "id": "UC44-S05",
+        "name": "Cổng người thuê 1440",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC44-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC44-TC02",
+        "name": "Exercise alternative flow 1 – Tenant is not linked to a contract",
+        "status": "Pass"
+      },
+      {
+        "id": "UC44-TC03",
+        "name": "Exercise alternative flow 2 – Contract has ended",
+        "status": "Pass"
+      },
+      {
+        "id": "UC44-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC44-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      },
+      {
+        "id": "UC44-TC06",
+        "name": "Check tenant portal on a phone",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC45": {
+    "title": "Create Repair Request",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "scenarios": [
+      {
+        "id": "UC45-S01",
+        "name": "Gửi sự cố",
+        "passed": true
+      },
+      {
+        "id": "UC45-S02",
+        "name": "Mô tả ngắn",
+        "passed": true
+      },
+      {
+        "id": "UC45-S03",
+        "name": "Tên trống",
+        "passed": true
+      },
+      {
+        "id": "UC45-S04",
+        "name": "Mô tả quá dài",
+        "passed": true
+      },
+      {
+        "id": "UC45-S05",
+        "name": "Tiêu đề quá dài",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC45-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC45-TC02",
+        "name": "Exercise alternative flow 1 – Invalid report or image input",
+        "status": "Pass"
+      },
+      {
+        "id": "UC45-TC03",
+        "name": "Exercise alternative flow 2 – Cancel before submitting",
+        "status": "Pass"
+      },
+      {
+        "id": "UC45-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC45-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC45-TC06",
+        "name": "AF3 · AI unavailable or unable to classify",
+        "status": "Pass"
+      },
+      {
+        "id": "UC45-TC07",
+        "name": "AF4 · Repeated submission or ticket save failure",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC46": {
+    "title": "AI Classification and Repair Ticket Assistance",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3
+    ],
+    "scenarios": [
+      {
+        "id": "UC46-S01",
+        "name": "Cảnh báo ưu tiên",
+        "passed": true
+      },
+      {
+        "id": "UC46-S02",
+        "name": "Không tự sửa phiếu",
+        "passed": true
+      },
+      {
+        "id": "UC46-S03",
+        "name": "Sai tài sản",
+        "passed": true
+      },
+      {
+        "id": "UC46-S04",
+        "name": "Phòng khác",
+        "passed": true
+      },
+      {
+        "id": "UC46-S05",
+        "name": "Mô tả trống",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC46-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC46-TC02",
+        "name": "Exercise alternative flow 1 – AI fails or returns no usable classification",
+        "status": "Pass"
+      },
+      {
+        "id": "UC46-TC03",
+        "name": "Exercise alternative flow 2 – Landlord changes the proposal",
+        "status": "Pass"
+      },
+      {
+        "id": "UC46-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC46-TC05",
+        "name": "Verify fallback behavior when the external or local AI service is unavailable",
+        "status": "Pass"
+      },
+      {
+        "id": "UC46-TC06",
+        "name": "AF3 · Proposal arrives after a human decision",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC47": {
+    "title": "Receive and Process Maintenance Requests",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "scenarios": [
+      {
+        "id": "UC47-S01",
+        "name": "Hoàn tất sửa",
+        "passed": true
+      },
+      {
+        "id": "UC47-S02",
+        "name": "Ghi chi theo phiếu",
+        "passed": true
+      },
+      {
+        "id": "UC47-S03",
+        "name": "Chủ không đóng thay",
+        "passed": true
+      },
+      {
+        "id": "UC47-S04",
+        "name": "Người thuê không tự giải quyết",
+        "passed": true
+      },
+      {
+        "id": "UC47-S05",
+        "name": "Chi phí âm",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC47-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC47-TC02",
+        "name": "Exercise alternative flow 1 – Reject a ticket",
+        "status": "Pass"
+      },
+      {
+        "id": "UC47-TC03",
+        "name": "Exercise alternative flow 2 – Repair incurs a cost",
+        "status": "Pass"
+      },
+      {
+        "id": "UC47-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC47-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC47-TC06",
+        "name": "AF3 · Tenant reopens the ticket",
+        "status": "Pass"
+      },
+      {
+        "id": "UC47-TC07",
+        "name": "AF4 · Tenant damage billed with the next monthly invoice",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC48": {
+    "title": "Track, Confirm and Rate Issue Resolution",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC48-S01",
+        "name": "Đóng sự cố với điểm 0",
+        "passed": true
+      },
+      {
+        "id": "UC48-S02",
+        "name": "Đóng sự cố với điểm 1",
+        "passed": true
+      },
+      {
+        "id": "UC48-S03",
+        "name": "Đóng sự cố với điểm 5",
+        "passed": true
+      },
+      {
+        "id": "UC48-S04",
+        "name": "Đóng sự cố với điểm 6",
+        "passed": true
+      },
+      {
+        "id": "UC48-S05",
+        "name": "Đóng sự cố với điểm bỏ qua",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC48-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC48-TC02",
+        "name": "Exercise alternative flow 1 – Incident not resolved",
+        "status": "Pass"
+      },
+      {
+        "id": "UC48-TC03",
+        "name": "Exercise alternative flow 2 – Tenant skips rating",
+        "status": "Pass"
+      },
+      {
+        "id": "UC48-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC48-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC49": {
+    "title": "Manage Assets and Equipment",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC49-S01",
+        "name": "Lưu tài sản mới",
+        "passed": true
+      },
+      {
+        "id": "UC49-S02",
+        "name": "Thiếu mã",
+        "passed": true
+      },
+      {
+        "id": "UC49-S03",
+        "name": "Trùng mã khác hoa thường",
+        "passed": true
+      },
+      {
+        "id": "UC49-S04",
+        "name": "Sai cơ sở",
+        "passed": true
+      },
+      {
+        "id": "UC49-S05",
+        "name": "Giá âm",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC49-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC49-TC02",
+        "name": "Exercise alternative flow 1 – Move equipment to another room",
+        "status": "Pass"
+      },
+      {
+        "id": "UC49-TC03",
+        "name": "Exercise alternative flow 2 – Retire equipment",
+        "status": "Pass"
+      },
+      {
+        "id": "UC49-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC49-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC49-TC06",
+        "name": "Audit a specific asset change",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC50": {
+    "title": "Create Move-in Handover Record",
+    "alternateFlowNumbers": [
+      1
+    ],
+    "scenarios": [
+      {
+        "id": "UC50-S01",
+        "name": "Biên bản đã xác nhận",
+        "passed": true
+      },
+      {
+        "id": "UC50-S02",
+        "name": "Không đổi biên bản đã duyệt",
+        "passed": true
+      },
+      {
+        "id": "UC50-S03",
+        "name": "Cơ sở khác không xem",
+        "passed": true
+      },
+      {
+        "id": "UC50-S04",
+        "name": "Người thuê không tạo thay",
+        "passed": true
+      },
+      {
+        "id": "UC50-S05",
+        "name": "Thiếu tình trạng phòng",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC50-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC50-TC02",
+        "name": "Exercise alternative flow 1 – Tenant disagrees with the content",
+        "status": "Pass"
+      },
+      {
+        "id": "UC50-TC03",
+        "name": "Inspect the move-in evidence before confirmation",
+        "status": "Pass"
+      },
+      {
+        "id": "UC50-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC50-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC51": {
+    "title": "Receive Move-out Request and Inspect Condition",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "scenarios": [
+      {
+        "id": "UC51-S01",
+        "name": "Bàn giao ra · room",
+        "passed": true
+      },
+      {
+        "id": "UC51-S02",
+        "name": "Bàn giao ra · record",
+        "passed": true
+      },
+      {
+        "id": "UC51-S03",
+        "name": "Bàn giao ra · owner",
+        "passed": true
+      },
+      {
+        "id": "UC51-S04",
+        "name": "Bàn giao ra · tenant",
+        "passed": true
+      },
+      {
+        "id": "UC51-S05",
+        "name": "Bàn giao ra · feedback",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC51-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC51-TC02",
+        "name": "Exercise alternative flow 1 – Tenant disputes the inspection record",
+        "status": "Pass"
+      },
+      {
+        "id": "UC51-TC03",
+        "name": "Exercise alternative flow 2 – Reject an unapproved move-out request",
+        "status": "Pass"
+      },
+      {
+        "id": "UC51-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC51-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC51-TC06",
+        "name": "AF3 · Change the date after approval",
+        "status": "Pass"
+      },
+      {
+        "id": "UC51-TC07",
+        "name": "AF4 · Repeated request or failed record save",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC52": {
+    "title": "Finalize Settlement and Close Tenancy",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scenarios": [
+      {
+        "id": "UC52-S01",
+        "name": "Kiểm tra điều kiện trả phòng · active",
+        "passed": true
+      },
+      {
+        "id": "UC52-S02",
+        "name": "Kiểm tra điều kiện trả phòng · pending",
+        "passed": true
+      },
+      {
+        "id": "UC52-S03",
+        "name": "Kiểm tra điều kiện trả phòng · handover",
+        "passed": true
+      },
+      {
+        "id": "UC52-S04",
+        "name": "Kiểm tra điều kiện trả phòng · unpaid",
+        "passed": true
+      },
+      {
+        "id": "UC52-S05",
+        "name": "Kiểm tra điều kiện trả phòng · complete",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC52-TC01",
+        "name": "Close a settled tenancy with the correct room status",
+        "status": "Pass"
+      },
+      {
+        "id": "UC52-TC02",
+        "name": "Exercise alternative flow 1 – An invoice is still unpaid or receipt awaits confirmation",
+        "status": "Pass"
+      },
+      {
+        "id": "UC52-TC03",
+        "name": "Exercise alternative flow 2 – Damage identified during move-out",
+        "status": "Pass"
+      },
+      {
+        "id": "UC52-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC52-TC05",
+        "name": "Verify duplicate submission and transaction consistency",
+        "status": "Pass"
+      },
+      {
+        "id": "UC52-TC06",
+        "name": "AF3 · Zero final invoice",
+        "status": "Pass"
+      },
+      {
+        "id": "UC52-TC07",
+        "name": "AF4 · Agreed rent, evidence or settlement is incomplete",
+        "status": "Pass"
+      },
+      {
+        "id": "UC52-TC08",
+        "name": "AF5 · Closure check changes or saving fails",
+        "status": "Pass"
+      },
+      {
+        "id": "UC52-TC09",
+        "name": "Preserve maintenance status at final closure",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC52-TC10",
+        "name": "Refuse closure before issuing the final invoice",
+        "status": "Not replayed"
+      }
+    ],
+    "note": "F01, F04, F05"
+  },
+  "UC53": {
+    "title": "Send Notifications",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC53-S01",
+        "name": "Thông báo đúng phòng",
+        "passed": true
+      },
+      {
+        "id": "UC53-S02",
+        "name": "Danh sách trống",
+        "passed": true
+      },
+      {
+        "id": "UC53-S03",
+        "name": "Phòng khác cơ sở",
+        "passed": true
+      },
+      {
+        "id": "UC53-S04",
+        "name": "Nội dung rỗng",
+        "passed": true
+      },
+      {
+        "id": "UC53-S05",
+        "name": "Tiêu đề ngắn",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC53-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC53-TC02",
+        "name": "Exercise alternative flow 1 – Compose the content with the AI assistant",
+        "status": "Pass"
+      },
+      {
+        "id": "UC53-TC03",
+        "name": "Exercise alternative flow 2 – No Tenants in the selected scope",
+        "status": "Pass"
+      },
+      {
+        "id": "UC53-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC53-TC05",
+        "name": "Verify repeat action, persistence, and recipient or record scope",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC54": {
+    "title": "Automatic Reminders",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC54-S01",
+        "name": "Tải lại không lặp nhắc lịch invoice chu",
+        "passed": true
+      },
+      {
+        "id": "UC54-S02",
+        "name": "Tải lại không lặp nhắc lịch invoice thue",
+        "passed": true
+      },
+      {
+        "id": "UC54-S03",
+        "name": "Tải lại không lặp nhắc lịch contract chu",
+        "passed": true
+      },
+      {
+        "id": "UC54-S04",
+        "name": "Tải lại không lặp nhắc lịch contract thue",
+        "passed": true
+      },
+      {
+        "id": "UC54-S05",
+        "name": "Tải lại không lặp nhắc lịch general thue",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC54-TC01",
+        "name": "Scheduled reminders follow the configured runtime",
+        "status": "Pass"
+      },
+      {
+        "id": "UC54-TC02",
+        "name": "Exercise alternative flow 1 – Recipient has turned off the email channel",
+        "status": "Pass"
+      },
+      {
+        "id": "UC54-TC03",
+        "name": "Exercise alternative flow 2 – Email sending fails",
+        "status": "Pass"
+      },
+      {
+        "id": "UC54-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC54-TC05",
+        "name": "Verify duplicate submission and transaction consistency",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC55": {
+    "title": "View Notifications",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC55-S01",
+        "name": "Đọc lại thue notice_01",
+        "passed": true
+      },
+      {
+        "id": "UC55-S02",
+        "name": "Đọc lại thue notice_02",
+        "passed": true
+      },
+      {
+        "id": "UC55-S03",
+        "name": "Đọc lại chu notice_01",
+        "passed": true
+      },
+      {
+        "id": "UC55-S04",
+        "name": "Không đánh dấu thông báo ngoài cơ sở",
+        "passed": true
+      },
+      {
+        "id": "UC55-S05",
+        "name": "Mã không tồn tại",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC55-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC55-TC02",
+        "name": "Exercise alternative flow 1 – Filter notifications",
+        "status": "Pass"
+      },
+      {
+        "id": "UC55-TC03",
+        "name": "Exercise alternative flow 2 – Landlord views the Tenants' read status",
+        "status": "Pass"
+      },
+      {
+        "id": "UC55-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC55-TC05",
+        "name": "Read state belongs to each recipient",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC56": {
+    "title": "Submit Requests and Feedback",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC56-S01",
+        "name": "Phiếu mới mở",
+        "passed": true
+      },
+      {
+        "id": "UC56-S02",
+        "name": "Phản hồi đầu tiên",
+        "passed": true
+      },
+      {
+        "id": "UC56-S03",
+        "name": "Chủ không tạo thay",
+        "passed": true
+      },
+      {
+        "id": "UC56-S04",
+        "name": "Thiếu nội dung",
+        "passed": true
+      },
+      {
+        "id": "UC56-S05",
+        "name": "Thiếu tiêu đề",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC56-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC56-TC02",
+        "name": "Exercise alternative flow 1 – Add information to an open request",
+        "status": "Pass"
+      },
+      {
+        "id": "UC56-TC03",
+        "name": "Exercise alternative flow 2 – Reopen a request",
+        "status": "Pass"
+      },
+      {
+        "id": "UC56-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC56-TC05",
+        "name": "Verify repeat action, persistence, and recipient or record scope",
+        "status": "Pass"
+      },
+      {
+        "id": "UC56-TC06",
+        "name": "Reopen the same support thread",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC57": {
+    "title": "Respond to and Resolve Requests",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC57-S01",
+        "name": "Trả lời một lần",
+        "passed": true
+      },
+      {
+        "id": "UC57-S02",
+        "name": "Thử gửi lại trả lời",
+        "passed": true
+      },
+      {
+        "id": "UC57-S03",
+        "name": "Bắt đầu xử lý",
+        "passed": true
+      },
+      {
+        "id": "UC57-S04",
+        "name": "Trả lời trống",
+        "passed": true
+      },
+      {
+        "id": "UC57-S05",
+        "name": "Chủ khác không trả lời",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC57-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC57-TC02",
+        "name": "Exercise alternative flow 1 – More information needed from the Tenant",
+        "status": "Pass"
+      },
+      {
+        "id": "UC57-TC03",
+        "name": "Exercise alternative flow 2 – Invoice review request",
+        "status": "Pass"
+      },
+      {
+        "id": "UC57-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC57-TC05",
+        "name": "Verify repeat action, persistence, and recipient or record scope",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC58": {
+    "title": "Manage Documents, Records and House Rules",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC58-S01",
+        "name": "Tài liệu mới",
+        "passed": true
+      },
+      {
+        "id": "UC58-S02",
+        "name": "Sửa thành bản hai",
+        "passed": true
+      },
+      {
+        "id": "UC58-S03",
+        "name": "Thiếu tên",
+        "passed": true
+      },
+      {
+        "id": "UC58-S04",
+        "name": "Nhóm không hợp lệ",
+        "passed": true
+      },
+      {
+        "id": "UC58-S05",
+        "name": "Phạm vi lạ",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC58-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC58-TC02",
+        "name": "Exercise alternative flow 1 – Upload a new version",
+        "status": "Pass"
+      },
+      {
+        "id": "UC58-TC03",
+        "name": "Exercise alternative flow 2 – Archive or delete a document",
+        "status": "Pass"
+      },
+      {
+        "id": "UC58-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC58-TC05",
+        "name": "Verify repeat action, persistence, and recipient or record scope",
+        "status": "Pass"
+      },
+      {
+        "id": "UC58-TC06",
+        "name": "Preserve an active contract document",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC59": {
+    "title": "Search and Download Documents",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC59-S01",
+        "name": "Tài liệu chung",
+        "passed": true
+      },
+      {
+        "id": "UC59-S02",
+        "name": "Nội quy còn hiệu lực",
+        "passed": true
+      },
+      {
+        "id": "UC59-S03",
+        "name": "Hợp đồng cá nhân",
+        "passed": true
+      },
+      {
+        "id": "UC59-S04",
+        "name": "Ngoài cơ sở",
+        "passed": true
+      },
+      {
+        "id": "UC59-S05",
+        "name": "Ẩn tài liệu chủ nhà",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC59-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC59-TC02",
+        "name": "Exercise alternative flow 1 – Document not found",
+        "status": "Pass"
+      },
+      {
+        "id": "UC59-TC03",
+        "name": "Exercise alternative flow 2 – Access to a document without permission",
+        "status": "Pass"
+      },
+      {
+        "id": "UC59-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC59-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC60": {
+    "title": "Manage Vehicles",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC60-S01",
+        "name": "Xe chờ duyệt",
+        "passed": true
+      },
+      {
+        "id": "UC60-S02",
+        "name": "Xe do chủ thêm",
+        "passed": true
+      },
+      {
+        "id": "UC60-S03",
+        "name": "Ngừng xe từ kỳ sau",
+        "passed": true
+      },
+      {
+        "id": "UC60-S04",
+        "name": "Thiếu biển số",
+        "passed": true
+      },
+      {
+        "id": "UC60-S05",
+        "name": "Phí âm",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC60-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC60-TC02",
+        "name": "Exercise alternative flow 1 – Landlord adds a vehicle directly",
+        "status": "Pass"
+      },
+      {
+        "id": "UC60-TC03",
+        "name": "Exercise alternative flow 2 – Remove a vehicle",
+        "status": "Pass"
+      },
+      {
+        "id": "UC60-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC60-TC05",
+        "name": "Verify repeat action, persistence, and recipient or record scope",
+        "status": "Pass"
+      },
+      {
+        "id": "UC60-TC06",
+        "name": "Approve vehicle before billing parking",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC61": {
+    "title": "Manage and Book Shared Amenities",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC61-S01",
+        "name": "Đúng 60 phút",
+        "passed": true
+      },
+      {
+        "id": "UC61-S02",
+        "name": "Dư một phút",
+        "passed": true
+      },
+      {
+        "id": "UC61-S03",
+        "name": "Giờ đảo",
+        "passed": true
+      },
+      {
+        "id": "UC61-S04",
+        "name": "Giờ ngoài ngày",
+        "passed": true
+      },
+      {
+        "id": "UC61-S05",
+        "name": "Chồng một phút",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC61-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC61-TC02",
+        "name": "Exercise alternative flow 1 – Schedule conflict or fully booked",
+        "status": "Pass"
+      },
+      {
+        "id": "UC61-TC03",
+        "name": "Exercise alternative flow 2 – Cancel a booking",
+        "status": "Pass"
+      },
+      {
+        "id": "UC61-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC61-TC05",
+        "name": "Verify repeat action, persistence, and recipient or record scope",
+        "status": "Pass"
+      },
+      {
+        "id": "UC61-TC06",
+        "name": "Release a one-place booking",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC62": {
+    "title": "View Dashboard and Summary Reports",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC62-S01",
+        "name": "Tên cơ sở",
+        "passed": true
+      },
+      {
+        "id": "UC62-S02",
+        "name": "Phân bổ",
+        "passed": true
+      },
+      {
+        "id": "UC62-S03",
+        "name": "Dư nợ",
+        "passed": true
+      },
+      {
+        "id": "UC62-S04",
+        "name": "Tệp đã lọc",
+        "passed": true
+      },
+      {
+        "id": "UC62-S05",
+        "name": "Đảo ngày",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC62-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC62-TC02",
+        "name": "Exercise alternative flow 1 – No data yet",
+        "status": "Pass"
+      },
+      {
+        "id": "UC62-TC03",
+        "name": "Exercise alternative flow 2 – Export a report",
+        "status": "Pass"
+      },
+      {
+        "id": "UC62-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC62-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      },
+      {
+        "id": "UC62-TC06",
+        "name": "Reconcile billed and collected amounts",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC63": {
+    "title": "View Personal Costs and Payment History",
+    "alternateFlowNumbers": [
+      1
+    ],
+    "scenarios": [
+      {
+        "id": "UC63-S01",
+        "name": "Tháng 10 còn nợ",
+        "passed": true
+      },
+      {
+        "id": "UC63-S02",
+        "name": "Bốn kỳ",
+        "passed": true
+      },
+      {
+        "id": "UC63-S03",
+        "name": "Kỳ 9 đã thu đủ",
+        "passed": true
+      },
+      {
+        "id": "UC63-S04",
+        "name": "Chỉ phòng 101",
+        "passed": true
+      },
+      {
+        "id": "UC63-S05",
+        "name": "Không gộp hóa đơn nháp",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC63-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC63-TC02",
+        "name": "Exercise alternative flow 1 – No data in the selected period",
+        "status": "Pass"
+      },
+      {
+        "id": "UC63-TC03",
+        "name": "Read an empty cost period",
+        "status": "Pass"
+      },
+      {
+        "id": "UC63-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC63-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC64": {
+    "title": "View Forecast of Debts, Revenue and Vacancies",
+    "alternateFlowNumbers": [
+      1
+    ],
+    "scenarios": [
+      {
+        "id": "UC64-S01",
+        "name": "B05 chưa phát hành chu {}",
+        "passed": true
+      },
+      {
+        "id": "UC64-S02",
+        "name": "B05 chưa phát hành chu {\"propertyId\":\"property_01\"}",
+        "passed": true
+      },
+      {
+        "id": "UC64-S03",
+        "name": "B05 chưa phát hành chu {\"period\":\"2026-11\"}",
+        "passed": true
+      },
+      {
+        "id": "UC64-S04",
+        "name": "B05 chưa phát hành khac {}",
+        "passed": true
+      },
+      {
+        "id": "UC64-S05",
+        "name": "B05 chưa phát hành thue {\"roomId\":\"room_101\"}",
+        "passed": true
+      }
+    ],
+    "catalog": [],
+    "note": "Tùy chọn, chỉ xác nhận đang tắt"
+  },
+  "UC65": {
+    "title": "Configure System",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC65-S01",
+        "name": "Đặt ngưỡng cảnh báo",
+        "passed": true
+      },
+      {
+        "id": "UC65-S02",
+        "name": "Đổi lịch nhắc",
+        "passed": true
+      },
+      {
+        "id": "UC65-S03",
+        "name": "Ngày âm",
+        "passed": true
+      },
+      {
+        "id": "UC65-S04",
+        "name": "Ngày chốt 0",
+        "passed": true
+      },
+      {
+        "id": "UC65-S05",
+        "name": "Ngưỡng âm",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC65-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC65-TC02",
+        "name": "Exercise alternative flow 1 – Invalid configuration value",
+        "status": "Pass"
+      },
+      {
+        "id": "UC65-TC03",
+        "name": "Exercise alternative flow 2 – Set utility alert thresholds",
+        "status": "Pass"
+      },
+      {
+        "id": "UC65-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC65-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC66": {
+    "title": "Import Data from Excel",
+    "alternateFlowNumbers": [
+      1,
+      2
+    ],
+    "scenarios": [
+      {
+        "id": "UC66-S01",
+        "name": "Mã mới",
+        "passed": true
+      },
+      {
+        "id": "UC66-S02",
+        "name": "Mã đã có",
+        "passed": true
+      },
+      {
+        "id": "UC66-S03",
+        "name": "Giá âm",
+        "passed": true
+      },
+      {
+        "id": "UC66-S04",
+        "name": "Thiếu mã",
+        "passed": true
+      },
+      {
+        "id": "UC66-S05",
+        "name": "Nhập một lần",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC66-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC66-TC02",
+        "name": "Exercise alternative flow 1 – Wrong file format",
+        "status": "Pass"
+      },
+      {
+        "id": "UC66-TC03",
+        "name": "Exercise alternative flow 2 – Some rows contain errors",
+        "status": "Pass"
+      },
+      {
+        "id": "UC66-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC66-TC05",
+        "name": "Verify repeat action, persistence, and recipient or record scope",
+        "status": "Pass"
+      },
+      {
+        "id": "UC66-TC06",
+        "name": "Preview mixed import before saving",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC67": {
+    "title": "Export and Back Up Data",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "scenarios": [
+      {
+        "id": "UC67-S01",
+        "name": "Xuất 8 phòng",
+        "passed": true
+      },
+      {
+        "id": "UC67-S02",
+        "name": "Tệp chỉ có phòng",
+        "passed": true
+      },
+      {
+        "id": "UC67-S03",
+        "name": "Hết hạn khi sửa dữ liệu",
+        "passed": true
+      },
+      {
+        "id": "UC67-S04",
+        "name": "Chọn rỗng",
+        "passed": true
+      },
+      {
+        "id": "UC67-S05",
+        "name": "Không cho người thuê xuất",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC67-TC01",
+        "name": "Export only selected records for the chosen property",
+        "status": "Pass"
+      },
+      {
+        "id": "UC67-TC02",
+        "name": "Exercise alternative flow 1 – Handle a received data deletion request",
+        "status": "Pass"
+      },
+      {
+        "id": "UC67-TC03",
+        "name": "Exercise alternative flow 2 – Identity, authority or access cannot be verified",
+        "status": "Pass"
+      },
+      {
+        "id": "UC67-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC67-TC05",
+        "name": "Verify duplicate submission and transaction consistency",
+        "status": "Pass"
+      },
+      {
+        "id": "UC67-TC06",
+        "name": "AF3 · Invalid or incomplete selection",
+        "status": "Pass"
+      },
+      {
+        "id": "UC67-TC07",
+        "name": "AF4 · Deletion is restricted or eligibility is unresolved",
+        "status": "Pass"
+      },
+      {
+        "id": "UC67-TC08",
+        "name": "AF5 · Large export or backup",
+        "status": "Pass"
+      },
+      {
+        "id": "UC67-TC09",
+        "name": "AF6 · Landlord cancels before execution",
+        "status": "Pass"
+      },
+      {
+        "id": "UC67-TC10",
+        "name": "AF7 · Processing or download fails",
+        "status": "Pass"
+      },
+      {
+        "id": "UC67-TC11",
+        "name": "Linked tenant requests deletion of own contact fields",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC67-TC12",
+        "name": "Invalidate a stale deletion preview",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC67-TC13",
+        "name": "Verify an external requester and return the outcome",
+        "status": "Pass"
+      }
+    ],
+    "note": "Đã khôi phục SQLite"
+  },
+  "UC68": {
+    "title": "View Business Change Log",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scenarios": [
+      {
+        "id": "UC68-S01",
+        "name": "Nhật ký sửa billingDay",
+        "passed": true
+      },
+      {
+        "id": "UC68-S02",
+        "name": "Nhật ký sửa anomalyThreshold",
+        "passed": true
+      },
+      {
+        "id": "UC68-S03",
+        "name": "Nhật ký sửa notificationDays",
+        "passed": true
+      },
+      {
+        "id": "UC68-S04",
+        "name": "Người thuê không xem nhật ký",
+        "passed": true
+      },
+      {
+        "id": "UC68-S05",
+        "name": "Chủ khác không xem nhật ký",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC68-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC68-TC02",
+        "name": "Exercise alternative flow 1 – View access log",
+        "status": "Pass"
+      },
+      {
+        "id": "UC68-TC03",
+        "name": "Exercise alternative flow 2 – No matching records",
+        "status": "Pass"
+      },
+      {
+        "id": "UC68-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC68-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      },
+      {
+        "id": "UC68-TC06",
+        "name": "AF3 · Invalid filters",
+        "status": "Pass"
+      },
+      {
+        "id": "UC68-TC07",
+        "name": "AF4 · Access denied or authorization changes",
+        "status": "Pass"
+      },
+      {
+        "id": "UC68-TC08",
+        "name": "AF5 · Log retrieval fails",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC69": {
+    "title": "View Utility Consumption Statistics",
+    "alternateFlowNumbers": [
+      1
+    ],
+    "scenarios": [
+      {
+        "id": "UC69-S01",
+        "name": "Số kỳ phân tích room_101",
+        "passed": true
+      },
+      {
+        "id": "UC69-S02",
+        "name": "Số kỳ phân tích room_102",
+        "passed": true
+      },
+      {
+        "id": "UC69-S03",
+        "name": "Số kỳ phân tích room_201",
+        "passed": true
+      },
+      {
+        "id": "UC69-S04",
+        "name": "Số kỳ phân tích room_301",
+        "passed": true
+      },
+      {
+        "id": "UC69-S05",
+        "name": "Số kỳ phân tích room_103",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC69-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC69-TC02",
+        "name": "Exercise alternative flow 1 – Not enough periods to compare",
+        "status": "Pass"
+      },
+      {
+        "id": "UC69-TC03",
+        "name": "Compare periods with a missing observation",
+        "status": "Pass"
+      },
+      {
+        "id": "UC69-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC69-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC70": {
+    "title": "Detect and Alert Utility Anomalies",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3
+    ],
+    "scenarios": [
+      {
+        "id": "UC70-S01",
+        "name": "Không có đột biến giả",
+        "passed": true
+      },
+      {
+        "id": "UC70-S02",
+        "name": "Không xem phòng khác",
+        "passed": true
+      },
+      {
+        "id": "UC70-S03",
+        "name": "Không dùng số chưa chốt",
+        "passed": true
+      },
+      {
+        "id": "UC70-S04",
+        "name": "Phát hiện tăng bất thường electric",
+        "passed": true
+      },
+      {
+        "id": "UC70-S05",
+        "name": "Phát hiện tăng bất thường water",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC70-TC01",
+        "name": "Detect a reproducible electricity anomaly",
+        "status": "Not replayed"
+      },
+      {
+        "id": "UC70-TC02",
+        "name": "Exercise alternative flow 1 – No anomaly",
+        "status": "Pass"
+      },
+      {
+        "id": "UC70-TC03",
+        "name": "Exercise alternative flow 2 – Alert is inaccurate",
+        "status": "Pass"
+      },
+      {
+        "id": "UC70-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC70-TC05",
+        "name": "Verify persistence and safe repeated submission",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC71": {
+    "title": "Ask the AI Assistant",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3
+    ],
+    "scenarios": [
+      {
+        "id": "UC71-S01",
+        "name": "Giải thích hóa đơn mới nhất của tôi",
+        "passed": true
+      },
+      {
+        "id": "UC71-S02",
+        "name": "Công nợ phòng 101 tháng 10/2026",
+        "passed": true
+      },
+      {
+        "id": "UC71-S03",
+        "name": "Công nợ phòng 102 tháng 10/2026",
+        "passed": true
+      },
+      {
+        "id": "UC71-S04",
+        "name": "Công nợ tháng 09/2026",
+        "passed": true
+      },
+      {
+        "id": "UC71-S05",
+        "name": "Công nợ phòng 101 + 102",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC71-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC71-TC02",
+        "name": "Exercise alternative flow 1 – Question is outside the access scope",
+        "status": "Pass"
+      },
+      {
+        "id": "UC71-TC03",
+        "name": "Exercise alternative flow 2 – Not enough data to answer",
+        "status": "Pass"
+      },
+      {
+        "id": "UC71-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC71-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      },
+      {
+        "id": "UC71-TC06",
+        "name": "AF3 · User asks AI to make a financial or contract decision",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC72": {
+    "title": "Query Operational Data in Natural Language",
+    "alternateFlowNumbers": [
+      1,
+      2,
+      3
+    ],
+    "scenarios": [
+      {
+        "id": "UC72-S01",
+        "name": "Phòng nào còn trống?",
+        "passed": true
+      },
+      {
+        "id": "UC72-S02",
+        "name": "Công nợ P 101 tháng 10/2026",
+        "passed": true
+      },
+      {
+        "id": "UC72-S03",
+        "name": "Công nợ phòng 101 đến 102",
+        "passed": true
+      },
+      {
+        "id": "UC72-S04",
+        "name": "Công nợ phòng 101 T9/2026",
+        "passed": true
+      },
+      {
+        "id": "UC72-S05",
+        "name": "Công nợ phòng 101 09-2026",
+        "passed": true
+      },
+      {
+        "id": "UC72-S06",
+        "name": "Công nợ phòng 101 + 102",
+        "passed": true
+      },
+      {
+        "id": "UC72-S07",
+        "name": "Công nợ phòng 102 tháng 10/2026",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC72-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC72-TC02",
+        "name": "Exercise alternative flow 1 – Question is unclear",
+        "status": "Pass"
+      },
+      {
+        "id": "UC72-TC03",
+        "name": "Exercise alternative flow 2 – No matching data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC72-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC72-TC05",
+        "name": "Verify refreshed results and stable read-only behavior",
+        "status": "Pass"
+      },
+      {
+        "id": "UC72-TC06",
+        "name": "AF3 · Summarize debts and outstanding work",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  },
+  "UC73": {
+    "title": "Compose Notifications with AI",
+    "alternateFlowNumbers": [
+      1
+    ],
+    "scenarios": [
+      {
+        "id": "UC73-S01",
+        "name": "Soạn nhắc nợ phòng 101 tháng 10/2026 chu",
+        "passed": true
+      },
+      {
+        "id": "UC73-S02",
+        "name": "Soạn nhắc nợ tháng 09/2026 chu",
+        "passed": true
+      },
+      {
+        "id": "UC73-S03",
+        "name": "Soạn nhắc nợ phòng 101 tháng 10/2026 thue",
+        "passed": true
+      },
+      {
+        "id": "UC73-S04",
+        "name": "Soạn nhắc nợ phòng 101 đến 102 chu",
+        "passed": true
+      },
+      {
+        "id": "UC73-S05",
+        "name": "Soạn nhắc nợ phòng 102 tháng 10/2026 chu",
+        "passed": true
+      }
+    ],
+    "catalog": [
+      {
+        "id": "UC73-TC01",
+        "name": "Complete the primary flow with valid data",
+        "status": "Pass"
+      },
+      {
+        "id": "UC73-TC02",
+        "name": "Exercise alternative flow 1 – Landlord asks for a redraft",
+        "status": "Pass"
+      },
+      {
+        "id": "UC73-TC03",
+        "name": "Discard an AI notification draft",
+        "status": "Pass"
+      },
+      {
+        "id": "UC73-TC04",
+        "name": "Enforce account, role, and data-scope authorization",
+        "status": "Pass"
+      },
+      {
+        "id": "UC73-TC05",
+        "name": "Verify fallback behavior when the external or local AI service is unavailable",
+        "status": "Pass"
+      }
+    ],
+    "note": ""
+  }
+}

@@ -254,7 +254,12 @@ describe.each(['Node', 'Worker'])('Các luồng qua bộ xử lý yêu cầu %s'
     const reading = await call('/readings','POST',{propertyId,roomId,period,electricOld:0,electricNew:15,
       waterOld:0,waterNew:2,confirmed:false},201);
     await call('/actions/reading-finalize','POST',{id:reading.id,confirmAnomaly:true});
+    const config = {propertyId,electricRate:3000,waterRate:10000,billingDay:5,effectiveFrom:period+'-01'};
+    const settings = (await call('/settings')).records.find(row => row.propertyId === propertyId);
+    if (settings) await call('/settings/'+settings.id,'PATCH',config);
+    else await call('/settings','POST',config,201);
     const input = {propertyId,roomId,tenantId,period,rent:2500000,electricRate:3000,waterRate:10000};
+    await call('/actions/invoice-preview','POST',{...input,electricRate:1},409);
     const preview = await call('/actions/invoice-preview','POST',input);
     expect(preview.total).toBe(2565000);
     const draft = await call('/actions/invoice-draft','POST',input);

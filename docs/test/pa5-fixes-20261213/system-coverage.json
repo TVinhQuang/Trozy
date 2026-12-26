@@ -1,0 +1,2140 @@
+{
+  "server": 54,
+  "client": 11,
+  "inputs": [
+    "accounts-server.json",
+    "property-server.json",
+    "operations-server.json",
+    "rent-server.json",
+    "ui-server.json",
+    "ui-ui.json",
+    "interfaces-server.json",
+    "interfaces-ui.json",
+    "stay-server.json",
+    "settlement-server.json",
+    "records-server.json",
+    "assistance-server.json",
+    "views-server.json",
+    "views-ui.json",
+    "billing-server.json",
+    "follow-server.json",
+    "cycles-server.json",
+    "paper-server.json",
+    "paper-ui.json",
+    "scenarios-server.json",
+    "closeout-server.json",
+    "walk-server.json",
+    "walk-ui.json",
+    "remaining-server.json",
+    "remaining-ui.json",
+    "business-server.json",
+    "business-ui.json",
+    "finalflows-server.json",
+    "finalflows-ui.json",
+    "authorization-server.json",
+    "authorization-ui.json",
+    "extra-server.json",
+    "extra-ui.json",
+    "paper2-server.json",
+    "paper2-ui.json",
+    "exit-server.json",
+    "baseline-server.json",
+    "race-server.json",
+    "race-ui.json",
+    "http-node-server.json",
+    "http-meter-server.json",
+    "http-cloud-server.json",
+    "independent-server.json",
+    "independent-ui.json",
+    "evidence-server.json",
+    "evidence-ui.json",
+    "interface-server.json",
+    "interface-ui.json",
+    "journeys-server.json",
+    "journeys-ui.json",
+    "assistant-server.json",
+    "workspace-server.json",
+    "workspace-ui.json",
+    "settlements-server.json",
+    "settlements-ui.json",
+    "navigation-server.json",
+    "navigation-ui.json",
+    "recovery-server.json",
+    "recovery-ui.json",
+    "legacy-flows-server.json",
+    "legacy-flows-ui.json",
+    "legacy-independent-server.json",
+    "legacy-independent-ui.json",
+    "legacy-retry-server.json",
+    "legacy-retry-ui.json",
+    "legacy-lifecycle-server.json",
+    "legacy-lifecycle-ui.json",
+    "legacy-money-server.json",
+    "legacy-money-ui.json",
+    "legacy-booking-server.json",
+    "legacy-booking-ui.json",
+    "legacy-ledger-server.json",
+    "legacy-ledger-ui.json",
+    "legacy-draft-server.json",
+    "legacy-draft-ui.json",
+    "legacy-sync-server.json",
+    "legacy-sync-ui.json",
+    "legacy-bounds-server.json",
+    "legacy-bounds-ui.json"
+  ],
+  "summary": {
+    "all": {
+      "statements": {
+        "total": 13556,
+        "covered": 11000,
+        "pct": 81.14
+      },
+      "lines": {
+        "total": 6910,
+        "covered": 6064,
+        "pct": 87.75
+      },
+      "functions": {
+        "total": 3589,
+        "covered": 2808,
+        "pct": 78.23
+      },
+      "branches": {
+        "total": 14510,
+        "covered": 10401,
+        "pct": 71.68
+      }
+    },
+    "ai": {
+      "statements": {
+        "total": 1318,
+        "covered": 905,
+        "pct": 68.66
+      },
+      "lines": {
+        "total": 854,
+        "covered": 646,
+        "pct": 75.64
+      },
+      "functions": {
+        "total": 273,
+        "covered": 201,
+        "pct": 73.62
+      },
+      "branches": {
+        "total": 1454,
+        "covered": 821,
+        "pct": 56.46
+      }
+    },
+    "backend": {
+      "statements": {
+        "total": 4880,
+        "covered": 4402,
+        "pct": 90.2
+      },
+      "lines": {
+        "total": 2778,
+        "covered": 2627,
+        "pct": 94.56
+      },
+      "functions": {
+        "total": 860,
+        "covered": 767,
+        "pct": 89.18
+      },
+      "branches": {
+        "total": 5359,
+        "covered": 4369,
+        "pct": 81.52
+      }
+    },
+    "cloudflare": {
+      "statements": {
+        "total": 780,
+        "covered": 569,
+        "pct": 72.94
+      },
+      "lines": {
+        "total": 563,
+        "covered": 452,
+        "pct": 80.28
+      },
+      "functions": {
+        "total": 81,
+        "covered": 66,
+        "pct": 81.48
+      },
+      "branches": {
+        "total": 889,
+        "covered": 581,
+        "pct": 65.35
+      }
+    },
+    "frontend": {
+      "statements": {
+        "total": 6276,
+        "covered": 4869,
+        "pct": 77.58
+      },
+      "lines": {
+        "total": 2552,
+        "covered": 2191,
+        "pct": 85.85
+      },
+      "functions": {
+        "total": 2312,
+        "covered": 1716,
+        "pct": 74.22
+      },
+      "branches": {
+        "total": 6305,
+        "covered": 4253,
+        "pct": 67.45
+      }
+    },
+    "shared": {
+      "statements": {
+        "total": 302,
+        "covered": 255,
+        "pct": 84.43
+      },
+      "lines": {
+        "total": 163,
+        "covered": 148,
+        "pct": 90.79
+      },
+      "functions": {
+        "total": 63,
+        "covered": 58,
+        "pct": 92.06
+      },
+      "branches": {
+        "total": 503,
+        "covered": 377,
+        "pct": 74.95
+      }
+    }
+  },
+  "files": {
+    "src/ai/anomalies.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 85,
+        "covered": 85
+      },
+      "lines": {
+        "total": 41,
+        "covered": 41
+      },
+      "functions": {
+        "total": 25,
+        "covered": 25
+      },
+      "branches": {
+        "total": 110,
+        "covered": 94
+      }
+    },
+    "src/ai/copilot-engine.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 463,
+        "covered": 398
+      },
+      "lines": {
+        "total": 246,
+        "covered": 227
+      },
+      "functions": {
+        "total": 127,
+        "covered": 109
+      },
+      "branches": {
+        "total": 564,
+        "covered": 415
+      }
+    },
+    "src/ai/copilot.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 1,
+        "covered": 1
+      },
+      "lines": {
+        "total": 1,
+        "covered": 1
+      },
+      "functions": {
+        "total": 1,
+        "covered": 1
+      },
+      "branches": {
+        "total": 2,
+        "covered": 2
+      }
+    },
+    "src/ai/gemini.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 363,
+        "covered": 267
+      },
+      "lines": {
+        "total": 335,
+        "covered": 253
+      },
+      "functions": {
+        "total": 46,
+        "covered": 31
+      },
+      "branches": {
+        "total": 265,
+        "covered": 144
+      }
+    },
+    "src/ai/llm.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 26,
+        "covered": 22
+      },
+      "lines": {
+        "total": 17,
+        "covered": 15
+      },
+      "functions": {
+        "total": 12,
+        "covered": 11
+      },
+      "branches": {
+        "total": 8,
+        "covered": 5
+      }
+    },
+    "src/ai/maintenance-engine.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 85,
+        "covered": 68
+      },
+      "lines": {
+        "total": 55,
+        "covered": 54
+      },
+      "functions": {
+        "total": 14,
+        "covered": 13
+      },
+      "branches": {
+        "total": 127,
+        "covered": 103
+      }
+    },
+    "src/ai/maintenance.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 1,
+        "covered": 1
+      },
+      "lines": {
+        "total": 1,
+        "covered": 1
+      },
+      "functions": {
+        "total": 1,
+        "covered": 1
+      },
+      "branches": {
+        "total": 2,
+        "covered": 2
+      }
+    },
+    "src/ai/meter-reader.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 203,
+        "covered": 59
+      },
+      "lines": {
+        "total": 107,
+        "covered": 50
+      },
+      "functions": {
+        "total": 33,
+        "covered": 8
+      },
+      "branches": {
+        "total": 279,
+        "covered": 54
+      }
+    },
+    "src/ai/model-text.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 1,
+        "covered": 1
+      },
+      "lines": {
+        "total": 1,
+        "covered": 1
+      },
+      "functions": {
+        "total": 1,
+        "covered": 1
+      },
+      "branches": {
+        "total": 2,
+        "covered": 2
+      }
+    },
+    "src/ai/ollama.mjs": {
+      "measured": false,
+      "statements": {
+        "total": 87,
+        "covered": 0
+      },
+      "lines": {
+        "total": 47,
+        "covered": 0
+      },
+      "functions": {
+        "total": 12,
+        "covered": 0
+      },
+      "branches": {
+        "total": 95,
+        "covered": 0
+      }
+    },
+    "src/ai/register.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 3,
+        "covered": 3
+      },
+      "lines": {
+        "total": 3,
+        "covered": 3
+      },
+      "functions": {
+        "total": 1,
+        "covered": 1
+      },
+      "branches": {
+        "total": 0,
+        "covered": 0
+      }
+    },
+    "src/backend/access-log.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 38,
+        "covered": 35
+      },
+      "lines": {
+        "total": 20,
+        "covered": 20
+      },
+      "functions": {
+        "total": 3,
+        "covered": 3
+      },
+      "branches": {
+        "total": 36,
+        "covered": 33
+      }
+    },
+    "src/backend/ai-scope.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 111,
+        "covered": 103
+      },
+      "lines": {
+        "total": 57,
+        "covered": 57
+      },
+      "functions": {
+        "total": 24,
+        "covered": 23
+      },
+      "branches": {
+        "total": 143,
+        "covered": 128
+      }
+    },
+    "src/backend/ai-service.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 60,
+        "covered": 58
+      },
+      "lines": {
+        "total": 28,
+        "covered": 28
+      },
+      "functions": {
+        "total": 15,
+        "covered": 15
+      },
+      "branches": {
+        "total": 43,
+        "covered": 40
+      }
+    },
+    "src/backend/backup.mjs": {
+      "measured": false,
+      "statements": {
+        "total": 25,
+        "covered": 0
+      },
+      "lines": {
+        "total": 18,
+        "covered": 0
+      },
+      "functions": {
+        "total": 0,
+        "covered": 0
+      },
+      "branches": {
+        "total": 16,
+        "covered": 0
+      }
+    },
+    "src/backend/business-documents.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 39,
+        "covered": 36
+      },
+      "lines": {
+        "total": 28,
+        "covered": 28
+      },
+      "functions": {
+        "total": 5,
+        "covered": 5
+      },
+      "branches": {
+        "total": 76,
+        "covered": 53
+      }
+    },
+    "src/backend/business-pdf.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 18,
+        "covered": 18
+      },
+      "lines": {
+        "total": 8,
+        "covered": 8
+      },
+      "functions": {
+        "total": 8,
+        "covered": 8
+      },
+      "branches": {
+        "total": 0,
+        "covered": 0
+      }
+    },
+    "src/backend/contract-confirmation.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 6,
+        "covered": 6
+      },
+      "lines": {
+        "total": 4,
+        "covered": 4
+      },
+      "functions": {
+        "total": 1,
+        "covered": 1
+      },
+      "branches": {
+        "total": 4,
+        "covered": 4
+      }
+    },
+    "src/backend/db.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 127,
+        "covered": 122
+      },
+      "lines": {
+        "total": 63,
+        "covered": 63
+      },
+      "functions": {
+        "total": 28,
+        "covered": 28
+      },
+      "branches": {
+        "total": 79,
+        "covered": 75
+      }
+    },
+    "src/backend/domain.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 2001,
+        "covered": 1882
+      },
+      "lines": {
+        "total": 1086,
+        "covered": 1065
+      },
+      "functions": {
+        "total": 327,
+        "covered": 285
+      },
+      "branches": {
+        "total": 2297,
+        "covered": 1987
+      }
+    },
+    "src/backend/extensions.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 14,
+        "covered": 13
+      },
+      "lines": {
+        "total": 8,
+        "covered": 8
+      },
+      "functions": {
+        "total": 4,
+        "covered": 4
+      },
+      "branches": {
+        "total": 11,
+        "covered": 8
+      }
+    },
+    "src/backend/files.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 48,
+        "covered": 37
+      },
+      "lines": {
+        "total": 15,
+        "covered": 15
+      },
+      "functions": {
+        "total": 7,
+        "covered": 5
+      },
+      "branches": {
+        "total": 80,
+        "covered": 68
+      }
+    },
+    "src/backend/mail.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 56,
+        "covered": 37
+      },
+      "lines": {
+        "total": 35,
+        "covered": 26
+      },
+      "functions": {
+        "total": 9,
+        "covered": 6
+      },
+      "branches": {
+        "total": 55,
+        "covered": 28
+      }
+    },
+    "src/backend/meter-automatic.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 250,
+        "covered": 206
+      },
+      "lines": {
+        "total": 125,
+        "covered": 113
+      },
+      "functions": {
+        "total": 42,
+        "covered": 37
+      },
+      "branches": {
+        "total": 257,
+        "covered": 181
+      }
+    },
+    "src/backend/meter-profile.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 10,
+        "covered": 10
+      },
+      "lines": {
+        "total": 6,
+        "covered": 6
+      },
+      "functions": {
+        "total": 7,
+        "covered": 7
+      },
+      "branches": {
+        "total": 24,
+        "covered": 24
+      }
+    },
+    "src/backend/meter-reader-service.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 451,
+        "covered": 353
+      },
+      "lines": {
+        "total": 302,
+        "covered": 236
+      },
+      "functions": {
+        "total": 85,
+        "covered": 74
+      },
+      "branches": {
+        "total": 586,
+        "covered": 380
+      }
+    },
+    "src/backend/meter-submissions.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 6,
+        "covered": 4
+      },
+      "lines": {
+        "total": 4,
+        "covered": 3
+      },
+      "functions": {
+        "total": 5,
+        "covered": 2
+      },
+      "branches": {
+        "total": 5,
+        "covered": 1
+      }
+    },
+    "src/backend/meter-visibility.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 18,
+        "covered": 17
+      },
+      "lines": {
+        "total": 10,
+        "covered": 10
+      },
+      "functions": {
+        "total": 7,
+        "covered": 6
+      },
+      "branches": {
+        "total": 22,
+        "covered": 15
+      }
+    },
+    "src/backend/meter-workflow.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 205,
+        "covered": 192
+      },
+      "lines": {
+        "total": 139,
+        "covered": 136
+      },
+      "functions": {
+        "total": 63,
+        "covered": 54
+      },
+      "branches": {
+        "total": 251,
+        "covered": 201
+      }
+    },
+    "src/backend/model.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 35,
+        "covered": 33
+      },
+      "lines": {
+        "total": 23,
+        "covered": 23
+      },
+      "functions": {
+        "total": 12,
+        "covered": 12
+      },
+      "branches": {
+        "total": 16,
+        "covered": 13
+      }
+    },
+    "src/backend/occupancy.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 169,
+        "covered": 166
+      },
+      "lines": {
+        "total": 92,
+        "covered": 92
+      },
+      "functions": {
+        "total": 44,
+        "covered": 42
+      },
+      "branches": {
+        "total": 176,
+        "covered": 150
+      }
+    },
+    "src/backend/outbox.mjs": {
+      "measured": false,
+      "statements": {
+        "total": 11,
+        "covered": 0
+      },
+      "lines": {
+        "total": 8,
+        "covered": 0
+      },
+      "functions": {
+        "total": 0,
+        "covered": 0
+      },
+      "branches": {
+        "total": 10,
+        "covered": 0
+      }
+    },
+    "src/backend/paper-contract.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 68,
+        "covered": 64
+      },
+      "lines": {
+        "total": 45,
+        "covered": 45
+      },
+      "functions": {
+        "total": 13,
+        "covered": 13
+      },
+      "branches": {
+        "total": 70,
+        "covered": 60
+      }
+    },
+    "src/backend/privacy-requests.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 143,
+        "covered": 134
+      },
+      "lines": {
+        "total": 97,
+        "covered": 96
+      },
+      "functions": {
+        "total": 37,
+        "covered": 35
+      },
+      "branches": {
+        "total": 188,
+        "covered": 155
+      }
+    },
+    "src/backend/scoped-export.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 58,
+        "covered": 52
+      },
+      "lines": {
+        "total": 40,
+        "covered": 40
+      },
+      "functions": {
+        "total": 17,
+        "covered": 15
+      },
+      "branches": {
+        "total": 41,
+        "covered": 31
+      }
+    },
+    "src/backend/seed.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 66,
+        "covered": 66
+      },
+      "lines": {
+        "total": 43,
+        "covered": 43
+      },
+      "functions": {
+        "total": 4,
+        "covered": 4
+      },
+      "branches": {
+        "total": 18,
+        "covered": 18
+      }
+    },
+    "src/backend/server.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 768,
+        "covered": 683
+      },
+      "lines": {
+        "total": 417,
+        "covered": 405
+      },
+      "functions": {
+        "total": 76,
+        "covered": 66
+      },
+      "branches": {
+        "total": 782,
+        "covered": 649
+      }
+    },
+    "src/backend/tenant-link.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 74,
+        "covered": 70
+      },
+      "lines": {
+        "total": 53,
+        "covered": 53
+      },
+      "functions": {
+        "total": 15,
+        "covered": 15
+      },
+      "branches": {
+        "total": 61,
+        "covered": 55
+      }
+    },
+    "src/backend/tenant-updates.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 5,
+        "covered": 5
+      },
+      "lines": {
+        "total": 4,
+        "covered": 4
+      },
+      "functions": {
+        "total": 2,
+        "covered": 2
+      },
+      "branches": {
+        "total": 12,
+        "covered": 12
+      }
+    },
+    "src/cloudflare/auth.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 252,
+        "covered": 181
+      },
+      "lines": {
+        "total": 183,
+        "covered": 145
+      },
+      "functions": {
+        "total": 24,
+        "covered": 24
+      },
+      "branches": {
+        "total": 290,
+        "covered": 169
+      }
+    },
+    "src/cloudflare/files.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 38,
+        "covered": 32
+      },
+      "lines": {
+        "total": 28,
+        "covered": 26
+      },
+      "functions": {
+        "total": 4,
+        "covered": 4
+      },
+      "branches": {
+        "total": 42,
+        "covered": 35
+      }
+    },
+    "src/cloudflare/mail.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 57,
+        "covered": 42
+      },
+      "lines": {
+        "total": 46,
+        "covered": 36
+      },
+      "functions": {
+        "total": 8,
+        "covered": 8
+      },
+      "branches": {
+        "total": 82,
+        "covered": 50
+      }
+    },
+    "src/cloudflare/pdf.mjs": {
+      "measured": false,
+      "statements": {
+        "total": 10,
+        "covered": 0
+      },
+      "lines": {
+        "total": 8,
+        "covered": 0
+      },
+      "functions": {
+        "total": 4,
+        "covered": 0
+      },
+      "branches": {
+        "total": 0,
+        "covered": 0
+      }
+    },
+    "src/cloudflare/store.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 90,
+        "covered": 81
+      },
+      "lines": {
+        "total": 59,
+        "covered": 57
+      },
+      "functions": {
+        "total": 22,
+        "covered": 18
+      },
+      "branches": {
+        "total": 77,
+        "covered": 67
+      }
+    },
+    "src/cloudflare/worker.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 333,
+        "covered": 233
+      },
+      "lines": {
+        "total": 239,
+        "covered": 188
+      },
+      "functions": {
+        "total": 19,
+        "covered": 12
+      },
+      "branches": {
+        "total": 398,
+        "covered": 260
+      }
+    },
+    "src/frontend/account-menu.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 26,
+        "covered": 19
+      },
+      "lines": {
+        "total": 20,
+        "covered": 14
+      },
+      "functions": {
+        "total": 10,
+        "covered": 9
+      },
+      "branches": {
+        "total": 19,
+        "covered": 15
+      }
+    },
+    "src/frontend/ai-ui.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 78,
+        "covered": 49
+      },
+      "lines": {
+        "total": 18,
+        "covered": 18
+      },
+      "functions": {
+        "total": 23,
+        "covered": 10
+      },
+      "branches": {
+        "total": 120,
+        "covered": 52
+      }
+    },
+    "src/frontend/api.ts": {
+      "measured": true,
+      "statements": {
+        "total": 42,
+        "covered": 27
+      },
+      "lines": {
+        "total": 22,
+        "covered": 14
+      },
+      "functions": {
+        "total": 10,
+        "covered": 8
+      },
+      "branches": {
+        "total": 37,
+        "covered": 17
+      }
+    },
+    "src/frontend/App.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 301,
+        "covered": 259
+      },
+      "lines": {
+        "total": 139,
+        "covered": 122
+      },
+      "functions": {
+        "total": 104,
+        "covered": 79
+      },
+      "branches": {
+        "total": 292,
+        "covered": 257
+      }
+    },
+    "src/frontend/auth.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 113,
+        "covered": 75
+      },
+      "lines": {
+        "total": 62,
+        "covered": 47
+      },
+      "functions": {
+        "total": 18,
+        "covered": 10
+      },
+      "branches": {
+        "total": 108,
+        "covered": 70
+      }
+    },
+    "src/frontend/brand-logo.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 5,
+        "covered": 2
+      },
+      "lines": {
+        "total": 2,
+        "covered": 2
+      },
+      "functions": {
+        "total": 3,
+        "covered": 2
+      },
+      "branches": {
+        "total": 2,
+        "covered": 0
+      }
+    },
+    "src/frontend/business-pdf-link.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 35,
+        "covered": 3
+      },
+      "lines": {
+        "total": 26,
+        "covered": 3
+      },
+      "functions": {
+        "total": 7,
+        "covered": 1
+      },
+      "branches": {
+        "total": 23,
+        "covered": 1
+      }
+    },
+    "src/frontend/context.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 8,
+        "covered": 7
+      },
+      "lines": {
+        "total": 3,
+        "covered": 3
+      },
+      "functions": {
+        "total": 3,
+        "covered": 3
+      },
+      "branches": {
+        "total": 5,
+        "covered": 4
+      }
+    },
+    "src/frontend/contract-ocr.ts": {
+      "measured": true,
+      "statements": {
+        "total": 37,
+        "covered": 31
+      },
+      "lines": {
+        "total": 25,
+        "covered": 24
+      },
+      "functions": {
+        "total": 8,
+        "covered": 3
+      },
+      "branches": {
+        "total": 10,
+        "covered": 6
+      }
+    },
+    "src/frontend/dashboard-date.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 13,
+        "covered": 13
+      },
+      "lines": {
+        "total": 9,
+        "covered": 9
+      },
+      "functions": {
+        "total": 5,
+        "covered": 5
+      },
+      "branches": {
+        "total": 0,
+        "covered": 0
+      }
+    },
+    "src/frontend/install-help.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 28,
+        "covered": 14
+      },
+      "lines": {
+        "total": 19,
+        "covered": 11
+      },
+      "functions": {
+        "total": 9,
+        "covered": 6
+      },
+      "branches": {
+        "total": 14,
+        "covered": 4
+      }
+    },
+    "src/frontend/main.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 7,
+        "covered": 5
+      },
+      "lines": {
+        "total": 4,
+        "covered": 4
+      },
+      "functions": {
+        "total": 4,
+        "covered": 2
+      },
+      "branches": {
+        "total": 2,
+        "covered": 1
+      }
+    },
+    "src/frontend/meter-automatic-panel.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 206,
+        "covered": 121
+      },
+      "lines": {
+        "total": 106,
+        "covered": 73
+      },
+      "functions": {
+        "total": 35,
+        "covered": 19
+      },
+      "branches": {
+        "total": 254,
+        "covered": 135
+      }
+    },
+    "src/frontend/meter-camera.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 161,
+        "covered": 132
+      },
+      "lines": {
+        "total": 64,
+        "covered": 61
+      },
+      "functions": {
+        "total": 23,
+        "covered": 17
+      },
+      "branches": {
+        "total": 89,
+        "covered": 67
+      }
+    },
+    "src/frontend/meter-capture-quality.ts": {
+      "measured": true,
+      "statements": {
+        "total": 20,
+        "covered": 20
+      },
+      "lines": {
+        "total": 12,
+        "covered": 12
+      },
+      "functions": {
+        "total": 6,
+        "covered": 6
+      },
+      "branches": {
+        "total": 16,
+        "covered": 16
+      }
+    },
+    "src/frontend/meter-evidence-capture.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 108,
+        "covered": 89
+      },
+      "lines": {
+        "total": 45,
+        "covered": 42
+      },
+      "functions": {
+        "total": 37,
+        "covered": 30
+      },
+      "branches": {
+        "total": 77,
+        "covered": 52
+      }
+    },
+    "src/frontend/meter-owner-updates.ts": {
+      "measured": true,
+      "statements": {
+        "total": 61,
+        "covered": 54
+      },
+      "lines": {
+        "total": 36,
+        "covered": 36
+      },
+      "functions": {
+        "total": 11,
+        "covered": 10
+      },
+      "branches": {
+        "total": 48,
+        "covered": 39
+      }
+    },
+    "src/frontend/meter-reader-panel.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 222,
+        "covered": 187
+      },
+      "lines": {
+        "total": 91,
+        "covered": 86
+      },
+      "functions": {
+        "total": 59,
+        "covered": 53
+      },
+      "branches": {
+        "total": 226,
+        "covered": 172
+      }
+    },
+    "src/frontend/meter-reading-entry.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 41,
+        "covered": 38
+      },
+      "lines": {
+        "total": 26,
+        "covered": 26
+      },
+      "functions": {
+        "total": 20,
+        "covered": 17
+      },
+      "branches": {
+        "total": 50,
+        "covered": 37
+      }
+    },
+    "src/frontend/meter-submissions-panel.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 324,
+        "covered": 210
+      },
+      "lines": {
+        "total": 122,
+        "covered": 92
+      },
+      "functions": {
+        "total": 103,
+        "covered": 59
+      },
+      "branches": {
+        "total": 332,
+        "covered": 193
+      }
+    },
+    "src/frontend/navigation.ts": {
+      "measured": true,
+      "statements": {
+        "total": 8,
+        "covered": 8
+      },
+      "lines": {
+        "total": 5,
+        "covered": 5
+      },
+      "functions": {
+        "total": 3,
+        "covered": 3
+      },
+      "branches": {
+        "total": 0,
+        "covered": 0
+      }
+    },
+    "src/frontend/occupancy-dialog.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 83,
+        "covered": 60
+      },
+      "lines": {
+        "total": 25,
+        "covered": 23
+      },
+      "functions": {
+        "total": 33,
+        "covered": 21
+      },
+      "branches": {
+        "total": 58,
+        "covered": 31
+      }
+    },
+    "src/frontend/paper-contract-input.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 115,
+        "covered": 95
+      },
+      "lines": {
+        "total": 38,
+        "covered": 36
+      },
+      "functions": {
+        "total": 24,
+        "covered": 19
+      },
+      "branches": {
+        "total": 74,
+        "covered": 49
+      }
+    },
+    "src/frontend/privacy-requests.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 99,
+        "covered": 74
+      },
+      "lines": {
+        "total": 57,
+        "covered": 43
+      },
+      "functions": {
+        "total": 48,
+        "covered": 31
+      },
+      "branches": {
+        "total": 114,
+        "covered": 71
+      }
+    },
+    "src/frontend/property-manager.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 132,
+        "covered": 105
+      },
+      "lines": {
+        "total": 70,
+        "covered": 62
+      },
+      "functions": {
+        "total": 45,
+        "covered": 38
+      },
+      "branches": {
+        "total": 194,
+        "covered": 138
+      }
+    },
+    "src/frontend/property-workspace.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 128,
+        "covered": 103
+      },
+      "lines": {
+        "total": 68,
+        "covered": 60
+      },
+      "functions": {
+        "total": 33,
+        "covered": 32
+      },
+      "branches": {
+        "total": 129,
+        "covered": 79
+      }
+    },
+    "src/frontend/receipt-correction.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 26,
+        "covered": 24
+      },
+      "lines": {
+        "total": 18,
+        "covered": 17
+      },
+      "functions": {
+        "total": 7,
+        "covered": 6
+      },
+      "branches": {
+        "total": 8,
+        "covered": 6
+      }
+    },
+    "src/frontend/room-export.ts": {
+      "measured": true,
+      "statements": {
+        "total": 61,
+        "covered": 60
+      },
+      "lines": {
+        "total": 49,
+        "covered": 49
+      },
+      "functions": {
+        "total": 10,
+        "covered": 9
+      },
+      "branches": {
+        "total": 30,
+        "covered": 24
+      }
+    },
+    "src/frontend/room-summary.ts": {
+      "measured": true,
+      "statements": {
+        "total": 64,
+        "covered": 61
+      },
+      "lines": {
+        "total": 38,
+        "covered": 38
+      },
+      "functions": {
+        "total": 29,
+        "covered": 26
+      },
+      "branches": {
+        "total": 89,
+        "covered": 60
+      }
+    },
+    "src/frontend/tenant-link.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 36,
+        "covered": 28
+      },
+      "lines": {
+        "total": 30,
+        "covered": 27
+      },
+      "functions": {
+        "total": 4,
+        "covered": 4
+      },
+      "branches": {
+        "total": 31,
+        "covered": 20
+      }
+    },
+    "src/frontend/tenant-updates.ts": {
+      "measured": true,
+      "statements": {
+        "total": 51,
+        "covered": 42
+      },
+      "lines": {
+        "total": 40,
+        "covered": 35
+      },
+      "functions": {
+        "total": 9,
+        "covered": 8
+      },
+      "branches": {
+        "total": 30,
+        "covered": 19
+      }
+    },
+    "src/frontend/types.ts": {
+      "measured": true,
+      "statements": {
+        "total": 1,
+        "covered": 1
+      },
+      "lines": {
+        "total": 1,
+        "covered": 1
+      },
+      "functions": {
+        "total": 0,
+        "covered": 0
+      },
+      "branches": {
+        "total": 0,
+        "covered": 0
+      }
+    },
+    "src/frontend/ui.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 138,
+        "covered": 108
+      },
+      "lines": {
+        "total": 52,
+        "covered": 46
+      },
+      "functions": {
+        "total": 38,
+        "covered": 33
+      },
+      "branches": {
+        "total": 175,
+        "covered": 133
+      }
+    },
+    "src/frontend/use-scroll-navigation.ts": {
+      "measured": true,
+      "statements": {
+        "total": 45,
+        "covered": 42
+      },
+      "lines": {
+        "total": 39,
+        "covered": 37
+      },
+      "functions": {
+        "total": 8,
+        "covered": 7
+      },
+      "branches": {
+        "total": 25,
+        "covered": 21
+      }
+    },
+    "src/frontend/workspace-navigation.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 173,
+        "covered": 154
+      },
+      "lines": {
+        "total": 91,
+        "covered": 86
+      },
+      "functions": {
+        "total": 51,
+        "covered": 50
+      },
+      "branches": {
+        "total": 151,
+        "covered": 122
+      }
+    },
+    "src/frontend/workspace-shell.ts": {
+      "measured": true,
+      "statements": {
+        "total": 78,
+        "covered": 68
+      },
+      "lines": {
+        "total": 54,
+        "covered": 52
+      },
+      "functions": {
+        "total": 16,
+        "covered": 15
+      },
+      "branches": {
+        "total": 49,
+        "covered": 38
+      }
+    },
+    "src/shared/contract-rent.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 8,
+        "covered": 8
+      },
+      "lines": {
+        "total": 3,
+        "covered": 3
+      },
+      "functions": {
+        "total": 4,
+        "covered": 4
+      },
+      "branches": {
+        "total": 16,
+        "covered": 16
+      }
+    },
+    "src/shared/contract-screen.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 29,
+        "covered": 29
+      },
+      "lines": {
+        "total": 14,
+        "covered": 14
+      },
+      "functions": {
+        "total": 7,
+        "covered": 7
+      },
+      "branches": {
+        "total": 28,
+        "covered": 26
+      }
+    },
+    "src/shared/file-policy.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 8,
+        "covered": 8
+      },
+      "lines": {
+        "total": 8,
+        "covered": 8
+      },
+      "functions": {
+        "total": 1,
+        "covered": 1
+      },
+      "branches": {
+        "total": 0,
+        "covered": 0
+      }
+    },
+    "src/shared/invoice-comparison.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 58,
+        "covered": 54
+      },
+      "lines": {
+        "total": 29,
+        "covered": 29
+      },
+      "functions": {
+        "total": 12,
+        "covered": 12
+      },
+      "branches": {
+        "total": 128,
+        "covered": 106
+      }
+    },
+    "src/shared/invoice-lines.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 14,
+        "covered": 3
+      },
+      "lines": {
+        "total": 8,
+        "covered": 2
+      },
+      "functions": {
+        "total": 3,
+        "covered": 2
+      },
+      "branches": {
+        "total": 36,
+        "covered": 6
+      }
+    },
+    "src/shared/meter-consumption.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 14,
+        "covered": 13
+      },
+      "lines": {
+        "total": 6,
+        "covered": 6
+      },
+      "functions": {
+        "total": 7,
+        "covered": 7
+      },
+      "branches": {
+        "total": 16,
+        "covered": 15
+      }
+    },
+    "src/shared/meter-image-quality.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 51,
+        "covered": 45
+      },
+      "lines": {
+        "total": 17,
+        "covered": 17
+      },
+      "functions": {
+        "total": 4,
+        "covered": 3
+      },
+      "branches": {
+        "total": 48,
+        "covered": 32
+      }
+    },
+    "src/shared/meter-layout-evidence.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 31,
+        "covered": 16
+      },
+      "lines": {
+        "total": 18,
+        "covered": 10
+      },
+      "functions": {
+        "total": 11,
+        "covered": 9
+      },
+      "branches": {
+        "total": 87,
+        "covered": 58
+      }
+    },
+    "src/shared/notification-preferences.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 17,
+        "covered": 17
+      },
+      "lines": {
+        "total": 12,
+        "covered": 12
+      },
+      "functions": {
+        "total": 4,
+        "covered": 4
+      },
+      "branches": {
+        "total": 23,
+        "covered": 23
+      }
+    },
+    "src/shared/privacy-policy.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 6,
+        "covered": 6
+      },
+      "lines": {
+        "total": 3,
+        "covered": 3
+      },
+      "functions": {
+        "total": 0,
+        "covered": 0
+      },
+      "branches": {
+        "total": 0,
+        "covered": 0
+      }
+    },
+    "src/shared/project-paths.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 16,
+        "covered": 10
+      },
+      "lines": {
+        "total": 9,
+        "covered": 9
+      },
+      "functions": {
+        "total": 1,
+        "covered": 1
+      },
+      "branches": {
+        "total": 17,
+        "covered": 11
+      }
+    },
+    "src/shared/raster-image.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 12,
+        "covered": 9
+      },
+      "lines": {
+        "total": 8,
+        "covered": 7
+      },
+      "functions": {
+        "total": 2,
+        "covered": 1
+      },
+      "branches": {
+        "total": 20,
+        "covered": 15
+      }
+    },
+    "src/shared/service-pricing.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 26,
+        "covered": 25
+      },
+      "lines": {
+        "total": 19,
+        "covered": 19
+      },
+      "functions": {
+        "total": 5,
+        "covered": 5
+      },
+      "branches": {
+        "total": 62,
+        "covered": 49
+      }
+    },
+    "src/shared/utility-pricing.mjs": {
+      "measured": true,
+      "statements": {
+        "total": 12,
+        "covered": 12
+      },
+      "lines": {
+        "total": 9,
+        "covered": 9
+      },
+      "functions": {
+        "total": 2,
+        "covered": 2
+      },
+      "branches": {
+        "total": 22,
+        "covered": 20
+      }
+    },
+    "src/frontend/pages/Assistant.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 153,
+        "covered": 99
+      },
+      "lines": {
+        "total": 50,
+        "covered": 34
+      },
+      "functions": {
+        "total": 53,
+        "covered": 32
+      },
+      "branches": {
+        "total": 167,
+        "covered": 91
+      }
+    },
+    "src/frontend/pages/billing-details.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 96,
+        "covered": 75
+      },
+      "lines": {
+        "total": 48,
+        "covered": 41
+      },
+      "functions": {
+        "total": 32,
+        "covered": 26
+      },
+      "branches": {
+        "total": 117,
+        "covered": 86
+      }
+    },
+    "src/frontend/pages/Core.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 1091,
+        "covered": 913
+      },
+      "lines": {
+        "total": 304,
+        "covered": 276
+      },
+      "functions": {
+        "total": 466,
+        "covered": 380
+      },
+      "branches": {
+        "total": 1140,
+        "covered": 822
+      }
+    },
+    "src/frontend/pages/Dashboard.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 188,
+        "covered": 134
+      },
+      "lines": {
+        "total": 107,
+        "covered": 76
+      },
+      "functions": {
+        "total": 113,
+        "covered": 66
+      },
+      "branches": {
+        "total": 142,
+        "covered": 89
+      }
+    },
+    "src/frontend/pages/Operations.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 820,
+        "covered": 669
+      },
+      "lines": {
+        "total": 177,
+        "covered": 166
+      },
+      "functions": {
+        "total": 332,
+        "covered": 251
+      },
+      "branches": {
+        "total": 896,
+        "covered": 621
+      }
+    },
+    "src/frontend/pages/Tenancy.tsx": {
+      "measured": true,
+      "statements": {
+        "total": 854,
+        "covered": 591
+      },
+      "lines": {
+        "total": 340,
+        "covered": 282
+      },
+      "functions": {
+        "total": 460,
+        "covered": 310
+      },
+      "branches": {
+        "total": 962,
+        "covered": 595
+      }
+    }
+  }
+}

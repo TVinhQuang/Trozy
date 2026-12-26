@@ -1,0 +1,2037 @@
+{
+  "historicCounts": {
+    "Pass": 401,
+    "Blocked": 3
+  },
+  "historic": {
+    "UC01-TC02": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC06-TC02": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC06-TC05": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC02-TC02": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC02-TC06": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC06-TC01": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC06-TC03": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC02-TC08": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC03-TC05": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC04-TC05": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC04-TC03": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC04-TC02": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC05-TC01": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC05-TC02": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC05-TC03": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC05-TC05": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC05-TC06": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC05-TC07": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC07-TC01": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC07-TC05": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC07-TC03": {
+      "driver": "accounts",
+      "status": "Pass"
+    },
+    "UC08-TC01": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC08-TC02": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC08-TC05": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC08-TC03": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC12-TC07": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC12-TC06": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC12-TC05": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC12-TC02": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC13-TC01": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC13-TC05": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC13-TC03": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC12-TC03": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC12-TC01": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC13-TC02": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC09-TC02": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC65-TC02": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC09-TC05": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC65-TC05": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC09-TC01": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC65-TC03": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC30-TC02": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC30-TC05": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC49-TC06": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC49-TC02": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC49-TC05": {
+      "driver": "property",
+      "status": "Pass"
+    },
+    "UC58-TC01": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC58-TC02": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC58-TC03": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC58-TC06": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC60-TC01": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC60-TC05": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC60-TC02": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC61-TC01": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC61-TC03": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC61-TC06": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC61-TC05": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC56-TC01": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC57-TC01": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC57-TC02": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC56-TC06": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC25-TC02": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC25-TC05": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC42-TC02": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC42-TC03": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC40-TC01": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC40-TC03": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC40-TC02": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC42-TC06": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC42-TC08": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC66-TC05": {
+      "driver": "operations",
+      "status": "Pass"
+    },
+    "UC20-TC03": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC20-TC06": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC20-TC01": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC20-TC07": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC20-TC02": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC24-TC01": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC24-TC06": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC21-TC01": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC21-TC02": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC21-TC03": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC21-TC06": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC32-TC07": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC26-TC02": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC26-TC03": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC27-TC02": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC32-TC03": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC32-TC05": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC32-TC06": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC45-TC01": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC45-TC05": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC45-TC07": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC45-TC02": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC47-TC02": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC46-TC03": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC47-TC03": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC47-TC05": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC47-TC06": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC48-TC01": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC48-TC03": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC53-TC01": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC53-TC03": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC55-TC01": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC22-TC01": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC22-TC02": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC22-TC05": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC22-TC06": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC51-TC07": {
+      "driver": "rent",
+      "status": "Pass"
+    },
+    "UC03-TC01": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC03-TC04": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC11-TC03": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC44-TC01": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC14-TC02": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC14-TC03": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC14-TC05": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC14-TC06": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC29-TC01": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC29-TC03": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC29-TC05": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC63-TC02": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC63-TC03": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC63-TC01": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC63-TC05": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC34-TC05": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC69-TC01": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC69-TC05": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC69-TC03": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC69-TC02": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC59-TC02": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC59-TC05": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC43-TC02": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC43-TC03": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC43-TC05": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC62-TC03": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC62-TC01": {
+      "driver": "ui",
+      "status": "Pass"
+    },
+    "UC10-TC01": {
+      "driver": "interfaces",
+      "status": "Pass"
+    },
+    "UC10-TC03": {
+      "driver": "interfaces",
+      "status": "Pass"
+    },
+    "UC10-TC05": {
+      "driver": "interfaces",
+      "status": "Pass"
+    },
+    "UC66-TC01": {
+      "driver": "interfaces",
+      "status": "Pass"
+    },
+    "UC66-TC03": {
+      "driver": "interfaces",
+      "status": "Pass"
+    },
+    "UC66-TC06": {
+      "driver": "interfaces",
+      "status": "Pass"
+    },
+    "UC66-TC02": {
+      "driver": "interfaces",
+      "status": "Pass"
+    },
+    "UC34-TC01": {
+      "driver": "interfaces",
+      "status": "Pass"
+    },
+    "UC34-TC03": {
+      "driver": "interfaces",
+      "status": "Pass"
+    },
+    "UC55-TC02": {
+      "driver": "interfaces",
+      "status": "Pass"
+    },
+    "UC45-TC03": {
+      "driver": "interfaces",
+      "status": "Pass"
+    },
+    "UC44-TC06": {
+      "driver": "interfaces",
+      "status": "Pass"
+    },
+    "UC11-TC02": {
+      "driver": "interfaces",
+      "status": "Pass"
+    },
+    "UC44-TC02": {
+      "driver": "interfaces",
+      "status": "Pass"
+    },
+    "UC01-TC03": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC18-TC01": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC18-TC02": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC18-TC05": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC18-TC07": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC31-TC03": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC55-TC05": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC53-TC05": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC15-TC01": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC15-TC05": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC15-TC07": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC15-TC02": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC19-TC03": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC35-TC01": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC35-TC03": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC56-TC03": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC56-TC02": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC56-TC05": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC57-TC05": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC50-TC01": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC50-TC02": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC50-TC03": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC50-TC05": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC51-TC06": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC51-TC01": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC51-TC02": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC68-TC02": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC68-TC03": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC68-TC05": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC68-TC06": {
+      "driver": "stay",
+      "status": "Pass"
+    },
+    "UC38-TC01": {
+      "driver": "settlement",
+      "status": "Pass"
+    },
+    "UC38-TC03": {
+      "driver": "settlement",
+      "status": "Pass"
+    },
+    "UC41-TC02": {
+      "driver": "settlement",
+      "status": "Pass"
+    },
+    "UC52-TC02": {
+      "driver": "settlement",
+      "status": "Pass"
+    },
+    "UC52-TC06": {
+      "driver": "settlement",
+      "status": "Pass"
+    },
+    "UC41-TC01": {
+      "driver": "settlement",
+      "status": "Pass"
+    },
+    "UC41-TC03": {
+      "driver": "settlement",
+      "status": "Pass"
+    },
+    "UC41-TC05": {
+      "driver": "settlement",
+      "status": "Pass"
+    },
+    "UC41-TC06": {
+      "driver": "settlement",
+      "status": "Pass"
+    },
+    "UC41-TC08": {
+      "driver": "settlement",
+      "status": "Pass"
+    },
+    "UC52-TC05": {
+      "driver": "settlement",
+      "status": "Pass"
+    },
+    "UC52-TC07": {
+      "driver": "settlement",
+      "status": "Pass"
+    },
+    "UC52-TC08": {
+      "driver": "settlement",
+      "status": "Pass"
+    },
+    "UC67-TC01": {
+      "driver": "records",
+      "status": "Pass"
+    },
+    "UC67-TC06": {
+      "driver": "records",
+      "status": "Pass"
+    },
+    "UC67-TC10": {
+      "driver": "records",
+      "status": "Pass"
+    },
+    "UC67-TC02": {
+      "driver": "records",
+      "status": "Pass"
+    },
+    "UC67-TC05": {
+      "driver": "records",
+      "status": "Pass"
+    },
+    "UC67-TC07": {
+      "driver": "records",
+      "status": "Pass"
+    },
+    "UC67-TC09": {
+      "driver": "records",
+      "status": "Pass"
+    },
+    "UC67-TC03": {
+      "driver": "records",
+      "status": "Pass"
+    },
+    "UC67-TC13": {
+      "driver": "records",
+      "status": "Pass"
+    },
+    "UC17-TC02": {
+      "driver": "records",
+      "status": "Pass"
+    },
+    "UC17-TC05": {
+      "driver": "records",
+      "status": "Pass"
+    },
+    "UC17-TC01": {
+      "driver": "records",
+      "status": "Pass"
+    },
+    "UC17-TC03": {
+      "driver": "records",
+      "status": "Pass"
+    },
+    "UC17-TC06": {
+      "driver": "records",
+      "status": "Pass"
+    },
+    "UC17-TC08": {
+      "driver": "records",
+      "status": "Pass"
+    },
+    "UC71-TC01": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC71-TC05": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC72-TC01": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC72-TC05": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC72-TC06": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC72-TC03": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC71-TC02": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC71-TC06": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC53-TC02": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC73-TC01": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC73-TC02": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC73-TC03": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC73-TC05": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC70-TC02": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC27-TC05": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC27-TC07": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC70-TC05": {
+      "driver": "assistance",
+      "status": "Pass"
+    },
+    "UC11-TC01": {
+      "driver": "views",
+      "status": "Pass"
+    },
+    "UC14-TC01": {
+      "driver": "views",
+      "status": "Pass"
+    },
+    "UC23-TC01": {
+      "driver": "views",
+      "status": "Pass"
+    },
+    "UC23-TC02": {
+      "driver": "views",
+      "status": "Pass"
+    },
+    "UC23-TC05": {
+      "driver": "views",
+      "status": "Pass"
+    },
+    "UC31-TC01": {
+      "driver": "views",
+      "status": "Pass"
+    },
+    "UC31-TC05": {
+      "driver": "views",
+      "status": "Pass"
+    },
+    "UC31-TC02": {
+      "driver": "views",
+      "status": "Pass"
+    },
+    "UC36-TC02": {
+      "driver": "views",
+      "status": "Pass"
+    },
+    "UC36-TC03": {
+      "driver": "views",
+      "status": "Pass"
+    },
+    "UC36-TC05": {
+      "driver": "views",
+      "status": "Pass"
+    },
+    "UC36-TC06": {
+      "driver": "views",
+      "status": "Pass"
+    },
+    "UC62-TC05": {
+      "driver": "views",
+      "status": "Pass"
+    },
+    "UC62-TC06": {
+      "driver": "views",
+      "status": "Pass"
+    },
+    "UC34-TC02": {
+      "driver": "views",
+      "status": "Pass"
+    },
+    "UC27-TC01": {
+      "driver": "billing",
+      "status": "Pass"
+    },
+    "UC27-TC06": {
+      "driver": "billing",
+      "status": "Pass"
+    },
+    "UC26-TC01": {
+      "driver": "billing",
+      "status": "Pass"
+    },
+    "UC26-TC05": {
+      "driver": "billing",
+      "status": "Pass"
+    },
+    "UC60-TC03": {
+      "driver": "billing",
+      "status": "Pass"
+    },
+    "UC60-TC06": {
+      "driver": "billing",
+      "status": "Pass"
+    },
+    "UC30-TC01": {
+      "driver": "billing",
+      "status": "Pass"
+    },
+    "UC35-TC02": {
+      "driver": "billing",
+      "status": "Pass"
+    },
+    "UC57-TC03": {
+      "driver": "billing",
+      "status": "Pass"
+    },
+    "UC30-TC06": {
+      "driver": "billing",
+      "status": "Pass"
+    },
+    "UC42-TC05": {
+      "driver": "billing",
+      "status": "Pass"
+    },
+    "UC42-TC07": {
+      "driver": "billing",
+      "status": "Pass"
+    },
+    "UC01-TC04": {
+      "driver": "follow",
+      "status": "Pass"
+    },
+    "UC02-TC03": {
+      "driver": "follow",
+      "status": "Pass"
+    },
+    "UC02-TC04": {
+      "driver": "follow",
+      "status": "Pass"
+    },
+    "UC05-TC04": {
+      "driver": "follow",
+      "status": "Pass"
+    },
+    "UC05-TC08": {
+      "driver": "follow",
+      "status": "Pass"
+    },
+    "UC04-TC04": {
+      "driver": "follow",
+      "status": "Pass"
+    },
+    "UC19-TC01": {
+      "driver": "follow",
+      "status": "Pass"
+    },
+    "UC19-TC05": {
+      "driver": "follow",
+      "status": "Pass"
+    },
+    "UC19-TC02": {
+      "driver": "follow",
+      "status": "Pass"
+    },
+    "UC25-TC01": {
+      "driver": "follow",
+      "status": "Pass"
+    },
+    "UC25-TC03": {
+      "driver": "follow",
+      "status": "Pass"
+    },
+    "UC24-TC03": {
+      "driver": "follow",
+      "status": "Pass"
+    },
+    "UC24-TC05": {
+      "driver": "follow",
+      "status": "Pass"
+    },
+    "UC22-TC07": {
+      "driver": "follow",
+      "status": "Pass"
+    },
+    "UC51-TC05": {
+      "driver": "follow",
+      "status": "Pass"
+    },
+    "UC28-TC06": {
+      "driver": "cycles",
+      "status": "Pass"
+    },
+    "UC54-TC02": {
+      "driver": "cycles",
+      "status": "Pass"
+    },
+    "UC54-TC05": {
+      "driver": "cycles",
+      "status": "Pass"
+    },
+    "UC54-TC01": {
+      "driver": "cycles",
+      "status": "Pass"
+    },
+    "UC54-TC03": {
+      "driver": "cycles",
+      "status": "Pass"
+    },
+    "UC16-TC02": {
+      "driver": "paper",
+      "status": "Pass"
+    },
+    "UC16-TC03": {
+      "driver": "paper",
+      "status": "Pass"
+    },
+    "UC16-TC05": {
+      "driver": "paper",
+      "status": "Pass"
+    },
+    "UC16-TC07": {
+      "driver": "paper",
+      "status": "Pass"
+    },
+    "UC16-TC09": {
+      "driver": "paper",
+      "status": "Pass"
+    },
+    "UC15-TC06": {
+      "driver": "paper",
+      "status": "Pass"
+    },
+    "UC16-TC06": {
+      "driver": "paper",
+      "status": "Pass"
+    },
+    "UC15-TC09": {
+      "driver": "paper",
+      "status": "Pass"
+    },
+    "UC15-TC03": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC58-TC05": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC59-TC01": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC65-TC01": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC68-TC01": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC49-TC01": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC49-TC03": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC46-TC01": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC46-TC06": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC48-TC02": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC48-TC05": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC30-TC03": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC47-TC01": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC47-TC07": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC32-TC01": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC72-TC02": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC71-TC03": {
+      "driver": "scenarios",
+      "status": "Pass"
+    },
+    "UC41-TC09": {
+      "driver": "closeout",
+      "status": "Pass"
+    },
+    "UC32-TC08": {
+      "driver": "closeout",
+      "status": "Pass"
+    },
+    "UC41-TC07": {
+      "driver": "closeout",
+      "status": "Pass"
+    },
+    "UC52-TC03": {
+      "driver": "closeout",
+      "status": "Pass"
+    },
+    "UC52-TC01": {
+      "driver": "closeout",
+      "status": "Pass"
+    },
+    "UC08-TC06": {
+      "driver": "walk",
+      "status": "Pass"
+    },
+    "UC09-TC03": {
+      "driver": "walk",
+      "status": "Pass"
+    },
+    "UC38-TC02": {
+      "driver": "walk",
+      "status": "Pass"
+    },
+    "UC38-TC05": {
+      "driver": "walk",
+      "status": "Pass"
+    },
+    "UC40-TC05": {
+      "driver": "walk",
+      "status": "Pass"
+    },
+    "UC22-TC03": {
+      "driver": "walk",
+      "status": "Pass"
+    },
+    "UC23-TC03": {
+      "driver": "walk",
+      "status": "Pass"
+    },
+    "UC24-TC02": {
+      "driver": "walk",
+      "status": "Pass"
+    },
+    "UC29-TC02": {
+      "driver": "walk",
+      "status": "Pass"
+    },
+    "UC35-TC05": {
+      "driver": "walk",
+      "status": "Pass"
+    },
+    "UC07-TC02": {
+      "driver": "walk",
+      "status": "Pass"
+    },
+    "UC10-TC02": {
+      "driver": "remaining",
+      "status": "Pass"
+    },
+    "UC62-TC02": {
+      "driver": "remaining",
+      "status": "Pass"
+    },
+    "UC68-TC08": {
+      "driver": "remaining",
+      "status": "Pass"
+    },
+    "UC68-TC07": {
+      "driver": "remaining",
+      "status": "Pass"
+    },
+    "UC20-TC08": {
+      "driver": "remaining",
+      "status": "Pass"
+    },
+    "UC20-TC05": {
+      "driver": "remaining",
+      "status": "Pass"
+    },
+    "UC21-TC05": {
+      "driver": "remaining",
+      "status": "Pass"
+    },
+    "UC15-TC08": {
+      "driver": "remaining",
+      "status": "Pass"
+    },
+    "UC11-TC05": {
+      "driver": "remaining",
+      "status": "Pass"
+    },
+    "UC44-TC05": {
+      "driver": "remaining",
+      "status": "Pass"
+    },
+    "UC55-TC03": {
+      "driver": "remaining",
+      "status": "Pass"
+    },
+    "UC45-TC06": {
+      "driver": "business",
+      "status": "Pass"
+    },
+    "UC46-TC02": {
+      "driver": "business",
+      "status": "Pass"
+    },
+    "UC46-TC05": {
+      "driver": "business",
+      "status": "Pass"
+    },
+    "UC17-TC07": {
+      "driver": "business",
+      "status": "Pass"
+    },
+    "UC42-TC01": {
+      "driver": "business",
+      "status": "Pass"
+    },
+    "UC43-TC01": {
+      "driver": "business",
+      "status": "Pass"
+    },
+    "UC36-TC01": {
+      "driver": "business",
+      "status": "Blocked"
+    },
+    "UC32-TC02": {
+      "driver": "business",
+      "status": "Pass"
+    },
+    "UC03-TC02": {
+      "driver": "finalflows",
+      "status": "Pass"
+    },
+    "UC51-TC03": {
+      "driver": "finalflows",
+      "status": "Pass"
+    },
+    "UC61-TC02": {
+      "driver": "finalflows",
+      "status": "Pass"
+    },
+    "UC70-TC03": {
+      "driver": "finalflows",
+      "status": "Pass"
+    },
+    "UC59-TC03": {
+      "driver": "finalflows",
+      "status": "Pass"
+    },
+    "UC67-TC08": {
+      "driver": "finalflows",
+      "status": "Pass"
+    },
+    "UC44-TC03": {
+      "driver": "finalflows",
+      "status": "Pass"
+    },
+    "UC28-TC07": {
+      "driver": "finalflows",
+      "status": "Blocked"
+    },
+    "UC01-TC06": {
+      "driver": "finalflows",
+      "status": "Blocked"
+    },
+    "UC08-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC09-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC10-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC11-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC12-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC13-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC14-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC15-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC16-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC17-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC19-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC20-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC21-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC22-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC23-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC24-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC25-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC26-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC27-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC28-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC29-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC30-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC31-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC32-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC34-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC35-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC36-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC38-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC40-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC41-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC42-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC43-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC44-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC45-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC46-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC47-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC48-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC49-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC50-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC51-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC52-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC53-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC54-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC55-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC56-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC57-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC58-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC59-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC60-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC61-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC62-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC65-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC66-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC67-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC68-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC69-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC70-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC71-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC72-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC73-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC06-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC07-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC18-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    },
+    "UC63-TC04": {
+      "driver": "authorization",
+      "status": "Pass"
+    }
+  },
+  "additional": {
+    "extra": [
+      {
+        "id": "01.01 02.01 03.03",
+        "passed": true
+      },
+      {
+        "id": "01.05",
+        "passed": true
+      },
+      {
+        "id": "04.01",
+        "passed": true
+      },
+      {
+        "id": "02.05 02.07",
+        "passed": true
+      },
+      {
+        "id": "18.06",
+        "passed": true
+      },
+      {
+        "id": "18.03",
+        "passed": true
+      },
+      {
+        "id": "29.06",
+        "passed": true
+      },
+      {
+        "id": "27.08",
+        "passed": true
+      },
+      {
+        "id": "29.06",
+        "passed": true
+      },
+      {
+        "id": "27.08",
+        "passed": true
+      },
+      {
+        "id": "33.06",
+        "passed": true
+      },
+      {
+        "id": "33.01",
+        "passed": true
+      },
+      {
+        "id": "33.05",
+        "passed": true
+      },
+      {
+        "id": "33.02",
+        "passed": true
+      },
+      {
+        "id": "33.04",
+        "passed": true
+      },
+      {
+        "id": "33.07",
+        "passed": true
+      },
+      {
+        "id": "39.06",
+        "passed": true
+      },
+      {
+        "id": "39.02",
+        "passed": true
+      },
+      {
+        "id": "37.06 39.07",
+        "passed": true
+      },
+      {
+        "id": "37.04",
+        "passed": true
+      },
+      {
+        "id": "37.08",
+        "passed": true
+      },
+      {
+        "id": "37.05 39.05",
+        "passed": true
+      },
+      {
+        "id": "37.02",
+        "passed": true
+      },
+      {
+        "id": "37.07",
+        "passed": true
+      },
+      {
+        "id": "37.01",
+        "passed": true
+      },
+      {
+        "id": "39.08",
+        "passed": true
+      },
+      {
+        "id": "39.03",
+        "passed": true
+      },
+      {
+        "id": "39.04",
+        "passed": true
+      },
+      {
+        "id": "37.03",
+        "passed": true
+      },
+      {
+        "id": "60.03 60.06",
+        "passed": true
+      },
+      {
+        "id": "70.01",
+        "passed": true
+      }
+    ],
+    "paper2": [
+      {
+        "id": "16.08",
+        "passed": true
+      },
+      {
+        "id": "16.10",
+        "passed": true
+      },
+      {
+        "id": "16.01",
+        "passed": true
+      }
+    ],
+    "exit": [
+      {
+        "id": "52.10",
+        "passed": true
+      },
+      {
+        "id": "67.12",
+        "passed": true
+      },
+      {
+        "id": "67.11",
+        "passed": true
+      }
+    ],
+    "baseline": [
+      {
+        "id": "70.01",
+        "passed": true
+      }
+    ],
+    "race": [
+      {
+        "id": "UC29-past-empty",
+        "passed": true
+      },
+      {
+        "id": "UC30-UC33-preview",
+        "passed": true
+      },
+      {
+        "id": "UC30-repeat-charge",
+        "passed": true
+      },
+      {
+        "id": "UC61-late-retry",
+        "passed": true
+      },
+      {
+        "id": "UC30-UI-retry",
+        "passed": true
+      },
+      {
+        "id": "UC72-room",
+        "passed": true
+      }
+    ],
+    "wk": [
+      {
+        "id": "UC29-past-empty",
+        "passed": true
+      },
+      {
+        "id": "UC30-UC33-preview",
+        "passed": true
+      },
+      {
+        "id": "UC30-repeat-charge",
+        "passed": true
+      },
+      {
+        "id": "UC61-late-retry",
+        "passed": true
+      },
+      {
+        "id": "UC30-UI-retry",
+        "passed": true
+      },
+      {
+        "id": "UC72-room",
+        "passed": true
+      }
+    ]
+  },
+  "passedChecks": {
+    "legacy-booking": [
+      "show-new-booking",
+      "cancel-propagated-after-two-polls",
+      "hidden-after-reload",
+      "cancelled-after-reload",
+      "exact-and-adjacent",
+      "page-errors"
+    ],
+    "legacy-bounds": [
+      "valid-ticket-does-not-widen-dashboard",
+      "sixty-minute-limit",
+      "no-deposit-below-zero",
+      "one-receipt-same-id",
+      "page-errors"
+    ],
+    "legacy-draft": [
+      "draft-one-room",
+      "no-retarget-to-entire-site",
+      "no-untargeted-debt-draft-when-paid",
+      "no-delivery-attempt",
+      "page-errors"
+    ],
+    "legacy-flows": [
+      "dashboard-width",
+      "http-assistant-room",
+      "all-invalid-exports-blocked",
+      "invalid-range-csv",
+      "missing-date-exports-blocked",
+      "same-day-exports-enabled",
+      "credit-retry",
+      "no-extra-cash",
+      "keep-invoice-dialog",
+      "body-unlocked",
+      "no-wrong-review",
+      "page-errors"
+    ],
+    "legacy-independent": [
+      "matching-report",
+      "nonempty-financial-data",
+      "print-valid-only",
+      "no-invalid-data",
+      "saved-before-loss",
+      "changed-amount",
+      "single-attachment",
+      "restore-inner-focus",
+      "restore-outer-focus",
+      "page-errors"
+    ],
+    "legacy-ledger": [
+      "preserve-new-amount",
+      "invalid-period-blocked",
+      "valid-period-has-data",
+      "cashflow",
+      "allocation-label-and-value",
+      "page-errors"
+    ],
+    "legacy-lifecycle": [
+      "past-user-booking",
+      "booking-retry",
+      "available-second-slot",
+      "adjacent-booking",
+      "cancel",
+      "same-tenant-same-time",
+      "released-slot",
+      "three-for-two",
+      "bad-clock",
+      "closed-reply",
+      "reopen",
+      "owner-response",
+      "page-errors"
+    ],
+    "legacy-money": [
+      "one-deposit-refund",
+      "one-deposit-deduction",
+      "one-deposit-receipt",
+      "no-deposit-action-for-tenant",
+      "over-balance",
+      "same-form-ack-lost",
+      "page-errors"
+    ],
+    "legacy-retry": [
+      "cash-receipt",
+      "cash-refund",
+      "ledger-labels",
+      "manual-expense",
+      "reply",
+      "ticket",
+      "repair-edit",
+      "one-escape",
+      "restore-scroll",
+      "review-not-reopened",
+      "page-errors"
+    ],
+    "legacy-sync": [
+      "new-deposit-total-visible",
+      "owner-reloaded",
+      "tenant-live-deposit",
+      "page-errors"
+    ]
+  },
+  "questions": [
+    {
+      "question": "Công nợ phòng 101 tháng 10/2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng 101 tháng 10/2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng 102 tháng 10/2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng 101 tháng 10/2026",
+      "pass": true
+    },
+    {
+      "question": "Còn phòng 102 thì sao?",
+      "pass": true
+    },
+    {
+      "question": "Còn tháng 9/2026 thì sao?",
+      "pass": true
+    },
+    {
+      "question": "Công nợ tất cả các phòng tháng 10/2026",
+      "pass": true
+    },
+    {
+      "question": "Phòng trống",
+      "pass": true
+    },
+    {
+      "question": "Phòng nào còn trống?",
+      "pass": true
+    },
+    {
+      "question": "Công nợ P 101 tháng 10/2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng #101 tháng 10/2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng số: 101 tháng 10/2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng 101A tháng 10/2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng 00101 tháng 10/2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng 101 hoặc 102 tháng 10/2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng 101 đến 102 tháng 10/2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng 101 + 102 tháng 10/2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng 101 T9/2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng 101 09-2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng 101 tháng 9 năm 2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng 101 kỳ 09/2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng 101 từ tháng 9 đến tháng 10/2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng 101 tháng 10/2026 và 09/2026",
+      "pass": true
+    },
+    {
+      "question": "Công nợ phòng 101 tháng 02/0000",
+      "pass": true
+    }
+  ]
+}

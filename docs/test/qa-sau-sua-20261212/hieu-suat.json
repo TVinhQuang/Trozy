@@ -1,0 +1,406 @@
+{
+  "chrome": "158.0.8127.108",
+  "ghiChu": "Đơn vị ms và byte. baseline và dist là hai bản dựng cũ và mới cùng máy. cold đo đăng nhập, first là lần mở Hóa đơn đầu tiên, warm và filter là năm mẫu đổi trang và lọc Quá hạn. Các cặp trong bootstrap, updates gồm thời gian và số byte.",
+  "network": {
+    "latency": 120,
+    "throughput": 210000,
+    "cpu": 4
+  },
+  "cold": [
+    {
+      "build": "baseline",
+      "login": 4547,
+      "lcp": 4644,
+      "bootstrap": 4373,
+      "js": 695141,
+      "dash": 761,
+      "bootstrapCount": 2
+    },
+    {
+      "build": "dist",
+      "login": 2434,
+      "lcp": 2596,
+      "bootstrap": 2258,
+      "js": 312949,
+      "dash": 671,
+      "bootstrapCount": 1
+    },
+    {
+      "build": "dist",
+      "login": 2479,
+      "lcp": 2616,
+      "bootstrap": 2288,
+      "js": 312949,
+      "dash": 686,
+      "bootstrapCount": 1
+    },
+    {
+      "build": "baseline",
+      "login": 4561,
+      "lcp": 4656,
+      "bootstrap": 4387,
+      "js": 695141,
+      "dash": 793,
+      "bootstrapCount": 2
+    },
+    {
+      "build": "baseline",
+      "login": 4493,
+      "lcp": 4596,
+      "bootstrap": 4324,
+      "js": 695141,
+      "dash": 798,
+      "bootstrapCount": 2
+    },
+    {
+      "build": "dist",
+      "login": 2430,
+      "lcp": 2576,
+      "bootstrap": 2263,
+      "js": 312949,
+      "dash": 700,
+      "bootstrapCount": 1
+    }
+  ],
+  "lists": [
+    {
+      "build": "baseline",
+      "size": 13,
+      "first": 14,
+      "warm": [
+        15,
+        7,
+        6,
+        6,
+        6
+      ],
+      "filter": [
+        13,
+        14,
+        10,
+        12,
+        14
+      ],
+      "rows": 13,
+      "dom": 579,
+      "warmMedian": 6,
+      "filterMedian": 13
+    },
+    {
+      "build": "baseline",
+      "size": 373,
+      "first": 64,
+      "warm": [
+        99,
+        87,
+        83,
+        78,
+        83
+      ],
+      "filter": [
+        15,
+        10,
+        8,
+        13,
+        8
+      ],
+      "rows": 373,
+      "dom": 6339,
+      "warmMedian": 83,
+      "filterMedian": 10
+    },
+    {
+      "build": "baseline",
+      "size": 1213,
+      "first": 189,
+      "warm": [
+        167,
+        153,
+        153,
+        155,
+        148
+      ],
+      "filter": [
+        21,
+        21,
+        16,
+        16,
+        16
+      ],
+      "rows": 1213,
+      "dom": 19779,
+      "warmMedian": 153,
+      "filterMedian": 16
+    },
+    {
+      "build": "dist",
+      "size": 13,
+      "first": 33,
+      "warm": [
+        14,
+        11,
+        11,
+        11,
+        8
+      ],
+      "filter": [
+        13,
+        11,
+        11,
+        11,
+        8
+      ],
+      "rows": 13,
+      "dom": 590,
+      "warmMedian": 11,
+      "filterMedian": 11
+    },
+    {
+      "build": "dist",
+      "size": 373,
+      "first": 39,
+      "warm": [
+        14,
+        11,
+        15,
+        14,
+        9
+      ],
+      "filter": [
+        13,
+        11,
+        13,
+        13,
+        12
+      ],
+      "rows": 20,
+      "dom": 706,
+      "warmMedian": 14,
+      "filterMedian": 13
+    },
+    {
+      "build": "dist",
+      "size": 1213,
+      "first": 35,
+      "warm": [
+        11,
+        9,
+        9,
+        14,
+        14
+      ],
+      "filter": [
+        14,
+        8,
+        10,
+        13,
+        14
+      ],
+      "rows": 20,
+      "dom": 706,
+      "warmMedian": 11,
+      "filterMedian": 13
+    }
+  ],
+  "requests": [
+    {
+      "count": 13,
+      "bootstrap": [
+        [
+          5,
+          31681
+        ],
+        [
+          4,
+          31681
+        ],
+        [
+          5,
+          31681
+        ],
+        [
+          4,
+          31681
+        ],
+        [
+          6,
+          31681
+        ],
+        [
+          5,
+          31681
+        ],
+        [
+          4,
+          31681
+        ]
+      ],
+      "updates": [
+        [
+          3,
+          79
+        ],
+        [
+          3,
+          79
+        ],
+        [
+          3,
+          79
+        ],
+        [
+          4,
+          79
+        ],
+        [
+          4,
+          79
+        ],
+        [
+          3,
+          79
+        ],
+        [
+          3,
+          79
+        ]
+      ],
+      "bootMs": 5,
+      "updatesMs": 3
+    },
+    {
+      "count": 373,
+      "bootstrap": [
+        [
+          12,
+          130541
+        ],
+        [
+          10,
+          130541
+        ],
+        [
+          10,
+          130541
+        ],
+        [
+          11,
+          130541
+        ],
+        [
+          11,
+          130541
+        ],
+        [
+          10,
+          130541
+        ],
+        [
+          10,
+          130541
+        ]
+      ],
+      "updates": [
+        [
+          5,
+          79
+        ],
+        [
+          4,
+          79
+        ],
+        [
+          4,
+          79
+        ],
+        [
+          4,
+          79
+        ],
+        [
+          5,
+          79
+        ],
+        [
+          5,
+          79
+        ],
+        [
+          4,
+          79
+        ]
+      ],
+      "bootMs": 10,
+      "updatesMs": 4
+    },
+    {
+      "count": 1213,
+      "bootstrap": [
+        [
+          27,
+          362171
+        ],
+        [
+          28,
+          362171
+        ],
+        [
+          24,
+          362171
+        ],
+        [
+          29,
+          362171
+        ],
+        [
+          22,
+          362171
+        ],
+        [
+          23,
+          362171
+        ],
+        [
+          23,
+          362171
+        ]
+      ],
+      "updates": [
+        [
+          9,
+          79
+        ],
+        [
+          9,
+          79
+        ],
+        [
+          9,
+          79
+        ],
+        [
+          11,
+          79
+        ],
+        [
+          11,
+          79
+        ],
+        [
+          8,
+          79
+        ],
+        [
+          9,
+          79
+        ]
+      ],
+      "bootMs": 24,
+      "updatesMs": 9
+    }
+  ],
+  "excel": {
+    "cell": 4907345500,
+    "total": 4907345500
+  }
+}

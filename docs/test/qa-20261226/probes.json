@@ -1,0 +1,1250 @@
+{
+  "api": [
+    {
+      "name": "A01 UC27/32/33 · sửa điện sau khi lưu nháp",
+      "status": "Fail",
+      "observed": {
+        "first": 4100000,
+        "changed": 1452,
+        "expected": 4135000,
+        "preview": 4100000,
+        "status": 200,
+        "billed": 1442,
+        "total": 4100000,
+        "finalReading": 1452
+      },
+      "trace": [
+        [
+          "chu",
+          "POST",
+          "readings",
+          201
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-draft",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-unlock",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "readings/rea_0c3b4ca2a6cc4db794",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "readings/rea_0c3b4ca2a6cc4db794",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "A02 UC27 · sửa kỳ trước khi kỳ sau đã chốt",
+      "status": "Fail",
+      "observed": {
+        "novClose": 1452,
+        "decOpen": 1442,
+        "bothConfirmed": true,
+        "status": 200
+      },
+      "trace": [
+        [
+          "chu",
+          "POST",
+          "readings",
+          201
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "readings",
+          201
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-unlock",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "readings/rea_a8b67a5847ab416a95",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "readings/rea_7fd327c035a549709e",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "A03 UC32/52 · hóa đơn thường sau hóa đơn cuối cùng kỳ",
+      "status": "Fail",
+      "observed": {
+        "final": 3819000,
+        "second": 3819000,
+        "secondStatus": 200,
+        "tenantBills": [
+          [
+            true,
+            3819000
+          ],
+          [
+            false,
+            3819000
+          ]
+        ]
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-end",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "handovers/han_434f682a12114b3884",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "thue",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "A04 UC22/52 · lập hóa đơn cuối sai tháng bàn giao",
+      "status": "Fail",
+      "observed": {
+        "agreed": "2026-12-31",
+        "period": "2026-11",
+        "total": 3819000,
+        "status": 200
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-end",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "handovers/han_20b7724bc14f4a899c",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "A05 UC22/41/52 · tạo nợ mới sau đóng lượt thuê",
+      "status": "Fail",
+      "observed": {
+        "contract": "ended",
+        "prior": "all settled",
+        "newDebt": 3789000,
+        "period": "2026-11",
+        "status": 200,
+        "tenantSaw": true
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-end",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "handovers/han_5d585f900036457f89",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD_957a64bcde4d4632b9",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-create",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/deposit-settlement-respond",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-refund",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/tenancy-close",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "thue",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "A06 UC32/33 · phát hành cùng một nháp tại hai cửa sổ",
+      "status": "Pass",
+      "observed": {
+        "statuses": [
+          200,
+          400
+        ],
+        "visible": 1
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-draft",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          400
+        ],
+        [
+          "thue",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "A07 UC21/32 · tăng giá giữa kỳ",
+      "status": "Pass",
+      "observed": {
+        "noAgreedRent": 400,
+        "explicit": 3623456,
+        "next": 3800000
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-renew",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          400
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "A08 UC37/39 · gửi lặp báo chuyển và ghi thu một phần",
+      "status": "Pass",
+      "observed": {
+        "oneReport": true,
+        "before": 2000000,
+        "pending": 2000000,
+        "after": 2125000,
+        "oneReceipt": true
+      },
+      "trace": [
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/payment-report-transfer",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/payment-report-transfer",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "A09 UC27/29/33 · nhập nhầm số khi lập hóa đơn mới",
+      "status": "Fail",
+      "observed": {
+        "confirmed": 1442,
+        "invoice": 1542,
+        "delta": 350000,
+        "status": 200
+      },
+      "trace": [
+        [
+          "chu",
+          "POST",
+          "readings",
+          201
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "readings/rea_d07a2814039647b7a8",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "A10 UC32/33 · đổi mức khoán giữa xem trước và phát hành",
+      "status": "Pass",
+      "observed": {
+        "before": 3819000,
+        "status": 409,
+        "message": "Hóa đơn đã thay đổi. Hãy xem lại các khoản và tổng tiền trước khi xác nhận."
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          409
+        ]
+      ]
+    },
+    {
+      "name": "A11 UC22/41/52 · tháng trả phòng chưa lập hóa đơn vẫn đóng được?",
+      "status": "Fail",
+      "observed": {
+        "finalPeriod": "2026-11",
+        "agreed": "2026-12-31",
+        "rightMonth": 409,
+        "message": "Lượt thuê đã có hóa đơn cuối.",
+        "closed": "ended",
+        "closeHttp": 200,
+        "decBills": 0
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-end",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "handovers/han_8b74db2c8ada46cd84",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          409
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD_b9817f7b14624c7e86",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-create",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/deposit-settlement-respond",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-refund",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/tenancy-close",
+          200
+        ],
+        [
+          "thue",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "A12 UC27/32/33 · lập hai kỳ sau khi sửa tháng trước",
+      "status": "Pass",
+      "observed": {
+        "bills": [
+          [
+            "2026-11",
+            1362,
+            1452,
+            4135000
+          ]
+        ],
+        "blocked": "Chỉ số cũ phải khớp chỉ số chốt kỳ trước."
+      },
+      "trace": [
+        [
+          "chu",
+          "POST",
+          "readings",
+          201
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "readings",
+          201
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-unlock",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "readings/rea_3710d619c175434abf",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          400
+        ]
+      ]
+    },
+    {
+      "name": "A13 UC37/39 · đối chiếu lại chính phiếu báo chuyển khoản",
+      "status": "Pass",
+      "observed": {
+        "oneReport": true,
+        "before": 2000000,
+        "pending": 2000000,
+        "after": 2125000,
+        "oneReceipt": true,
+        "same": true,
+        "status": "confirmed"
+      },
+      "trace": [
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/payment-report-transfer",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/payment-report-transfer",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-confirm-transfer",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-confirm-transfer",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "A14 UC27/29/33 · chỉnh nước trên hóa đơn",
+      "status": "Fail",
+      "observed": {
+        "confirmed": 126,
+        "invoice": 129,
+        "delta": 45000,
+        "status": 200
+      },
+      "trace": [
+        [
+          "chu",
+          "POST",
+          "readings",
+          201
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "readings/rea_29b951de0f9e4e508d",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "A15 UC32/52 · thứ tự ngược: hóa đơn thường đầy đủ rồi mới quyết toán",
+      "status": "Pass",
+      "observed": {
+        "first": 3819000,
+        "last": 0,
+        "status": 200
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-end",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "handovers/han_7edf407a670b4fc6be",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ]
+      ]
+    }
+  ],
+  "chrome": [
+    {
+      "name": "UI-A01",
+      "status": "Fail",
+      "observed": {
+        "preview": {
+          "status": 200,
+          "period": "2026-11",
+          "total": 4100000,
+          "electric": 1442,
+          "final": false
+        },
+        "confirm": {
+          "status": 200,
+          "id": "inv_0ac7d8d22224476492",
+          "period": "2026-11",
+          "total": 4100000,
+          "electric": 1442,
+          "final": false
+        },
+        "bills": [
+          {
+            "final": false,
+            "total": 4100000,
+            "closing": 1442
+          }
+        ],
+        "latest": 1452,
+        "tenantVisible": true,
+        "text": "Chi tiết hóa đơn\nHÓA ĐƠN TIỀN THUÊ\n\ninv_0ac7d8d22224476492 · Kỳ 2026-11 · Phòng 101 · v1\n\nNgười thuê\n[Hồ sơ mẫu]\nHạn thanh toán\n5/11/2026\nKhoản thu\tSố lượng\tĐơn giá\tThành tiền\nTiền phòng\n1\n3.500.000 ₫\n3.500.000 ₫\nĐiện\n80\n3.500 ₫\n280.000 ₫\nNước\n6\n15.000 ₫\n90.000 ₫\nInternet\n1\n100.000 ₫\n100.000 ₫\nVệ sinh\n1\n30.000 ₫\n30.000 ₫\nGửi xe 59-X1 123.45\n1\n100.000 ₫\n100.000 ₫\nTổng hóa đơn\n4.100.000 ₫\nSo với kỳ trước · 2026-10\nĐã thanh toán\n0 ₫\nCòn phải thanh toán\n4.100.000 ₫\n\nGhi chú: Vui lòng ghi mã hóa đơn trong nội dung chuyển kho",
+        "room": "room_101"
+      },
+      "trace": [
+        [
+          "chu",
+          "POST",
+          "readings",
+          201
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-draft",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-unlock",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "readings/rea_2a528ea81ab84e638a",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "thue",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "UI-A03",
+      "status": "Fail",
+      "observed": {
+        "preview": {
+          "status": 200,
+          "period": "2026-12",
+          "total": 3819000,
+          "electric": 1362,
+          "final": false
+        },
+        "confirm": {
+          "status": 200,
+          "id": "HD_f96323dff6a248b8b6",
+          "period": "2026-12",
+          "total": 3819000,
+          "electric": 1362,
+          "final": false
+        },
+        "bills": [
+          {
+            "final": true,
+            "total": 3819000,
+            "closing": 1362
+          },
+          {
+            "final": false,
+            "total": 3819000,
+            "closing": 1362
+          }
+        ],
+        "tenantVisible": true,
+        "text": "Chi tiết hóa đơn\nHÓA ĐƠN TIỀN THUÊ\n\nHD_f96323dff6a248b8b6 · Kỳ 2026-12 · Phòng 101 · v1\n\nNgười thuê\n[Hồ sơ mẫu]\nHạn thanh toán\n5/12/2026\nKhoản thu\tSố lượng\tĐơn giá\tThành tiền\nTiền phòng\n1\n3.500.000 ₫\n3.500.000 ₫\nĐiện\n1\n40.000 ₫\n40.000 ₫\nNước\n1\n49.000 ₫\n49.000 ₫\nInternet\n1\n100.000 ₫\n100.000 ₫\nVệ sinh\n1\n30.000 ₫\n30.000 ₫\nGửi xe 59-X1 123.45\n1\n100.000 ₫\n100.000 ₫\nTổng hóa đơn\n3.819.000 ₫\nSo với kỳ trước · 2026-11\nĐã thanh toán\n0 ₫\nCòn phải thanh toán\n3.819.000 ₫\n\nGhi chú: Vui lòng ghi mã hóa đơn trong nội dung chuyển khoản",
+        "room": "room_101"
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-end",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "handovers/han_ab7c6ee484a549ecb5",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "thue",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "UI-A04",
+      "status": "Fail",
+      "observed": {
+        "preview": {
+          "status": 200,
+          "period": "2026-11",
+          "total": 3819000,
+          "electric": 1362,
+          "final": true
+        },
+        "confirm": {
+          "status": 200,
+          "id": "HD_4fee2c17b2014942b2",
+          "period": "2026-11",
+          "total": 3819000,
+          "electric": 1362,
+          "final": true
+        },
+        "bills": [
+          {
+            "final": true,
+            "total": 3819000,
+            "closing": 1362
+          }
+        ],
+        "tenantVisible": true,
+        "text": "Chi tiết hóa đơn\nHÓA ĐƠN TIỀN THUÊ\n\nHD_4fee2c17b2014942b2 · Kỳ 2026-11 · Phòng 101 · v1\n\nNgười thuê\n[Hồ sơ mẫu]\nHạn thanh toán\n5/11/2026\nKhoản thu\tSố lượng\tĐơn giá\tThành tiền\nTiền phòng\n1\n3.500.000 ₫\n3.500.000 ₫\nĐiện\n1\n40.000 ₫\n40.000 ₫\nNước\n1\n49.000 ₫\n49.000 ₫\nInternet\n1\n100.000 ₫\n100.000 ₫\nVệ sinh\n1\n30.000 ₫\n30.000 ₫\nGửi xe 59-X1 123.45\n1\n100.000 ₫\n100.000 ₫\nTổng hóa đơn\n3.819.000 ₫\nĐã thanh toán\n0 ₫\nCòn phải thanh toán\n3.819.000 ₫\n\nGhi chú: Vui lòng ghi mã hóa đơn trong nội dung chuyển khoản.\n\nQuá hạn\nThông tin chuyể",
+        "room": "room_101"
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-end",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "handovers/han_8e12ae75fe8f47e1a7",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "UI-A09",
+      "status": "Fail",
+      "observed": {
+        "preview": {
+          "status": 200,
+          "period": "2026-11",
+          "total": 4450000,
+          "electric": 1542,
+          "final": false
+        },
+        "confirm": {
+          "status": 200,
+          "id": "HD_6ef1069743674703a7",
+          "period": "2026-11",
+          "total": 4450000,
+          "electric": 1542,
+          "final": false
+        },
+        "bills": [
+          {
+            "final": false,
+            "total": 4450000,
+            "closing": 1542
+          }
+        ],
+        "latest": 1442,
+        "tenantVisible": true,
+        "text": "Chi tiết hóa đơn\nHÓA ĐƠN TIỀN THUÊ\n\nHD_6ef1069743674703a7 · Kỳ 2026-11 · Phòng 101 · v1\n\nNgười thuê\n[Hồ sơ mẫu]\nHạn thanh toán\n5/11/2026\nKhoản thu\tSố lượng\tĐơn giá\tThành tiền\nTiền phòng\n1\n3.500.000 ₫\n3.500.000 ₫\nĐiện\n180\n3.500 ₫\n630.000 ₫\nNước\n6\n15.000 ₫\n90.000 ₫\nInternet\n1\n100.000 ₫\n100.000 ₫\nVệ sinh\n1\n30.000 ₫\n30.000 ₫\nGửi xe 59-X1 123.45\n1\n100.000 ₫\n100.000 ₫\nTổng hóa đơn\n4.450.000 ₫\nSo với kỳ trước · 2026-10\nĐã thanh toán\n0 ₫\nCòn phải thanh toán\n4.450.000 ₫\n\nGhi chú: Vui lòng ghi mã hóa đơn trong nội dung chuyển kho",
+        "room": "room_101"
+      },
+      "trace": [
+        [
+          "chu",
+          "POST",
+          "readings",
+          201
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "thue",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    }
+  ]
+}

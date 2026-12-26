@@ -25,7 +25,7 @@ export function BillComparison({invoice}:{invoice:RecordData}){
   const [expanded,setExpanded]=useState(false);
   const [prior,setPrior]=useState<RecordData|null>(null),[failed,setFailed]=useState(false);
   const period=previousPeriod(invoice.period);
-  const matches=invoices.filter(r=>r.period===period&&r.status==='issued'&&!r.finalInvoice&&!r.settlementId&&
+  const matches=invoices.filter(r=>r.period===period&&r.status==='issued'&&!r.recoveryOf&&!r.finalInvoice&&!r.settlementId&&
     ['roomId','tenantId','propertyId','contractId'].every(k=>(r[k]??null)===(invoice[k]??null)));
   const previous=matches.length===1?matches[0]:null;
   const ready=previous?.summary?(prior?.id===previous.id&&prior?.version===previous.version?prior:null):previous;
@@ -39,7 +39,7 @@ export function BillComparison({invoice}:{invoice:RecordData}){
     }).catch(()=>{if(!controller.signal.aborted)setFailed(true);});
     return ()=>controller.abort();
   },[expanded,previous?.id,previous?.version,ready?.id]);
-  if(invoice.status!=='issued'||invoice.settlementId||invoice.finalInvoice)return null;
+  if(invoice.status!=='issued'||invoice.settlementId||invoice.recoveryOf||invoice.finalInvoice)return null;
   const comparison=ready?compareInvoice(invoice,[ready]):null;
   const change=(diff:number)=>diff>0?'+'+money(diff):money(diff);
   return <details className="bill-comparison" onToggle={e=>setExpanded(e.currentTarget.open)}>

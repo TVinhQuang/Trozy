@@ -1,0 +1,1561 @@
+{
+  "questions": [
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 tháng 10/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "room101",
+      "answer": "Công nợ còn phải thu trong kỳ 2026-10: 2.037.500 ₫, từ 1 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.",
+      "ids": [
+        "HD-10-101"
+      ],
+      "pass": true
+    },
+    {
+      "role": "tenant",
+      "question": "Công nợ phòng 101 tháng 10/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "room101",
+      "answer": "Công nợ còn phải thu trong kỳ 2026-10: 2.037.500 ₫, từ 1 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.",
+      "ids": [
+        "HD-10-101"
+      ],
+      "pass": true
+    },
+    {
+      "role": "tenant",
+      "question": "Công nợ phòng 102 tháng 10/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "clarify",
+      "answer": "Mình không tìm thấy phòng này trong phạm vi dữ liệu bạn được phép xem.",
+      "ids": [],
+      "pass": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 tháng 10/2026",
+      "propertyId": "property_02",
+      "last": "",
+      "expectation": "clarify",
+      "answer": "Mình không tìm thấy phòng này trong phạm vi dữ liệu bạn được phép xem.",
+      "ids": [],
+      "pass": true
+    },
+    {
+      "role": "landlord",
+      "question": "Còn phòng 102 thì sao?",
+      "propertyId": "property_01",
+      "last": "Công nợ phòng 101 tháng 10/2026",
+      "expectation": "room102",
+      "answer": "Công nợ còn phải thu trong kỳ 2026-10: 4.815.500 ₫, từ 1 hóa đơn.\n• Phòng 102 · Trần Thu Hà · kỳ 2026-10: còn 4.815.500 ₫, hạn 2026-10-05.",
+      "ids": [
+        "HD-10-102"
+      ],
+      "pass": true
+    },
+    {
+      "role": "landlord",
+      "question": "Còn tháng 9/2026 thì sao?",
+      "propertyId": "property_01",
+      "last": "Công nợ phòng 101 tháng 10/2026",
+      "expectation": "september",
+      "answer": "Công nợ còn phải thu trong kỳ 2026-09: 0 ₫, từ 0 hóa đơn.\nKhông có bản ghi phù hợp trong phạm vi được cấp quyền.",
+      "ids": [],
+      "pass": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ tất cả các phòng tháng 10/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "all",
+      "answer": "Công nợ còn phải thu trong kỳ 2026-10: 12.424.500 ₫, từ 3 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.\n• Phòng 102 · Trần Thu Hà · kỳ 2026-10: còn 4.815.500 ₫, hạn 2026-10-05.\n• Phòng 301 · Phạm Ngọ",
+      "ids": [
+        "HD-10-101",
+        "HD-10-102",
+        "HD-10-301"
+      ],
+      "pass": true
+    },
+    {
+      "role": "landlord",
+      "question": "Phòng trống",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "vacant",
+      "answer": "Có 3 phòng trống.\n• Phòng 103: 22 m², tối đa 2 người, giá 3.200.000 ₫/tháng.\n• Phòng 202: 26 m², tối đa 2 người, giá 3.800.000 ₫/tháng.\n• Phòng 302: 25 m², tối đa 2 người, giá 3.600.000 ₫/tháng.",
+      "ids": [
+        "room_103",
+        "room_202",
+        "room_302"
+      ],
+      "pass": true
+    },
+    {
+      "role": "landlord",
+      "question": "Phòng nào còn trống?",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "vacant",
+      "answer": "Có 8 phòng đang quản lý; 4 đang thuê, 3 trống.\n• Phòng 101: đang thuê, 3.500.000 ₫/tháng.\n• Phòng 102: đang thuê, 4.200.000 ₫/tháng.\n• Phòng 103: trống, 3.200.000 ₫/tháng.\n• Phòng 201: đang thuê, 4.500.000 ₫/tháng.\n• Phòng 202: trống, 3.800",
+      "ids": [
+        "room_101",
+        "room_102",
+        "room_103",
+        "room_201",
+        "room_202",
+        "room_203",
+        "room_301",
+        "room_302"
+      ],
+      "pass": false
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ P 101 tháng 10/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "room101",
+      "answer": "Công nợ còn phải thu trong kỳ 2026-10: 12.424.500 ₫, từ 3 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.\n• Phòng 102 · Trần Thu Hà · kỳ 2026-10: còn 4.815.500 ₫, hạn 2026-10-05.\n• Phòng 301 · Phạm Ngọ",
+      "ids": [
+        "HD-10-101",
+        "HD-10-102",
+        "HD-10-301"
+      ],
+      "pass": false
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng #101 tháng 10/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "room101",
+      "answer": "Công nợ còn phải thu trong kỳ 2026-10: 2.037.500 ₫, từ 1 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.",
+      "ids": [
+        "HD-10-101"
+      ],
+      "pass": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng số: 101 tháng 10/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "room101",
+      "answer": "Mình không tìm thấy phòng này trong phạm vi dữ liệu bạn được phép xem.",
+      "ids": [],
+      "pass": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101A tháng 10/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "clarify",
+      "answer": "Mình không tìm thấy phòng này trong phạm vi dữ liệu bạn được phép xem.",
+      "ids": [],
+      "pass": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 00101 tháng 10/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "clarify",
+      "answer": "Mình không tìm thấy phòng này trong phạm vi dữ liệu bạn được phép xem.",
+      "ids": [],
+      "pass": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 hoặc 102 tháng 10/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "clarify",
+      "answer": "Bạn chọn một cơ sở và một mã phòng cụ thể để mình tra cứu chính xác nhé.",
+      "ids": [],
+      "pass": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 đến 102 tháng 10/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "clarify",
+      "answer": "Công nợ còn phải thu trong kỳ 2026-10: 2.037.500 ₫, từ 1 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.",
+      "ids": [
+        "HD-10-101"
+      ],
+      "pass": false
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 + 102 tháng 10/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "clarify",
+      "answer": "Công nợ còn phải thu trong kỳ 2026-10: 2.037.500 ₫, từ 1 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.",
+      "ids": [
+        "HD-10-101"
+      ],
+      "pass": false
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 T9/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "september",
+      "answer": "Công nợ còn phải thu trong toàn bộ dữ liệu được cấp quyền: 2.037.500 ₫, từ 1 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.",
+      "ids": [
+        "HD-10-101"
+      ],
+      "pass": false
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 09-2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "september",
+      "answer": "Công nợ còn phải thu trong toàn bộ dữ liệu được cấp quyền: 2.037.500 ₫, từ 1 hóa đơn.\n• Phòng 101 · Nguyễn Hoàng Nam · kỳ 2026-10: còn 2.037.500 ₫, hạn 2026-10-05.",
+      "ids": [
+        "HD-10-101"
+      ],
+      "pass": false
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 tháng 9 năm 2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "september",
+      "answer": "Công nợ còn phải thu trong kỳ 2026-09: 0 ₫, từ 0 hóa đơn.\nKhông có bản ghi phù hợp trong phạm vi được cấp quyền.",
+      "ids": [],
+      "pass": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 kỳ 09/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "september",
+      "answer": "Công nợ còn phải thu trong kỳ 2026-09: 0 ₫, từ 0 hóa đơn.\nKhông có bản ghi phù hợp trong phạm vi được cấp quyền.",
+      "ids": [],
+      "pass": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 từ tháng 9 đến tháng 10/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "clarify",
+      "answer": "Bạn chọn một kỳ để mình tính chính xác nhé.",
+      "ids": [],
+      "pass": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 tháng 10/2026 và 09/2026",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "clarify",
+      "answer": "Bạn chọn một kỳ để mình tính chính xác nhé.",
+      "ids": [],
+      "pass": true
+    },
+    {
+      "role": "landlord",
+      "question": "Công nợ phòng 101 tháng 02/0000",
+      "propertyId": "property_01",
+      "last": "",
+      "expectation": "clarify",
+      "answer": "Bạn kiểm tra lại kỳ cần hỏi nhé. Hãy nhập tháng từ 1 đến 12 và năm có bốn chữ số, ví dụ tháng 10/2026.",
+      "ids": [],
+      "pass": true
+    }
+  ],
+  "years": [
+    {
+      "total": 400,
+      "extra": 391,
+      "months": 4,
+      "readings": 1577,
+      "parallel": 10,
+      "rounds": 4,
+      "single": [
+        14,
+        19,
+        28
+      ],
+      "tenantVisible": 4,
+      "stableAlerts": 0,
+      "readingsCalls": 2,
+      "rowsRead": 3154,
+      "median": 88,
+      "p95": 136,
+      "max": 154,
+      "times": [
+        42,
+        43,
+        43,
+        50,
+        54,
+        54,
+        55,
+        55,
+        55,
+        55,
+        59,
+        64,
+        66,
+        67,
+        68,
+        76,
+        77,
+        77,
+        79,
+        88,
+        88,
+        88,
+        91,
+        99,
+        100,
+        100,
+        102,
+        111,
+        113,
+        113,
+        113,
+        122,
+        124,
+        125,
+        127,
+        135,
+        136,
+        136,
+        141,
+        154
+      ]
+    },
+    {
+      "total": 400,
+      "extra": 391,
+      "months": 12,
+      "readings": 4705,
+      "parallel": 10,
+      "rounds": 4,
+      "single": [
+        30,
+        31,
+        37
+      ],
+      "tenantVisible": 4,
+      "stableAlerts": 0,
+      "readingsCalls": 2,
+      "rowsRead": 9410,
+      "median": 148.5,
+      "p95": 254,
+      "max": 263,
+      "times": [
+        70,
+        72,
+        73,
+        73,
+        74,
+        74,
+        75,
+        77,
+        93,
+        94,
+        94,
+        97,
+        114,
+        116,
+        116,
+        120,
+        136,
+        139,
+        139,
+        141,
+        156,
+        161,
+        165,
+        166,
+        178,
+        184,
+        188,
+        190,
+        201,
+        207,
+        213,
+        216,
+        225,
+        230,
+        239,
+        239,
+        249,
+        254,
+        260,
+        263
+      ]
+    },
+    {
+      "total": 400,
+      "extra": 391,
+      "months": 24,
+      "readings": 9397,
+      "parallel": 10,
+      "rounds": 4,
+      "single": [
+        36,
+        49,
+        52
+      ],
+      "tenantVisible": 4,
+      "stableAlerts": 0,
+      "readingsCalls": 2,
+      "rowsRead": 18794,
+      "median": 320,
+      "p95": 616,
+      "max": 689,
+      "times": [
+        105,
+        107,
+        136,
+        143,
+        144,
+        168,
+        174,
+        175,
+        178,
+        180,
+        199,
+        213,
+        232,
+        234,
+        248,
+        252,
+        285,
+        287,
+        290,
+        303,
+        337,
+        341,
+        353,
+        362,
+        391,
+        405,
+        407,
+        415,
+        440,
+        458,
+        475,
+        489,
+        515,
+        538,
+        568,
+        570,
+        588,
+        616,
+        644,
+        689
+      ]
+    }
+  ],
+  "chrome": {
+    "money": [
+      {
+        "engine": "chrome",
+        "version": "158.0.8127.108"
+      },
+      {
+        "type": "refund",
+        "before": 3500000,
+        "recorded": 3400000,
+        "after": 3300000,
+        "tenant": 3300000,
+        "samePayload": true,
+        "keys": [
+          "contractId",
+          "type",
+          "amount",
+          "date",
+          "note"
+        ],
+        "codes": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "one-deposit-refund",
+        "pass": false,
+        "actual": [
+          2,
+          3400000,
+          3300000,
+          3300000
+        ],
+        "expected": [
+          1,
+          3400000,
+          3400000,
+          3400000
+        ]
+      },
+      {
+        "type": "deduction",
+        "before": 3300000,
+        "recorded": 3200000,
+        "after": 3100000,
+        "tenant": 3100000,
+        "samePayload": true,
+        "keys": [
+          "contractId",
+          "type",
+          "amount",
+          "date",
+          "note"
+        ],
+        "codes": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "one-deposit-deduction",
+        "pass": false,
+        "actual": [
+          2,
+          3200000,
+          3100000,
+          3100000
+        ],
+        "expected": [
+          1,
+          3200000,
+          3200000,
+          3200000
+        ]
+      },
+      {
+        "type": "receipt",
+        "before": 3100000,
+        "recorded": 3200000,
+        "after": 3300000,
+        "tenant": 3300000,
+        "samePayload": true,
+        "keys": [
+          "contractId",
+          "type",
+          "amount",
+          "date",
+          "note"
+        ],
+        "codes": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "one-deposit-receipt",
+        "pass": false,
+        "actual": [
+          2,
+          3200000,
+          3300000,
+          3300000
+        ],
+        "expected": [
+          1,
+          3200000,
+          3200000,
+          3200000
+        ]
+      },
+      {
+        "id": "no-deposit-action-for-tenant",
+        "pass": true,
+        "actual": 0,
+        "expected": 0
+      },
+      {
+        "id": "over-balance",
+        "pass": true,
+        "actual": [
+          400,
+          0
+        ],
+        "expected": [
+          400,
+          0
+        ]
+      },
+      {
+        "id": "same-form-ack-lost",
+        "pass": true,
+        "actual": 23000,
+        "expected": 23000
+      },
+      {
+        "id": "reload-new-intent",
+        "differentId": true,
+        "identicalFields": true,
+        "code": 200,
+        "additional": 23000,
+        "tenantChange": 69000
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ],
+    "ledger": [
+      {
+        "engine": "chrome",
+        "version": "158.0.8127.108"
+      },
+      {
+        "id": "stale-transaction",
+        "start": 450000,
+        "updated": 525000,
+        "staleSubmitted": 450000,
+        "keys": [
+          "type",
+          "category",
+          "amount",
+          "date",
+          "description"
+        ],
+        "status": 200,
+        "final": 450000,
+        "description": "Đã thay khóa và bàn giao đủ chìa"
+      },
+      {
+        "id": "preserve-new-amount",
+        "pass": false,
+        "actual": 450000,
+        "expected": 525000
+      },
+      {
+        "id": "inverted-export",
+        "filename": "So-thu-chi-tat-ca.csv",
+        "lines": [
+          "\"Ngày\",\"Loại\",\"Danh mục\",\"Số tiền\",\"Phòng\",\"Nội dung\""
+        ]
+      },
+      {
+        "id": "invalid-period-blocked",
+        "pass": false,
+        "actual": [
+          true,
+          false,
+          false
+        ],
+        "expected": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "valid-month-filter",
+        "filename": "So-thu-chi-tat-ca.csv",
+        "rows": 4
+      },
+      {
+        "id": "valid-period-has-data",
+        "pass": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "id": "credit-vs-cash",
+        "received": 2437500,
+        "allocated": 2037500,
+        "returned": 150000,
+        "cashRows": [
+          [
+            "income",
+            2437500
+          ],
+          [
+            "expense",
+            150000
+          ]
+        ],
+        "net": 2287500,
+        "filename": "Trozy-bao-cao-2026-10-26-2026-10-26.csv",
+        "lines": [
+          "\"Cơ sở\",\"Tổng phòng\",\"Đang thuê\",\"Đã lập hóa đơn\",\"Đã thu thực tế\",\"Công nợ\",\"Chi phí\",\"Dòng tiền ròng\"",
+          "\"Nhà trọ An Nhiên\",\"8\",\"4\",\"0\",\"2037500\",\"0\",\"150000\",\"2287500\""
+        ]
+      },
+      {
+        "id": "cashflow",
+        "pass": true,
+        "actual": 2287500,
+        "expected": 2287500
+      },
+      {
+        "id": "cash-label-matches-net-collection",
+        "pass": false,
+        "actual": 2037500,
+        "expected": 2287500
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ],
+    "draft": [
+      {
+        "engine": "chrome",
+        "version": "158.0.8127.108"
+      },
+      {
+        "question": "Soạn nhắc nợ phòng 101 tháng 10/2026",
+        "engine": "local",
+        "targets": [
+          "room_101"
+        ],
+        "answer": "Bản nháp chưa được gửi. Hãy kiểm tra nội dung và người nhận trước khi phát hành.\n\nNhắc thanh toán hóa đơn\nKính gửi người thuê, vui lòng kiểm tra hóa đơn kỳ 2026-10 tại Trozy và hoàn tất phần còn phải thanh toán. Số tiền còn phải t"
+      },
+      {
+        "case": "same-site",
+        "property": "property_01",
+        "targets": [
+          "Phòng 101"
+        ],
+        "enabled": true,
+        "body": "Kính gửi người thuê, vui lòng kiểm tra hóa đơn kỳ 2026-10 tại Trozy và hoàn tất phần còn phải thanh toán. Số tiền còn phải thanh toán của phòng: 2.037.500 ₫. Nếu có khoản phí cần làm rõ, hãy gửi yêu cầu hỗ trợ để được kiểm tra. Cảm ơn bạn."
+      },
+      {
+        "id": "draft-one-room",
+        "pass": true,
+        "actual": [
+          "property_01",
+          [
+            "Phòng 101"
+          ]
+        ],
+        "expected": [
+          "property_01",
+          [
+            "Phòng 101"
+          ]
+        ]
+      },
+      {
+        "case": "other-site",
+        "property": "property_02",
+        "targets": [],
+        "enabled": true,
+        "body": "Kính gửi người thuê, vui lòng kiểm tra hóa đơn kỳ 2026-10 tại Trozy và hoàn tất phần còn phải thanh toán. Số tiền còn phải thanh toán của phòng: 2.037.500 ₫. Nếu có khoản phí cần làm rõ, hãy gửi yêu cầu hỗ trợ để được kiểm tra. Cảm ơn bạn."
+      },
+      {
+        "id": "no-retarget-to-entire-site",
+        "pass": false,
+        "actual": true,
+        "expected": false
+      },
+      {
+        "question": "Soạn nhắc nợ phòng 101 tháng 09/2026",
+        "answer": "Bản nháp chưa được gửi. Hãy kiểm tra nội dung và người nhận trước khi phát hành.\n\nNhắc thanh toán hóa đơn\nKính gửi người thuê, vui lòng kiểm tra hóa đơn kỳ 2026-09 tại Trozy và hoàn tất phần còn phải thanh toán. Vui lòng",
+        "targets": [],
+        "sourceIds": []
+      },
+      {
+        "id": "no-untargeted-debt-draft-when-paid",
+        "pass": false,
+        "actual": true,
+        "expected": false
+      },
+      {
+        "id": "no-delivery-attempt",
+        "pass": true,
+        "actual": 0,
+        "expected": 0
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ],
+    "booking": [
+      {
+        "engine": "chrome",
+        "version": "158.0.8127.108"
+      },
+      {
+        "id": "after-save",
+        "day": "2026-12-14",
+        "filter": "2026-12-13",
+        "visible": 0
+      },
+      {
+        "id": "show-new-booking",
+        "pass": false,
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "id": "after-owner-cancel",
+        "elapsedMs": 9794,
+        "visibility": "visible",
+        "bothChecksUnchanged": true,
+        "api": "cancelled",
+        "visible": 1,
+        "ui": "Máy giặt chung\nNguyễn Hoàng Nam\n14/12/2026\n08:00 – 09:00\nĐã đặt\nHuỷ lịch"
+      },
+      {
+        "id": "cancel-propagated-after-two-polls",
+        "pass": false,
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "id": "hidden-after-reload",
+        "pass": true,
+        "actual": 0,
+        "expected": 0
+      },
+      {
+        "id": "cancelled-after-reload",
+        "pass": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "id": "overlap-policy",
+        "statuses": [
+          201,
+          409,
+          201,
+          409,
+          201
+        ],
+        "confirmed": [
+          [
+            "tenant_01",
+            "18:00",
+            "19:00"
+          ],
+          [
+            "tenant_01",
+            "11:00",
+            "12:00"
+          ],
+          [
+            "tenant_01",
+            "11:01",
+            "11:59"
+          ],
+          [
+            "tenant_02",
+            "12:00",
+            "13:00"
+          ]
+        ]
+      },
+      {
+        "id": "exact-and-adjacent",
+        "pass": true,
+        "actual": [
+          201,
+          409,
+          201
+        ],
+        "expected": [
+          201,
+          409,
+          201
+        ]
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ],
+    "bounds": [
+      {
+        "engine": "chrome",
+        "version": "158.0.8127.108"
+      },
+      {
+        "id": "one-variable",
+        "chars": 82,
+        "before": 320,
+        "after": 499,
+        "wrapped": 320,
+        "code": 201
+      },
+      {
+        "id": "valid-ticket-does-not-widen-dashboard",
+        "pass": false,
+        "actual": 499,
+        "expected": 320
+      },
+      {
+        "id": "duration-minutes",
+        "minutes": [
+          60,
+          61,
+          360
+        ],
+        "statuses": [
+          201,
+          201,
+          201
+        ],
+        "description": "Khu giặt sấy tầng trệt. Mỗi lượt tối đa 60 phút."
+      },
+      {
+        "id": "sixty-minute-limit",
+        "pass": false,
+        "actual": [
+          true,
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "no-deposit-below-zero",
+        "pass": true,
+        "actual": [
+          200,
+          400,
+          1
+        ],
+        "expected": [
+          200,
+          400,
+          1
+        ]
+      },
+      {
+        "id": "deposit-two-simultaneous",
+        "sameRequestId": true,
+        "statuses": [
+          200,
+          200
+        ],
+        "distinctDepositIds": 2
+      },
+      {
+        "id": "one-receipt-same-id",
+        "pass": false,
+        "actual": 2,
+        "expected": 1
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ],
+    "sync": [
+      {
+        "engine": "chrome",
+        "version": "158.0.8127.108"
+      },
+      {
+        "id": "second-owner",
+        "before": 17000000,
+        "api": 16750000,
+        "afterPolls": 17000000,
+        "ms": 9516,
+        "unchangedRevision": true,
+        "visible": "visible"
+      },
+      {
+        "id": "new-deposit-total-visible",
+        "pass": false,
+        "actual": 17000000,
+        "expected": 16750000
+      },
+      {
+        "id": "owner-reloaded",
+        "pass": true,
+        "actual": 16750000,
+        "expected": 16750000
+      },
+      {
+        "id": "tenant-live-deposit",
+        "pass": true,
+        "actual": 3250000,
+        "expected": 3250000
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ]
+  },
+  "webkit": {
+    "money": [
+      {
+        "engine": "webkit",
+        "version": "26.5"
+      },
+      {
+        "type": "refund",
+        "before": 3500000,
+        "recorded": 3400000,
+        "after": 3300000,
+        "tenant": 3300000,
+        "samePayload": true,
+        "keys": [
+          "contractId",
+          "type",
+          "amount",
+          "date",
+          "note"
+        ],
+        "codes": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "one-deposit-refund",
+        "pass": false,
+        "actual": [
+          2,
+          3400000,
+          3300000,
+          3300000
+        ],
+        "expected": [
+          1,
+          3400000,
+          3400000,
+          3400000
+        ]
+      },
+      {
+        "type": "deduction",
+        "before": 3300000,
+        "recorded": 3200000,
+        "after": 3100000,
+        "tenant": 3100000,
+        "samePayload": true,
+        "keys": [
+          "contractId",
+          "type",
+          "amount",
+          "date",
+          "note"
+        ],
+        "codes": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "one-deposit-deduction",
+        "pass": false,
+        "actual": [
+          2,
+          3200000,
+          3100000,
+          3100000
+        ],
+        "expected": [
+          1,
+          3200000,
+          3200000,
+          3200000
+        ]
+      },
+      {
+        "type": "receipt",
+        "before": 3100000,
+        "recorded": 3200000,
+        "after": 3300000,
+        "tenant": 3300000,
+        "samePayload": true,
+        "keys": [
+          "contractId",
+          "type",
+          "amount",
+          "date",
+          "note"
+        ],
+        "codes": [
+          200,
+          200
+        ]
+      },
+      {
+        "id": "one-deposit-receipt",
+        "pass": false,
+        "actual": [
+          2,
+          3200000,
+          3300000,
+          3300000
+        ],
+        "expected": [
+          1,
+          3200000,
+          3200000,
+          3200000
+        ]
+      },
+      {
+        "id": "no-deposit-action-for-tenant",
+        "pass": true,
+        "actual": 0,
+        "expected": 0
+      },
+      {
+        "id": "over-balance",
+        "pass": true,
+        "actual": [
+          400,
+          0
+        ],
+        "expected": [
+          400,
+          0
+        ]
+      },
+      {
+        "id": "same-form-ack-lost",
+        "pass": true,
+        "actual": 23000,
+        "expected": 23000
+      },
+      {
+        "id": "reload-new-intent",
+        "differentId": true,
+        "identicalFields": true,
+        "code": 200,
+        "additional": 23000,
+        "tenantChange": 69000
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ],
+    "ledger": [
+      {
+        "engine": "webkit",
+        "version": "26.5"
+      },
+      {
+        "id": "stale-transaction",
+        "start": 450000,
+        "updated": 525000,
+        "staleSubmitted": 450000,
+        "keys": [
+          "type",
+          "category",
+          "amount",
+          "date",
+          "description"
+        ],
+        "status": 200,
+        "final": 450000,
+        "description": "Đã thay khóa và bàn giao đủ chìa"
+      },
+      {
+        "id": "preserve-new-amount",
+        "pass": false,
+        "actual": 450000,
+        "expected": 525000
+      },
+      {
+        "id": "inverted-export",
+        "filename": "So-thu-chi-tat-ca.csv",
+        "lines": [
+          "\"Ngày\",\"Loại\",\"Danh mục\",\"Số tiền\",\"Phòng\",\"Nội dung\""
+        ]
+      },
+      {
+        "id": "invalid-period-blocked",
+        "pass": false,
+        "actual": [
+          true,
+          false,
+          false
+        ],
+        "expected": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "valid-month-filter",
+        "filename": "So-thu-chi-tat-ca.csv",
+        "rows": 4
+      },
+      {
+        "id": "valid-period-has-data",
+        "pass": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "id": "credit-vs-cash",
+        "received": 2437500,
+        "allocated": 2037500,
+        "returned": 150000,
+        "cashRows": [
+          [
+            "income",
+            2437500
+          ],
+          [
+            "expense",
+            150000
+          ]
+        ],
+        "net": 2287500,
+        "filename": "Trozy-bao-cao-2026-10-26-2026-10-26.csv",
+        "lines": [
+          "\"Cơ sở\",\"Tổng phòng\",\"Đang thuê\",\"Đã lập hóa đơn\",\"Đã thu thực tế\",\"Công nợ\",\"Chi phí\",\"Dòng tiền ròng\"",
+          "\"Nhà trọ An Nhiên\",\"8\",\"4\",\"0\",\"2037500\",\"0\",\"150000\",\"2287500\""
+        ]
+      },
+      {
+        "id": "cashflow",
+        "pass": true,
+        "actual": 2287500,
+        "expected": 2287500
+      },
+      {
+        "id": "cash-label-matches-net-collection",
+        "pass": false,
+        "actual": 2037500,
+        "expected": 2287500
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ],
+    "draft": [
+      {
+        "engine": "webkit",
+        "version": "26.5"
+      },
+      {
+        "question": "Soạn nhắc nợ phòng 101 tháng 10/2026",
+        "engine": "local",
+        "targets": [
+          "room_101"
+        ],
+        "answer": "Bản nháp chưa được gửi. Hãy kiểm tra nội dung và người nhận trước khi phát hành.\n\nNhắc thanh toán hóa đơn\nKính gửi người thuê, vui lòng kiểm tra hóa đơn kỳ 2026-10 tại Trozy và hoàn tất phần còn phải thanh toán. Số tiền còn phải t"
+      },
+      {
+        "case": "same-site",
+        "property": "property_01",
+        "targets": [
+          "Phòng 101"
+        ],
+        "enabled": true,
+        "body": "Kính gửi người thuê, vui lòng kiểm tra hóa đơn kỳ 2026-10 tại Trozy và hoàn tất phần còn phải thanh toán. Số tiền còn phải thanh toán của phòng: 2.037.500 ₫. Nếu có khoản phí cần làm rõ, hãy gửi yêu cầu hỗ trợ để được kiểm tra. Cảm ơn bạn."
+      },
+      {
+        "id": "draft-one-room",
+        "pass": true,
+        "actual": [
+          "property_01",
+          [
+            "Phòng 101"
+          ]
+        ],
+        "expected": [
+          "property_01",
+          [
+            "Phòng 101"
+          ]
+        ]
+      },
+      {
+        "case": "other-site",
+        "property": "property_02",
+        "targets": [],
+        "enabled": true,
+        "body": "Kính gửi người thuê, vui lòng kiểm tra hóa đơn kỳ 2026-10 tại Trozy và hoàn tất phần còn phải thanh toán. Số tiền còn phải thanh toán của phòng: 2.037.500 ₫. Nếu có khoản phí cần làm rõ, hãy gửi yêu cầu hỗ trợ để được kiểm tra. Cảm ơn bạn."
+      },
+      {
+        "id": "no-retarget-to-entire-site",
+        "pass": false,
+        "actual": true,
+        "expected": false
+      },
+      {
+        "question": "Soạn nhắc nợ phòng 101 tháng 09/2026",
+        "answer": "Bản nháp chưa được gửi. Hãy kiểm tra nội dung và người nhận trước khi phát hành.\n\nNhắc thanh toán hóa đơn\nKính gửi người thuê, vui lòng kiểm tra hóa đơn kỳ 2026-09 tại Trozy và hoàn tất phần còn phải thanh toán. Vui lòng",
+        "targets": [],
+        "sourceIds": []
+      },
+      {
+        "id": "no-untargeted-debt-draft-when-paid",
+        "pass": false,
+        "actual": true,
+        "expected": false
+      },
+      {
+        "id": "no-delivery-attempt",
+        "pass": true,
+        "actual": 0,
+        "expected": 0
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ],
+    "booking": [
+      {
+        "engine": "webkit",
+        "version": "26.5"
+      },
+      {
+        "id": "after-save",
+        "day": "2026-12-14",
+        "filter": "2026-12-13",
+        "visible": 0
+      },
+      {
+        "id": "show-new-booking",
+        "pass": false,
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "id": "after-owner-cancel",
+        "elapsedMs": 9398,
+        "visibility": "visible",
+        "bothChecksUnchanged": true,
+        "api": "cancelled",
+        "visible": 1,
+        "ui": "Máy giặt chung\nNguyễn Hoàng Nam\n14/12/2026\n08:00 – 09:00\nĐã đặt\nHuỷ lịch"
+      },
+      {
+        "id": "cancel-propagated-after-two-polls",
+        "pass": false,
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "id": "hidden-after-reload",
+        "pass": true,
+        "actual": 0,
+        "expected": 0
+      },
+      {
+        "id": "cancelled-after-reload",
+        "pass": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "id": "overlap-policy",
+        "statuses": [
+          201,
+          409,
+          201,
+          409,
+          201
+        ],
+        "confirmed": [
+          [
+            "tenant_01",
+            "18:00",
+            "19:00"
+          ],
+          [
+            "tenant_01",
+            "11:00",
+            "12:00"
+          ],
+          [
+            "tenant_01",
+            "11:01",
+            "11:59"
+          ],
+          [
+            "tenant_02",
+            "12:00",
+            "13:00"
+          ]
+        ]
+      },
+      {
+        "id": "exact-and-adjacent",
+        "pass": true,
+        "actual": [
+          201,
+          409,
+          201
+        ],
+        "expected": [
+          201,
+          409,
+          201
+        ]
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ],
+    "bounds": [
+      {
+        "engine": "webkit",
+        "version": "26.5"
+      },
+      {
+        "id": "one-variable",
+        "chars": 82,
+        "before": 320,
+        "after": 499,
+        "wrapped": 320,
+        "code": 201
+      },
+      {
+        "id": "valid-ticket-does-not-widen-dashboard",
+        "pass": false,
+        "actual": 499,
+        "expected": 320
+      },
+      {
+        "id": "duration-minutes",
+        "minutes": [
+          60,
+          61,
+          360
+        ],
+        "statuses": [
+          201,
+          201,
+          201
+        ],
+        "description": "Khu giặt sấy tầng trệt. Mỗi lượt tối đa 60 phút."
+      },
+      {
+        "id": "sixty-minute-limit",
+        "pass": false,
+        "actual": [
+          true,
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "no-deposit-below-zero",
+        "pass": true,
+        "actual": [
+          200,
+          400,
+          1
+        ],
+        "expected": [
+          200,
+          400,
+          1
+        ]
+      },
+      {
+        "id": "deposit-two-simultaneous",
+        "sameRequestId": true,
+        "statuses": [
+          200,
+          200
+        ],
+        "distinctDepositIds": 2
+      },
+      {
+        "id": "one-receipt-same-id",
+        "pass": false,
+        "actual": 2,
+        "expected": 1
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ],
+    "sync": [
+      {
+        "engine": "webkit",
+        "version": "26.5"
+      },
+      {
+        "id": "second-owner",
+        "before": 17000000,
+        "api": 16750000,
+        "afterPolls": 17000000,
+        "ms": 8914,
+        "unchangedRevision": true,
+        "visible": "visible"
+      },
+      {
+        "id": "new-deposit-total-visible",
+        "pass": false,
+        "actual": 17000000,
+        "expected": 16750000
+      },
+      {
+        "id": "owner-reloaded",
+        "pass": true,
+        "actual": 16750000,
+        "expected": 16750000
+      },
+      {
+        "id": "tenant-live-deposit",
+        "pass": true,
+        "actual": 3250000,
+        "expected": 3250000
+      },
+      {
+        "id": "page-errors",
+        "pass": true,
+        "actual": [],
+        "expected": []
+      }
+    ]
+  }
+}

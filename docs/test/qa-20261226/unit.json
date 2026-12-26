@@ -1,0 +1,4787 @@
+{
+  "vitest": [
+    {
+      "suite": "tests/unit/ai-ui.spec.mjs",
+      "name": "ai-ui interactions in an isolated document",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Mã đặt lại chỉ dùng một lần, sau đổi mật khẩu phải đăng nhập lại",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > UC30/31/32/60 · ngừng xe và lập hóa đơn nối tiếp qua hai tài khoản",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Xem trước báo đúng dòng trùng, nhập lỗi giữa tệp hoàn tác toàn bộ rồi nhập lại được",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Sửa rồi xóa phòng trống, tệp xuất phản ánh đúng lần xem trước",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > 999 bản ghi tải ngay, đủ 1.000 bản ghi tạo tác vụ và tải được đúng ảnh chụp dữ liệu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Tệp đính kèm giữ nguyên nội dung UTF-8 và xuất hiện trong nhật ký tải của đúng cơ sở",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Đổi email có bước xác minh, hủy yêu cầu làm liên kết cũ mất hiệu lực",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Đổi mật khẩu cấp phiên mới, thu hồi cả hai phiên trước đó",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Tìm phòng trống theo cơ sở, lưu đúng nguồn và xóa được lịch sử trợ lý",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Lưu thành viên, sửa hồ sơ đã che CCCD và phát hiện trùng mà không tạo bản ghi thừa",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Từ chỉ số đã chốt đến hóa đơn, gửi lại cùng yêu cầu thu tiền chỉ ghi một khoản",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Liên kết cần đối chiếu email, chủ duyệt rồi người thuê mới xem được hợp đồng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Người thuê báo sửa, chủ ghi chi phí một lần qua hai lượt xử lý và người thuê đánh giá",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Yêu cầu gửi lại thư khi đăng ký tài khoản thuê thay thế liên kết chưa dùng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Người thuê gửi ảnh đồng hồ, chủ mở ảnh trước khi duyệt chỉ số và giữ kỳ ở trạng thái nháp",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Chủ nhà tự ghi nhận ảnh phòng trống, từ chối ảnh mờ rồi thay ảnh và duyệt cho cùng kỳ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Phục vụ ảnh tĩnh và trả trạng thái API khi chưa có bản dựng giao diện",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Cảnh báo điện tăng đột biến theo lịch sử phòng, từng người có trạng thái đối chiếu riêng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Node > Nhập hợp đồng giấy chỉ dành cho bản nháp, khi dịch vụ đọc tắt người dùng vẫn sửa tay được",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Mã đặt lại chỉ dùng một lần, sau đổi mật khẩu phải đăng nhập lại",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > UC30/31/32/60 · ngừng xe và lập hóa đơn nối tiếp qua hai tài khoản",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Xem trước báo đúng dòng trùng, nhập lỗi giữa tệp hoàn tác toàn bộ rồi nhập lại được",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Sửa rồi xóa phòng trống, tệp xuất phản ánh đúng lần xem trước",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > 999 bản ghi tải ngay, đủ 1.000 bản ghi tạo tác vụ và tải được đúng ảnh chụp dữ liệu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Tệp đính kèm giữ nguyên nội dung UTF-8 và xuất hiện trong nhật ký tải của đúng cơ sở",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Đổi email có bước xác minh, hủy yêu cầu làm liên kết cũ mất hiệu lực",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Đổi mật khẩu cấp phiên mới, thu hồi cả hai phiên trước đó",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Tìm phòng trống theo cơ sở, lưu đúng nguồn và xóa được lịch sử trợ lý",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Lưu thành viên, sửa hồ sơ đã che CCCD và phát hiện trùng mà không tạo bản ghi thừa",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Từ chỉ số đã chốt đến hóa đơn, gửi lại cùng yêu cầu thu tiền chỉ ghi một khoản",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Liên kết cần đối chiếu email, chủ duyệt rồi người thuê mới xem được hợp đồng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Người thuê báo sửa, chủ ghi chi phí một lần qua hai lượt xử lý và người thuê đánh giá",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Yêu cầu gửi lại thư khi đăng ký tài khoản thuê thay thế liên kết chưa dùng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Người thuê gửi ảnh đồng hồ, chủ mở ảnh trước khi duyệt chỉ số và giữ kỳ ở trạng thái nháp",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Chủ nhà tự ghi nhận ảnh phòng trống, từ chối ảnh mờ rồi thay ảnh và duyệt cho cùng kỳ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Tải biên bản dạng nhị phân rồi tải lại đủ byte cùng tên tiếng Việt",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Tác vụ định kỳ gửi đúng một thư có đính kèm cho người thuê đã bật email",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Cảnh báo điện tăng đột biến theo lịch sử phòng, từng người có trạng thái đối chiếu riêng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/application-routes.spec.mjs",
+      "name": "Các luồng qua bộ xử lý yêu cầu Worker > Nhập hợp đồng giấy chỉ dành cho bản nháp, khi dịch vụ đọc tắt người dùng vẫn sửa tay được",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/assistant-boundaries.spec.mjs",
+      "name": "Phạm vi dữ liệu và gợi ý của trợ lý > Chọn cơ sở và phòng giới hạn phòng, tài sản, hóa đơn và giữ đúng lịch sử hội thoại",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/assistant-boundaries.spec.mjs",
+      "name": "Phạm vi dữ liệu và gợi ý của trợ lý > Phiếu bảo trì yêu cầu tài sản thuộc phòng và gợi ý hợp lệ phải chờ chủ nhà xác nhận",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/assistant-boundaries.spec.mjs",
+      "name": "Phạm vi dữ liệu và gợi ý của trợ lý > Nguồn trích dẫn chỉ xuất hiện một lần, thông báo nháp chỉ nhắm đến phòng trong phạm vi",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/assistant-boundaries.spec.mjs",
+      "name": "Phạm vi dữ liệu và gợi ý của trợ lý > Model có thể gợi ý tiêu đề nhưng ưu tiên của phiếu có tia lửa vẫn là khẩn cấp",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/assistant-boundaries.spec.mjs",
+      "name": "Phạm vi dữ liệu và gợi ý của trợ lý > Worker gửi yêu cầu văn bản và ảnh hợp đồng qua cùng cấu hình Gemini, dừng gọi khi tắt",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/assistant-boundaries.spec.mjs",
+      "name": "Phạm vi dữ liệu và gợi ý của trợ lý > Nhà cung cấp mở rộng chỉ nhận bản sao dữ liệu, tệp và tham số đã cấp quyền",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/auth-screen.spec.mjs",
+      "name": "UC03 · người chưa có phiên vào được biểu mẫu đăng nhập",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/auth-screen.spec.mjs",
+      "name": "UC05 · khi gửi thư khả dụng, người dùng mở đúng bước yêu cầu mã OTP",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/auth-screen.spec.mjs",
+      "name": "Tải ứng dụng · lỗi máy chủ hiển thị nút thử lại, lần thử thành công trở về đăng nhập",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/auth-screen.spec.mjs",
+      "name": "UC01 · chủ trọ thấy thời hạn chờ và có thể để lại email khi Worker chưa có kênh thư",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/auth-screen.spec.mjs",
+      "name": "UC01 · mở liên kết chủ trọ, sửa mật khẩu xác nhận và hoàn tất đúng một lần",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/auth-screen.spec.mjs",
+      "name": "UC05 · OTP và mật khẩu mới đi theo hai bước riêng và quay lại đăng nhập",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/bank-fields.spec.mjs",
+      "name": "Chỉ tạo QR thử theo yêu cầu, không gắn tiền hoặc nội dung hóa đơn",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/bank-fields.spec.mjs",
+      "name": "Thiếu ngân hàng và tên chủ toàn dấu cách đều không tạo mã thử",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/bank-fields.spec.mjs",
+      "name": "Lỗi tải ảnh không để lại mã cũ và vẫn có thể thử lại",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/bank-fields.spec.mjs",
+      "name": "Số dư và nội dung đối soát tách biệt với ký tự đặc biệt trong tên người nhận",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/bank-fields.spec.mjs",
+      "name": "Nội dung QR dùng đúng kỳ hóa đơn, cơ sở, phòng và mã đối soát",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32 · tổng nháp 4.000.000 có năm dòng tiền và chưa ghi hóa đơn",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC27/32 · điện giữ nguyên",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC27/32 · điện một kWh",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC27/32 · điện 80 kWh",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC27/32 · từ chối chỉ số đi lùi",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32 · chưa chốt ảnh và số thì chưa lập được nháp tính theo đồng hồ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32 · từ chối kỳ 2026-00",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32 · từ chối kỳ 2026-13",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32 · từ chối kỳ 11/2026",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32 · tính theo người đang ở và phí cố định, không đòi chốt công tơ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32 · thay công tơ không làm mất sản lượng trước khi thay",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32 · hợp đồng sai kỳ và vai người thuê không thể tạo hóa đơn",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC30/32 · dịch vụ đúng phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC30/32 · dịch vụ phòng khác",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC30/32 · dịch vụ hợp đồng khác",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC30/32 · dịch vụ ngừng từ tháng lập",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC30/32 · dịch vụ có hiệu lực từ tháng lập",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC30/32 · dịch vụ chưa có hiệu lực",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32 · dùng giá dịch vụ của kỳ cũ khi đã có lịch sử đổi giá",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32 · biểu mẫu không thể đưa dịch vụ tương lai vào kỳ đang lập",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32 · giữ đơn giá nhập tay cho dịch vụ hợp lệ và khoản tùy chỉnh",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32 · chỉ thu tiền xe đã xác nhận",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC26/32 · cấu hình đầu tiên có ngày tương lai không thay phương thức của kỳ trước",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC31 · danh mục theo hợp đồng chỉ lấy lượt thuê đang ở",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC60/32 · dừng gửi xe giữ phí kỳ hiện tại, bỏ cả phí xe và số xe từ kỳ sau",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC60 · chủ trọ ngừng xe trên biểu mẫu và người thuê hủy đăng ký đang chờ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC60 · xe mới được duyệt tháng 12 không xuất hiện khi lập lại kỳ tháng 11",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC33/60 · điều chỉnh tiền thuê giữ các dòng xe của hóa đơn đã phát hành",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32 · không chấp nhận dòng dịch vụ trùng trong một hóa đơn",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC21 · giá kỳ 2026-10",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC21 · giá kỳ 2026-11",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC21 · giá kỳ 2026-12",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32-TC07 · phụ lục giữa kỳ đòi thỏa thuận và tôn trọng 1.800.000 đã nhập",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32 · tổng bằng 0 hợp lệ, tổng âm bị từ chối",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC32 · chạy lại theo cơ sở nhận đúng ID nháp cũ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC34 · hóa đơn quyết toán rỗng không sinh thêm tiền phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC33/34 · phát hành, điều chỉnh và thể hiện cả phiên bản lẫn số tiền trên chứng từ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC33 · không thể dời roomId khi điều chỉnh",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC33 · không thể dời period khi điều chỉnh",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC33 · chặn phát hành trùng, hủy khi chưa thu và giữ lý do",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC34 · hiển thị lại hóa đơn cũ tính đúng tiền dịch vụ và giảm trừ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC69 · không suy diễn chỉ số còn thiếu (null) là số 0",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC69 · không suy diễn chỉ số còn thiếu () là số 0",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/billing.spec.mjs",
+      "name": "Hóa đơn, giá thuê và điện nước | UC26–UC35 > UC69 · không suy diễn chỉ số còn thiếu (không rõ) là số 0",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/checkout.spec.mjs",
+      "name": "Trả phòng và quyết toán cọc > Chấp thuận trả phòng hai lần chỉ mở một biên bản, chốt danh sách tài sản của phòng và giải quyết đúng phiếu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/checkout.spec.mjs",
+      "name": "Trả phòng và quyết toán cọc > Chặn quyết toán khi hóa đơn cuối chưa phát hành, giữ nguyên cọc đã thu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/checkout.spec.mjs",
+      "name": "Trả phòng và quyết toán cọc > Chặn quyết toán khi hóa đơn kỳ cũ còn nợ, giữ nguyên cọc đã thu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/checkout.spec.mjs",
+      "name": "Trả phòng và quyết toán cọc > Chặn quyết toán khi báo chuyển đang chờ, giữ nguyên cọc đã thu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/checkout.spec.mjs",
+      "name": "Trả phòng và quyết toán cọc > Chặn quyết toán khi phí hư hỏng đang chờ, giữ nguyên cọc đã thu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/checkout.spec.mjs",
+      "name": "Trả phòng và quyết toán cọc > Hai khoản khấu trừ chỉ lập hóa đơn cho phần vượt cọc, điều chỉnh xuống dưới cọc hủy nháp cũ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/checkout.spec.mjs",
+      "name": "Trả phòng và quyết toán cọc > Cùng một hư hỏng xuất hiện hai lần bị từ chối trước khi ghi quyết toán hoặc phần vượt cọc",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/checkout.spec.mjs",
+      "name": "Trả phòng và quyết toán cọc > Hoàn đúng một lần rồi đóng lượt thuê khi cần bảo trì = false",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/checkout.spec.mjs",
+      "name": "Trả phòng và quyết toán cọc > Hoàn đúng một lần rồi đóng lượt thuê khi cần bảo trì = true",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-answers.spec.mjs",
+      "name": "Đối chiếu câu trả lời của trợ lý với sổ phòng > Thiết bị hỏng ở phòng 101?",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-answers.spec.mjs",
+      "name": "Đối chiếu câu trả lời của trợ lý với sổ phòng > Tháng 11/2026 còn nợ bao nhiêu?",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-answers.spec.mjs",
+      "name": "Đối chiếu câu trả lời của trợ lý với sổ phòng > Thực thu tháng 11/2026?",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-answers.spec.mjs",
+      "name": "Đối chiếu câu trả lời của trợ lý với sổ phòng > Giải thích hóa đơn mới nhất",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-answers.spec.mjs",
+      "name": "Đối chiếu câu trả lời của trợ lý với sổ phòng > Cọc đang giữ bao nhiêu?",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-answers.spec.mjs",
+      "name": "Đối chiếu câu trả lời của trợ lý với sổ phòng > Nội quy về giờ giấc?",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-answers.spec.mjs",
+      "name": "Đối chiếu câu trả lời của trợ lý với sổ phòng > Thông tin hợp đồng phòng 101",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-answers.spec.mjs",
+      "name": "Đối chiếu câu trả lời của trợ lý với sổ phòng > Kỳ trong câu hỏi nối tiếp có thể thay đổi kỳ trước đó, giữ đúng khoản nợ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-answers.spec.mjs",
+      "name": "Đối chiếu câu trả lời của trợ lý với sổ phòng > Bản nháp nhắc nợ chỉ chọn phòng có hóa đơn chưa thanh toán",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-answers.spec.mjs",
+      "name": "Đối chiếu câu trả lời của trợ lý với sổ phòng > Người thuê hỏi thông tin trong tài liệu, chỉ trả trích dẫn mà người đó được xem",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-answers.spec.mjs",
+      "name": "Đối chiếu câu trả lời của trợ lý với sổ phòng > Lời dẫn của model bổ sung cho kết quả tra cứu nếu đúng nguồn, sai số liệu thì dùng kết quả tại máy",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "scopes P101 and the requested period",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "scopes P.101 and the requested period",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "scopes phòng: 101 and the requested period",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "scopes P. 101 and the requested period",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "scopes phòng số 101 and the requested period",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "never substitutes all rooms or months for phòng VIP",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "never substitutes all rooms or months for phòng 101 và 102",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "never substitutes all rooms or months for phòng 101, 102",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "never substitutes all rooms or months for kỳ 13/2026",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "never substitutes all rooms or months for kỳ: 09/2026",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "never substitutes all rooms or months for 09/2026",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "never substitutes all rooms or months for kỳ 09/2026",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "never substitutes all rooms or months for tháng 2026/13",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "asks which billing month to use instead of silently taking the first month",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "rejects a missing alphabetic invoice code",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "asks for a valid month for tháng 13/2026 instead of totaling all invoices",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "asks for a valid month for tháng 0 instead of totaling all invoices",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "asks for a valid month for 2026-00 instead of totaling all invoices",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "asks for a valid month for tháng 12/26 instead of totaling all invoices",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "asks for a valid month for tháng 99 năm 2026 instead of totaling all invoices",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "narrows a hyphenated code and refuses a nonexistent room",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "requires clarification for duplicate codes and supports an explicit property",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "uses the room in the new question over old conversation history",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/copilot-scope.spec.mjs",
+      "name": "matches an invoice ID as a whole, not a prefix",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/evidence-formats.spec.mjs",
+      "name": "Bằng chứng ảnh và quyền mở tệp > Dấu thập phân in trên mặt số cần hai quan sát độc lập cùng giá trị và vị trí",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/evidence-formats.spec.mjs",
+      "name": "Bằng chứng ảnh và quyền mở tệp > Ô số màu đỏ chỉ xác định phần thập phân khi phần nguyên đủ rõ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/evidence-formats.spec.mjs",
+      "name": "Bằng chứng ảnh và quyền mở tệp > Nhận dạng WebP VP8  trong một đoạn bộ đệm dù tên tệp có đuôi JPG",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/evidence-formats.spec.mjs",
+      "name": "Bằng chứng ảnh và quyền mở tệp > Nhận dạng WebP VP8L trong một đoạn bộ đệm dù tên tệp có đuôi JPG",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/evidence-formats.spec.mjs",
+      "name": "Bằng chứng ảnh và quyền mở tệp > Nhận dạng WebP VP8X trong một đoạn bộ đệm dù tên tệp có đuôi JPG",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/evidence-formats.spec.mjs",
+      "name": "Bằng chứng ảnh và quyền mở tệp > Phân biệt JPEG, đầu tệp chưa đủ và định dạng ngoài danh sách",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/evidence-formats.spec.mjs",
+      "name": "Bằng chứng ảnh và quyền mở tệp > Ảnh đính trong yêu cầu, tin nhắn và biên bản chỉ mở được từ hồ sơ mà người thuê được xem",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/evidence-formats.spec.mjs",
+      "name": "Bằng chứng ảnh và quyền mở tệp > Chủ nhà tải tệp gắn đúng hồ sơ, từ chối cơ sở khác hoặc tệp rỗng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/evidence-formats.spec.mjs",
+      "name": "Bằng chứng ảnh và quyền mở tệp > Dọn lần tải bị gián đoạn hơn một giờ, giữ tệp mới và tệp hoàn tất trong cả D1 và KV",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/export-weight.spec.mjs",
+      "name": "UC43/62/66 · khai báo đúng kiểu Open XML của định dạng và từng trang bảng tính",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/export-weight.spec.mjs",
+      "name": "Mở lại tệp mẫu và báo cáo bằng ExcelJS, giữ số 0, dấu tiếng Việt, số âm và nội dung văn bản",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/export-weight.spec.mjs",
+      "name": "PDF có sẵn chỉ tải đúng một tài liệu từ máy chủ, giữ phiên bản đã chọn",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/export-weight.spec.mjs",
+      "name": "Máy chủ trả 401 không tải định nghĩa hay thư viện dự phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/export-weight.spec.mjs",
+      "name": "Máy chủ trả 403 không tải định nghĩa hay thư viện dự phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/export-weight.spec.mjs",
+      "name": "Máy chủ trả 404 không tải định nghĩa hay thư viện dự phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > Sửa khoản thu vượt tiền hóa đơn cập nhật một bút toán và đúng phiên bản biên nhận",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > Đã hoàn một phần số dư thì không thể sửa giảm biên nhận dưới số tiền đã phân bổ hoặc hoàn",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > Hoàn một phần tiền đã phân bổ mở lại số còn phải thu và giữ bút toán thu gốc",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · ghi thu 125000 khớp cả số dư, sổ thu và khoản trả dư",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · ghi thu 4000000 khớp cả số dư, sổ thu và khoản trả dư",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · ghi thu 4000001 khớp cả số dư, sổ thu và khoản trả dư",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · gửi lại cùng mã ghi thu chỉ tạo một giao dịch, một biên nhận",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · số tiền bằng 0 bị từ chối trước khi ghi sổ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · âm bị từ chối trước khi ghi sổ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · lẻ đồng bị từ chối trước khi ghi sổ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · số dư cũ bị từ chối trước khi ghi sổ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · phiên bản cũ bị từ chối trước khi ghi sổ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · ngày không có thật bị từ chối trước khi ghi sổ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · phương thức lạ bị từ chối trước khi ghi sổ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · không ghi thu hóa đơn draft",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · không ghi thu hóa đơn cancelled",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · phân bổ tiền dư cho hóa đơn thứ hai không làm tăng thực thu lần hai",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · biên nhận thực thu thuộc đúng hóa đơn và đúng số tiền",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > KT-10 · báo chuyển 125.000 đ, chủ xử lý confirm",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > KT-10 · báo chuyển 125.000 đ, chủ xử lý reject",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · khoản báo chuyển pending chưa có biên nhận",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > UC37 · khoản báo chuyển rejected chưa có biên nhận",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > Cọc · nhận đúng trần hợp đồng rồi hoàn một phần",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > Cọc · chặn receipt 3500001",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > Cọc · chặn refund 1",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > Cọc · chặn receipt 0",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/finance.spec.mjs",
+      "name": "Thu tiền, công nợ, biên nhận và cọc | UC34–UC44 > Cọc · khấu trừ cần có lý do và giữ số đã nhận khi thao tác bị từ chối",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "UC33 · chặn phát hành khi phụ phí đổi {\"amount\":170000}",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "UC33 · chặn phát hành khi phụ phí đổi {\"reason\":\"Nguồn phí thay đổi\"}",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "UC30 · thử lại phụ phí trả bản gốc, mã mới cho phép khoản khác",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "UC40 · gửi lại receipt chỉ ghi một bút toán",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "UC40 · gửi lại refund chỉ ghi một bút toán",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "UC40 · gửi lại deduction chỉ ghi một bút toán",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "UC42 · phiên cũ không được edit sau khi sửa số tiền",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "UC42 · phiên cũ không được delete sau khi sửa số tiền",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "UC73 · không soạn nhắc nợ nếu kỳ được hỏi không còn khoản phải trả",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "UC53 · nháp công nợ không gửi nếu hóa đơn vừa được thanh toán",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "Chặn mở lại biểu mẫu charges, yêu cầu xác nhận mới trên mỗi bản trùng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "Chặn mở lại biểu mẫu transactions, yêu cầu xác nhận mới trên mỗi bản trùng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "Chặn mở lại biểu mẫu deposit-record, yêu cầu xác nhận mới trên mỗi bản trùng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "Chặn mở lại biểu mẫu payment-record, yêu cầu xác nhận mới trên mỗi bản trùng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "Chặn mở lại biểu mẫu payment-refund, yêu cầu xác nhận mới trên mỗi bản trùng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "Xác nhận chuyển khoản sau ghi thu tay không thể ghi hai lần cùng khoản",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "Số tham chiếu đã ghi nhận không được ghi lần nữa dù đổi ngày và số tiền",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/financial-consistency.spec.mjs",
+      "name": "Chặn lặp khi dùng và hoàn tiền dư qua tên API khác, kể cả nhiều nguồn",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC19 · không chuyển yêu cầu trống và chỉ gửi trường đã chọn",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC19 · chủ nhận yêu cầu của người đại diện đúng phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC19 · xác nhận thành công true chỉ chuyển các trường đủ điều kiện",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC19 · xác nhận thành công false chỉ chuyển các trường đủ điều kiện",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC19 · từ chối không chạy nhánh xóa",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC19 · Rút yêu cầu cần xác nhận",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC19 · Hủy xử lý cần xác nhận",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC19 · phiếu đã xử lý không còn nút rút",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC37 · sửa khoản thu thành 30000 vẫn giữ mã khi thử lại",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC37 · sửa khoản thu thành 130000 vẫn giữ mã khi thử lại",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC18 · phản hồi liên kết pending",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC18 · phản hồi liên kết linked",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC18 · phản hồi liên kết error",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "Thử lại charges trên cùng biểu mẫu giữ mã thao tác",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "Thử lại deposit-record trên cùng biểu mẫu giữ mã thao tác",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "Thử lại transactions trên cùng biểu mẫu giữ mã thao tác",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC43 · đảo ngày vô hiệu cả ba đầu ra",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC73 · nháp hợp lệ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC73 · nháp hồ sơ cũ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC73 · nháp sai cơ sở",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC73 · nháp đã mất phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "Người thuê có nhiều hóa đơn chỉ chọn được khoản đã phát hành",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "Người thuê xác nhận sự cố giữ điểm đánh giá khi gửi lỗi",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "Các lối tắt người thuê dẫn đúng nơi và không ghi dữ liệu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "Chủ trọ chưa có phòng vẫn có thể mở danh sách và báo cáo",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "Sửa phụ lục và xung đột phiên bản đều buộc xem trước lại",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "Hủy lịch thành công phải nạp lại lịch sử",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "Ghi lưu trú in không gửi lệnh chuyển phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "Ghi lưu trú out không gửi lệnh chuyển phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC41 · bắt buộc căn cứ khấu trừ và giữ đầy đủ thông tin khi thử lại",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC41 · điều chỉnh khoản bị phản đối không mất chứng từ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC41 · phản hồi của người thuê đồng ý true",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "UC41 · phản hồi của người thuê đồng ý false",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/forms-consistency.spec.mjs",
+      "name": "Nhắc hợp đồng sắp hết hạn chỉ mở một hộp gửi cho người thuê",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > rooms · landlord · Quản lý phòng trọ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > rooms · tenant · Phòng của tôi",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > invoices · landlord · Hóa đơn & thu tiền",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > invoices · tenant · Hóa đơn của tôi",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > properties · landlord · Cơ sở nhà trọ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > tenants · landlord · Người thuê",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > contracts · tenant · Hợp đồng thuê",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > services · landlord · Dịch vụ & phụ phí",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > handovers · landlord · Bàn giao & trả phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > vehicles · tenant · Phương tiện & chỗ đỗ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > amenities · tenant · Tiện ích dùng chung",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > assets · landlord · Tài sản & thiết bị",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > settings · landlord · Cài đặt",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > readings · landlord · Chỉ số điện nước",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > readings · tenant · Điện nước phòng của tôi",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > payments · landlord · Thanh toán & số dư",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > reports · landlord · Báo cáo tổng hợp",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > profile · tenant · Tài khoản của tôi",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > deposits · landlord · Tiền cọc & hoàn cọc",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > transactions · landlord · Sổ thu chi",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > issues · tenant · Bảo trì & sự cố",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > notifications · landlord · Thông báo",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > tickets · tenant · Yêu cầu hỗ trợ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > documents · tenant · Tài liệu & nội quy",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > insights · landlord · Tiêu thụ điện nước",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > assistant · landlord · Trợ lý Trozy",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > Hồ sơ người thuê hiển thị đúng cơ sở và phòng trước khi hợp đồng được kích hoạt",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > Hóa đơn draft · tổng 100 · đã trả 0",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > Hóa đơn cancelled · tổng 100 · đã trả 0",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > Hóa đơn issued · tổng 0 · đã trả 0",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > Hóa đơn issued · tổng 100 · đã trả 100",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > Hóa đơn issued · tổng 100 · đã trả 50",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > Hóa đơn issued · tổng 100 · đã trả 0",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > Phòng 101 · tổng hợp chỉ lấy công nợ đã phát hành và chỉ số đã xác nhận",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > API · chuyển đúng đường dẫn, trả nguyên kết quả thành công",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > API · bảo toàn mã 401 và nội dung lỗi do server trả",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > API · bảo toàn mã 404 và nội dung lỗi do server trả",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > API · bảo toàn mã 409 và nội dung lỗi do server trả",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > API · bảo toàn mã 500 và nội dung lỗi do server trả",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/frontend.spec.mjs",
+      "name": "Màn hình nghiệp vụ với dữ liệu và API thay thế > API · mất mạng hiển thị trạng thái riêng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/gemini-provider.spec.mjs",
+      "name": "Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập > Hết hạn mức theo số giây, chờ đủ thời gian trước khi dùng lại model",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/gemini-provider.spec.mjs",
+      "name": "Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập > Hết hạn mức theo ngày HTTP, chờ đủ thời gian trước khi dùng lại model",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/gemini-provider.spec.mjs",
+      "name": "Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập > Hết hạn mức theo nội dung phản hồi, chờ đủ thời gian trước khi dùng lại model",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/gemini-provider.spec.mjs",
+      "name": "Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập > Khôi phục sau 404 (404), lưu thứ tự thử và chỉ trả dữ liệu hoàn chỉnh",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/gemini-provider.spec.mjs",
+      "name": "Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập > Khôi phục sau 503 (503), lưu thứ tự thử và chỉ trả dữ liệu hoàn chỉnh",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/gemini-provider.spec.mjs",
+      "name": "Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập > Khôi phục sau 200 (incomplete), lưu thứ tự thử và chỉ trả dữ liệu hoàn chỉnh",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/gemini-provider.spec.mjs",
+      "name": "Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập > Khôi phục sau 200 (invalid_json), lưu thứ tự thử và chỉ trả dữ liệu hoàn chỉnh",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/gemini-provider.spec.mjs",
+      "name": "Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập > Khóa bị từ chối trên model đầu được tạm dừng cho tất cả model",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/gemini-provider.spec.mjs",
+      "name": "Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập > Một yêu cầu sai không cần gọi lại model khác, yêu cầu sau vẫn sử dụng được",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/gemini-provider.spec.mjs",
+      "name": "Phục hồi yêu cầu Gemini qua bộ chuyển đổi giả lập > Hủy từ phía người dùng trong lúc gửi không kích hoạt lần thử tiếp theo",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/invoice-editor.spec.mjs",
+      "name": "UC60 · người thuê xác nhận ngừng gửi xe rồi mới gửi yêu cầu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/invoice-editor.spec.mjs",
+      "name": "UC26/32 · trình soạn hiển thị giá mặc định trước cấu hình đầu tiên",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/invoice-editor.spec.mjs",
+      "name": "UC31 · người thuê xem giá, số lượng và phụ phí đúng tháng sau khi đã hẹn đổi giá",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/invoice-editor.spec.mjs",
+      "name": "UC30/32 · đổi kỳ hóa đơn chỉ hiện dịch vụ có hiệu lực cùng đơn giá của kỳ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-billing-boundaries.spec.mjs",
+      "name": "Bàn giao và các kỳ hóa đơn của một lượt thuê > UC50 · hồ sơ cũ đã nhận phòng không được tạo thêm biên bản dù thiếu mốc trên hợp đồng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-billing-boundaries.spec.mjs",
+      "name": "Bàn giao và các kỳ hóa đơn của một lượt thuê > UC50 · kiểm tra lại khi thuê xác nhận kể cả biên bản đã có sẵn trước khi nâng cấp",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-billing-boundaries.spec.mjs",
+      "name": "Bàn giao và các kỳ hóa đơn của một lượt thuê > UC50 · không cho ghi mốc đầu mới trái với chỉ số đã chốt kể cả khi chưa có biên bản",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-billing-boundaries.spec.mjs",
+      "name": "Bàn giao và các kỳ hóa đơn của một lượt thuê > UC50 · chủ không thể gửi biên bản trùng nếu một nháp khác vừa được xác nhận",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-billing-boundaries.spec.mjs",
+      "name": "Bàn giao và các kỳ hóa đơn của một lượt thuê > UC50 · khi thay công tơ trong kỳ, kiểm tra mốc mở của đồng hồ cũ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-billing-boundaries.spec.mjs",
+      "name": "Bàn giao và các kỳ hóa đơn của một lượt thuê > UC32 · nháp cũ vẫn đối chiếu theo lần nhận đầu nếu dữ liệu cũ có hai biên bản đã xác nhận",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-billing-boundaries.spec.mjs",
+      "name": "Bàn giao và các kỳ hóa đơn của một lượt thuê > UC52 · invoice-preview bị chặn sau tháng trả phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-billing-boundaries.spec.mjs",
+      "name": "Bàn giao và các kỳ hóa đơn của một lượt thuê > UC52 · invoice-draft bị chặn sau tháng trả phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-billing-boundaries.spec.mjs",
+      "name": "Bàn giao và các kỳ hóa đơn của một lượt thuê > UC52 · invoice-issue bị chặn sau tháng trả phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-billing-boundaries.spec.mjs",
+      "name": "Bàn giao và các kỳ hóa đơn của một lượt thuê > UC52 · giữ tháng cuối, chặn cả nháp có trước khi đổi lịch và sau khi đóng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-billing-boundaries.spec.mjs",
+      "name": "Bàn giao và các kỳ hóa đơn của một lượt thuê > UC21 · giá mới có hiệu lực buộc đối chiếu lại nháp và bản xem trước cũ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-billing-boundaries.spec.mjs",
+      "name": "Bàn giao và các kỳ hóa đơn của một lượt thuê > UC21 · nháp từ bản cũ thiếu thông tin giá gốc vẫn được bảo vệ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-billing-boundaries.spec.mjs",
+      "name": "Bàn giao và các kỳ hóa đơn của một lượt thuê > UC21 · phụ lục giữa tháng yêu cầu thỏa thuận lại, không bỏ qua giá cũ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-billing-boundaries.spec.mjs",
+      "name": "Bàn giao và các kỳ hóa đơn của một lượt thuê > UC21 · vẫn giữ giá nhập riêng khi phụ lục chỉ có hiệu lực kỳ sau",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > Rút đề nghị gia hạn rồi gửi lại, chủ lập phụ lục và người thuê chỉ xác nhận phiên bản mới",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > Đổi lịch bàn giao và chỉnh hư hỏng giữ đúng chứng cứ, chi phí và lịch hẹn đã thỏa thuận",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > Hợp đồng có ngày bắt đầu tương lai chỉ nhận phòng đúng hạn, chạy lại lịch giữ nguyên thông báo",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > Sức chứa giảm trước ngày nhận phòng đưa hợp đồng về nháp và báo cho chủ trọ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > UC50 · cần cả hai bên xác nhận để lấy chỉ số mở đầu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > UC50/51 · phản hồi sai hiện trạng đưa biên bản về nháp và lưu lý do",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > UC17 · xem trước, đặt lịch rồi hủy chuyển phòng, giữ lượt thuê ban đầu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > UC23/54 · nhắc hạn hợp đồng ở đúng biên ba ngày, không nhắc sớm",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > UC38/54 · quá hạn chuyển trạng thái nhắc, hóa đơn trả đủ gỡ nhắc",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > UC16 · đọc bản giấy chỉ đề xuất số tiền, ngày và đúng người đang chọn",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > UC16 · bác ngày hoặc dữ liệu mâu thuẫn (Ngày bắt đầu: 31/02/2026)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > UC16 · bác ngày hoặc dữ liệu mâu thuẫn (Giá thuê: 1.000.000)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > UC67 · xử lý yêu cầu khi đã tất toán = true",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > UC67 · xử lý yêu cầu khi đã tất toán = false",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > UC67 · yêu cầu ủy quyền cho thành viên đã rời phòng, phải xem lại khi thông tin liên hệ thay đổi",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/lease-lifecycle.spec.mjs",
+      "name": "Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn > UC36 · tự xác định ngân hàng và ngăn mã BIN không khớp",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/local-admin-tools.spec.mjs",
+      "name": "Công cụ quản trị dữ liệu trên máy > Khôi phục được cơ sở dữ liệu sao lưu và ghi đúng nguồn khóa (khóa môi trường = true)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/local-admin-tools.spec.mjs",
+      "name": "Công cụ quản trị dữ liệu trên máy > Khôi phục được cơ sở dữ liệu sao lưu và ghi đúng nguồn khóa (khóa môi trường = false)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/local-admin-tools.spec.mjs",
+      "name": "Công cụ quản trị dữ liệu trên máy > Hộp thư phát triển lọc đúng địa chỉ, hiển thị OTP, liên kết thử và trạng thái rỗng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Trạng thái giao thư tại máy chủ Node > Thất bại tạm thời khi gửi thư xác minh được ghi nhận, lần thử sau thành công và đóng kết nối",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Trạng thái giao thư tại máy chủ Node > Gửi lại thông báo có tệp giữ nguyên nội dung và tăng số lần thử đúng một lần mỗi lượt",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Chọn kênh gửi liên kết và OTP > Cấu hình SMTP cục bộ 0",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Chọn kênh gửi liên kết và OTP > Cấu hình SMTP cục bộ 1",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Chọn kênh gửi liên kết và OTP > Cấu hình SMTP cục bộ 2",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Chọn kênh gửi liên kết và OTP > Cấu hình SMTP cục bộ 3",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Chọn kênh gửi liên kết và OTP > Cấu hình SMTP cục bộ 4",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Chọn kênh gửi liên kết và OTP > Cấu hình SMTP cục bộ 5",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Chọn kênh gửi liên kết và OTP > Thư verify mở đúng trang xác thực của máy chủ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Chọn kênh gửi liên kết và OTP > Thư change-email mở đúng trang xác thực của máy chủ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Chọn kênh gửi liên kết và OTP > OTP vẫn tạo được thư khi không cần URL của giao diện",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Chọn kênh gửi liên kết và OTP > Worker thiếu cấu hình thì không gọi nhà cung cấp (0)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Chọn kênh gửi liên kết và OTP > Worker thiếu cấu hình thì không gọi nhà cung cấp (1)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Chọn kênh gửi liên kết và OTP > Worker thiếu cấu hình thì không gọi nhà cung cấp (2)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Chọn kênh gửi liên kết và OTP > Worker chuyển đúng nội dung sang Brevo (0)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Chọn kênh gửi liên kết và OTP > Worker chuyển đúng nội dung sang Brevo (1)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/mail.spec.mjs",
+      "name": "Chọn kênh gửi liên kết và OTP > Worker chuyển đúng nội dung sang Brevo (2)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC27–29 · hai ảnh do người thuê gửi, chủ tự xác minh từng loại rồi mới chốt",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > KT-07 · từ chối ảnh có lý do, cho gửi lại, giữ chỉ số đã chốt",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC27 · trả lý do chụp lại cho người gửi qua phiếu hoặc thông báo cá nhân",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC27 · bác chưa xem ảnh trước khi cập nhật",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC27 · bác giá trị âm trước khi cập nhật",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC27 · bác số vượt 9 chữ số trước khi cập nhật",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC27 · bác phiên bản cũ trước khi cập nhật",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC28 · người thuê chỉ gửi ảnh, không thể tự nhập kết quả chốt",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC28 · xem trước đề xuất 1522 chỉ so với số đã chốt",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC28 · xem trước đề xuất 1532 chỉ so với số đã chốt",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC28 · xem trước đề xuất 1500 chỉ so với số đã chốt",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC28 · bố cục 6 chữ số, 1 số lẻ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC28 · bố cục 1 chữ số, 0 số lẻ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC28 · bố cục 0 chữ số, 0 số lẻ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC28 · bố cục 12 chữ số, 4 số lẻ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC28 · bố cục 12 chữ số, 0 số lẻ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC28 · bố cục 6 chữ số, 6 số lẻ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC28 · bố cục 3 chữ số, 1 số lẻ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > Ảnh hết hạn cùng giờ Việt Nam một tháng sau, kể cả năm nhuận 2024-01-30T20:00:00Z",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > Ảnh hết hạn cùng giờ Việt Nam một tháng sau, kể cả năm nhuận 2025-01-30T20:00:00Z",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC69/70 · dữ liệu một tháng được ghi là thiếu lịch sử để so sánh",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC46 · kết quả từ mô hình lỗi dùng phân loại dự phòng và đòi người duyệt",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC46 · bác mô tả ngoài giới hạn (0)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC46 · bác mô tả ngoài giới hạn (1)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC46 · bác mô tả ngoài giới hạn (2)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC72 · công nợ loại hóa đơn nháp và trừ phần đã trả",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC73 · soạn nháp không gửi thông báo và giữ giờ người dùng cung cấp",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC73 · đối chiếu lịch trong nháp Ngày 29/10 cắt nước từ 09:00 đến 11:00.",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC73 · đối chiếu lịch trong nháp Ngày 29/10 cắt nước từ 09:30 đến 11:00.",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC73 · đối chiếu lịch trong nháp Ngày 29/10 cắt nước từ 11:00 đến 09:00.",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC73 · đối chiếu lịch trong nháp Ngày 30/10 cắt nước từ 09:00 đến 11:00.",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC73 · đối chiếu lịch trong nháp Ngày 29/10 cắt nước từ 09:00 đến 11:00. Phí 29 đồng.",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC73 · đối chiếu lịch trong nháp Ngày 29/10 cắt nước từ 09:00 đến 11:00. Phí 29đ.",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-ai.spec.mjs",
+      "name": "Ảnh điện nước, cảnh báo và trợ lý > UC73 · số ngày trong yêu cầu không thể trở thành một khoản phí trong tiêu đề",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-camera.spec.mjs",
+      "name": "Bật chụp ở khung đạt đầu tiên và khóa ngay khi ảnh mờ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-camera.spec.mjs",
+      "name": "Dãy 00012.3 đủ rõ kể cả số 0 đầu, phần lẻ hay đơn vị",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-camera.spec.mjs",
+      "name": "Dãy 000,12 đủ rõ kể cả số 0 đầu, phần lẻ hay đơn vị",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-camera.spec.mjs",
+      "name": "Dãy 1 2 3 đủ rõ kể cả số 0 đầu, phần lẻ hay đơn vị",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-camera.spec.mjs",
+      "name": "Dãy 000012kWh đủ rõ kể cả số 0 đầu, phần lẻ hay đơn vị",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-camera.spec.mjs",
+      "name": "Dãy 12345m³ đủ rõ kể cả số 0 đầu, phần lẻ hay đơn vị",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-camera.spec.mjs",
+      "name": "Dãy 90126 m đủ rõ kể cả số 0 đầu, phần lẻ hay đơn vị",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-camera.spec.mjs",
+      "name": "Dãy 90126 m° đủ rõ kể cả số 0 đầu, phần lẻ hay đơn vị",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-camera.spec.mjs",
+      "name": "Chặn chữ, hàng quá ngắn, quá nhỏ, cắt mất mép số và nhiều dãy rời",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-camera.spec.mjs",
+      "name": "Không gộp chữ số từ hai dòng làm một chỉ số",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-camera.spec.mjs",
+      "name": "Không nhận một khoảng trống lớn ở giữa dãy số",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-camera.spec.mjs",
+      "name": "Đọc lại JPEG sau mã hóa, đóng bitmap và chặn ảnh bị tối trước khi chạy OCR",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-camera.spec.mjs",
+      "name": "Trả về trạng thái đạt, không làm lộ nội dung đọc và giải phóng bộ đọc",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-camera.spec.mjs",
+      "name": "Thử lại bố cục của ảnh thiếu số rồi yêu cầu chụp lại",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-camera.spec.mjs",
+      "name": "Tắt camera khi đang đọc phải hủy và dừng bộ đọc",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-process.spec.mjs",
+      "name": "Giao thức xử lý ảnh giữa Node và tiến trình OCR > Truyền khung camera, nhận JSON qua nhiều khối và dọn thư mục đọc water",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-process.spec.mjs",
+      "name": "Giao thức xử lý ảnh giữa Node và tiến trình OCR > Truyền khung camera, nhận JSON qua nhiều khối và dọn thư mục đọc electric",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-process.spec.mjs",
+      "name": "Giao thức xử lý ảnh giữa Node và tiến trình OCR > Dọn tiến trình khi ảnh không đọc được và tiếp nhận được yêu cầu đọc mới",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-process.spec.mjs",
+      "name": "Giao thức xử lý ảnh giữa Node và tiến trình OCR > Dọn tiến trình khi đầu ra bị cắt và tiếp nhận được yêu cầu đọc mới",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-process.spec.mjs",
+      "name": "Giao thức xử lý ảnh giữa Node và tiến trình OCR > Dọn tiến trình khi thiếu thông tin model và tiếp nhận được yêu cầu đọc mới",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-process.spec.mjs",
+      "name": "Giao thức xử lý ảnh giữa Node và tiến trình OCR > Dọn tiến trình khi đầu ra quá dài và tiếp nhận được yêu cầu đọc mới",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-process.spec.mjs",
+      "name": "Giao thức xử lý ảnh giữa Node và tiến trình OCR > Đang đọc thì báo bận, người dùng hủy chỉ kết thúc lượt đọc hiện hành",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-process.spec.mjs",
+      "name": "Giao thức xử lý ảnh giữa Node và tiến trình OCR > Loại ảnh sai, vùng số thiếu và bộ đọc bị tắt được báo trước khi tạo tiến trình",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-process.spec.mjs",
+      "name": "Giao thức xử lý ảnh giữa Node và tiến trình OCR > Tìm vùng trên đồng hồ electric và chuyển đúng tọa độ đã chọn sang lượt đọc",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-process.spec.mjs",
+      "name": "Giao thức xử lý ảnh giữa Node và tiến trình OCR > Tìm vùng trên đồng hồ water và chuyển đúng tọa độ đã chọn sang lượt đọc",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-process.spec.mjs",
+      "name": "Giao thức xử lý ảnh giữa Node và tiến trình OCR > Báo khả năng tự động theo bộ định vị và bộ đọc electric đã cài",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-process.spec.mjs",
+      "name": "Giao thức xử lý ảnh giữa Node và tiến trình OCR > Báo khả năng tự động theo bộ định vị và bộ đọc water đã cài",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-queue.spec.mjs",
+      "name": "Hàng đợi đọc ảnh của chủ trọ > Chỉ chủ được lưu bố cục, lưu lặp giữ phiên bản và sửa theo phiên bản cũ bị chặn",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-queue.spec.mjs",
+      "name": "Hàng đợi đọc ảnh của chủ trọ > Lỗi bộ đọc 422 giữ cả ảnh lẫn dữ liệu nghiệp vụ và trả về retake",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-queue.spec.mjs",
+      "name": "Hàng đợi đọc ảnh của chủ trọ > Lỗi bộ đọc 409 giữ cả ảnh lẫn dữ liệu nghiệp vụ và trả về needs_review",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-queue.spec.mjs",
+      "name": "Hàng đợi đọc ảnh của chủ trọ > Lỗi bộ đọc 503 giữ cả ảnh lẫn dữ liệu nghiệp vụ và trả về unavailable",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-queue.spec.mjs",
+      "name": "Hàng đợi đọc ảnh của chủ trọ > Bộ đọc đang bận không mất lượt thử và bấm thử lại trong lúc xếp hàng giữ một tác vụ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-reader-outcomes.spec.mjs",
+      "name": "Bằng chứng đọc đồng hồ và thao tác duyệt ảnh > Kết quả electric tại máy ghi đúng bằng chứng và không gọi bộ đọc dự phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-reader-outcomes.spec.mjs",
+      "name": "Bằng chứng đọc đồng hồ và thao tác duyệt ảnh > Kết quả water tại máy ghi đúng bằng chứng và không gọi bộ đọc dự phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-reader-outcomes.spec.mjs",
+      "name": "Bằng chứng đọc đồng hồ và thao tác duyệt ảnh > Chọn vùng tay cho điện và đối chiếu phần lẻ trước khi dùng đề xuất",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-reader-outcomes.spec.mjs",
+      "name": "Bằng chứng đọc đồng hồ và thao tác duyệt ảnh > Hàng đợi chỉ ghi nhớ cấu hình suy ra từ ảnh sau khi chủ nhà đối chiếu và duyệt thành công",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-reader-outcomes.spec.mjs",
+      "name": "Bằng chứng đọc đồng hồ và thao tác duyệt ảnh > Bộ định vị trả vùng sai hình học không tạo đề xuất",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-reader-outcomes.spec.mjs",
+      "name": "Bằng chứng đọc đồng hồ và thao tác duyệt ảnh > Luồng duyệt tay kết thúc trong lúc bộ đọc chạy thì kết quả đến sau bị bỏ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-reader-outcomes.spec.mjs",
+      "name": "Bằng chứng đọc đồng hồ và thao tác duyệt ảnh > Chỉ khi chủ nhà duyệt ảnh mới ghi đề xuất số nguyên của dịch vụ dự phòng vào kỳ nước",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-reader-outcomes.spec.mjs",
+      "name": "Bằng chứng đọc đồng hồ và thao tác duyệt ảnh > Ảnh không rõ ở dịch vụ dự phòng chuyển cho chủ nhà kiểm tra thủ công",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-reader-outcomes.spec.mjs",
+      "name": "Bằng chứng đọc đồng hồ và thao tác duyệt ảnh > Cả hai bộ đọc mất kết nối vẫn cho xem ảnh gốc và nhập tay",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-replacement.spec.mjs",
+      "name": "Thay đồng hồ trong kỳ đang ghi chỉ số > Thay hai lần trong một kỳ bảo toàn từng đoạn tiêu thụ và chỉ vô hiệu ảnh của đồng hồ cũ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/meter-replacement.spec.mjs",
+      "name": "Thay đồng hồ trong kỳ đang ghi chỉ số > Kỳ sau đã chốt hoặc số tháo thấp hơn số đầu đều giữ nguyên đồng hồ cũ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/occupancy-transfer.spec.mjs",
+      "name": "Chuyển phòng và lịch sử lưu trú > Tách nhóm khi t1 chuyển đi, hai hợp đồng gắn đúng người và phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/occupancy-transfer.spec.mjs",
+      "name": "Chuyển phòng và lịch sử lưu trú > Tách nhóm khi binh chuyển đi, hai hợp đồng gắn đúng người và phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/occupancy-transfer.spec.mjs",
+      "name": "Chuyển phòng và lịch sử lưu trú > Lịch đến hạn chuyển cả nhóm một lần và ghi lịch sử phòng cũ đang chờ bảo trì",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/occupancy-transfer.spec.mjs",
+      "name": "Chuyển phòng và lịch sử lưu trú > Sửa hợp đồng sau khi đặt lịch yêu cầu đối chiếu lại và giữ phòng ban đầu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/occupancy-transfer.spec.mjs",
+      "name": "Chuyển phòng và lịch sử lưu trú > Người đại diện và thành viên ra vào lại theo sức chứa, giữ đúng lịch sử từng người",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Nhận diện model đã cài theo tag latest, chỉ báo các model cục bộ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Cấu hình sai báo lỗi ngay cả khi kiểm tra trạng thái, không gửi yêu cầu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Gửi đúng schema, vai trò và giới hạn token cho yêu cầu 10",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Gửi đúng schema, vai trò và giới hạn token cho yêu cầu 2500",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Phân loại lỗi thiếu model",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Phân loại lỗi lỗi dịch vụ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Phân loại lỗi JSON ngoài hỏng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Phân loại lỗi phản hồi lỗi",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Phân loại lỗi hết token",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Phân loại lỗi thiếu phần cuối",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Phân loại lỗi JSON nội dung hỏng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Phân loại lỗi mảng thay cho object",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Phân loại lỗi khai báo quá dài",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Phân loại lỗi dữ liệu thực quá dài",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Chặn thiếu schema và yêu cầu vượt giới hạn byte trước khi gửi",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/ollama-transport.spec.mjs",
+      "name": "Kết nối bộ trợ lý Ollama trên máy > Phân biệt ngắt kết nối với quá thời gian chờ cấu hình",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC61 · một chỗ, đặt trùng giờ bị chặn, hủy rồi có thể đặt lại",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC61 · chặn hai suất cùng người dù còn chỗ, cho phép tiếp giáp",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC61 · thời lượng theo cấu hình riêng của tiện ích",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC61 · hai khung giờ tiếp giáp không chiếm chỗ của nhau",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC61 · bác khung giờ 10:00–10:00",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC61 · bác khung giờ 12:00–11:00",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC61 · bác khung giờ 24:01–24:35",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC61 · sức chứa 0",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC61 · sức chứa 1",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC61 · sức chứa 100",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC61 · sức chứa 101",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC45 · gửi lại cùng phiếu chỉ tạo một sự cố và một thông báo",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC47 · không thể đóng ngay một phiếu mới",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > Phiếu hỗ trợ · người thuê gửi, chủ phản hồi, người thuê mở lại sau giải quyết",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > Thông báo · đánh dấu đọc hai lần chỉ có một người đọc",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > Tài sản · ghi nhận một thiết bị tại đúng phòng và đọc lại trạng thái sau cập nhật",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > Cài đặt · không nhận ngày thu thứ 29 của tháng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC66 · xem trước nhập 2 dòng trùng, báo đúng số dòng Excel và không lưu phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC67 · bản xuất thay đổi sau xem trước yêu cầu tạo bản xem trước mới",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > UC67 · yêu cầu xóa lặp giữ một mã; hủy không xóa dữ liệu liên hệ",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/operations.spec.mjs",
+      "name": "Tiện ích, hỗ trợ và vận hành cơ sở > Lưu trú · không nhận phòng đích đang có người ở",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/property-management-ui.spec.mjs",
+      "name": "property-management-ui interactions in an isolated document",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/readings-entry.spec.mjs",
+      "name": "readings-entry interactions in an isolated document",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/record-table.spec.mjs",
+      "name": "preserves column labels, missing values and actions when rows stack on phones",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu tenants",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu reports",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu settings",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu transactions",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu properties",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu invoices",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu payments",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu profile",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu contracts",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu services",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu vehicles",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu amenities",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu deposits",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu handovers",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu issues",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu notifications",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu documents",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu assets",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "chu insights",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "thue invoices",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "thue payments",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "thue profile",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "thue contracts",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "thue services",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "thue vehicles",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "thue amenities",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "thue deposits",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "thue handovers",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "thue issues",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "thue notifications",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "thue documents",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "thue assets",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "thue insights",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "keeps the same cash receipt ID after loss of acknowledgement",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "reviews the selected invoice without losing the draft or creating another ticket on retry",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "does not issue a bill after failed preview and clears preview on changes",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "never issues a batch when only draft generation was requested",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "a failed renewal keeps the typed terms and the original contract",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "a move requires a new preview after editing or a stale confirmation",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "rejects malformed CSV before preview 0",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "rejects malformed CSV before preview 1",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "rejects malformed CSV before preview 2",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "rejects malformed CSV before preview 3",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "rejects malformed CSV before preview 4",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "rejects malformed CSV before preview 5",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "reads BOM, quoted newlines, escaped quotes and a delimiter in one CSV field",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "a delayed room preview cannot be confirmed as a tenant import",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "the preview masks identification numbers, cancellation never imports, and the same CSV can be selected again",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "changing the selection invalidates a pending export preview",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "a late invoice response never replaces the last requested room",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "UC06 · thay đổi nhận tin giữ các lựa chọn tắt và không gửi mật khẩu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "UC07 · đổi mật khẩu thất bại không xóa biểu mẫu, thành công mới xóa",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "Chọn phạm vi dịch vụ chỉ lưu phòng và hợp đồng được đánh dấu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "UC53 · gửi theo rooms giữ đúng phạm vi sau khi chọn lại",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "UC53 · gửi theo tenant giữ đúng phạm vi sau khi chọn lại",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "Lưu cấu hình khoán gửi tiền dạng số đúng cơ sở, giữ giá khi lỗi",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/role-workflows.spec.mjs",
+      "name": "UC37 · lỗi ghi thu cho phép gửi lại đúng biên nhận và phiên bản hóa đơn",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/room-workbook.spec.mjs",
+      "name": "UC14 · giữ số phòng, tách tiền cọc, không biến ghi chú thành công thức",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/room-workbook.spec.mjs",
+      "name": "UC14 · bộ lọc rỗng vẫn giữ tiêu đề và số lượng 0",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/room-workbook.spec.mjs",
+      "name": "UC14 · giới hạn chiều cao và giữ nguyên nội dung rất dài",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/rooms-ui.spec.mjs",
+      "name": "rooms-ui interactions in an isolated document",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/scroll-navigation.spec.mjs",
+      "name": "scroll-navigation interactions in an isolated document",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/shell-ui.spec.mjs",
+      "name": "shell-ui interactions in an isolated document",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/sky-workflows.spec.mjs",
+      "name": "UC32 · không cho xem trước hoặc lưu nháp sau tháng trả phòng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/sky-workflows.spec.mjs",
+      "name": "UC21/32 · nháp giữ giá cũ cần đối chiếu giá theo phụ lục",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/sky-workflows.spec.mjs",
+      "name": "UC21 · có thể đối chiếu giá khác và phải xác nhận lại sau khi sửa",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/sky-workflows.spec.mjs",
+      "name": "deposits · xóa lỗi cũ khi sửa dữ liệu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/sky-workflows.spec.mjs",
+      "name": "vehicles · xóa lỗi cũ khi sửa dữ liệu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/sky-workflows.spec.mjs",
+      "name": "amenities · xóa lỗi cũ khi sửa dữ liệu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/sky-workflows.spec.mjs",
+      "name": "UC40 · cuộn dọc bỏ tiêu điểm của ô số tiền cọc, cuộn ngang không ảnh hưởng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/sky-workflows.spec.mjs",
+      "name": "UC58 · lỗi tài liệu cũ không còn khi mở lại hoặc chọn tệp khác",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/sky-workflows.spec.mjs",
+      "name": "UC49 · lịch sử tài sản hiển thị tình trạng bằng tiếng Việt",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/sky-workflows.spec.mjs",
+      "name": "UC50 · trạng thái danh sách và chi tiết thống nhất khi draft, người thuê null",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/sky-workflows.spec.mjs",
+      "name": "UC50 · trạng thái danh sách và chi tiết thống nhất khi confirmed, người thuê null",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/sky-workflows.spec.mjs",
+      "name": "UC50 · trạng thái danh sách và chi tiết thống nhất khi confirmed, người thuê 2026-11-01",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "UC67 · xuất dữ liệu theo cơ sở > Tệp nhỏ khớp bản xem trước, loại mã mời và phòng thuộc cơ sở khác",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "UC67 · xuất dữ liệu theo cơ sở > Tệp lớn · trạng thái và người nhận khi dữ liệu thay đổi = false",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "UC67 · xuất dữ liệu theo cơ sở > Tệp lớn · trạng thái và người nhận khi dữ liệu thay đổi = true",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "Lưu dữ liệu và nhật ký > Đọc đối tượng độc lập, sửa bản sao không sửa dữ liệu lưu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "Lưu dữ liệu và nhật ký > Xem trước và giao dịch thất bại hoàn nguyên thay đổi",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "Lưu dữ liệu và nhật ký > Lưu thay đổi có số phiên bản nguồn và thông báo 409 khi dữ liệu đã đổi",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "Lưu dữ liệu và nhật ký > UC68 · lọc cùng ngày quy ra ranh giới UTC theo giờ Việt Nam",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "Lưu dữ liệu và nhật ký > UC68 · bác khoảng ngày 2026-02-30 đến 2026-03-01",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "Lưu dữ liệu và nhật ký > UC68 · bác khoảng ngày 2026-12-05 đến 2026-12-01",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "Bộ điều khiển liên kết hồ sơ và giao diện gửi thư > UC18 · email hồ sơ new@example.test",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "Bộ điều khiển liên kết hồ sơ và giao diện gửi thư > UC18 · email hồ sơ different@example.test",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "Bộ điều khiển liên kết hồ sơ và giao diện gửi thư > UC18 · mã mời hết hạn không tạo yêu cầu liên kết",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "Bộ điều khiển liên kết hồ sơ và giao diện gửi thư > UC18 · tiếp nhận quyết định approve và lưu kết quả",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "Bộ điều khiển liên kết hồ sơ và giao diện gửi thư > UC18 · tiếp nhận quyết định reject và lưu kết quả",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "Bộ điều khiển liên kết hồ sơ và giao diện gửi thư > UC02 · thư xác thực giữ đúng người nhận khi nhà cung cấp chấp nhận",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/storage.spec.mjs",
+      "name": "Bộ điều khiển liên kết hồ sơ và giao diện gửi thư > UC02 · gửi thất bại phải báo lỗi",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/support-tickets-ui.spec.mjs",
+      "name": "support-tickets-ui interactions in an isolated document",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC03 · mật khẩu đúng được nhận, mật khẩu khác và hash cũ hỏng bị từ chối",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC06/07 · hồ sơ trả về có tùy chọn mặc định và giữ lựa chọn người dùng",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC07 · tùy chọn theo kênh (app, {\"automatic\":true,\"kind\":\"invoice\"}, {\"invoices\":false})",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC07 · tùy chọn theo kênh (email, {\"automatic\":true,\"kind\":\"invoice\"}, {\"invoices\":false})",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC07 · tùy chọn theo kênh (email, {\"kind\":\"maintenance\"}, {\"emailNotifications\":false})",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC07 · tùy chọn theo kênh (email, {\"kind\":\"maintenance\"}, {\"maintenance\":false,\"email_maintenance\":true})",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC07 · tùy chọn theo kênh (app, {\"kind\":\"support\"}, {\"general\":false})",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC07 · tùy chọn theo kênh (app, {\"source\":\"utility-ai\"}, {\"general\":false,\"alerts\":true})",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > Dữ liệu người thuê · invoices {\"status\":\"issued\"}",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > Dữ liệu người thuê · invoices {\"status\":\"draft\"}",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > Dữ liệu người thuê · contracts {\"status\":\"draft\"}",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > Dữ liệu người thuê · documents {\"visibility\":\"landlord\"}",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > Dữ liệu người thuê · readings {\"confirmed\":false,\"period\":\"2026-11\"}",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > Dữ liệu người thuê · readings {\"confirmed\":true,\"period\":\"2026-11\"}",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > Dữ liệu người thuê · readings {\"confirmed\":true,\"period\":\"2025-12\"}",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC44 · người đã trả vẫn xem hóa đơn cũ nhưng không còn thấy tiện ích hiện hành",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC15 · thông tin đại diện và thành viên cũ vẫn đọc được và chỉ hiện số đã che",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC16 · lọc chữ trước khi đọc hợp đồng \"HỢP ĐỒNG THUÊ\\nPhòng: 101\\nCCCD: 000000001234\"",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC16 · lọc chữ trước khi đọc hợp đồng \"THẺ CĂN CƯỚC\\nPhòng 101\"",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC16 · lọc chữ trước khi đọc hợp đồng \"HỢP ĐỒNG THUÊ\"",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC16 · lọc chữ trước khi đọc hợp đồng \"\"",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC24 · xác nhận đúng phiên bản một lần, dù nhấn lại",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC24 · không ghi xác nhận của phiên bản đã hết hiệu lực",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC08 · tạo cơ sở cũng khởi tạo bộ cấu hình riêng cho cơ sở mới",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC12 · cho phép cùng số phòng ở cơ sở khác và chặn trùng trong cùng cơ sở",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenancy.spec.mjs",
+      "name": "Tài khoản, hồ sơ, lưu trú và hợp đồng > UC67 · người thuê xem kết quả yêu cầu riêng tư, dữ liệu duyệt nội bộ được lọc",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/tenant-snapshot.spec.mjs",
+      "name": "reads contracts once per snapshot and re-evaluates occupancy on the next request",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/vision-proposals.spec.mjs",
+      "name": "UC28 · giữ phần nguyên ở biên cho water",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/vision-proposals.spec.mjs",
+      "name": "UC28 · giữ phần nguyên ở biên cho electric",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/vision-proposals.spec.mjs",
+      "name": "UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({\"readable\":false})",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/vision-proposals.spec.mjs",
+      "name": "UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({\"uncertain\":true})",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/vision-proposals.spec.mjs",
+      "name": "UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({})",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/vision-proposals.spec.mjs",
+      "name": "UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({\"uncertain\":\"false\"})",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/vision-proposals.spec.mjs",
+      "name": "UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({\"unit\":\"kWh\"})",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/vision-proposals.spec.mjs",
+      "name": "UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({\"reading\":123.5})",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/vision-proposals.spec.mjs",
+      "name": "UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({\"reading\":-1})",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/vision-proposals.spec.mjs",
+      "name": "UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({\"reading\":1000000000})",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/vision-proposals.spec.mjs",
+      "name": "UC28 · dữ liệu mô hình thiếu căn cứ phải chuyển chủ trọ xem lại ({\"reading\":\"123\"})",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/vision-proposals.spec.mjs",
+      "name": "UC28 · đầu vào sai bị chặn trước khi gọi mô hình (0)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/vision-proposals.spec.mjs",
+      "name": "UC28 · đầu vào sai bị chặn trước khi gọi mô hình (1)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/vision-proposals.spec.mjs",
+      "name": "UC28 · đầu vào sai bị chặn trước khi gọi mô hình (2)",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/worker-signup.spec.mjs",
+      "name": "Đăng ký trên Worker và giao thư đang chờ > Giữ yêu cầu chủ trọ khi chưa có mail, báo đúng trạng thái khi người thuê đăng ký",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/worker-signup.spec.mjs",
+      "name": "Đăng ký trên Worker và giao thư đang chờ > Lịch gửi xử lý năm yêu cầu đến hạn trước và bỏ qua yêu cầu đủ bảy ngày",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/worker-signup.spec.mjs",
+      "name": "Đăng ký trên Worker và giao thư đang chờ > Lịch chạy chồng nhau chỉ giao một thư cho cùng yêu cầu",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/worker-signup.spec.mjs",
+      "name": "Đăng ký trên Worker và giao thư đang chờ > Liên kết được kiểm theo thời điểm mở sau 86399999 ms",
+      "status": "Pass"
+    },
+    {
+      "suite": "tests/unit/worker-signup.spec.mjs",
+      "name": "Đăng ký trên Worker và giao thư đang chờ > Liên kết được kiểm theo thời điểm mở sau 86400000 ms",
+      "status": "Pass"
+    }
+  ],
+  "node": [
+    {
+      "name": "AI endpoints require authentication and advertise only implemented local capabilities",
+      "status": "Pass"
+    },
+    {
+      "name": "copilot validates selectors, narrows sources and keeps/clears history per authenticated user",
+      "status": "Pass"
+    },
+    {
+      "name": "repair classification returns urgent human-confirmed advice without creating or modifying an issue",
+      "status": "Pass"
+    },
+    {
+      "name": "removed meter recognition endpoints remain unavailable for every authenticated role",
+      "status": "Pass"
+    },
+    {
+      "name": "meter photo uploads and legacy previews preserve actual format and file access",
+      "status": "Pass"
+    },
+    {
+      "name": "UC70 finalization delivers scoped alerts before either user opens the dashboard",
+      "status": "Pass"
+    },
+    {
+      "name": "utility alerts respect scope, persist per-user review, deduplicate notifications and disappear after correction",
+      "status": "Pass"
+    },
+    {
+      "name": "a changed same-ID utility spike invalidates the old review and notification read state",
+      "status": "Pass"
+    },
+    {
+      "name": "a tenant with short permitted history cannot erase an owner utility warning during bootstrap",
+      "status": "Pass"
+    },
+    {
+      "name": "historical utility warnings can be reviewed only with a valid permitted room and period",
+      "status": "Pass"
+    },
+    {
+      "name": "separate electricity and water evidence is persisted, tenant-visible and owner-checked",
+      "status": "Pass"
+    },
+    {
+      "name": "announcement drafts preserve selected-room targeting and omit other rooms financial totals",
+      "status": "Pass"
+    },
+    {
+      "name": "copilot calculates scoped invoice debt, deposits and actual cash without model arithmetic",
+      "status": "Pass"
+    },
+    {
+      "name": "copilot refuses explicit unauthorized selectors and never follows embedded document instructions",
+      "status": "Pass"
+    },
+    {
+      "name": "Vietnamese classifier distinguishes appliance leaks, negated hazards, burnt bulbs and live danger",
+      "status": "Pass"
+    },
+    {
+      "name": "copilot narrows follow-up room/month context and preserves explicit announcement schedules",
+      "status": "Pass"
+    },
+    {
+      "name": "native Ollama client uses local structured chat and validates installed model status",
+      "status": "Pass"
+    },
+    {
+      "name": "model cannot invent citation IDs or alter numeric fact block; model context redacts personal data",
+      "status": "Pass"
+    },
+    {
+      "name": "Ollama timeout, malformed result and remote URLs fail closed to honest local behavior",
+      "status": "Pass"
+    },
+    {
+      "name": "maintenance LLM suggestions require confirmation, enforce hazard floor and reject wrong-room asset",
+      "status": "Pass"
+    },
+    {
+      "name": "UC69/70 meter replacements contribute every device to consumption and anomaly history",
+      "status": "Pass"
+    },
+    {
+      "name": "B02 normalizes monthly lengths and uses median rather than an outlier-sensitive mean",
+      "status": "Pass"
+    },
+    {
+      "name": "B02 respects configurable percentage thresholds and absolute materiality",
+      "status": "Pass"
+    },
+    {
+      "name": "B02 insufficient-history summary counts rooms rather than each utility",
+      "status": "Pass"
+    },
+    {
+      "name": "B02 zero baselines produce finite absolute alerts without fabricated percentages",
+      "status": "Pass"
+    },
+    {
+      "name": "B02 detects material drops and invalid index/continuity but never rewrites source readings",
+      "status": "Pass"
+    },
+    {
+      "name": "B02 ignores unconfirmed/future data and maintains property, room and requested-period scopes",
+      "status": "Pass"
+    },
+    {
+      "name": "B02 robust spread suppresses noisy baselines instead of treating every fluctuation as anomalous",
+      "status": "Pass"
+    },
+    {
+      "name": "B02 missing calendar periods do not pretend a multi-month accumulated meter span is one month",
+      "status": "Pass"
+    },
+    {
+      "name": "resend refund, allocation and remaining credit concurrently across sessions",
+      "status": "Pass"
+    },
+    {
+      "name": "resend expense and reply without duplicating effects or accepting changed contents",
+      "status": "Pass"
+    },
+    {
+      "name": "past booking and duplicate bookings from one tenant do not consume capacity",
+      "status": "Pass"
+    },
+    {
+      "name": "stale reply cannot silently append to a resolved ticket",
+      "status": "Pass"
+    },
+    {
+      "name": "bulk alert sync reads each data set at most once and preserves existing alerts",
+      "status": "Pass"
+    },
+    {
+      "name": "two owner sessions cannot collect the same balance or reuse a receipt ID for another amount",
+      "status": "Pass"
+    },
+    {
+      "name": "cash amounts reject booleans, arrays, fractions and unsafe values without writing a journal",
+      "status": "Pass"
+    },
+    {
+      "name": "two sessions cannot refund the same cash surplus twice",
+      "status": "Pass"
+    },
+    {
+      "name": "two drafts for one room cannot both become active from concurrent owner sessions",
+      "status": "Pass"
+    },
+    {
+      "name": "tenant update signal follows changed payment destination only for the current property",
+      "status": "Pass"
+    },
+    {
+      "name": "owner summaries keep totals while audited detail, default API and personal costs retain lines",
+      "status": "Pass"
+    },
+    {
+      "name": "retry after losing a ticket response creates one ticket per submission, not per title",
+      "status": "Pass"
+    },
+    {
+      "name": "both roles observe payment changes but another tenant’s bill does not invalidate the current tenant",
+      "status": "Pass"
+    },
+    {
+      "name": "large scoped export completes in the background and its file belongs to the requesting landlord",
+      "status": "Pass"
+    },
+    {
+      "name": "verified tenant without a room can change password and invalidate the old session",
+      "status": "Pass"
+    },
+    {
+      "name": "support replies and status changes notify only the other party",
+      "status": "Pass"
+    },
+    {
+      "name": "UC67 Node exposes the linked requester’s result and retains contact data during an active tenancy",
+      "status": "Pass"
+    },
+    {
+      "name": "UC20 confirms future contracts without occupying a room early or promising it twice",
+      "status": "Pass"
+    },
+    {
+      "name": "UC21 prices invoices by the addendum effective date and requires agreement for split months",
+      "status": "Pass"
+    },
+    {
+      "name": "UC42 corrects the original receipt, invoice and ledger together and rejects stale confirmations",
+      "status": "Pass"
+    },
+    {
+      "name": "UC04 signs out all sessions of the current account only",
+      "status": "Pass"
+    },
+    {
+      "name": "UC25 duplicate tenancy requests return the pending ticket and withdrawing it allows a new request",
+      "status": "Pass"
+    },
+    {
+      "name": "strict owner and tenant data boundaries",
+      "status": "Pass"
+    },
+    {
+      "name": "invoice validation, duplicate prevention and concurrent partial payment",
+      "status": "Pass"
+    },
+    {
+      "name": "contract overlap, renewal acknowledgement and move-out settlement",
+      "status": "Pass"
+    },
+    {
+      "name": "two-party maintenance workflow, support ticket reopen and notification read state",
+      "status": "Pass"
+    },
+    {
+      "name": "only tenants create support tickets while landlords receive and respond within their own scope",
+      "status": "Pass"
+    },
+    {
+      "name": "invite linking, local mail tokens, reset invalidation and origin protection",
+      "status": "Pass"
+    },
+    {
+      "name": "UC18 Node registers with a different email and links only after scoped approval",
+      "status": "Pass"
+    },
+    {
+      "name": "authorized file association, atomic imports and amenity capacity",
+      "status": "Pass"
+    },
+    {
+      "name": "due reminders deduplicate, retain read state and follow remaining balances",
+      "status": "Pass"
+    },
+    {
+      "name": "itemized service quantities and vehicle fees persist in unpublished invoice drafts",
+      "status": "Pass"
+    },
+    {
+      "name": "profile image ownership, gallery ACL and persisted notification preferences",
+      "status": "Pass"
+    },
+    {
+      "name": "registration resend identifies the local outbox and keeps the response generic",
+      "status": "Pass"
+    },
+    {
+      "name": "SMTP delivery uses verified TLS config and local outbox stores success or failure safely",
+      "status": "Pass"
+    },
+    {
+      "name": "identity numbers encrypted at rest, persistent and recoverable from full backup",
+      "status": "Pass"
+    },
+    {
+      "name": "M06 non-meter billing accepts per-person and fixed rates without finalized readings",
+      "status": "Pass"
+    },
+    {
+      "name": "M06 meter replacement before reading entry preserves every meter segment in consumption",
+      "status": "Pass"
+    },
+    {
+      "name": "M09 tenant transfer reports remain pending until landlord confirmation",
+      "status": "Pass"
+    },
+    {
+      "name": "M10 deposit settlement requires cleared invoices, tenant agreement and payment of excess damage",
+      "status": "Pass"
+    },
+    {
+      "name": "one-time fees survive preview, draft, issue and adjustment exactly once",
+      "status": "Pass"
+    },
+    {
+      "name": "old meter closing reading cannot precede the last finalized reading",
+      "status": "Pass"
+    },
+    {
+      "name": "verified transfer overpayment creates one receipt and a usable credit",
+      "status": "Pass"
+    },
+    {
+      "name": "PA3 UC02/06/07 keeps the old email until the exact replacement is verified",
+      "status": "Pass"
+    },
+    {
+      "name": "PA3 UC20/24 contract PDF and acknowledgements follow the displayed version",
+      "status": "Pass"
+    },
+    {
+      "name": "PA3 UC45–48 saves a single repair report, tracks the proposal and tenant reopening",
+      "status": "Pass"
+    },
+    {
+      "name": "UC41 supplemental invoice can coexist with the monthly invoice of the same room",
+      "status": "Pass"
+    },
+    {
+      "name": "UC22 repeated termination opens the same inspection draft",
+      "status": "Pass"
+    },
+    {
+      "name": "UC47 repair damage links the same charge to a single invoice and retains evidence notes",
+      "status": "Pass"
+    },
+    {
+      "name": "UC58 active contract documents cannot be deleted and UC68 logs scoped downloads",
+      "status": "Pass"
+    },
+    {
+      "name": "UC34 downloads an issued invoice and keeps other tenancies and drafts private",
+      "status": "Pass"
+    },
+    {
+      "name": "UC52 carries an unissued incident charge once to the agreed final invoice",
+      "status": "Pass"
+    },
+    {
+      "name": "UC67 exports exactly the selected property and reviewed data types",
+      "status": "Pass"
+    },
+    {
+      "name": "UC15 creates separate member profiles, masks IDs and preserves membership identifiers on edit",
+      "status": "Pass"
+    },
+    {
+      "name": "UC16 paper OCR is scoped and fills only supported proposals, without saving the image or profile",
+      "status": "Pass"
+    },
+    {
+      "name": "UC17 checks a transfer again at confirmation and preserves account, old documents and contract versions",
+      "status": "Pass"
+    },
+    {
+      "name": "UC17 checks capacity, records member dates and activates the reviewed split contract",
+      "status": "Pass"
+    },
+    {
+      "name": "UC32 generates eligible drafts once and identifies rooms still missing readings",
+      "status": "Pass"
+    },
+    {
+      "name": "UC52 final billing in the same period retains the original payment and only bills remaining charges",
+      "status": "Pass"
+    },
+    {
+      "name": "UC66 import preview validates duplicates without saving, and UC68 records old and new values",
+      "status": "Pass"
+    },
+    {
+      "name": "UC51 preserves handover feedback, updates the agreed date and requires the same inspection to be confirmed again",
+      "status": "Pass"
+    },
+    {
+      "name": "meter photos expire one calendar month after upload, clamped to the last day in Vietnam",
+      "status": "Pass"
+    },
+    {
+      "name": "Worker D1 replays one expense across conflicting snapshots and isolates actors",
+      "status": "Pass"
+    },
+    {
+      "name": "Worker keeps update tokens in sync and deduplicates retries only within a ticket attempt",
+      "status": "Pass"
+    },
+    {
+      "name": "Worker publishes a tenant acknowledgement to that landlord’s contract revision",
+      "status": "Pass"
+    },
+    {
+      "name": "Worker finishes a queued export in its scheduler and privately serves its JSON",
+      "status": "Pass"
+    },
+    {
+      "name": "UC18 Worker serializes decisions, invalidates stale requests and consumes accepted codes",
+      "status": "Pass"
+    },
+    {
+      "name": "linked tenant sees their residence before a contract and detects changes to their own support thread",
+      "status": "Pass"
+    },
+    {
+      "name": "UC67 Worker scopes linked requests, preserves account email and commits a reviewed partial deletion once",
+      "status": "Pass"
+    },
+    {
+      "name": "UC70 Worker finalization saves private alerts and queues email once according to recipient preferences",
+      "status": "Pass"
+    },
+    {
+      "name": "UC37/39 concurrent retries return the persisted payment and one ledger entry per receipt",
+      "status": "Pass"
+    },
+    {
+      "name": "cloud receipt correction, authorized PDF and all-device logout use the same confirmed figures",
+      "status": "Pass"
+    },
+    {
+      "name": "cloud tenant submits a 4 MiB image, owner reviews, unrelated owner cannot read; expiry preserves history",
+      "status": "Pass"
+    },
+    {
+      "name": "expired evidence blocks approval, allows a retake and retains the receipt",
+      "status": "Pass"
+    },
+    {
+      "name": "stale D1 write rolls back its entire batch",
+      "status": "Pass"
+    },
+    {
+      "name": "mail verification uses a private delivery binding; OTP and reset grant are single use",
+      "status": "Pass"
+    },
+    {
+      "name": "landlord signup waits for mail, verifies the inbox once and opens an isolated workspace",
+      "status": "Pass"
+    },
+    {
+      "name": "a signup request never replaces an existing account or discloses a verification link",
+      "status": "Pass"
+    },
+    {
+      "name": "delivery failure retries later and resend works for an unfinished landlord signup",
+      "status": "Pass"
+    },
+    {
+      "name": "a failed resend keeps the previously delivered landlord link usable",
+      "status": "Pass"
+    },
+    {
+      "name": "notification dispatch uses the authorized recipient list and persists delivery",
+      "status": "Pass"
+    },
+    {
+      "name": "UC54 cloud reminders go to the linked tenant and owner once per phase and respect channel preferences",
+      "status": "Pass"
+    },
+    {
+      "name": "public binary upload enforces size and capacity before any KV write",
+      "status": "Pass"
+    },
+    {
+      "name": "UC16 rejects identity and unknown documents before Gemini and sends only screened contract text",
+      "status": "Pass"
+    },
+    {
+      "name": "Worker uses Gemini for scoped drafts and saved repair tickets and keeps review manual",
+      "status": "Pass"
+    },
+    {
+      "name": "Worker D1 · bảo vệ mốc bàn giao, giá nháp và tháng trả phòng",
+      "status": "Pass"
+    },
+    {
+      "name": "Worker D1 rejects stale preview and publishes the reviewed amount to the tenant only once",
+      "status": "Pass"
+    },
+    {
+      "name": "Worker D1 concurrent charges retries commit only one record",
+      "status": "Pass"
+    },
+    {
+      "name": "Worker D1 concurrent deposits retries commit only one record",
+      "status": "Pass"
+    },
+    {
+      "name": "Worker D1 refuses stale expense edits and stale deletions, accepts the current version",
+      "status": "Pass"
+    },
+    {
+      "name": "D1 tenant bootstrap loads only leased room histories and individual invoices, falling back for scheduled work",
+      "status": "Pass"
+    },
+    {
+      "name": "D1 simultaneous distinct payment forms warn before writing a second receipt",
+      "status": "Pass"
+    },
+    {
+      "name": "private runtime, cache, business and temp trees are ignored before watching and denied over HTTP",
+      "status": "Pass"
+    },
+    {
+      "name": "health and authenticated application responses retain status, JSON, request body and cookies",
+      "status": "Pass"
+    },
+    {
+      "name": "a stopped upstream produces bounded JSON 503 instead of an empty Vite 500",
+      "status": "Pass"
+    },
+    {
+      "name": "the frontend API surfaces the proxy recovery message and HTTP status through a real request",
+      "status": "Pass"
+    },
+    {
+      "name": "real Vite proxy uses the configured API port, preserves JSON/auth and explains an unavailable upstream to the frontend",
+      "status": "Pass"
+    },
+    {
+      "name": "development target follows HOST/PORT and refuses malformed ports or target injection",
+      "status": "Pass"
+    },
+    {
+      "name": "cleanup never targets a child that has already exited by signal",
+      "status": "Pass"
+    },
+    {
+      "name": "API readiness requires Trozy JSON and treats connection refusal as unavailable",
+      "status": "Pass"
+    },
+    {
+      "name": "healthy API is reused without spawning or stopping another backend; custom target reaches Vite",
+      "status": "Pass"
+    },
+    {
+      "name": "frontend starts only after its owned API is healthy, and an occupied foreign port starts nothing",
+      "status": "Pass"
+    },
+    {
+      "name": "normal watch reload downtime remains within the health grace without restarting or stopping Vite",
+      "status": "Pass"
+    },
+    {
+      "name": "a dead owned API watcher is restarted a bounded number of times then its frontend stops",
+      "status": "Pass"
+    },
+    {
+      "name": "a reused API failure stops only the frontend and never replaces or kills the reused API",
+      "status": "Pass"
+    },
+    {
+      "name": "development proxy emits bounded private JSON503 once and never leaks exception details",
+      "status": "Pass"
+    },
+    {
+      "name": "empty Vite proxy 500 and HTML gateway failures explain the connection problem",
+      "status": "Pass"
+    },
+    {
+      "name": "JSON application errors keep their specific message and HTTP status",
+      "status": "Pass"
+    },
+    {
+      "name": "missing routes and malformed error objects have safe status-specific fallbacks",
+      "status": "Pass"
+    },
+    {
+      "name": "network failures use the same connection message without exposing diagnostics",
+      "status": "Pass"
+    },
+    {
+      "name": "malformed successful responses fail explicitly while valid JSON and request options are preserved",
+      "status": "Pass"
+    },
+    {
+      "name": "abort errors during fetch or body parsing are returned unchanged",
+      "status": "Pass"
+    },
+    {
+      "name": "frontend API safely distinguishes gateway failures, server messages, invalid data and cancellation",
+      "status": "Pass"
+    },
+    {
+      "name": "toGeminiSchema strips unsupported JSON Schema constraints while preserving structure",
+      "status": "Pass"
+    },
+    {
+      "name": "Gemini client rotates automatically across free models on 429/503/404 and wraps around after cooldown",
+      "status": "Pass"
+    },
+    {
+      "name": "Gemini client supports multi-key auth failover and round_robin rotation mode",
+      "status": "Pass"
+    },
+    {
+      "name": "Gemini is unavailable without a key and activates with B01/B04 safety guards",
+      "status": "Pass"
+    },
+    {
+      "name": "B03 Tier-2 Gemini Vision fallback runs only when local OCR is uncertain or disabled and preserves all review guards",
+      "status": "Pass"
+    },
+    {
+      "name": "camera guideBox ROI hint validates cleanly, stays hidden from tenant receipt, and forwards to local OCR worker",
+      "status": "Pass"
+    },
+    {
+      "name": "Gemini endpoint defaults to AI Studio (including AQ. keys), supports explicit vertex mode, and rotates on 400 API_KEY_INVALID",
+      "status": "Pass"
+    },
+    {
+      "name": "Gemini requests use the Workers-compatible redirect mode and reject redirects",
+      "status": "Pass"
+    },
+    {
+      "name": "tenant history reads only leased rooms and periods, including transfers, with no duplicate rows",
+      "status": "Pass"
+    },
+    {
+      "name": "refresh queries seek tenant and property records without reading owner history",
+      "status": "Pass"
+    },
+    {
+      "name": "January uses prior December and never reports a per-occupant charge as meter units",
+      "status": "Pass"
+    },
+    {
+      "name": "follow-up water usage inherits the month but does not repeat the previous comparison",
+      "status": "Pass"
+    },
+    {
+      "name": "phone contacts are not electricity usage",
+      "status": "Pass"
+    },
+    {
+      "name": "comparison explains the actual delta rather than reprinting the latest bill",
+      "status": "Pass"
+    },
+    {
+      "name": "utility questions preserve scope, units and missing months",
+      "status": "Pass"
+    },
+    {
+      "name": "comparison does not silently substitute a different month or a different lease",
+      "status": "Pass"
+    },
+    {
+      "name": "automatic HTTP status/profile/retry are owner-only and jobs never leak into tenant receipt, bootstrap or export",
+      "status": "Pass"
+    },
+    {
+      "name": "owner photo upload schedules background reading without holding the upload or changing readings and invoices",
+      "status": "Pass"
+    },
+    {
+      "name": "profile updates require optimistic version and stale automatic proposals cannot be approved",
+      "status": "Pass"
+    },
+    {
+      "name": "tenant",
+      "status": "Pass"
+    },
+    {
+      "name": "owner",
+      "status": "Pass"
+    },
+    {
+      "name": "photo submissions and their durable jobs roll back together when queue persistence fails",
+      "status": "Pass"
+    },
+    {
+      "name": "shutdown stops accepting connections before waiting for the background worker to finish",
+      "status": "Pass"
+    },
+    {
+      "name": "new jobs infer layout without setup; old submissions are not scanned and historical profiles are ignored",
+      "status": "Pass"
+    },
+    {
+      "name": "restart resumes a persisted legacy setup-blocked job without scanning old photos or requiring a profile",
+      "status": "Pass"
+    },
+    {
+      "name": "automatic ready results remain private proposals and preserve all financial data until image review",
+      "status": "Pass"
+    },
+    {
+      "name": "job retries are bounded and manual retry can recover after runtime repair",
+      "status": "Pass"
+    },
+    {
+      "name": "shared-reader contention defers more than three times without exhausting inference attempts",
+      "status": "Pass"
+    },
+    {
+      "name": "accepted tenant images between three and five MB support automatic reading, preview and manual fallback",
+      "status": "Pass"
+    },
+    {
+      "name": "processing is serialized; shutdown cancels and restart recovers only durable jobs",
+      "status": "Pass"
+    },
+    {
+      "name": "expired process leases recover after restart, while a live lease cannot be stolen",
+      "status": "Pass"
+    },
+    {
+      "name": "a profile change and source/version races discard late results and invalidate prior proposals",
+      "status": "Pass"
+    },
+    {
+      "name": "reject worker mismatch",
+      "status": "Pass"
+    },
+    {
+      "name": "reject worker mismatch",
+      "status": "Pass"
+    },
+    {
+      "name": "reject worker mismatch",
+      "status": "Pass"
+    },
+    {
+      "name": "reject worker mismatch",
+      "status": "Pass"
+    },
+    {
+      "name": "reject worker mismatch",
+      "status": "Pass"
+    },
+    {
+      "name": "reject worker mismatch",
+      "status": "Pass"
+    },
+    {
+      "name": "reject worker mismatch",
+      "status": "Pass"
+    },
+    {
+      "name": "malformed automatic configurations and fabricated ready evidence fail closed",
+      "status": "Pass"
+    },
+    {
+      "name": "billing",
+      "status": "Pass"
+    },
+    {
+      "name": "tenancy",
+      "status": "Pass"
+    },
+    {
+      "name": "baseline",
+      "status": "Pass"
+    },
+    {
+      "name": "owner polling hides ready proposals after billing, tenancy or baseline changes",
+      "status": "Pass"
+    },
+    {
+      "name": "source",
+      "status": "Pass"
+    },
+    {
+      "name": "version",
+      "status": "Pass"
+    },
+    {
+      "name": "source and submission changes during inference cannot persist a late automatic proposal",
+      "status": "Pass"
+    },
+    {
+      "name": "explicit layout profiles survive the engine split while stale jobs/proposals require an engine-correct retry",
+      "status": "Pass"
+    },
+    {
+      "name": "electric",
+      "status": "Pass"
+    },
+    {
+      "name": "water",
+      "status": "Pass"
+    },
+    {
+      "name": "automatic proposals from missing or replaced reader and locator models are hidden and cannot be reviewed",
+      "status": "Pass"
+    },
+    {
+      "name": "photo capture requires the active tenancy and room-bound evidence without accepting crop instructions",
+      "status": "Pass"
+    },
+    {
+      "name": "capture rejects duplicate contents and fake image signatures while keeping original photo bytes",
+      "status": "Pass"
+    },
+    {
+      "name": "split is deterministic, grouped and close to 60/20/20",
+      "status": "Pass"
+    },
+    {
+      "name": "meter group hash hides owner and room identifiers",
+      "status": "Pass"
+    },
+    {
+      "name": "sanitizing removes EXIF and applies orientation to pixels",
+      "status": "Pass"
+    },
+    {
+      "name": "addImage dedupes by content and keeps a meter group in one split",
+      "status": "Pass"
+    },
+    {
+      "name": "manifest validation rejects a tampered split or label",
+      "status": "Pass"
+    },
+    {
+      "name": "scoring separates correct, abstain and the dangerous wrong-ready case",
+      "status": "Pass"
+    },
+    {
+      "name": "export keeps only approved items, flags hard cases and writes no identifiers",
+      "status": "Pass"
+    },
+    {
+      "name": "val is evaluated freely, test only with --final, wrong-ready is counted",
+      "status": "Pass"
+    },
+    {
+      "name": "label tool is token/host guarded, blind for val/test, and records provenance",
+      "status": "Pass"
+    },
+    {
+      "name": "flywheel tracks strict full-string matches, zero-setup mode, latency and gemini-vision hard cases",
+      "status": "Pass"
+    },
+    {
+      "name": "technical camera quality rejects blank, dark and tiny crops without claiming a reading",
+      "status": "Pass"
+    },
+    {
+      "name": "technical camera quality distinguishes visible edges from blur and tolerates printed white backgrounds",
+      "status": "Pass"
+    },
+    {
+      "name": "quality calculations are deterministic and reject malformed pixel inputs",
+      "status": "Pass"
+    },
+    {
+      "name": "photo-only submissions wait for manual review and only two explicit approvals confirm a reading",
+      "status": "Pass"
+    },
+    {
+      "name": "UC70 photo review creates recipient alerts only after both meter readings are approved",
+      "status": "Pass"
+    },
+    {
+      "name": "submission authorization rejects client readings, foreign evidence, duplicate photos and fake image signatures",
+      "status": "Pass"
+    },
+    {
+      "name": "manual review preserves baseline, active tenancy and version checks",
+      "status": "Pass"
+    },
+    {
+      "name": "previously queued photos become reviewable while historical records and source bytes remain intact",
+      "status": "Pass"
+    },
+    {
+      "name": "HTTP routes expose manual submissions while removed recognition APIs cannot run",
+      "status": "Pass"
+    },
+    {
+      "name": "tenant submission accepts only photos and provides a receipt without owner review values",
+      "status": "Pass"
+    },
+    {
+      "name": "photo receipt notifies only the managing owner and duplicate submissions cannot duplicate notices",
+      "status": "Pass"
+    },
+    {
+      "name": "historical meter configuration is preserved and cannot authorize an automatic reading",
+      "status": "Pass"
+    },
+    {
+      "name": "reader status awaits asynchronous local capabilities before reporting availability",
+      "status": "Pass"
+    },
+    {
+      "name": "owner-guided proposals remain private evidence until explicit image and fractional confirmation",
+      "status": "Pass"
+    },
+    {
+      "name": "reader authorizes ownership, exact submission evidence and bounded explicit configuration before inference",
+      "status": "Pass"
+    },
+    {
+      "name": "version",
+      "status": "Pass"
+    },
+    {
+      "name": "file",
+      "status": "Pass"
+    },
+    {
+      "name": "expiry",
+      "status": "Pass"
+    },
+    {
+      "name": "tenancy",
+      "status": "Pass"
+    },
+    {
+      "name": "a proposal cannot survive source, version, expiry or active-tenancy changes",
+      "status": "Pass"
+    },
+    {
+      "name": "async inference cannot persist a result after the submission changes",
+      "status": "Pass"
+    },
+    {
+      "name": "low-confidence and retake observations cannot be applied; malformed ready evidence fails closed",
+      "status": "Pass"
+    },
+    {
+      "name": "preview and model input share one EXIF-normalized raster and original bytes remain intact",
+      "status": "Pass"
+    },
+    {
+      "name": "truncated and oversized images are rejected before a worker runs; manual verification remains available",
+      "status": "Pass"
+    },
+    {
+      "name": "owner evidence enters the same immutable proposal/review flow without exposing it to a tenant",
+      "status": "Pass"
+    },
+    {
+      "name": "missing runtime or a cancelled inference does not persist a proposal or disable manual review",
+      "status": "Pass"
+    },
+    {
+      "name": "new HTTP reader endpoints are landlord-only and expose no proposals through tenant bootstrap/export",
+      "status": "Pass"
+    },
+    {
+      "name": "electric OCR requires two complete agreeing region/crop observations and never fabricates wheel evidence",
+      "status": "Pass"
+    },
+    {
+      "name": "water stays on wheel evidence, and status/locate dispatch uses server-scoped utility and confirmed counts",
+      "status": "Pass"
+    },
+    {
+      "name": "legacy electric wheel proposals and stale OCR scope are invalid after the engine split",
+      "status": "Pass"
+    },
+    {
+      "name": "electric",
+      "status": "Pass"
+    },
+    {
+      "name": "water",
+      "status": "Pass"
+    },
+    {
+      "name": "manual proposals require the current model digest when created and reviewed",
+      "status": "Pass"
+    },
+    {
+      "name": "meter bridge rejects paths/unsupported bytes/config before spawning and disables gracefully",
+      "status": "Pass"
+    },
+    {
+      "name": "automatic worker uses confirmed layout and fresh geometry, preserves zeros at all four rotations",
+      "status": "Skipped"
+    },
+    {
+      "name": "automatic water reading derives wheel count and fractional boundary from the image without a profile",
+      "status": "Skipped"
+    },
+    {
+      "name": "production worker ignores inherited GPU training paths and loads project CPU torch",
+      "status": "Skipped"
+    },
+    {
+      "name": "meter bridge bounds concurrency, kills timed-out workers and removes only its own temp",
+      "status": "Skipped"
+    },
+    {
+      "name": "meter bridge rejects oversized/malformed worker output and honors cancellation",
+      "status": "Skipped"
+    },
+    {
+      "name": "water keeps wheels-v2 on a real locked crop and refuses blank pixels",
+      "status": "Skipped"
+    },
+    {
+      "name": "electric dispatches to official PaddleOCR and preserves complete OCR observations",
+      "status": "Skipped"
+    },
+    {
+      "name": "UC26–29 photo review uses the installed meter and retains the removed meter consumption",
+      "status": "Pass"
+    },
+    {
+      "name": "submission records require the image review service and cannot bypass owner access",
+      "status": "Pass"
+    },
+    {
+      "name": "invoice",
+      "status": "Pass"
+    },
+    {
+      "name": "tenancy",
+      "status": "Pass"
+    },
+    {
+      "name": "manual approval cannot change an invoiced period or a former tenancy",
+      "status": "Pass"
+    },
+    {
+      "name": "electric",
+      "status": "Pass"
+    },
+    {
+      "name": "water",
+      "status": "Pass"
+    },
+    {
+      "name": "tenant photos finish background OCR without a profile or landlord visit and expose period usage only to the owner",
+      "status": "Pass"
+    },
+    {
+      "name": "submission returns while no-profile inference is processing and needs no owner trigger",
+      "status": "Pass"
+    },
+    {
+      "name": "usage uses a confirmed move-in baseline when no previous verified reading exists",
+      "status": "Pass"
+    },
+    {
+      "name": "no baseline",
+      "status": "Pass"
+    },
+    {
+      "name": "unverified current",
+      "status": "Pass"
+    },
+    {
+      "name": "an absent baseline or unverified current reading never turns an implicit zero into claimed consumption",
+      "status": "Pass"
+    },
+    {
+      "name": "0",
+      "status": "Pass"
+    },
+    {
+      "name": "13011",
+      "status": "Pass"
+    },
+    {
+      "name": "a real verified zero baseline remains valid while a decreased proposal never displays negative usage",
+      "status": "Pass"
+    },
+    {
+      "name": "0",
+      "status": "Pass"
+    },
+    {
+      "name": "1",
+      "status": "Pass"
+    },
+    {
+      "name": "2",
+      "status": "Pass"
+    },
+    {
+      "name": "3",
+      "status": "Pass"
+    },
+    {
+      "name": "4",
+      "status": "Pass"
+    },
+    {
+      "name": "missing, incomplete or inconsistent inferred-layout evidence cannot create a ready proposal",
+      "status": "Pass"
+    },
+    {
+      "name": "printed decimal proof must come from the two selected OCR observations rather than detached strings",
+      "status": "Pass"
+    },
+    {
+      "name": "two real OCR observations of the same printed decimal can establish layout without owner setup",
+      "status": "Pass"
+    },
+    {
+      "name": "water evidence rejected",
+      "status": "Pass"
+    },
+    {
+      "name": "water evidence rejected",
+      "status": "Pass"
+    },
+    {
+      "name": "water evidence rejected",
+      "status": "Pass"
+    },
+    {
+      "name": "missing or conflicting water reread evidence never creates an image-derived ready proposal",
+      "status": "Pass"
+    },
+    {
+      "name": "rejecting an inferred reading never remembers its layout",
+      "status": "Pass"
+    },
+    {
+      "name": "failure after remembering layout rolls back reading, profile, review and proposal consumption together",
+      "status": "Pass"
+    },
+    {
+      "name": "a changed baseline invalidates both the prepared reading and its calculated usage",
+      "status": "Pass"
+    },
+    {
+      "name": "a prepared automatic result remains available when the landlord returns the following day",
+      "status": "Pass"
+    },
+    {
+      "name": "UC67 partially fulfills a personal request, leaves ledger and login untouched, and requires a fresh explicit confirmation",
+      "status": "Pass"
+    },
+    {
+      "name": "UC67 limits online requests to self, verifies a delegate offline, and isolates member results",
+      "status": "Pass"
+    },
+    {
+      "name": "UC67 retains in-use, unsettled and unresolved fields, and records cancellation and rejection",
+      "status": "Pass"
+    },
+    {
+      "name": "UC67 rechecks new open cases, rolls back contact removal with its result, and allows safe retry",
+      "status": "Pass"
+    },
+    {
+      "name": "project runtime paths survive a Unicode project directory and reject storage outside it",
+      "status": "Pass"
+    },
+    {
+      "name": "project launcher isolates and cleans temporary files after child exit 0",
+      "status": "Pass"
+    },
+    {
+      "name": "project launcher isolates and cleans temporary files after child exit 7",
+      "status": "Pass"
+    },
+    {
+      "name": "Python launcher executes the portable runtime and cleans temporary files after exit 0",
+      "status": "Pass"
+    },
+    {
+      "name": "Python launcher executes the portable runtime and cleans temporary files after exit 7",
+      "status": "Pass"
+    },
+    {
+      "name": "Python launcher rejects script paths outside the project and interpreter options",
+      "status": "Pass"
+    },
+    {
+      "name": "property creation and editing preserve fields, owner boundaries and default settings",
+      "status": "Pass"
+    },
+    {
+      "name": "deleting a genuinely empty property removes only its configuration and retains an audit trail",
+      "status": "Pass"
+    },
+    {
+      "name": "property deletion refuses every linked business collection without cascading or changing history",
+      "status": "Pass"
+    },
+    {
+      "name": "property deletion preserves uploaded evidence even when no business records remain",
+      "status": "Pass"
+    },
+    {
+      "name": "archive requires active contracts to end and restore preserves linked history",
+      "status": "Pass"
+    },
+    {
+      "name": "the phone home-screen entry starts at the root and serves Android and Apple icons",
+      "status": "Pass"
+    },
+    {
+      "name": "lower monthly usage retains cumulative readings and bills the actual 1200 kWh",
+      "status": "Pass"
+    },
+    {
+      "name": "monthly entry never bypasses cumulative baseline and negative-usage guards",
+      "status": "Pass"
+    },
+    {
+      "name": "same-owner tenants cannot read each other’s private document attachments",
+      "status": "Pass"
+    },
+    {
+      "name": "former tenants retain own invoices but cannot read newly shared documents or new room attachments",
+      "status": "Pass"
+    },
+    {
+      "name": "replaying a completed checkout cannot release a room rented to someone else",
+      "status": "Pass"
+    },
+    {
+      "name": "a future draft cannot create two current active tenancies in one room",
+      "status": "Pass"
+    },
+    {
+      "name": "tenant mass assignment cannot change owner, occupant or parking charges",
+      "status": "Pass"
+    },
+    {
+      "name": "cross-site mutation origins and unauthenticated reads are rejected",
+      "status": "Pass"
+    },
+    {
+      "name": "failed bulk import rolls back rows already processed",
+      "status": "Pass"
+    },
+    {
+      "name": "reworked repairs cannot silently diverge from the posted cashbook expense",
+      "status": "Pass"
+    },
+    {
+      "name": "multi-room notifications stay inside the chosen property and target rooms",
+      "status": "Pass"
+    },
+    {
+      "name": "maintenance asset links must identify equipment in the reported room",
+      "status": "Pass"
+    },
+    {
+      "name": "document templates retain version metadata and obey document visibility",
+      "status": "Pass"
+    },
+    {
+      "name": "overpayments, credit allocations and both refund paths preserve cash and invoice identities",
+      "status": "Pass"
+    },
+    {
+      "name": "issued invoice adjustments preserve receipts and turn excess allocations into spendable credit",
+      "status": "Pass"
+    },
+    {
+      "name": "Excel import/export dependency round-trips Unicode, whole-VND values and validation",
+      "status": "Pass"
+    },
+    {
+      "name": "production static handler serves SPA entry, CSS and reachable module chunks with proper MIME/cache",
+      "status": "Pass"
+    },
+    {
+      "name": "static and API responses keep security headers, private APIs require sessions and static writes are rejected",
+      "status": "Pass"
+    },
+    {
+      "name": "static paths cannot expose backend source, sibling files or traversal targets",
+      "status": "Pass"
+    },
+    {
+      "name": "malformed URL encoding is a client error rather than an internal server error",
+      "status": "Pass"
+    },
+    {
+      "name": "only compress sizable assets for clients accepting gzip, with separate cache variants",
+      "status": "Pass"
+    },
+    {
+      "name": "UC67 owner reviews a named member and sees each outcome before the explicit delete button",
+      "status": "Pass"
+    },
+    {
+      "name": "UC63 filters issued personal costs by billing month and opens the matching document",
+      "status": "Pass"
+    },
+    {
+      "name": "tenant dashboard uses the active tenancy when an earlier draft is present",
+      "status": "Pass"
+    },
+    {
+      "name": "tenant dashboard shows the four most recent invoices when all are paid",
+      "status": "Pass"
+    },
+    {
+      "name": "a cancelled rating cannot become the default rating for a different issue",
+      "status": "Pass"
+    }
+  ],
+  "nodeBridge": [
+    {
+      "name": "meter bridge rejects paths/unsupported bytes/config before spawning and disables gracefully",
+      "status": "Pass"
+    },
+    {
+      "name": "automatic worker uses confirmed layout and fresh geometry, preserves zeros at all four rotations",
+      "status": "Pass"
+    },
+    {
+      "name": "automatic water reading derives wheel count and fractional boundary from the image without a profile",
+      "status": "Pass"
+    },
+    {
+      "name": "production worker ignores inherited GPU training paths and loads project CPU torch",
+      "status": "Pass"
+    },
+    {
+      "name": "meter bridge bounds concurrency, kills timed-out workers and removes only its own temp",
+      "status": "Pass"
+    },
+    {
+      "name": "meter bridge rejects oversized/malformed worker output and honors cancellation",
+      "status": "Pass"
+    },
+    {
+      "name": "water keeps wheels-v2 on a real locked crop and refuses blank pixels",
+      "status": "Pass"
+    },
+    {
+      "name": "electric dispatches to official PaddleOCR and preserves complete OCR observations",
+      "status": "Pass"
+    }
+  ],
+  "python": [
+    {
+      "test": "meter_layout.LayoutTests.test_bright_row_does_not_hide_extra_red_wheel",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_layout.LayoutTests.test_clear_contiguous_red_suffix_supplies_boundary",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_layout.LayoutTests.test_detected_count_accounts_for_entire_window_and_refuses_gaps",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_layout.LayoutTests.test_electric_margin_cannot_contain_previous_white_glyph",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_layout.LayoutTests.test_printed_decimal_requires_two_exact_texts",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_layout.LayoutTests.test_shortened_dark_row_is_not_complete_when_previous_wheel_remains",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_layout.LayoutTests.test_unknown_and_non_suffix_red_never_guess_zero_or_boundary",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_automatic_numeric_serial_without_kwh_context_is_not_a_meter_reading",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_disagreeing_printed_and_colored_decimal_evidence_is_refused",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_electric_never_dispatches_to_water_models",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_empty_invalid_score_or_mirrored_observations_are_not_promoted_to_evidence",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_guide_box_roi_fallback_requires_kwh_context_and_two_clean_passes",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_manual_selection_can_read_two_region_passes_without_full_photo_text",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_multiple_automatic_rows_and_partial_text_never_get_joined",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_parser_preserves_zeros_and_never_removes_unknown_letters_or_punctuation",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_rotated_auto_fallback_reads_when_upright_has_no_kwh_context",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_rotated_electric_observation_mapping_preserves_valid_ccw_polygons",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_two_complete_passes_must_agree_and_have_real_source_polygons",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_vietnamese_kwh_unit_variants_are_recognized_as_electric_context",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_visible_decimal_conflicting_with_confirmed_layout_is_refused",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_water_never_dispatches_to_paddle",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_without_profile_agreement_on_digits_alone_does_not_guess_scale",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_paddle.PaddleMeterTests.test_without_profile_two_explicit_decimal_observations_infer_layout",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_automatic.AutomaticWorkerTests.test_automatic_corners_keep_chosen_direction_and_confirmed_count",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_automatic.AutomaticWorkerTests.test_geometry_refusal_never_falls_back_to_broad_window",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_automatic.AutomaticWorkerTests.test_map_rotated_crop_maps_all_rotations_within_frame",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_automatic.AutomaticWorkerTests.test_missing_profile_runs_detection_without_guessing_ambiguous_layout",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_automatic.AutomaticWorkerTests.test_multiple_windows_or_missing_window_do_not_select_an_arbitrary_crop",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_automatic.AutomaticWorkerTests.test_parse_guide_box_rejects_invalid_and_pads_valid_box",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_automatic.AutomaticWorkerTests.test_profile_cannot_supply_old_geometry_or_expected_digits",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_automatic.AutomaticWorkerTests.test_reading_direction_needs_unique_evidence_and_margin",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_automatic.AutomaticWorkerTests.test_zoomed_candidates_yields_meter_crop_fallback_when_window_zoom_missing",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_reader_production.ProductionWorkerTests.test_blank_image_returns_no_reading_before_model_load",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_reader_production.ProductionWorkerTests.test_edge_quality_uses_reader_scale_without_upscaling_source",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_reader_production.ProductionWorkerTests.test_mirrored_and_crossed_reading_orders_are_refused",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_reader_production.ProductionWorkerTests.test_production_mechanical_decoder_preserves_carry_without_history",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_reader_production.ProductionWorkerTests.test_source_resolution_cannot_be_invented_by_cell_resize",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "ocr_inputs.ContractImages.test_accepted_photo_returns_only_recognized_text_with_bounded_length",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "ocr_inputs.ContractImages.test_no_detected_text_returns_empty_list",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "ocr_inputs.ContractImages.test_non_image_is_rejected_before_ocr",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "ocr_inputs.ContractImages.test_size_above_five_mebibytes_is_rejected_before_ocr",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "ocr_inputs.MeterInputs.test_entire_row_may_touch_the_bottom_and_right_edges",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "ocr_inputs.MeterInputs.test_incomplete_or_nonfinite_scores_do_not_produce_a_reading",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "ocr_inputs.MeterInputs.test_normalization_keeps_dark_and_light_wheels_separate",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "ocr_inputs.MeterInputs.test_row_must_fit_original_image_and_wheel_count",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.ElectricObservations.test_bad_saved_profile_and_unreadable_owner_selection_stop_before_inference",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.ElectricObservations.test_crop_translation_keeps_only_confidently_located_polygons_in_source",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.ElectricObservations.test_find_five_wheels_from_pixels_when_label_is_joined_to_digits",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.ElectricObservations.test_locator_returns_only_region_hints_and_marks_multiple_windows_ambiguous",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.ElectricObservations.test_missing_or_ambiguous_terminal_wheel_and_irregular_spacing_need_review",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.ElectricObservations.test_second_recognition_must_match_recovered_prefix_and_length",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.WaterMeterInputs.test_invalid_requests_return_a_single_machine_readable_error",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.WaterMeterInputs.test_locate_returns_source_coordinates_without_predicting_digits",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.WaterMeterInputs.test_manual_region_formats_describe_the_same_source_pixels",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.WaterMeterInputs.test_model_failure_at_entry_point_preserves_manual_fallback",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.WaterMeterInputs.test_zoom_on_a_rotated_window_maps_the_digits_back_to_the_original_photo",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.WaterPhotoAgreement.test_both_orientations_require_a_retake",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.WaterPhotoAgreement.test_camera_guide_recovers_row_and_two_independent_crops_agree",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.WaterPhotoAgreement.test_disagreeing_crops_never_return_a_water_reading",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.WaterPhotoAgreement.test_saved_profile_disagreeing_with_fractional_markings_requests_review",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.WaterPhotoAgreement.test_uncertain_geometry_or_cut_off_wheels_stop_before_verification_crop",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.WheelInference.test_ambiguous_or_invalid_output_cannot_propose_a_meter_value",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_pipeline.WheelInference.test_confident_wheels_preserve_leading_zero_and_fractional_place",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_wheel.WheelTests.test_bad_crop_coordinates_are_rejected",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_wheel.WheelTests.test_configured_count_mismatch_is_rejected_not_padded",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_wheel.WheelTests.test_context_uses_neighbouring_pixels_not_a_repeated_tight_crop",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_wheel.WheelTests.test_leading_zero_and_rounding_are_separate_diagnostics",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_wheel.WheelTests.test_mechanical_carry_is_resolved_across_neighbours",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_wheel.WheelTests.test_one_bad_wheel_is_not_hidden_by_confident_neighbours",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_wheel.WheelTests.test_preprocessing_preserves_red_wheel_dark_strokes",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_wheel.WheelTests.test_rounding_at_all_nines_is_explicit",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_row.RowTests.test_complete_row_fits_cells_instead_of_broad_unit_window",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_row.RowTests.test_gap_from_missing_box_plus_stray_cannot_be_interpolated",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_row.RowTests.test_missing_box_is_never_padded",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_row.RowTests.test_no_selected_window_and_source_boundary_are_refused",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_row.RowTests.test_numeric_values_do_not_affect_any_selected_geometry",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_row.RowTests.test_off_row_units_or_tiny_extra_detection_do_not_shift_grid",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_row.RowTests.test_overlapping_alternative_classes_are_one_physical_box",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_row.RowTests.test_seven_contiguous_boxes_cannot_select_six_by_reading",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_row.RowTests.test_two_physical_rows_stay_ambiguous",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_yolo.GeometryTests.test_half_turn_is_explicit_and_flips_real_pixels_with_row_bounds",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_yolo.GeometryTests.test_invalid_geometry_and_invalid_grid_are_rejected",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_yolo.GeometryTests.test_obb_order_is_geometric_and_half_turn_stays_ambiguous",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_yolo.GeometryTests.test_reversed_reading_order_is_preserved_from_annotation",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_yolo.GeometryTests.test_source_boundary_context_is_reported_without_faking_a_full_row",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_yolo.GeometryTests.test_tilted_manual_row_restores_landmarks_and_keeps_context",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_yolo.GeometryTests.test_weathered_vertical_annotation_preserves_reading_order",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_yolo.SelectionTests.test_no_window_and_clipped_window_are_not_selected",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_yolo.SelectionTests.test_single_window_uses_rgb_reference_runtime_without_saving",
+      "status": "Passed",
+      "detail": ""
+    },
+    {
+      "test": "meter_production_yolo.SelectionTests.test_two_windows_stay_ambiguous_instead_of_choosing_largest",
+      "status": "Passed",
+      "detail": ""
+    }
+  ]
+}

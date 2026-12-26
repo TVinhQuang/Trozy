@@ -15,7 +15,7 @@ describe('Trả phòng và quyết toán cọc', () => {
     act('deposit-record', { contractId: 'c1', type: 'receipt', amount: 1000000, date: '2026-01-01' });
     const { moveOutId } = terminate();
     revise(store, 'handovers', moveOutId, { status: 'confirmed', tenantAcceptedAt: '2026-11-30T10:00:00Z', inspectionPending: false });
-    store.put('invoices', { ...scope, id: 'last', contractId: 'c1', finalInvoice: true, status: 'issued', total: 0, paid: 0 });
+    store.put('invoices', { ...scope, id: 'last', period: '2026-11', contractId: 'c1', finalInvoice: true, status: 'issued', total: 0, paid: 0 });
   }
 
   it('Chấp thuận trả phòng hai lần chỉ mở một biên bản, chốt danh sách tài sản của phòng và giải quyết đúng phiếu', () => {
