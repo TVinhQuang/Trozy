@@ -60,6 +60,10 @@ Người thuê chỉ gửi ảnh công tơ. Khi tính năng bật, máy chủ g�
 
 ## Chạy trên máy
 
+**[Kiểm thử PA5 theo phân công cá nhân](pa/PA5/Local/README.md)** · Dùng Node.js 24, chạy `npm ci`, `npm run build`, rồi `npm run pa5:local -- huy`. Thay `huy` bằng tên của bạn trong bảng phân công. Lệnh in đường dẫn phiếu và tệp tài khoản riêng, đồng thời chạy cả web và API trên máy bạn. Không cần ZIP.
+
+### Chạy bản demo chung
+
 Để kiểm tra [bản sửa F01–F05 ngày 26/12](docs/test/KHAC-PHUC-F01-F05-20261226.md), hãy dùng bản mới nhất trên nhánh `main` và địa chỉ máy cục bộ bên dưới. Nên dùng thư mục clone mới để thử với dữ liệu mẫu riêng. Mỗi máy có cơ sở dữ liệu riêng, nên khi kiểm tra giao nhận hóa đơn và thông báo, hãy mở hai hồ sơ trình duyệt cùng trỏ về một máy chủ Trozy. Dùng một hồ sơ cho chủ trọ và một hồ sơ cho người thuê.
 
 Cần **Node.js 24 trở lên** và npm. Từ thư mục gốc của repo, chạy:

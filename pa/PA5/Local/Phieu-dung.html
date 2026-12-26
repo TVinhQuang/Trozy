@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Trozy • Phiếu Dũng</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:16px;scrollbar-color:#899db9 #edf1f6}body{margin:0;color:#171b24;font:16px/1.55 "Segoe UI",Arial,sans-serif;background:#f5f6f8;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}::selection{background:#c8ddff}header{background:#183d77;color:white}header>div,main{max-width:1152px;margin:auto;padding:18px 26px}header>div,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header b{font-size:23px;letter-spacing:-.03em}header a{margin-left:auto;color:#fff}a{color:#194d91;text-underline-offset:4px}main{display:grid;grid-template-columns:266px minmax(0,1fr);gap:36px;padding-top:30px;align-items:start}aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:4px}section{background:white;border:1px solid #dce1e8;border-radius:14px;padding:clamp(18px,3vw,36px);margin-bottom:22px;min-width:0}h1,h2,h3{line-height:1.23;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}h1{font-size:clamp(27px,3vw,37px)}h2{font-size:24px}h3{font-size:18px;margin-top:24px}p{margin:8px 0 14px}ol{padding-left:1.55em}li{margin:10px 0;padding-left:5px}li::marker{color:#23539a;font-weight:bold}label{display:block;font-weight:600;margin-top:12px}input,select,textarea,button,.pick{font:inherit;line-height:1.35;border:1px solid #818d9d;border-radius:8px;padding:11px 12px;color:inherit;background:white;min-width:0;width:100%;min-height:46px}input,select,textarea{display:block;margin-top:5px;font-weight:400;caret-color:#23539a}textarea{resize:vertical;min-height:75px}::placeholder{color:#596575}button,.pick{font-weight:650;cursor:pointer;text-align:center;margin:0;display:block}.pick{position:relative}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}button:hover,.pick:hover{background:#edf4ff}button.action{background:#c8ddff;border-color:#4879bc}button.action:hover{background:#b6d2ff}:focus-visible,.pick:focus-within{outline:3px solid #23539a;outline-offset:2px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}small,.quiet{color:#46505f;font-size:15px;display:block}.answer{background:#edf4ff;padding:16px;border-radius:9px;margin:20px 0}.answer strong{display:block;margin-bottom:4px}details{margin:18px 0;background:#f5f6f8;border-radius:8px;padding:12px 16px}summary{font-weight:650;cursor:pointer}nav{margin:11px 0 20px}nav a{display:flex;align-items:baseline;gap:10px;padding:9px 4px;text-decoration:none;color:inherit;line-height:1.32;border-bottom:1px solid #d1d9e2}nav a:hover,nav a[aria-current]{background:#e3edfc}nav b{white-space:nowrap;flex:0 0 2.1em}nav b,h2 b{color:#23539a}nav small{margin-top:4px;font-size:14px}.tools{display:grid;gap:9px}progress{width:100%;height:11px;accent-color:#23539a}.summary{position:relative;background:#e5f4eb;padding:14px;margin:16px 0;border-radius:8px;font-weight:600}.warn{color:#923908;font-weight:bold}#message{font-size:15px}#content{min-width:0}.bad{border-color:#b04422;background:#fff6ef}hr{border:0;border-top:1px solid #dce1e8;margin:24px 0 18px}#finish button{width:auto}select[data-code="Passed"]{background:#e5f4eb}select[data-code="Failed"]{background:#ffece7}select[data-code="Blocked"]{background:#fff1cc}
+@media(max-width:790px){main{display:flex;flex-direction:column;padding:16px;gap:14px}aside{position:static;max-height:none;width:100%;overflow:visible}#content{width:100%}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}nav a{background:#e3edfc;border:0;border-radius:7px;padding:10px 12px;display:block}nav a span{display:none}header>div{padding:11px 16px;font-size:14px}header b{font-size:19px}.tools{grid-template-columns:1fr 1fr}.tools button.action{grid-column:1/-1}#message{margin:4px 0}h2{font-size:22px}.grid{grid-template-columns:1fr}section{margin-bottom:14px}#finish button{width:100%}}
+</style>
+<header><div><b>Trozy</b><span>PA5 · Dũng</span><a target="_blank" rel="noreferrer" href="http://127.0.0.1:5211">Mở web local</a></div></header>
+<main><aside><strong id="count"></strong><progress id="bar" value="0" max="1"></progress>
+<nav id="nav" aria-label="Đến ca thử"></nav>
+<div class="tools"><button id="save">Lưu nháp</button><label class="pick">Mở nháp<input type="file" id="restore" accept=".json"></label><button id="report" class="action">Tải báo cáo</button></div>
+<p id="message" role="status">Phiếu chạy trên máy. Hãy lưu nháp trước khi đóng.</p></aside>
+<div id="content"></div></main>
+<script>
+'use strict';
+const d={"slug":"dung","name":"Dũng","nick":"Dũng","code":"D","title":"Đăng ký, khôi phục và tệp nhập","scope":"Kiểm tra đăng ký, xác minh, đặt lại mật khẩu bằng thư cục bộ và mở hai mẫu nhập dữ liệu. Chưa đánh giá gửi thư thật.","prep":"D01–D03 dùng cùng một địa chỉ mới như dung.qa01@example.test. Đổi số mỗi lần thử lại. Mở riêng cửa sổ ẩn danh. Hộp thư thử nằm trong Terminal đang chạy Trozy, không gửi thư ra ngoài. D04 dùng chủ trọ có sẵn trên máy này.","end":"Ghi kết quả xác minh tại máy, dùng lại liên kết, OTP và hai tệp mẫu. Không chụp Terminal, liên kết, email hoặc mật khẩu.","cases":[{"id":"D01","title":"Đăng ký chủ trọ và kiểm tra thư cục bộ","uc":["UC01"],"ref":"UC01-TC06 · chỉ kiểm tra tạo thư trên máy, chưa nghiệm thu thư thật","when":"Mở Terminal chạy PA5 của Dũng. Chuẩn bị địa chỉ @example.test mới và mật khẩu riêng từ 8 ký tự.","steps":["Mở cửa sổ riêng chưa đăng nhập. Chọn “Tạo tài khoản chủ trọ”. Kiểm tra vai trò Chủ trọ.","Nhập email thử, tên Chủ QA Dũng, số điện thoại giả, mật khẩu, chọn đồng ý rồi bấm “Tạo tài khoản” một lần.","Xem thông báo trên web. Chờ thư thử xuất hiện trong Terminal. Kiểm tra liên kết bắt đầu bằng http://127.0.0.1:5211/?action=verify. Giữ liên kết cho D02. Thử đăng nhập trước xác minh một lần."],"expect":"Ứng dụng báo lưu thư cục bộ. Không đăng nhập được trước khi xác minh. Liên kết trỏ về đúng máy và cổng. Không kết luận thư đã đến hộp thư thật.","fields":["Thông báo khi tạo và thử đăng nhập","Giờ tạo thư và cổng đích, không dán liên kết"],"proof":"Ảnh thông báo trên web đã che email. Không chụp Terminal.","priority":"Local"},{"id":"D02","title":"Mở lại liên kết đã dùng","uc":["UC02"],"ref":"UC02-TC01, UC02-TC05, UC02-TC07 · xác minh local","when":"D01 đã tạo thư thử. Giữ liên kết riêng trên máy.","steps":["Sao chép liên kết xác thực trong Terminal, mở trong cửa sổ riêng rồi bấm xác thực trên trang Trozy.","Đăng nhập bằng tài khoản D01 để kiểm tra vai chủ trọ. Đăng xuất, đóng cửa sổ rồi mở lại liên kết ban đầu trong cửa sổ ẩn danh mới.","Thử xác thực lần nữa. Ghi thông báo và kiểm tra trang có tự mở phiên đăng nhập mới hay không."],"expect":"Chỉ lần đầu xác thực thành công. Lần sau báo đã dùng hoặc đã xác thực và không cấp phiên mới. Ghi riêng kết quả quan sát.","fields":["Vai sau lần đầu","Thông báo lần mở lại và có được vào thẳng không"],"proof":"Hai ảnh sau khi đã ẩn liên kết và email. Giữ tài khoản để làm D03.","priority":"Sau D01"},{"id":"D03","title":"Đặt lại mật khẩu bằng OTP cục bộ","uc":["UC05"],"ref":"UC05-TC02, UC05-TC06","when":"D02 tạo được tài khoản thử. Không đổi mật khẩu 6 tài khoản có sẵn trên máy này.","steps":["Đăng xuất và chọn “Quên mật khẩu?”. Nhập email thử rồi bấm “Gửi mã OTP” một lần.","Xem OTP mới trong Terminal. Nhập vào trang “Kiểm tra mã OTP”, đặt mật khẩu mới khác mật khẩu cũ. Không chụp hoặc gửi mã cho ai.","Thử đăng nhập bằng mật khẩu cũ một lần rồi bằng mật khẩu mới. Nếu còn màn hình nhập mã ở cửa sổ khác, thử lại mã đã dùng. Ghi rõ nếu không thể thử lại nhánh này."],"expect":"Mã hợp lệ cho phép đổi mật khẩu. Mật khẩu cũ bị từ chối, mật khẩu mới vào đúng tài khoản. Mã cũ không được cho đổi lần hai. Chỉ kết luận các bước đã quan sát.","fields":["Thời gian nhận mã và kết quả đổi","Kết quả mật khẩu cũ, mới và nhánh dùng lại"],"proof":"Ảnh thông báo đổi thành công hoặc lỗi, không ghi mã hay mật khẩu.","priority":"Sau D02"},{"id":"D04","title":"Mở hai mẫu Excel và xem trước dữ liệu","uc":["UC66"],"ref":"UC66-TC01 · phần tải mẫu và xem trước, sửa ngày 22/12","when":"Dùng chủ trọ của Dũng, cơ sở An Nhiên và Microsoft Excel. Có thể thử riêng khi D01–D03 bị chặn.","steps":["Vào Cài đặt, chọn Dữ liệu, tìm “Nhập từ Excel / CSV”. Chọn loại Phòng, bấm “Tải tệp mẫu”. Lặp lại với Người thuê.","Mở cả hai tệp mới tải bằng Microsoft Excel. Nếu được hỏi sửa chữa nội dung thì chụp lỗi trước khi đóng, không ghi đè bản gốc. Ghi tên cột đầu và số điện thoại mẫu nếu có.","Chọn lại đúng loại trên web, chọn từng tệp để xem trước. Đối chiếu mã phòng, số dòng, số 0 đầu nếu có. Dừng trước “Xác nhận nhập dữ liệu”."],"expect":"Cả hai tệp mở bình thường, cột không lệch và dữ liệu khớp bản xem trước. Cảnh báo phòng đã tồn tại có thể đúng với khu đang dùng. Nếu thiếu Excel, ghi tên công cụ đã dùng và để phần Excel ở Bị chặn.","fields":["Tệp phòng, cột và số dòng","Tệp người thuê, số 0 đầu và cảnh báo khi mở"],"proof":"Ảnh hai bảng đã mở và phần xem trước. Không nhập thật.","priority":"Cần Excel"}],"rev":"pa5-20261226-local-dung","start":"Đọc README.md trong pa/PA5/Local. Sau khi cài và build, chạy npm run pa5:local -- dung từ thư mục Trozy. Đợi Terminal báo đúng tên bạn và http://127.0.0.1:5211 rồi mở địa chỉ đó. Mở data/pa5/dung/Tai-khoan.txt trong Trozy. Chọn [PA5 Dũng LOCAL] An Nhiên. Mỗi vai một hồ sơ trình duyệt trên cùng máy. Nếu sai khu hoặc khác địa chỉ thì dừng. Ghi rõ LOCAL và phiên bản vào báo cáo.","rules":"Mỗi ca có một kết quả riêng. Chưa thử khi chưa thực hiện. Đạt khi quan sát đủ các điểm cần kiểm. Lỗi nếu hành vi sai, ghi số bước, thực tế và ảnh hưởng. Bị chặn nếu thiếu điều kiện, ghi lý do và phần đã làm. Tệp ảnh đặt theo mã ca và bước, ví dụ D01-b2.png. Nếu không thể chụp, ghi lý do. Không đưa mật khẩu, mã OTP, QR hay thông tin cá nhân vào báo cáo. Chỉ dùng dữ liệu QA của mình. Không chuyển tiền thật.","ai":"Nếu dùng AI, chỉ cung cấp phiếu và bằng chứng đã che dữ liệu riêng. Người thử tự đăng nhập. Chỉ ghi điều được quan sát, không suy ra kết quả từ mong đợi. Không tự gửi thư, gọi dịch vụ ngoài hoặc xác nhận thay người thử. Ghi tên người thực hiện thật và công cụ hỗ trợ."}, $=s=>document.getElementById(s), box=$('content'), titles=['Chưa thử','Đạt','Lỗi','Bị chặn'], codes=['Not Run','Passed','Failed','Blocked'];
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const control=(id,l,tip='',kind='text')=>'<label>'+esc(l)+(kind==='note'?'<textarea rows="2" id="'+id+'" placeholder="'+esc(tip)+'"></textarea>':'<input type="'+kind+'" id="'+id+'" placeholder="'+esc(tip)+'">')+'</label>';
+const lead='<section id="top"><h1>'+esc(d.title)+'</h1><p>'+esc(d.scope)+'</p><strong>'+esc(d.name)+' · '+d.cases.length+' ca</strong><p>'+esc(d.prep)+'</p><p class="quiet">'+esc(d.start)+'</p><details><summary>Cách ghi, lưu và gửi cho nhóm</summary><p>'+esc(d.rules)+'</p><p>'+esc(d.ai)+'</p><p>Bấm Lưu nháp để tải tệp JSON. Mở lại chính phiếu này, chọn Mở nháp và chọn tệp đã lưu. Tải báo cáo để nhận bản Markdown có kết quả. Gửi bản báo cáo cùng ảnh đã che thông tin. Giữ nháp riêng.</p></details><div class="grid">'+control('tester','Người thực hiện','Họ tên người thực sự thử')+control('device','Thiết bị và trình duyệt','Ví dụ Windows 11, Chrome 143')+'</div>'+control('build','Địa chỉ web và phiên bản','Tên miền, mã bản hoặc giờ thử nếu chưa rõ bản')+'</section>';
+function card(c){
+ const k=c.id;
+ return '<section id="'+k+'"><h2><b>'+k+'</b> · '+esc(c.title)+'</h2><small>'+esc(c.priority+' · '+c.uc.join(', '))+'</small><p><strong>Trước khi làm</strong> · '+esc(c.when)+'</p><ol>'+c.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><div class="answer"><strong>Đối chiếu</strong>'+esc(c.expect)+'</div><small>Tham chiếu '+esc(c.ref)+'</small><hr><h3>Ghi nhận của '+esc(d.nick)+'</h3><div class="grid"><label>Kết quả<select id="'+k+'s">'+titles.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select></label>'+control(k+'d','Ngày thử hoặc kiểm tra điều kiện','','date')+'</div><div id="'+k+'values">'+c.fields.map((f,i)=>control(k+'f'+i,f,'Ghi điều bạn thấy, kể cả khi khác dự kiến','note')).join('')+'</div>'+control(k+'ev','Bằng chứng','Tên ảnh, tên tệp hoặc lý do không có')+'<small>'+esc(c.proof)+'</small><div id="'+k+'err" hidden>'+control(k+'why','Bước gặp lỗi hoặc điều kiện còn thiếu','Bước số, thực tế, ảnh hưởng, cách lặp lại hoặc điều kiện để thử tiếp','note')+'</div>'+control(k+'note','Ghi thêm nếu cần','Giờ, thiết bị khác, dữ liệu đã thay đổi, mã lỗi cũ')+'</section>';
+}
+box.innerHTML=lead+d.cases.map(card).join('')+'<section id="finish"><h2>Bàn giao của '+esc(d.nick)+'</h2><p>'+esc(d.end)+'</p><div id="summary" class="summary"></div>'+control('next','Việc còn lại và dữ liệu cần giữ','Mã ca cần thử lại, mã dữ liệu đã thay đổi hoặc điều kiện còn thiếu','note')+'<p class="quiet">Có thể gửi báo cáo tiến độ khi còn ca chưa thử. Tệp chỉ ghi nội dung bạn nhập, không chứa ảnh đính kèm.</p><div class="row"><button id="copySave">Lưu nháp</button><button class="action" id="copyReport">Tải báo cáo</button><a href="#top">Về đầu phiếu</a></div><p id="bottom" role="status"></p></section>';
+$('nav').innerHTML=d.cases.map(c=>'<a href="#'+c.id+'" aria-label="'+esc(c.id+' '+c.title)+'"><b>'+c.id+'</b><span>'+esc(c.title)+'<small id="'+c.id+'state"></small></span></a>').join('')+'<a href="#finish">Tổng kết</a>';
+const inputs=[...box.querySelectorAll('input,textarea,select')],val=id=>$(id).value.trim(),status=c=>Number(val(c.id+'s'));
+let dirty=false;
+function info(t,bad=false){for(const el of [$('message'),$('bottom')]){el.textContent=t;el.classList.toggle('warn',bad)}}
+function refresh(){
+ const n=[0,0,0,0];
+ for(const c of d.cases){const k=c.id, s=status(c);n[s]++;$(k+'s').dataset.code=codes[s];$(k+'state').textContent=titles[s];$(k+'err').hidden=s<2}
+ $('count').textContent='Đã ghi '+(d.cases.length-n[0])+' / '+d.cases.length+' ca';
+ $('bar').max=d.cases.length;$('bar').value=d.cases.length-n[0];
+ $('summary').textContent=titles.map((t,i)=>t+' '+n[i]).join('  ·  ');
+}
+box.addEventListener('input',e=>{dirty=true;e.target.classList.remove('bad');info('Có thay đổi chưa lưu.');refresh()});
+function download(name,text,type){
+ const a=document.createElement('a'), url=URL.createObjectURL(new Blob([text],{type}));
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function save(){
+ download('Nhap-'+d.slug+'-PA5.json',JSON.stringify({form:d.rev,values:Object.fromEntries(inputs.map(x=>[x.id,x.value]))},null,2),'application/json');
+ dirty=false;info('Đã yêu cầu tải bản nháp. Kiểm tra thư mục tải xuống.');
+}
+$('restore').onchange=async function(){
+ const f=this.files[0];this.value='';if(!f)return;
+ try{
+  if(f.size>2000000)throw Error();
+  const {form,values:v}=JSON.parse(await f.text());
+  if(form!==d.rev||inputs.some(x=>typeof v[x.id]!=='string'||(x.tagName==='SELECT'&&!/^[0-3]$/.test(v[x.id]))))throw Error();
+  if(dirty&&!confirm('Thay phần đang điền bằng nội dung bản nháp này?'))return;
+  inputs.forEach(x=>{x.value=v[x.id];x.classList.remove('bad')});dirty=false;refresh();info('Đã mở nháp của '+d.nick+'.');
+ }catch{info('Tệp không khớp. Chọn đúng bản JSON của '+d.nick+' cho đợt này.',true)}
+};
+function report(){
+ const missing=['tester','device','build'];
+ let any=false;
+ for(const c of d.cases){
+  const k=c.id,s=status(c);
+  if(!s)continue;any=true;missing.push(k+'d',k+'ev');
+  if(s===1)c.fields.forEach((f,i)=>missing.push(k+'f'+i));
+  if(s>=2)missing.push(k+'why');
+ }
+ const first=missing.find(k=>!val(k));
+ if(first||!any){
+  const el=$(first||d.cases[0].id+'s');el.classList.add('bad');el.focus();
+  const msg=first?'Hãy điền mục này trước khi xuất. Nếu chưa có dữ liệu, hãy lưu nháp.':'Hãy ghi ít nhất một kết quả hoặc lưu nháp trước.';
+  el.setCustomValidity(msg);el.reportValidity();el.setCustomValidity('');info(msg,true);return;
+ }
+ const clean=v=>v.replace(/[<>&]/g,x=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[x])).replace(/([\\\[\]*_\x60])/g,'\\$1').replace(/\r?\n/g,'\n  ');
+ const get=k=>clean(val(k))||'Chưa ghi';
+ const lines=['# PA5 · '+d.title,'','Phụ trách · '+d.name,'','- Người thử · '+get('tester'),'- Thiết bị · '+get('device'),'- Bản thử · '+get('build'),'',$('summary').textContent,'','Mỗi kết quả chỉ áp dụng cho tình huống dưới đây. Mã TC là tham chiếu.'];
+ for(const c of d.cases){
+  const k=c.id,s=status(c);
+  lines.push('','## '+k+' · '+c.title,'',c.uc.join(', ')+' · '+c.ref,'','- Trạng thái · '+titles[s]+' ('+codes[s]+')','- Ngày · '+get(k+'d'),'- Điều kiện · '+c.when,'','### Cách tái hiện','',...c.steps.map((x,i)=>(i+1)+'. '+x),'','**Mong đợi** · '+c.expect,'','### Quan sát thực tế','',...c.fields.map((f,i)=>'- '+f+' · '+get(k+'f'+i)),'- Bằng chứng · '+get(k+'ev'));
+  if(s>=2)lines.push('- '+(s===2?'Lỗi PA5-'+k:'Trở ngại')+' · '+get(k+'why'));
+  if(val(k+'note'))lines.push('- Ghi thêm · '+get(k+'note'));
+ }
+ lines.push('','## Bàn giao','',get('next'),'');
+ download('Bao-cao-'+d.slug+'-PA5.md','\uFEFF'+lines.join('\n'),'text/markdown;charset=utf-8');
+ info('Đã yêu cầu tải báo cáo. Lưu thêm bản nháp nếu cần sửa tiếp.');
+}
+$('report').onclick=$('copyReport').onclick=report;$('save').onclick=$('copySave').onclick=save;
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+refresh();
+</script>
+</html>

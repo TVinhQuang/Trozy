@@ -13,6 +13,7 @@
     "cf:check": "npm run build && node scripts/cloudflare.mjs check",
     "cf": "node scripts/cloudflare.mjs cli",
     "dev": "node scripts/run-project.mjs scripts/dev.mjs",
+    "pa5:local": "node scripts/pa5-local.mjs",
     "dev:api": "node scripts/run-project.mjs --watch src/backend/server.mjs",
     "dev:web": "node scripts/run-project.mjs node_modules/vite/bin/vite.js --host 127.0.0.1",
     "build": "node scripts/run-project.mjs scripts/build.mjs",
