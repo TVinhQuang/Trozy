@@ -1,6 +1,6 @@
 import {randomUUID, createHash, randomBytes, createCipheriv, createDecipheriv} from 'node:crypto';
 
-export const COLLECTIONS = ['properties','rooms','tenants','contracts','readings','meters','meterSubmissions','meterProfiles','services','charges','invoices','payments','credits','deposits','depositSettlements','transactions','issues','assets','handovers','notifications','tickets','documents','vehicles','amenities','bookings','settings','audits','privacyRequests'];
+export const COLLECTIONS = ['properties','rooms','tenants','contracts','readings','meters','meterSubmissions','services','charges','invoices','payments','credits','deposits','depositSettlements','transactions','issues','assets','handovers','notifications','tickets','documents','vehicles','amenities','bookings','settings','audits','privacyRequests'];
 export const id = prefix => `${prefix}_${randomUUID().replaceAll('-','').slice(0,18)}`;
 export const now = () => new Date().toISOString();
 export const today = () => new Date().toLocaleDateString('en-CA', {timeZone:'Asia/Ho_Chi_Minh'});

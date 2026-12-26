@@ -45,18 +45,18 @@ test('frontend API safely distinguishes gateway failures, server messages, inval
     await assert.rejects(api('/meter/submissions/photo/automatic'), error => error instanceof ApiError && error.status === 200 && error.message.includes('dữ liệu không hợp lệ'));
     const signal = new AbortController().signal;
     globalThis.fetch = async (url, options) => {
-      assert.equal(url, '/api/meter/profile'); assert.equal(options.method, 'PUT'); assert.equal(options.signal, signal); assert.equal(options.credentials, 'same-origin');
-      assert.equal(options.body, '{"confirmed":true}');
-      return new Response('{"profile":null}', { status: 200, headers: { 'Content-Type': 'application/json' } });
+      assert.equal(url, '/api/meter/submissions/photo/automatic/retry'); assert.equal(options.method, 'POST'); assert.equal(options.signal, signal); assert.equal(options.credentials, 'same-origin');
+      assert.equal(options.body, '{"fileId":"a","version":1}');
+      return new Response('{"proposal":null}', { status: 200, headers: { 'Content-Type': 'application/json' } });
     };
-    assert.deepEqual(await api('/meter/profile', { method: 'PUT', signal, body: '{"confirmed":true}' }), { profile: null });
+    assert.deepEqual(await api('/meter/submissions/photo/automatic/retry', { method: 'POST', signal, body: '{"fileId":"a","version":1}' }), { proposal: null });
   });
 
   await t.test('abort errors during fetch or body parsing are returned unchanged', async () => {
     const controller = new AbortController(), abort = new DOMException('Cancelled', 'AbortError'); controller.abort();
     globalThis.fetch = async () => { throw abort; };
-    await assert.rejects(api('/meter/profile', { signal: controller.signal }), error => error === abort);
+    await assert.rejects(api('/meter/reader/status', { signal: controller.signal }), error => error === abort);
     globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => { throw abort; } });
-    await assert.rejects(api('/meter/profile'), error => error === abort);
+    await assert.rejects(api('/meter/reader/status'), error => error === abort);
   });
 });

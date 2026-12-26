@@ -1,4 +1,4 @@
-"""Boundary cases for local contract OCR and the physical meter input pipeline."""
+"""Input and runtime safety checks for paper contracts."""
 import io
 import sys
 import unittest
@@ -7,18 +7,16 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src/ai'))
 import paper_contract_ocr
-from meter_wheels import validate_frame, wheel_cells, wheel_decode
 
 
 def read_contract(raw, recognizer):
     with warnings.catch_warnings(), patch.object(Image, 'MAX_IMAGE_PIXELS'), \
             patch.object(sys, 'stdin', SimpleNamespace(buffer=io.BytesIO(raw))), \
-            patch('meter_paddle.create_ocr', return_value=recognizer) as create:
+            patch('paper_contract_ocr.create_ocr', return_value=recognizer) as create:
         return paper_contract_ocr.run(), create.call_count
 
 
@@ -47,27 +45,35 @@ class ContractImages(unittest.TestCase):
         recognizer.predict.return_value = []
         self.assertEqual(read_contract(image.getvalue(), recognizer)[0], {'lines': []})
 
+    def test_unsupported_image_is_rejected(self):
+        image = io.BytesIO()
+        Image.new('RGB', (8, 8)).save(image, 'GIF')
+        self.assertEqual(read_contract(image.getvalue(), Mock()), ({'error': 'image'}, 0))
 
-class MeterInputs(unittest.TestCase):
-    def test_entire_row_may_touch_the_bottom_and_right_edges(self):
-        validate_frame(Image.new('RGB', (24, 12)), (0, 0, 24, 12), 12)
+    def test_contract_reader_checks_model_and_config_before_starting(self):
+        with patch.object(paper_contract_ocr, '_OCR', None), \
+                patch.object(Path, 'is_file', return_value=False):
+            with self.assertRaisesRegex(RuntimeError, 'model'):
+                paper_contract_ocr.create_ocr()
+        with patch.object(paper_contract_ocr, '_OCR', None), \
+                patch.object(Path, 'is_file', return_value=True), \
+                patch.object(Path, 'read_bytes', return_value=b'fixture'), \
+                patch.object(paper_contract_ocr.hashlib, 'sha256') as digest:
+            digest.return_value.hexdigest.side_effect = [
+                paper_contract_ocr.DET_HASH, paper_contract_ocr.REC_HASH, 'bad']
+            with self.assertRaisesRegex(RuntimeError, 'Cấu hình'):
+                paper_contract_ocr.create_ocr()
 
-    def test_row_must_fit_original_image_and_wheel_count(self):
-        image = Image.new('RGB', (24, 12))
-        for box, count in [((0, 0, 24, 12), 0), ((0, 0, 24, 12), 13),
-                           ((1, 1, 2, 4), 3), ((1, 1, 25, 4), 2), ((0, 0, 0, 2), 1)]:
-            with self.subTest(box=box, count=count), self.assertRaises(ValueError):
-                validate_frame(image, box, count)
-
-    def test_normalization_keeps_dark_and_light_wheels_separate(self):
-        image = Image.new('RGB', (60, 30), 'black')
-        image.paste('white', (30, 0, 60, 30))
-        cells = wheel_cells(image, 2)
-        self.assertEqual(cells.shape, (2, 48, 32))
-        self.assertEqual(float(cells[0].max()), 0)
-        self.assertEqual(float(cells[1].min()), 1)
-
-    def test_incomplete_or_nonfinite_scores_do_not_produce_a_reading(self):
-        for scores in (np.ones((2, 99)), np.full((1, 100), np.nan)):
-            with self.assertRaises(ValueError):
-                wheel_decode(scores)
+    def test_verified_contract_reader_is_cached(self):
+        factory = Mock()
+        with patch.object(paper_contract_ocr, '_OCR', None), \
+                patch.dict(sys.modules, paddleocr=SimpleNamespace(PaddleOCR=factory)), \
+                patch.dict(paper_contract_ocr.os.environ), \
+                patch.object(Path, 'is_file', return_value=True), \
+                patch.object(Path, 'read_bytes', return_value=b'fixture'), \
+                patch.object(paper_contract_ocr.hashlib, 'sha256') as digest:
+            digest.return_value.hexdigest.side_effect = [
+                paper_contract_ocr.DET_HASH, paper_contract_ocr.REC_HASH,
+                *paper_contract_ocr.CONFIG_HASHES.values()]
+            self.assertIs(paper_contract_ocr.create_ocr(), paper_contract_ocr.create_ocr())
+            factory.assert_called_once()

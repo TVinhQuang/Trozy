@@ -1,0 +1,1012 @@
+{
+  "runtime": "v24.19.0",
+  "results": [
+    {
+      "name": "B01-final · UC37/41/52 · sửa giảm biên nhận sau đóng",
+      "status": "Fail",
+      "observed": {
+        "response": 200,
+        "contract": "ended",
+        "room": "vacant",
+        "deposit": "refunded",
+        "originalDue": 0,
+        "due": 50000,
+        "tenantStatus": 200,
+        "tenantDue": 50000,
+        "recoveries": 0
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-end",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "handovers/han_6d7ddcf58b054e24b0",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD_5bacebbec180472e9e",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-create",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/deposit-settlement-respond",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-refund",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/tenancy-close",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD_5bacebbec180472e9e",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-correct",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ],
+        [
+          "thue",
+          "GET",
+          "invoices/HD_5bacebbec180472e9e",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "B01-older · UC37/41/52 · sửa giảm biên nhận sau đóng",
+      "status": "Fail",
+      "observed": {
+        "response": 200,
+        "contract": "ended",
+        "room": "vacant",
+        "deposit": "refunded",
+        "originalDue": 0,
+        "due": 50000,
+        "tenantStatus": 200,
+        "tenantDue": 50000,
+        "recoveries": 0
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-end",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "handovers/han_b4d256cef0d64e46a2",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD_9a92eff2654b4ad696",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-create",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/deposit-settlement-respond",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-refund",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/tenancy-close",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-correct",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ],
+        [
+          "thue",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "B02 · UC39/52 · hủy hóa đơn còn báo chuyển tiền rồi đóng",
+      "status": "Fail",
+      "observed": {
+        "cancel": "cancelled",
+        "report": "pending",
+        "amount": 3819000,
+        "refund": "refunded",
+        "closed": "ended",
+        "confirm": 400,
+        "error": "Hóa đơn không còn ở trạng thái cần thanh toán."
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/payment-report-transfer",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-cancel",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-end",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "handovers/han_eb29c1c314a04252ae",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD_110f926653aa42159d",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-create",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/deposit-settlement-respond",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-refund",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/tenancy-close",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-confirm-transfer",
+          400
+        ]
+      ]
+    },
+    {
+      "name": "B03 · UC41/51/52 · bỏ qua hư hỏng có ảnh khi hoàn cọc",
+      "status": "Fail",
+      "observed": {
+        "handover": "confirmed",
+        "amount": 270000,
+        "deductions": 0,
+        "held": 3500000,
+        "refunded": 3500000,
+        "closed": "ended"
+      },
+      "trace": [
+        [
+          "chu",
+          "POST",
+          "files",
+          201
+        ],
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-end",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "handovers/han_4f00728129f44557a8",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-damage",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD_bd4f5cd5f3824d218f",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-create",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/deposit-settlement-respond",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-refund",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/tenancy-close",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "B04 · UC37/39/52 · báo chuyển trên hóa đơn chưa hủy",
+      "status": "Pass",
+      "observed": {
+        "response": 409,
+        "message": "Cần đối soát báo chuyển khoản của hóa đơn HD-10-101 trước khi quyết toán."
+      },
+      "trace": [
+        [
+          "thue",
+          "POST",
+          "actions/payment-report-transfer",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-end",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "handovers/han_97c49b11c32f4e3999",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD_514c767741fe4d948a",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-create",
+          409
+        ]
+      ]
+    },
+    {
+      "name": "B05 · UC37/39 · hai báo chuyển và hai lần xác nhận từ hai cửa sổ",
+      "status": "Pass",
+      "observed": {
+        "reports": [
+          200,
+          200
+        ],
+        "confirmed": [
+          200,
+          200
+        ],
+        "entries": 1,
+        "paidBefore": 2000000,
+        "paid": 4037500,
+        "total": 4037500
+      },
+      "trace": [
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/payment-report-transfer",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/payment-report-transfer",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-confirm-transfer",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-confirm-transfer",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "B06 · UC27 · bổ sung kỳ trước sau khi chốt kỳ sau",
+      "status": "Pass",
+      "observed": {
+        "response": 409,
+        "message": "Kỳ 2026-12 đã chốt. Không thể thay đổi chỉ số kỳ 2026-11. Hãy đối chiếu kỳ sau trước."
+      },
+      "trace": [
+        [
+          "chu",
+          "POST",
+          "readings",
+          201
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "readings",
+          409
+        ]
+      ]
+    },
+    {
+      "name": "B07 · UC27/28/33 · có ảnh điện đã duyệt, nước vẫn chờ",
+      "status": "Fail",
+      "observed": {
+        "reviewed": [
+          "electric"
+        ],
+        "waterOld": 120,
+        "waterNew": 120,
+        "pending": "pending",
+        "invoice": "issued",
+        "total": 4010000,
+        "waterReview": 409,
+        "message": "Kỳ này đã chốt chỉ số. Hãy sử dụng quy trình điều chỉnh hiện có."
+      },
+      "trace": [
+        [
+          "thue",
+          "POST",
+          "files",
+          201
+        ],
+        [
+          "thue",
+          "POST",
+          "meter/submissions",
+          202
+        ],
+        [
+          "thue",
+          "POST",
+          "files",
+          201
+        ],
+        [
+          "thue",
+          "POST",
+          "meter/submissions",
+          202
+        ],
+        [
+          "chu",
+          "GET",
+          "meter/submissions",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "meter/submissions/meter_sub_398112898e26455c99/review",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "meter/submissions/meter_sub_24c45960f1784698a8/review",
+          409
+        ],
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "B08 · UC32/33 · cùng bản xem trước, hai mã gửi",
+      "status": "Pass",
+      "observed": {
+        "statuses": [
+          200,
+          409
+        ],
+        "n": 1
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          409
+        ],
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "B09 · UC52 · truy thu cùng lý do, kỳ và số tiền, khác mã gửi",
+      "status": "Pass",
+      "observed": {
+        "responses": [
+          200,
+          409
+        ],
+        "visible": 1,
+        "amount": 50000
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-end",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "handovers/han_3a8ab978e5af486ebb",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD_a14f93f7a69b45c199",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-create",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/deposit-settlement-respond",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-refund",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/tenancy-close",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-recover",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-recover",
+          409
+        ],
+        [
+          "thue",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "B10 · UC27/32 · đối chứng khi cả điện và nước đều được ghi",
+      "status": "Pass",
+      "observed": {
+        "waterOld": 120,
+        "waterNew": 126,
+        "waterItem": {
+          "name": "Nước",
+          "quantity": 6,
+          "rate": 15000,
+          "amount": 90000,
+          "formula": "Chỉ số công tơ",
+          "unit": "meter"
+        },
+        "total": 4100000
+      },
+      "trace": [
+        [
+          "chu",
+          "POST",
+          "readings",
+          201
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/reading-finalize",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ]
+      ]
+    }
+  ]
+}

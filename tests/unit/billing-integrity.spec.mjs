@@ -83,6 +83,6 @@ it('UC27 · phiếu truy thu không dùng công tơ nên không khóa kỳ của
   store.put('invoices',{...scope,id:'tt',tenantId:'old',contractId:'old-lease',period:billing.period,
     recoveryOf:'previous-final',status:'issued',total:10000,paid:0});
   expect(act('reading-unlock',{id:'m1',reason:'Đối chiếu lại số điện'}).confirmed).toBe(false);
-  updateRecord(store,owner,'readings','m1',{electricNew:1532});
-  expect(act('reading-finalize',{id:'m1',confirmAnomaly:true}).confirmed).toBe(true);
+  const changed=updateRecord(store,owner,'readings','m1',{electricNew:1532});
+  expect(act('reading-finalize',{id:'m1',expectedVersion:changed.reviewVersion,confirmAnomaly:true}).confirmed).toBe(true);
 });

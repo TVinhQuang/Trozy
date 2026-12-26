@@ -1,0 +1,142 @@
+{
+  "runtime": "v24.19.0",
+  "platform": "win32",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "logical": 16,
+  "api": [],
+  "chrome": "159.0.8154.113",
+  "network": [
+    {
+      "label": "plus100",
+      "who": "chu",
+      "i": 1,
+      "code": 200,
+      "readyMs": 2924,
+      "payloadBytes": 2165614,
+      "bootstrapMs": 1979,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus100",
+      "who": "chu",
+      "i": 2,
+      "code": 200,
+      "readyMs": 2872,
+      "payloadBytes": 2165614,
+      "bootstrapMs": 1894,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus100",
+      "who": "chu",
+      "i": 3,
+      "code": 200,
+      "readyMs": 2838,
+      "payloadBytes": 2165614,
+      "bootstrapMs": 1888,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus100",
+      "who": "thue",
+      "i": 1,
+      "code": 200,
+      "readyMs": 853,
+      "payloadBytes": 13364,
+      "bootstrapMs": 136,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus100",
+      "who": "thue",
+      "i": 2,
+      "code": 200,
+      "readyMs": 874,
+      "payloadBytes": 13364,
+      "bootstrapMs": 142,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus100",
+      "who": "thue",
+      "i": 3,
+      "code": 200,
+      "readyMs": 869,
+      "payloadBytes": 13364,
+      "bootstrapMs": 117,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus300",
+      "who": "chu",
+      "i": 1,
+      "code": 200,
+      "readyMs": 6800,
+      "payloadBytes": 6487014,
+      "bootstrapMs": 5773,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus300",
+      "who": "chu",
+      "i": 2,
+      "code": 200,
+      "readyMs": 6397,
+      "payloadBytes": 6487014,
+      "bootstrapMs": 5376,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus300",
+      "who": "chu",
+      "i": 3,
+      "code": 200,
+      "readyMs": 6760,
+      "payloadBytes": 6487014,
+      "bootstrapMs": 5740,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus300",
+      "who": "thue",
+      "i": 1,
+      "code": 200,
+      "readyMs": 867,
+      "payloadBytes": 13364,
+      "bootstrapMs": 114,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus300",
+      "who": "thue",
+      "i": 2,
+      "code": 200,
+      "readyMs": 873,
+      "payloadBytes": 13364,
+      "bootstrapMs": 135,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus300",
+      "who": "thue",
+      "i": 3,
+      "code": 200,
+      "readyMs": 883,
+      "payloadBytes": 13364,
+      "bootstrapMs": 133,
+      "shift": 0,
+      "horizontal": 0
+    }
+  ]
+}

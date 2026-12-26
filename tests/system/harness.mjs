@@ -6,8 +6,7 @@ import {projectDirectory} from '../../src/shared/project-paths.mjs';
 import {Session} from 'node:inspector/promises';
 
 Object.assign(process.env,{SMTP_HOST:'',SMTP_USER:'',SMTP_PASS:'',SMTP_FROM:'',GEMINI_API_KEY:'',GEMINI_API_KEYS:'',
-  TROZY_PUBLIC_URL:'http://127.0.0.1',TROZY_AI_ENABLED:'false',TROZY_AI_AUTO_START:'false',TROZY_METER_READER_ENABLED:'false',
-  TROZY_METER_AUTOMATIC_ENABLED:'false',TROZY_METER_VISION_FALLBACK:'false'});
+  TROZY_PUBLIC_URL:'http://127.0.0.1',TROZY_AI_ENABLED:'false',TROZY_AI_AUTO_START:'false',TROZY_METER_VISION_ENABLED:'off'});
 const network=globalThis.fetch;
 globalThis.fetch=(url,...args)=>{
   assert.equal(new URL(url.url||url).hostname,'127.0.0.1','Only loopback is allowed');

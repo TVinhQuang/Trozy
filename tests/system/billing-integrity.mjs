@@ -44,8 +44,8 @@ test(33,'F02 · đồng bộ nháp và khóa chỉ số đầu vào ở hóa đ�
   const reading=await finalize(call,first);
   const draft=await call(...act('invoice-draft',nov));
   await call(...act('reading-unlock',{id:reading.id,reason}));
-  await call('readings/'+reading.id,{electricNew:1452},O,200,'PATCH');
-  await call(...act('reading-finalize',{id:reading.id,confirmAnomaly:true}));
+  const changed=await call('readings/'+reading.id,{electricNew:1452},O,200,'PATCH');
+  await call(...act('reading-finalize',{id:reading.id,expectedVersion:changed.reviewVersion,confirmAnomaly:true}));
   const p=await page(O,'invoices');
   await focus(p,draft.id);await click(p,'Sửa / phát hành');
   const d=dlg(p);

@@ -21,10 +21,10 @@ export function attachReviews(store,user,result){
  return {...result,alerts:result.alerts.map(alert=>{const review=reviews.find(item=>item.alert_id===alert.id&&item.fingerprint===alertFingerprint(alert));return {...alert,reviewed:['reviewed','dismissed'].includes(review?.status),dismissed:review?.status==='dismissed',reviewNote:review?.note||''};})};
 }
 
-export function createAIService(store){
+export function createAIService(store,meterEnabled=()=>false){
  initializeAI(store);let languageActive=0;
  return {
-  async status(){return {...await getAiStatus(),features:extensionCapabilities()};},
+  async status(){return {...await getAiStatus(),features:extensionCapabilities(meterEnabled())};},
   history(user,feature){
    if(feature&&!featureNames.includes(feature))fail(400,'Tính năng lịch sử không hợp lệ.');
    if(feature==='B03')return {entries:[]};
@@ -34,7 +34,7 @@ export function createAIService(store){
   clearHistory(user){store.db.prepare('DELETE FROM ai_history WHERE user_id=?').run(user.id);return {ok:true};},
   review(user,key,input){if(input?.status==='dismissed'&&user.role!=='landlord')fail(403,'Chỉ chủ trọ được bác bỏ cảnh báo.');if(!isObject(input)||!['reviewed','open','dismissed'].includes(input.status))fail(400,'Trạng thái kiểm tra không hợp lệ.');const scoped=scopeInput(store,user,'B02',input),result=analyzeUtilities(scoped),alert=result.alerts.find(row=>row.id===key);if(!alert)fail(404,'Cảnh báo không còn tồn tại hoặc không thuộc phạm vi của bạn.');const note=typeof input.note==='string'?input.note.trim().slice(0,1000):'';store.db.prepare('INSERT INTO ai_alert_reviews(user_id,alert_id,status,note,updated_at,fingerprint) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id,alert_id) DO UPDATE SET status=excluded.status,note=excluded.note,updated_at=excluded.updated_at,fingerprint=excluded.fingerprint').run(user.id,key,input.status,note,now(),alertFingerprint(alert));return {id:key,status:input.status,note};},
   async run(user,name,value){
-   if(name==='B03')fail(410,'Tính năng OCR/Vision đã được gỡ. Chủ nhà xem ảnh và nhập chỉ số thủ công.');
+   if(name==='B03')fail(410,'Hãy gửi ảnh trong mục Chỉ số điện nước để chủ trọ kiểm tra và xác minh.');
    if(!featureNames.includes(name))return runExtension(name,{user:safeUser(user),data:dataFor(store,user),input:value});
    const {input,data}=scopeInput(store,user,name,value);
    const language=['B01','B04'].includes(name);

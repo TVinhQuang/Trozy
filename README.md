@@ -49,12 +49,12 @@ Mở demo bằng **Safari trên iPhone** hoặc **Chrome trên Android**. Sau kh
 | Khả năng | Cloudflare | Node/SQLite trên máy |
 | --- | --- | --- |
 | **B01 · Trợ lý**, **B02 · Cảnh báo điện nước**, **B04 · Gợi ý phân loại sửa chữa** | Gemini diễn đạt câu trả lời theo quyền và đề xuất phân loại phiếu đã lưu. B02 tính bằng thống kê. Khi Gemini gián đoạn, B01/B04 dùng tra cứu và quy tắc. | Cùng bộ xử lý Gemini và cùng cơ chế dự phòng. |
-| **B03 · Đọc công tơ** | Nhận ảnh và chủ trọ đối chiếu, nhập chỉ số thủ công. | OCR thử nghiệm cho công tơ cơ. Nhánh điện dùng PaddleOCR PP-OCRv6 small, nhánh nước dùng YOLO + VisionState Wheel Reader. Ảnh được đọc nền khi có runtime và model tương ứng. Có thể cấu hình Gemini Vision hỗ trợ khi kết quả cục bộ chưa rõ. |
+| **B03 · Đọc công tơ** | Gemini Vision đề xuất chỉ số từ ảnh mới khi có khóa. Chủ trọ kiểm tra ảnh và xác nhận hoặc nhập tay. | Cùng quy trình Gemini Vision cho điện và nước. Không cần cài bộ đọc công tơ trên máy. |
 | **UC16 · Hợp đồng giấy** | Trình duyệt đọc ảnh, sàng lọc CCCD và trang không rõ. Chủ trọ đồng ý gửi phần chữ hợp đồng đã lọc đến Gemini rồi đối chiếu và chọn trường điền vào bản nháp. Có thể nhập tay. | Cùng quy trình, dùng khóa Gemini trong môi trường Node. |
 
 Đặt `GEMINI_API_KEY` trong Cloudflare Worker hoặc trong `.env` khi chạy Node. Với hợp đồng thật có dữ liệu cá nhân, dùng khóa của dự án Google Cloud đã bật thanh toán. [Cấu hình Gemini](docs/CLOUDFLARE.md#gemini) · [Điều khoản Gemini API](https://ai.google.dev/gemini-api/terms)
 
-Người thuê chỉ gửi ảnh công tơ. Chủ trọ đối chiếu ảnh gốc và xác nhận trước khi ghi chỉ số. Kết quả đọc ảnh chỉ là đề xuất. OCR công tơ vẫn ở giai đoạn thử nghiệm, với lựa chọn chỉnh vùng hoặc nhập tay khi ảnh khó đọc. Ảnh CCCD được quản lý bên ngoài Trozy. [Quy trình công tơ](docs/METER-READER.md) · [Danh mục model và SHA-256](MODELS-OCR/README.md) · [Tích hợp AI](<docs/analysis and design/AI-INTEGRATION.md>)
+Người thuê chỉ gửi ảnh công tơ. Khi tính năng bật, máy chủ gửi ảnh mới tới Google Gemini. Chủ trọ đối chiếu ảnh gốc và xác nhận trước khi ghi chỉ số. Ảnh CCCD được quản lý bên ngoài Trozy. [Hướng dẫn và cấu hình công tơ](docs/METER-READER.md) · [Tích hợp AI](<docs/analysis and design/AI-INTEGRATION.md>)
 
 **UC64/B05** về dự báo công nợ, doanh thu và phòng trống là đề tài nghiên cứu tùy chọn. VietQR cung cấp thông tin chuyển khoản và chủ trọ xác nhận khoản thu. Ký số hợp đồng, đối soát ngân hàng tự động và ứng dụng native nằm ngoài phạm vi phát hành hiện tại.
 

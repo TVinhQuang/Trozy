@@ -8,6 +8,24 @@ import { Auth } from '../../src/frontend/auth.tsx';
 afterEach(cleanup);
 afterEach(() => history.replaceState(null, '', '/'));
 
+it('UC02-TC05/07 · mã đã dùng báo đã hoàn tất, không mở phiên, không giữ mã trong URL', async () => {
+  history.replaceState(null, '', '/?action=verify&token=used-fixture');
+  const authenticated = vi.fn();
+  const info = 'Liên kết đã được sử dụng. Email đã được xác thực. Bạn có thể đăng nhập.';
+  vi.stubGlobal('fetch', async path => {
+    if (path === '/api/health') return Response.json({ mailAvailable:true });
+    if (path === '/api/auth/verify-email') return Response.json({error:info},{status:409});
+    throw Error('Unexpected request');
+  });
+  render(createElement(Auth,{onAuthenticated:authenticated}));
+  fireEvent.click(await screen.findByRole('button',{name:'Xác thực email'}));
+  expect(await screen.findByText(info)).toBeDefined();
+  expect(screen.getByRole('button',{name:'Đăng nhập'})).toBeDefined();
+  expect(location.search).toBe('');
+  expect(authenticated).not.toHaveBeenCalled();
+});
+
+
 function guestApi({ mailAvailable = true, unavailable = false } = {}) {
   const fetch = vi.fn(async path => {
     if (path === '/api/bootstrap') return Response.json({}, { status: unavailable ? 503 : 401 });

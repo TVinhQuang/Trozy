@@ -12,6 +12,7 @@ import {resolve,extname,sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {loadEnvFile} from 'node:process';
 import {openStore,createUser,safeUser,passwordMatches,passwordHash,hashToken,id,now,COLLECTIONS} from './db.mjs';
+import {bootstrapView,ownerSummaryCache} from './owner-bootstrap.mjs';
 import {tenantUpdatesParams,tenantUpdatesQuery,tenantUpdatesResult} from './tenant-updates.mjs';
 import {readContractConfirmation} from './contract-confirmation.mjs';
 import {expireTenantLinkRequests,sqliteTenantLinks} from './tenant-link.mjs';
@@ -66,10 +67,10 @@ export function createApp(options={}){
   function resumeExports(){try{processExports();}catch(error){console.error('Export processing failed',error.name);}}
   const tenantLinks=sqliteTenantLinks(store);
   const seed=options.seed??!['0','false'].includes(String(process.env.TROZY_SEED_DEMO).toLowerCase());if(seed)seedDemo(store);
-  const ai=createAIService(store);
   const meterReader=createMeterReaderService(store,options.meterReader);
+  const ai=createAIService(store,meterReader.enabled);
   const meterAutomatic=createMeterAutomaticService(store,meterReader,options.meterAutomatic);
-  const meter=createMeterSubmissionService(store,{onCreated:row=>meterAutomatic.enqueueCreated(row),onReviewed:(user,row,proposal)=>meterAutomatic.rememberVerifiedLayout(user,row,proposal)});
+  const meter=createMeterSubmissionService(store,{onCreated:row=>meterAutomatic.enqueueCreated(row)});
   function revisionFor(user){
     if(user.role==='tenant'){
       const rows=store.db.prepare(tenantUpdatesQuery).all(...tenantUpdatesParams(user));
@@ -176,7 +177,49 @@ export function createApp(options={}){
       scheduleNotificationDispatch();
     }catch(error){if(!closing)console.error('[Trozy reminders]',error);}
   }
-  const json=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));};
+  const summaries=ownerSummaryCache(store.db);
+  const sendJson=(res,status,body)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(body);};
+  const json=(res,status,data)=>sendJson(res,status,JSON.stringify(data));
+  function acceptsGzip(req){
+    return (req.headers['accept-encoding']||'').split(',').some(token=>{
+      const match=/^\s*gzip\s*(?:;\s*q\s*=\s*([0-9.]+))?\s*$/i.exec(token);
+      return match&&Number(match[1]??1)>0;
+    });
+  }
+  // Each summary buffer belongs to one authenticated, revision-checked snapshot.
+  // A changed snapshot cannot reuse an older compressed response.
+  const encodedSummaries=new WeakMap();
+  async function sendSummary(req,res,bytes){
+    res.setHeader('Vary','Accept-Encoding');
+    if(!acceptsGzip(req)||bytes.length<1024)return sendJson(res,200,bytes);
+    let task=encodedSummaries.get(bytes);
+    if(!task){
+      task=compress(bytes,{level:3}).catch(()=>{encodedSummaries.delete(bytes);return null;});
+      encodedSummaries.set(bytes,task);
+    }
+    const encoded=await task;
+    if(encoded)res.setHeader('Content-Encoding','gzip');
+    return sendJson(res,200,encoded||bytes);
+  }
+  function bootstrap(req,res,user,invoiceSummaries){
+    const reusable=invoiceSummaries&&user.role==='landlord';
+    const hit=reusable&&summaries.lookup(user);
+    if(hit)return sendSummary(req,res,hit.body);
+    const start=reusable&&summaries.stamp();
+    applyDueTransfers(store,user);
+    const view=reusable?bootstrapView(store,user.id):store;
+    store.transaction(()=>{
+      generateReminders(view,user);
+      syncUtilityNotifications(view,user);
+    });
+    const meterEnabled=Boolean(meterReader.enabled());
+    const payload={user:safeUser(user),data:dataFor(view,user,{invoiceSummaries}),
+      capabilities:{...extensionCapabilities(meterEnabled),meterReader:meterEnabled},...revisionFor(user)};
+    if(!reusable)return json(res,200,payload);
+    const bytes=Buffer.from(JSON.stringify(payload));
+    summaries.remember(user,start,bytes,payload.revision);
+    return sendSummary(req,res,bytes);
+  }
   const issueClassifications=new Map();
   async function classifySavedIssue(user,issue){
     if(issueClassifications.has(issue.id))return issueClassifications.get(issue.id);
@@ -294,7 +337,7 @@ export function createApp(options={}){
           const token=store.db.prepare("SELECT t.*,u.email,u.pending_email,u.tenant_id,u.pending_invite FROM auth_tokens t JOIN users u ON u.id=t.user_id WHERE token_hash=? AND kind IN ('verify','change-email') AND expires_at>?").get(hashToken(String(input.token||'')),Date.now());
           if(!token){
             const completed=store.db.prepare("SELECT 1 FROM auth_tokens t JOIN users u ON u.id=t.user_id WHERE token_hash=? AND kind='verified-receipt' AND expires_at>? AND u.verified=1 AND t.target_email=u.email").get(hashToken(String(input.token||'')),Date.now());
-            if(completed)return;
+            if(completed)fail(409,'Liên kết đã được sử dụng. Email đã được xác thực. Bạn có thể đăng nhập.');
             fail(400,'Mã xác thực không hợp lệ hoặc hết hạn.');
           }
           if(token.kind==='change-email'){
@@ -345,7 +388,7 @@ export function createApp(options={}){
         }
         if(logMatch&&req.method==='GET')return json(res,200,readAccessLog(store,user,url.searchParams,logMatch[1]));
         if(path==='/api/auth/me'&&req.method==='GET')return json(res,200,{user:safeUser(user)});
-        if(path==='/api/bootstrap'&&req.method==='GET'){applyDueTransfers(store,user);store.transaction(()=>{generateReminders(store,user);syncUtilityNotifications(store,user);});return json(res,200,{user:safeUser(user),data:dataFor(store,user,{invoiceSummaries:req.headers['x-trozy-invoices']==='summary'}),capabilities:extensionCapabilities(),...revisionFor(user)});}
+        if(path==='/api/bootstrap'&&req.method==='GET')return await bootstrap(req,res,user,req.headers['x-trozy-invoices']==='summary');
         if(path==='/api/ai/status'&&req.method==='GET')return json(res,200,await ai.status());
         if(path==='/api/ai/history'&&req.method==='GET')return json(res,200,ai.history(user,url.searchParams.get('feature')));
         if(path==='/api/ai/history/clear'&&req.method==='POST'){await readJson(req);return json(res,200,ai.clearHistory(user));}
@@ -432,32 +475,16 @@ export function createApp(options={}){
         });return json(res,200,result);}
         if(path==='/api/files'&&req.method==='POST'){const input=await readJson(req);return json(res,201,store.transaction(()=>writeFile(user,input)));}
         if(path==='/api/meter/reader/status'&&req.method==='GET')return json(res,200,await meterReader.status(user,url.searchParams.get('utility')||undefined));
-        if(path==='/api/meter/profile'&&req.method==='GET')return json(res,200,meterAutomatic.getProfile(user,url.searchParams.get('roomId'),url.searchParams.get('utility')));
-        if(path==='/api/meter/profile'&&req.method==='PUT'){
-          limit(`meter-profile:${user.id}`,12,1);return json(res,200,meterAutomatic.saveProfile(user,await readJson(req)));
-        }
         const meterAuto=path.match(/^\/api\/meter\/submissions\/([^/]+)\/automatic(?:\/(retry))?$/);
         if(meterAuto&&req.method==='GET'&&!meterAuto[2])return json(res,200,meterAutomatic.get(user,meterAuto[1],url.searchParams.get('fileId')||undefined));
         if(meterAuto&&req.method==='POST'&&meterAuto[2]==='retry'){
           limit(`meter-auto-retry:${user.id}`,12,1);return json(res,202,meterAutomatic.retry(user,meterAuto[1],await readJson(req)));
         }
-        const meterImage=path.match(/^\/api\/meter\/submissions\/([^/]+)\/image\/([^/]+)$/);
-        if(meterImage&&req.method==='GET'){
-          const image=await meterReader.preview(user,meterImage[1],meterImage[2]);
-          res.writeHead(200,{'Content-Type':'image/png','Content-Length':image.bytes.length,'Cache-Control':'private, no-store'});return res.end(image.bytes);
-        }
-        const meterRecognition=path.match(/^\/api\/meter\/submissions\/([^/]+)\/(locate|read)$/);
-        if(meterRecognition&&req.method==='POST'){
-          limit(`meter-reader:${user.id}`,12,1);
-          const cancellation=new AbortController(),cancel=()=>{if(!res.writableEnded)cancellation.abort();};
-          res.once('close',cancel);
-          try{const input=await readJson(req);return json(res,200,await meterReader[meterRecognition[2]](user,meterRecognition[1],input,{signal:cancellation.signal}));}
-          finally{res.off('close',cancel);}
-        }
         if(path==='/api/meter/submissions'&&req.method==='GET')return json(res,200,{records:dataFor(store,user).meterSubmissions});
         if(path==='/api/meter/updates'&&req.method==='GET'){
           if(user.role!=='landlord')fail(403,'Chỉ chủ nhà nhận cập nhật bộ ảnh công tơ.');
-          return json(res,200,revisionFor(user));
+          const current=summaries.lookup(user);
+          return json(res,200,current?{revision:current.revision}:revisionFor(user));
         }
         if(path==='/api/meter/submissions'&&req.method==='POST'){
           limit(`meter-send:${user.id}`,8,1);
@@ -538,11 +565,7 @@ export function createApp(options={}){
       const headers={'Content-Type':MIME[ext]||'application/octet-stream','Cache-Control':asset?'public, max-age=31536000, immutable':'no-cache'};
       if(asset&&['.css','.js','.svg'].includes(ext)&&statSync(file).size>=1024){
         headers.Vary='Accept-Encoding';
-        const accepts=(req.headers['accept-encoding']||'').split(',').some(token=>{
-          const match=/^\s*gzip\s*(?:;\s*q\s*=\s*([0-9.]+))?\s*$/i.exec(token);
-          return match&&Number(match[1]??1)>0;
-        });
-        if(accepts)headers['Content-Encoding']='gzip';
+        if(acceptsGzip(req))headers['Content-Encoding']='gzip';
       }
       const bytes=req.method==='HEAD'?undefined:headers['Content-Encoding']?await compressedAsset(file):readFileSync(file);
       res.writeHead(200,headers);
@@ -563,7 +586,7 @@ export function createApp(options={}){
     if(closePromise)return closePromise;
     // Stop new connections before closing the queue. An in-flight submission either
     // commits with its durable jobs or rolls back through the creation hook.
-    closing=true;clearInterval(exportTimer);clearInterval(reminderTimer);clearImmediate(initialReminder);
+    closing=true;summaries.clear();clearInterval(exportTimer);clearInterval(reminderTimer);clearImmediate(initialReminder);
     const serverStopped=new Promise((resolve,reject)=>server.close(error=>error&&error.code!=='ERR_SERVER_NOT_RUNNING'?reject(error):resolve()));
     closePromise=Promise.allSettled([serverStopped,meterAutomatic.close(),notificationDispatch]).then(results=>{store.close();const failed=results.find(result=>result.status==='rejected');if(failed)throw failed.reason;});
     return closePromise;

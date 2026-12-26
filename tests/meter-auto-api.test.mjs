@@ -5,11 +5,16 @@ import {createConnection} from 'node:net';
 import {createApp} from '../src/backend/server.mjs';
 import {HttpError} from '../src/backend/domain.mjs';
 
-const profile={roomId:'room_101',utility:'electric',digits:6,decimals:1,meterType:'mechanical',confirmed:true};
-import {ready,corners} from './fixtures/reader-response.mjs';
+import {createGeminiClient} from '../src/ai/gemini.mjs';
+function response(input,override={}){
+ const data={reading:13010,readable:true,uncertain:false,unit:input.utility==='water'?'m3':'kWh',reason:'Rõ',...override};
+ return createGeminiClient({env:()=>({GEMINI_API_KEY:'fixture',GEMINI_MODELS:'test'}),fetchImpl:async()=>Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(data)}]}}]})}).geminiVisionMeter(input);
+}
+const ready=input=>response(input);
 async function poll(request,path,status='ready'){for(let i=0;i<200;i++){const result=await request(path);if(result.body.status===status)return result.body;await new Promise(resolve=>setTimeout(resolve,5));}assert.fail('automatic API did not finish');}
-async function setup(t,run=async input=>ready(input)){
- const calls=[],statusCalls=[],app=createApp({dbPath:':memory:',seed:true,meterAutomatic:{retryMs:5,maxAttempts:1},meterReader:{status:async utility=>{statusCalls.push(utility);return {available:true,readerAvailable:true,automaticAvailable:true,engine:utility==='electric'?'paddleocr':'visionstate'};},run:async(input,options)=>{calls.push(input);return run(input,options);}}});
+async function setup(t,run=ready,enabled=true){
+ const calls=[],app=createApp({dbPath:':memory:',seed:true,meterAutomatic:{retryMs:5,maxAttempts:1},
+  meterReader:{visionEnabled:()=>enabled,visionRun:input=>{calls.push(input);return run(input,input);}}});
  await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));t.after(async()=>{app.server.closeAllConnections();await app.close();});
  const base=`http://127.0.0.1:${app.server.address().port}/api`;
  function client(){let cookie='';return async(path,body,method=body===undefined?'GET':'POST',headers={})=>{
@@ -18,37 +23,31 @@ async function setup(t,run=async input=>ready(input)){
  };}
  const owner=client(),tenant=client(),other=client(),anonymous=client();
  for(const [request,email] of [[owner,'chu@trozy.vn'],[tenant,'thue@trozy.vn'],[other,'khac@trozy.vn']])assert.equal((await request('/auth/login',{email,password:'Trozy@2026'})).status,200);
- const data=(await sharp({create:{width:240,height:90,channels:3,background:'#ddd'}}).png().toBuffer()).toString('base64');
+ const data=(await sharp('tests/fixtures/meter-synthetic.png').resize(240,90).png().toBuffer()).toString('base64');
  async function submit(request=tenant,roomId='room_101',utility='electric'){
   const uploaded=await request('/files',{name:'meter.png',type:'image/png',roomId,data});assert.equal(uploaded.status,201);
   const sent=await request(request===tenant?'/meter/submissions':'/meter/owner-evidence',{roomId,period:'2026-11',utility,photos:[{fileId:uploaded.body.id}]});
   assert.equal(sent.status,request===tenant?202:201);return {sent:sent.body,fileId:uploaded.body.id,path:`/meter/submissions/${sent.body.id}/automatic?fileId=${uploaded.body.id}`};
  }
- return {app,calls,statusCalls,owner,tenant,other,anonymous,submit,data};
+ return {app,calls,owner,tenant,other,anonymous,submit,data};
 }
 
-test('automatic HTTP status/profile/retry are owner-only and jobs never leak into tenant receipt, bootstrap or export',async t=>{
+test('Gemini is the only meter reader and its proposals are private to the owner',async t=>{
  const f=await setup(t);
- // Check endpoint dispatch before submitting a photo, whose background job also requests status.
- assert.equal((await f.owner('/meter/reader/status?utility=electric')).body.engine,'paddleocr');assert.equal((await f.owner('/meter/reader/status?utility=water')).body.engine,'visionstate');assert.deepEqual(f.statusCalls,['electric','water']);
+ assert.equal((await f.owner('/bootstrap')).body.capabilities.B03,true);
+ assert.equal((await f.owner('/ai/status')).body.features.B03,true);
+ for(const utility of ['electric','water'])assert.equal((await f.owner('/meter/reader/status?utility='+utility)).body.engine,'gemini-vision');
  assert.equal((await f.tenant('/meter/reader/status?utility=electric')).status,403);assert.equal((await f.owner('/meter/reader/status?utility=gas')).status,400);
  const submission=await f.submit(),{sent,fileId,path}=submission;
  assert.equal((await f.anonymous(path)).status,401);assert.equal((await f.tenant(path)).status,403);assert.equal((await f.other(path)).status,404);
- const inferred=await poll(f.owner,path);assert.equal(inferred.status,'ready');assert.equal(inferred.profile,null);assert.equal(inferred.proposal.profileSource,'image');assert.equal(inferred.proposal.profileVersion,null);assert.equal(f.calls.length,1);assert.equal(f.calls[0].profile,null);
+ const result=await poll(f.owner,path);
+ assert.equal(result.proposal.reading.integerValue,13010);
+ assert.equal(result.proposal.engine,'gemini-vision');
+ assert.equal(result.proposal.requiresConfirmation,true);
+ assert.equal(f.calls.length,1);assert.equal(f.calls[0].utility,'electric');
+ assert.deepEqual(Object.keys(f.calls[0]).sort(),['bytes','height','mime','signal','utility','width']);
+ assert.equal((await f.owner('/meter/profile')).status,404);
  assert.deepEqual(Object.keys(sent).sort(),['createdAt','id','period','photos','propertyId','roomId','status','tenantId','updatedAt','utility'].sort());
- assert.equal((await f.tenant('/meter/profile?roomId=room_101&utility=electric')).status,403);
- assert.equal((await f.other('/meter/profile?roomId=room_101&utility=electric')).status,403);
- assert.equal((await f.tenant('/meter/profile',profile,'PUT')).status,403);
- assert.equal((await f.owner('/meter/profile',{...profile,confirmed:false},'PUT')).status,400);
- assert.equal((await f.owner('/meter/profile',{...profile,corners},'PUT')).status,400);
- assert.equal((await f.owner('/meter/profile',profile,'PUT',{'Sec-Fetch-Site':'cross-site'})).status,403);
- assert.equal((await f.owner('/meterProfiles',profile)).status,404);
- assert.equal((await f.owner('/import',{collection:'meterProfiles',rows:[profile]})).status,400);
- const versionBefore=(await f.owner('/meter/updates')).body.revision;
- const saved=await f.owner('/meter/profile',profile,'PUT');assert.equal(saved.status,200);assert.equal(saved.body.profile.version,1);
- const result=await poll(f.owner,path);assert.equal(result.proposal.reading.displayText,'13010.4');assert.equal(result.proposal.profileVersion,1);assert.equal(result.profile.version,1);assert.equal(result.proposal.engine,'paddleocr');assert.equal(result.proposal.model,'paddleocr-ppocrv6');assert.deepEqual(result.proposal.cells,[]);
- assert.equal(result.fileId,fileId);assert.equal(result.submissionVersion,1);assert.ok(f.calls.every(input=>input.mode==='auto'&&input.mime==='image/png'));
- assert.deepEqual(f.calls.at(-1).profile,{digits:6,decimals:1});assert.notEqual((await f.owner('/meter/updates')).body.revision,versionBefore);
  for(const route of ['/bootstrap','/export','/meter/submissions']){
   const json=JSON.stringify((await f.tenant(route)).body);for(const secret of [result.proposal.id,'profileVersion','profileSource','meter-reader-jobs','meter-auto-proposal','13010.4'])assert.ok(!json.includes(secret));
  }
@@ -58,10 +57,8 @@ test('automatic HTTP status/profile/retry are owner-only and jobs never leak int
  assert.equal((await f.owner(retry,{fileId,version:2})).status,409);assert.equal((await f.owner(retry,{fileId:'unknown',version:1})).status,403);
  assert.equal((await f.owner(retry,{fileId,version:1,host:'https://example.com'})).status,400);
 });
-
 test('owner photo upload schedules background reading without holding the upload or changing readings and invoices',async t=>{
  let release,entered=false;const f=await setup(t,async(input,{signal})=>{entered=true;await new Promise(resolve=>{release=resolve;signal.addEventListener('abort',resolve,{once:true});});return ready(input);});
- const ownerProfile={...profile,roomId:'room_103',utility:'water'};assert.equal((await f.owner('/meter/profile',ownerProfile,'PUT')).status,200);
  const before=JSON.stringify([f.app.store.list('readings'),f.app.store.list('invoices')]),submission=await f.submit(f.owner,'room_103','water');
  assert.equal(submission.sent.source,'owner');assert.equal(submission.sent.tenantId,null);
  for(let i=0;!entered&&i<100;i++)await new Promise(resolve=>setTimeout(resolve,5));assert.ok(entered);
@@ -70,15 +67,43 @@ test('owner photo upload schedules background reading without holding the upload
  const result=await poll(f.owner,submission.path);assert.equal(result.proposal.reading.unit,'m3');assert.equal(JSON.stringify([f.app.store.list('readings'),f.app.store.list('invoices')]),before);
 });
 
-test('profile updates require optimistic version and stale automatic proposals cannot be approved',async t=>{
- const f=await setup(t);assert.equal((await f.owner('/meter/profile',profile,'PUT')).status,200);const submission=await f.submit(),result=await poll(f.owner,submission.path);
- assert.equal((await f.owner('/meter/profile',{...profile,decimals:0},'PUT')).status,409);
- assert.equal((await f.owner('/meter/profile',{...profile,decimals:0,version:2},'PUT')).status,409);
- const saved=await f.owner('/meter/profile',{...profile,decimals:0,version:1},'PUT');assert.equal(saved.body.profile.version,2);
- const approved=await f.owner(`/meter/submissions/${submission.sent.id}/review`,{decision:'approve',version:1,value:result.proposal.reading.integerValue,imageChecked:true,fractionalChecked:true,selectedFileId:submission.fileId,proposalId:result.proposal.id,note:'Đã đối chiếu đầy đủ trên ảnh công tơ.'});assert.equal(approved.status,409);
- const replacement=await poll(f.owner,submission.path);assert.equal(replacement.proposal.profileVersion,2);assert.notEqual(replacement.proposal.id,result.proposal.id);
- f.app.store.db.prepare('UPDATE meter_reader_proposals SET expires_at=0 WHERE id=?').run(replacement.proposal.id);
- const expired=(await f.owner(submission.path)).body;assert.equal(expired.status,'needs_review');assert.equal(expired.proposal,null);
+for(const [label,run,status,enabled] of [
+ ['uncertain',input=>response(input,{uncertain:true}),'needs_review',true],
+ ['offline',async()=>{throw new Error('sensitive-provider-error')},'unavailable',true],
+ ['disabled',ready,'unavailable',false]
+])test('manual review remains available when API is '+label,async t=>{
+ const f=await setup(t,run,enabled),{path,sent,fileId}=await f.submit();
+ const result=await poll(f.owner,path,status);
+ assert.equal(result.proposal,null);assert.doesNotMatch(JSON.stringify(result),/sensitive-provider-error/);
+ assert.equal(f.calls.length,enabled?1:0);
+ const review=await f.owner('/meter/submissions/'+sent.id+'/review',{version:1,decision:'approve',selectedFileId:fileId,imageChecked:true,value:13010,note:'Đã xem ảnh gốc'});
+ assert.equal(review.status,200,JSON.stringify(review.body));assert.equal(review.body.submission.verificationSource,'manual');
+});
+
+test('approval binds the exact value to an unexpired proposal and selected image',async t=>{
+ const f=await setup(t),{path,sent,fileId}=await f.submit();
+ const {proposal}=await poll(f.owner,path);
+ const input={version:1,decision:'approve',selectedFileId:fileId,imageChecked:true,value:13010,note:'Đã xem ảnh gốc',proposalId:proposal.id};
+ const approve=overrides=>f.owner('/meter/submissions/'+sent.id+'/review',{...input,...overrides});
+ assert.equal((await approve({imageChecked:false})).status,400);
+ assert.equal((await approve({value:13011})).status,400);
+ f.app.store.db.prepare('UPDATE meter_reader_proposals SET expires_at=0 WHERE id=?').run(proposal.id);
+ assert.equal((await approve()).status,409);
+ assert.equal((await f.owner(path)).body.proposal,null);
+ const retry=await f.owner('/meter/submissions/'+sent.id+'/automatic/retry',{fileId,version:1});assert.equal(retry.status,202);
+ const fresh=await poll(f.owner,path);input.proposalId=fresh.proposal.id;
+ const approved=await approve();assert.equal(approved.status,200,JSON.stringify(approved.body));
+ assert.equal(approved.body.submission.verificationSource,'gemini-vision-and-human');
+ assert.equal((await approve()).status,409);
+});
+test('rereading an image invalidates the previous proposal even when both values match',async t=>{
+ const f=await setup(t),{path,sent,fileId}=await f.submit();
+ const {proposal}=await poll(f.owner,path);
+ const retry=await f.owner('/meter/submissions/'+sent.id+'/automatic/retry',{fileId,version:1});
+ assert.equal(retry.status,202);
+ assert.notEqual((await poll(f.owner,path)).proposal.id,proposal.id);
+ const stale=await f.owner('/meter/submissions/'+sent.id+'/review',{version:1,decision:'approve',value:13010,selectedFileId:fileId,imageChecked:true,proposalId:proposal.id,note:'Đã kiểm tra ảnh gốc'});
+ assert.equal(stale.status,409);
 });
 
 test('photo submissions and their durable jobs roll back together when queue persistence fails',async t=>{
@@ -100,7 +125,7 @@ test('photo submissions and their durable jobs roll back together when queue per
 test('shutdown stops accepting connections before waiting for the background worker to finish',async t=>{
  let entered=false,aborted=false,release;
  const f=await setup(t,async(input,{signal})=>{entered=true;await new Promise(resolve=>{release=resolve;signal.addEventListener('abort',()=>{aborted=true;},{once:true});});return ready(input);});
- await f.owner('/meter/profile',profile,'PUT');await f.submit();for(let i=0;!entered&&i<100;i++)await new Promise(resolve=>setTimeout(resolve,5));assert.ok(entered);
+ await f.submit();for(let i=0;!entered&&i<100;i++)await new Promise(resolve=>setTimeout(resolve,5));assert.ok(entered);
  const port=f.app.server.address().port,closing=f.app.close();assert.equal(f.app.server.listening,false);assert.ok(aborted);
  const connection=await new Promise(resolve=>{const socket=createConnection({port,host:'127.0.0.1'});socket.once('error',error=>resolve(error.code));socket.once('connect',()=>{socket.destroy();resolve('connected');});});
  assert.notEqual(connection,'connected');release();await closing;assert.equal(f.app.close(),closing);

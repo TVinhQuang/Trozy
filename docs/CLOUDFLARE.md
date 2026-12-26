@@ -76,11 +76,11 @@ Khi dịch vụ thư tạm ngừng, yêu cầu mới nằm trong bảng D1 `land
 - Với Brevo, dùng địa chỉ gửi đã xác minh của nhóm, đặt `BREVO_API_KEY` và `MAIL_FROM` bằng `npm run cf -- secret put <tên>`, rồi thử đăng ký với một hộp thư nhóm kiểm soát. OTP đặt lại mật khẩu có hiệu lực 10 phút. [API email giao dịch của Brevo](https://developers.brevo.com/reference/send-transac-email)
 - Nếu nhóm có dịch vụ thư riêng chạy trên Workers, có thể thêm Service Binding tên `MAILER`. Worker gọi nội bộ `POST /auth` với `to`, `kind` và `url` hoặc `otp`. Với thông báo do chủ trọ gửi, `POST /notification` nhận `id`, `to`, `subject`, `text` và có thể có `attachment` dạng `{name, content}` với nội dung base64. Trả HTTP 2xx khi nhận thành công. Lịch hàng giờ gửi tối đa ba email thông báo đã xếp hàng mỗi lượt, tối đa ba lần thử cho mỗi email.
 
-Chủ trọ đối chiếu ảnh công tơ và nhập chỉ số trên Cloudflare. Bộ đọc công tơ tự động thuộc bản Node.
+Với B03, Worker dùng Gemini Vision cho ảnh công tơ mới. Worker giữ ảnh gốc trong KV, kiểm tra định dạng và kích thước, bỏ siêu dữ liệu khỏi bản gửi. Khi không thể chuẩn bị bản gửi, chủ trọ kiểm tra thủ công hoặc yêu cầu chụp lại. Chủ trọ kiểm tra ảnh trước khi lưu. Đặt `TROZY_METER_VISION_ENABLED=off` nếu chỉ muốn xác minh thủ công. Xem [quy trình công tơ](METER-READER.md).
 
 ## Gemini
 
-Worker gọi Gemini cho B01, B04 và UC16. Trong **Workers & Pages → trozy → Settings → Variables and Secrets**, thêm secret kiểu **Secret** tên `GEMINI_API_KEY` ở production rồi chọn **Deploy**. Có thể nhập khóa qua CLI bằng `node scripts/cloudflare.mjs cli secret put GEMINI_API_KEY --profile trozy-team`. Tên model có thể ghi đè bằng biến `GEMINI_MODELS`. Khóa chỉ được dùng ở máy chủ.
+Worker gọi Gemini cho B01, B03, B04 và UC16. Trong **Workers & Pages → trozy → Settings → Variables and Secrets**, thêm secret kiểu **Secret** tên `GEMINI_API_KEY` ở production rồi chọn **Deploy**. Có thể nhập khóa qua CLI bằng `node scripts/cloudflare.mjs cli secret put GEMINI_API_KEY --profile trozy-team`. Tên model có thể ghi đè bằng biến `GEMINI_MODELS`. Khóa chỉ được dùng ở máy chủ.
 
 Sau khi đăng nhập, mở **Trợ lý Trozy → Kiểm tra** để xem cấu hình. Thử soạn một thông báo nháp với dữ liệu mẫu và kiểm tra nhãn Gemini để xác nhận có phản hồi thật. Khi thiếu khóa hoặc dịch vụ gián đoạn, B01 tra cứu theo quyền, B04 có quy tắc dự phòng và UC16 cho phép nhập tay. B02 tính bằng thống kê.
 

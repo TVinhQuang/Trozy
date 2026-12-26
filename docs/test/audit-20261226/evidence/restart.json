@@ -1,0 +1,12 @@
+{
+  "lostAcknowledgement": true,
+  "concurrentReads": 10,
+  "interrupted": 10,
+  "retries": 10,
+  "afterRestartMs": 150,
+  "fromWriteMs": 175,
+  "integrity": "ok",
+  "receipts": 1,
+  "income": 1,
+  "amount": 50000
+}

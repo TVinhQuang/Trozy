@@ -4,9 +4,8 @@ import { analyzeMeterPixels, type MeterImageQuality } from '../shared/meter-imag
 import { cameraCounterRectangle, cameraReadiness, inspectMeterCapture, type MeterCaptureRectangle } from './meter-capture-quality';
 import { Field } from './ui';
 
-export type MeterGuideBox = { left: number; top: number; width: number; height: number };
 
-export function MeterCamera({ onCapture, disabled = false, utility }: { onCapture: (file: File, rectangle: MeterCaptureRectangle, guideBox?: MeterGuideBox) => void; disabled?: boolean; utility?: 'electric' | 'water' }) {
+export function MeterCamera({ onCapture, disabled = false, utility }: { onCapture: (file: File, rectangle: MeterCaptureRectangle) => void; disabled?: boolean; utility?: 'electric' | 'water' }) {
   const [open, setOpen] = useState(false), [opening, setOpening] = useState(false), [capturing, setCapturing] = useState(false), [error, setError] = useState(''), [quality, setQuality] = useState<MeterImageQuality | null>(null), [ready, setReady] = useState(false), [rowCenter, setRowCenter] = useState(.5), [rowWidth, setRowWidth] = useState(.8), [guide, setGuide] = useState<MeterCaptureRectangle | null>(null), [size, setSize] = useState({ width: 0, height: 0 });
   const video = useRef<HTMLVideoElement>(null), stream = useRef<MediaStream | null>(null), generation = useRef(0), review = useRef<AbortController | null>(null), available = useRef(false), disabledRef = useRef(disabled);
   disabledRef.current = disabled;
@@ -77,13 +76,7 @@ export function MeterCamera({ onCapture, disabled = false, utility }: { onCaptur
       if (blob.size > 5 * 1024 * 1024) throw Error('Ảnh chụp vượt quá 5 MB. Hãy giảm độ phân giải camera.');
       await inspectMeterCapture(blob, rectangle, controller.signal);
       if (controller.signal.aborted || disabledRef.current || request !== generation.current) return;
-      const guideBox: MeterGuideBox = {
-        left: Number((rectangle.left / canvas.width).toFixed(4)),
-        top: Number((rectangle.top / canvas.height).toFixed(4)),
-        width: Number((rectangle.width / canvas.width).toFixed(4)),
-        height: Number((rectangle.height / canvas.height).toFixed(4)),
-      };
-      onCapture(new File([blob], `cong-to-${Date.now()}.jpg`, { type: 'image/jpeg' }), rectangle, guideBox); setError('');
+      onCapture(new File([blob], `cong-to-${Date.now()}.jpg`, { type: 'image/jpeg' }), rectangle); setError('');
     } catch (reason) { if (request === generation.current) setError('Cần chụp lại. ' + (reason as Error).message); }
     finally { if (request === generation.current) { review.current = null; setCapturing(false); resetReadiness(); } }
   }
@@ -100,7 +93,7 @@ export function MeterCamera({ onCapture, disabled = false, utility }: { onCaptur
       <div className="meter-camera-stage"><video ref={video} autoPlay muted playsInline aria-label="Camera công tơ trực tiếp" />{guide && size.width > 0 && <svg viewBox={`0 0 ${size.width} ${size.height}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x={guide.left} y={guide.top} width={guide.width} height={guide.height} className={ready ? 'ready' : ''} /></svg>}</div>
       {error && <p className="form-error" role="alert">{error}</p>}
       <div role="status" className={`meter-camera-status ${ready ? 'ready' : ''}`}>
-        {opening || capturing ? <><LoaderCircle size={16} className="spin" />{opening ? 'Đang mở camera…' : 'Đang đọc lại dãy số trên ảnh…'}</>
+        {opening || capturing ? <><LoaderCircle size={16} className="spin" />{opening ? 'Đang mở camera…' : 'Đang kiểm tra độ nét ảnh…'}</>
           : ready ? <><CheckCircle2 size={16} />{error ? 'Khung hiện tại đủ nét để chụp lại.' : 'Ảnh đủ nét. Bạn có thể chụp ngay.'}</>
           : quality?.status === 'retake' ? quality.reasons[0] : 'Đang kiểm tra độ nét…'}
       </div>

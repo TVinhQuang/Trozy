@@ -12,5 +12,3 @@ vi.mock('vite', () => {
 
 // The standalone AI interaction test uses the same fixed text fixture.
 vi.mock('../../src/frontend/contract-ocr.ts', () => ({ readContractPage: async () => 'Hợp đồng thuê phòng: 101' }));
-// Match the standalone JSDOM fixture. Browser scenarios exercise the real WASM reader.
-vi.mock('../../src/frontend/meter-photo-review.ts', () => ({ readCounterRow: async () => true }));

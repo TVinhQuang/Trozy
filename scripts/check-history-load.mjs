@@ -10,7 +10,7 @@ const minutes=Number(process.argv[2]??120), report=projectDirectory(process.argv
 if(!report||existsSync(report)||!Number.isFinite(minutes)||minutes<=0||minutes>1440||!report.startsWith(projectDirectory('tmp')+join('/'))||!report.endsWith('.json'))throw Error('Supply minutes and a new project tmp/*.json path');
 const dir=mkdtempSync(join(projectDirectory('tmp'),'soak-'));
 const dbPath=join(dir,'synthetic.sqlite');
-Object.assign(process.env,{TROZY_DATA_KEY:randomBytes(32).toString('hex'),TROZY_PUBLIC_URL:'http://127.0.0.1',SMTP_HOST:'',SMTP_USER:'',SMTP_PASS:'',GEMINI_API_KEYS:'',GEMINI_API_KEY:'',TROZY_AI_ENABLED:'false',TROZY_AI_AUTO_START:'false',TROZY_METER_READER_ENABLED:'false',TROZY_METER_AUTOMATIC_ENABLED:'false'});
+Object.assign(process.env,{TROZY_DATA_KEY:randomBytes(32).toString('hex'),TROZY_PUBLIC_URL:'http://127.0.0.1',SMTP_HOST:'',SMTP_USER:'',SMTP_PASS:'',GEMINI_API_KEYS:'',GEMINI_API_KEY:'',TROZY_AI_ENABLED:'false',TROZY_AI_AUTO_START:'false',TROZY_METER_VISION_ENABLED:'off'});
 const {createApp}=await import('../src/backend/server.mjs');
 const app=createApp({dbPath,seed:true,secureCookies:false}),{store}=app;
 const ownerId='owner_demo',propertyId='property_01',roomCount=100,months=120;

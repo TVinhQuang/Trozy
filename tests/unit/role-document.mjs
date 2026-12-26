@@ -7,7 +7,9 @@ for(const name of ['window','document','navigator','location','localStorage','HT
   originals.set(name,Object.getOwnPropertyDescriptor(globalThis,name));
   Object.defineProperty(globalThis,name,{configurable:true,writable:true,value:dom.window[name]});
 }
-afterAll(()=>{
+afterAll(async()=>{
+  // Flush React's queued work before restoring the host globals.
+  await new Promise(resolve=>setImmediate(resolve));
   dom.window.close();
   for(const [name,descriptor] of originals){
     if(descriptor)Object.defineProperty(globalThis,name,descriptor);

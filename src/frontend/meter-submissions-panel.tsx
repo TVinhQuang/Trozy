@@ -4,8 +4,8 @@ import { api, date, today } from './api';
 import { useApp } from './context';
 import { Badge, Field, Modal } from './ui';
 import { MeterEvidenceCapture, type MeterCapturedEvidence } from './meter-evidence-capture';
-import { MeterReaderPanel, meterProposalMatchesUtility, scheduleMeterProposalExpiry, type MeterReaderProposal } from './meter-reader-panel';
-import { MeterAutomaticPanel, MeterUsageSummary, meterAutomaticResultMatches, type MeterAutomaticResult } from './meter-automatic-panel';
+import { MeterAutomaticPanel, MeterUsageSummary, meterAutomaticResultMatches, meterProposalMatchesUtility,
+  scheduleMeterProposalExpiry, type MeterReaderProposal, type MeterAutomaticResult } from './meter-automatic-panel';
 import type { RecordData } from './types';
 
 const photoExpired = (photo?: { expiresAt?: string }) => !!photo?.expiresAt && Date.parse(photo.expiresAt) <= Date.now();
@@ -71,7 +71,7 @@ export function MeterSubmissionsPanel() {
   async function send(event: FormEvent) {
     event.preventDefault(); if (!room || !capture || !eligible.length || !period || uploading) return; setBusy(true); setError('');
     try {
-      await api('/meter/submissions', { method: 'POST', body: JSON.stringify({ roomId: room.id, period, utility: capture, photos: eligible.map(photo => ({ fileId: photo.fileId, ...(photo.guideBox ? { guideBox: photo.guideBox } : {}) })), note }) });
+      await api('/meter/submissions', { method: 'POST', body: JSON.stringify({ roomId: room.id, period, utility: capture, photos: eligible.map(photo => ({ fileId: photo.fileId })), note }) });
       await refreshAfterWrite(); setCapture(null); setPhotos([]); notify('Đã gửi ảnh cho chủ nhà để xem và xác minh chỉ số.');
     } catch (reason) { setError((reason as Error).message); } finally { setBusy(false); }
   }
@@ -89,6 +89,7 @@ export function MeterSubmissionsPanel() {
     </div>
     {capture && room && <Modal title={`Chụp công tơ ${label(capture)} · phòng ${room.code}`} wide onClose={() => { if (!busy) setCapture(null); }}><form className="stack" onSubmit={send}>
       <Field label="Kỳ gửi ảnh" type="month" required value={period} disabled={busy} onChange={event => { setPeriod(event.target.value); setPhotos([]); setError(''); }} />
+      {readerEnabled && <p className="form-note">Khi gửi, ảnh sẽ được chuyển đến Gemini Vision để đề xuất chỉ số cho chủ trọ. Chỉ chụp mặt công tơ, tránh để lộ thông tin riêng.</p>}
       <MeterEvidenceCapture key={`${room.id}-${period}-${capture}`} roomId={room.id} period={period} utility={capture} onChange={setPhotos} disabled={busy} />
       <Field label="Ghi chú cho chủ nhà (không bắt buộc)" type="textarea" value={note} maxLength={1000} disabled={busy} onChange={event => setNote(event.target.value)} />
       {error && <p className="form-error" role="alert">{error}</p>}<div className="form-actions"><button type="button" className="btn" disabled={busy} onClick={() => setCapture(null)}>Hủy</button><button className="btn btn-primary" disabled={busy || uploading || !eligible.length || !period}>{busy ? 'Đang gửi…' : `Gửi ${eligible.length || ''} ảnh cho chủ nhà`}</button></div>
@@ -120,12 +121,12 @@ export function OwnerMeterEvidenceEntry({ onClose, onCreated }: { onClose: () =>
     event.preventDefault(); if (!roomId || !period || uploading || !eligible.length || busy) return;
     setBusy(true); setError(''); const controller = new AbortController(); request.current = controller;
     try {
-      const row = await api<RecordData>('/meter/owner-evidence', { method: 'POST', signal: controller.signal, body: JSON.stringify({ roomId, period, utility, photos: eligible.map(photo => ({ fileId: photo.fileId, ...(photo.guideBox ? { guideBox: photo.guideBox } : {}) })), note }) });
+      const row = await api<RecordData>('/meter/owner-evidence', { method: 'POST', signal: controller.signal, body: JSON.stringify({ roomId, period, utility, photos: eligible.map(photo => ({ fileId: photo.fileId })), note }) });
       if (mounted.current && !controller.signal.aborted) await onCreated(row);
     } catch (reason) { if (mounted.current && !controller.signal.aborted) setError((reason as Error).message); } finally { if (mounted.current) setBusy(false); request.current = null; }
   }
   return <Modal title="Đọc ảnh công tơ của chủ nhà" wide onClose={() => { if (!busy) onClose(); }}><form className="stack" onSubmit={create}>
-    <p className="form-note">{readerEnabled ? 'Tạo bộ ảnh cho đúng phòng và kỳ. Đối chiếu kết quả đọc với ảnh trước khi lưu.' : 'Chọn phòng và kỳ ghi, sau đó mở ảnh để đối chiếu và nhập chỉ số.'}</p>
+    <p className="form-note">{readerEnabled ? 'Ảnh được gửi tới Gemini Vision để đề xuất chỉ số. Chỉ chụp mặt công tơ và đối chiếu ảnh trước khi lưu.' : 'Chọn phòng và kỳ ghi, sau đó mở ảnh để đối chiếu và nhập chỉ số.'}</p>
     <div className="form-grid"><Field label="Phòng của ảnh công tơ" type="select" value={roomId} required disabled={busy} onChange={event => { setRoomId(event.target.value); setPeriod(suggestedPeriod(event.target.value)); setPhotos([]); setError(''); }}><option value="">Chọn phòng</option>{rooms.map(room => <option value={room.id} key={room.id}>Phòng {room.code} · {data.properties.find(row => row.id === room.propertyId)?.name}</option>)}</Field><Field label="Kỳ của ảnh công tơ" type="month" value={period} required disabled={busy} onChange={event => { setPeriod(event.target.value); setPhotos([]); setError(''); }} /><Field label="Loại công tơ trong ảnh" type="select" value={utility} disabled={busy} onChange={event => { setUtility(event.target.value as 'electric' | 'water'); setPhotos([]); setError(''); }} options={[{ value: 'electric', label: 'Điện · kWh' }, { value: 'water', label: 'Nước · m³' }]} /></div>
     {roomId ? <MeterEvidenceCapture key={`${roomId}-${period}-${utility}`} roomId={roomId} period={period} utility={utility} owner onChange={setPhotos} disabled={busy} /> : <p className="muted">Chọn một phòng đang quản lý để thêm ảnh.</p>}
     <Field label="Ghi chú bộ ảnh (không bắt buộc)" type="textarea" value={note} maxLength={1000} disabled={busy} onChange={event => setNote(event.target.value)} />
@@ -149,19 +150,19 @@ function TenantMeterReceipt({ submission, onClose }: { submission: RecordData; o
 function OwnerMeterSubmissionReview({ submission, onClose, onSaved }: { submission: RecordData; onClose: () => void; onSaved: () => Promise<void> }) {
   const { data, notify, user, propertyId, bootstrap } = useApp();
   const [fileId, setFileId] = useState(submission.selectedFileId || submission.photos[0]?.fileId || ''), [value, setValue] = useState(''), [note, setNote] = useState(''), [checked, setChecked] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState('');
-  const [readerOpen, setReaderOpen] = useState(false), [applied, setApplied] = useState<MeterReaderProposal | null>(null), [fractionalChecked, setFractionalChecked] = useState(false);
+  const [applied, setApplied] = useState<MeterReaderProposal | null>(null);
   const appliedRef = useRef(applied); appliedRef.current = applied;
   const photo = submission.photos.find((item: any) => item.fileId === fileId) || submission.photos[0];
-  useEffect(() => { setValue(''); setChecked(false); setNote(''); setError(''); setApplied(null); setFractionalChecked(false); setReaderOpen(false); }, [fileId, submission.id, submission.version, user.id, propertyId]);
+  useEffect(() => { setValue(''); setChecked(false); setNote(''); setError(''); setApplied(null); }, [fileId, submission.id, submission.version, user.id, propertyId]);
   useEffect(() => { setFileId(submission.selectedFileId || submission.photos[0]?.fileId || ''); }, [submission.id, submission.version]);
-  const invalidateProposal = useCallback(() => { if (appliedRef.current) setValue(''); setApplied(null); setFractionalChecked(false); setChecked(false); }, []);
+  const invalidateProposal = useCallback(() => { if (appliedRef.current) setValue(''); setApplied(null); setChecked(false); }, []);
   useEffect(() => {
     if (!applied) return;
     return scheduleMeterProposalExpiry(applied.expiresAt, invalidateProposal);
   }, [applied, invalidateProposal]);
   function applyProposal(proposal: MeterReaderProposal) {
     if (proposal.status !== 'ready' || !proposal.reading || !meterProposalMatchesUtility(proposal, submission.utility) || proposal.fileId !== photo?.fileId || proposal.submissionVersion !== submission.version || Date.parse(proposal.expiresAt) <= Date.now()) return;
-    setApplied(proposal); setValue(String(proposal.reading.integerValue)); setNote(current => current.trim() ? current : 'Xác minh chỉ số từ ảnh công tơ và đề xuất nhận dạng.'); setChecked(false); setFractionalChecked(false); setError('');
+    setApplied(proposal); setValue(String(proposal.reading.integerValue)); setNote(current => current.trim() ? current : 'Xác minh chỉ số từ ảnh công tơ và đề xuất Gemini Vision.'); setChecked(false); setError('');
   }
   const expired = photoExpired(photo);
   const current = data.readings.find(row => row.roomId === submission.roomId && row.period === submission.period), noteLength = note.trim().length;
@@ -169,7 +170,7 @@ function OwnerMeterSubmissionReview({ submission, onClose, onSaved }: { submissi
     setBusy(true); setError('');
     try {
       if (decision === 'approve' && applied && (Date.parse(applied.expiresAt) <= Date.now() || applied.fileId !== photo?.fileId || applied.submissionVersion !== submission.version)) { invalidateProposal(); throw new Error('Đề xuất đã hết hạn hoặc ảnh đã thay đổi. Hãy đọc lại hoặc nhập chỉ số thủ công.'); }
-      const body = decision === 'reject' ? { decision, version: submission.version, note } : { decision, version: submission.version, value: Number(value), note, imageChecked: checked, selectedFileId: photo?.fileId, readingUpdatedAt: current?.updatedAt || null, ...(applied ? { proposalId: applied.id, fractionalChecked } : {}) };
+      const body = decision === 'reject' ? { decision, version: submission.version, note } : { decision, version: submission.version, value: Number(value), note, imageChecked: checked, selectedFileId: photo?.fileId, readingUpdatedAt: current?.updatedAt || null, ...(applied ? { proposalId: applied.id } : {}) };
       await api(`/meter/submissions/${encodeURIComponent(submission.id)}/review`, { method: 'POST', body: JSON.stringify(body) }); await onSaved(); notify(decision === 'reject' ? 'Đã yêu cầu người thuê chụp lại.' : 'Đã xác minh công tơ. Kỳ chỉ số được chốt sau khi cả điện và nước được kiểm tra.');
     } catch (reason) { setError((reason as Error).message); } finally { setBusy(false); }
   }
@@ -181,13 +182,12 @@ function OwnerMeterSubmissionReview({ submission, onClose, onSaved }: { submissi
     {waiting(submission) ? <>
       {photo && !expired && bootstrap.capabilities?.meterReader !== false && <>
         <MeterAutomaticPanel key={`automatic-${user.id}-${propertyId}-${submission.id}-${submission.version}-${photo.fileId}`} submission={submission} fileId={photo.fileId} disabled={busy} onApply={applyProposal} onInvalidate={invalidateProposal} />
-        <div className="meter-manual-fallback"><button type="button" className="btn btn-warning btn-sm" aria-expanded={readerOpen} disabled={busy} onClick={() => { invalidateProposal(); setReaderOpen(open => !open); }}>Chỉnh vùng / đọc thủ công</button>{readerOpen && <MeterReaderPanel key={`${user.id}-${propertyId}-${submission.id}-${submission.version}-${photo.fileId}`} submission={submission} fileId={photo.fileId} disabled={busy} onApply={applyProposal} onInvalidate={invalidateProposal} />}</div>
       </>}
-      <Field label={`Chỉ số ${label(submission.utility)} xác minh (${unit(submission.utility)}, phần nguyên)`} type="number" min={0} max={999999999} step={1} value={value} disabled={busy || expired} onChange={event => { setValue(event.target.value); setChecked(false); setApplied(null); setFractionalChecked(false); }} />
-      {applied?.reading && <div className="meter-reader-applied">Đang dùng phần nguyên từ đề xuất <b>{applied.reading.displayText} {unit(submission.utility)}</b>. Chỉnh sửa chỉ số sẽ chuyển sang xác minh thủ công.{applied.reading.fractionalDigits !== '' && <label className="inline"><input type="checkbox" checked={fractionalChecked} disabled={busy} onChange={event => setFractionalChecked(event.target.checked)} />Tôi đã kiểm tra phần lẻ và chỉ dùng phần nguyên để ghi chỉ số</label>}</div>}
+      <Field label={`Chỉ số ${label(submission.utility)} xác minh (${unit(submission.utility)}, phần nguyên)`} type="number" min={0} max={999999999} step={1} value={value} disabled={busy || expired} onChange={event => { setValue(event.target.value); setChecked(false); setApplied(null); }} />
+      {applied?.reading && <div className="meter-reader-applied">Đang dùng phần nguyên từ đề xuất <b>{applied.reading.displayText} {unit(submission.utility)}</b>. Chỉnh sửa chỉ số sẽ chuyển sang xác minh thủ công.</div>}
       <label className="inline"><input type="checkbox" checked={checked} disabled={busy || expired} onChange={event => setChecked(event.target.checked)} />Tôi đã đối chiếu từng ô số, đơn vị và cách chia phần nguyên/phần lẻ trên ảnh gốc</label>
       <Field label="Ghi chú xác minh hoặc lý do yêu cầu chụp lại (ít nhất 10 ký tự)" type="textarea" value={note} maxLength={1000} disabled={busy} placeholder="Ví dụ: Đã đối chiếu đầy đủ dãy số và đơn vị trên ảnh gốc." hint={noteLength < 10 ? `Cần thêm ${10 - noteLength} ký tự trong ghi chú (hiện có ${noteLength}/10, không tính khoảng trắng ở đầu/cuối). Khi yêu cầu chụp lại, không cần nhập chỉ số hoặc tích ô xác minh.` : undefined} onChange={event => setNote(event.target.value)} />
-      {error && <p className="form-error" role="alert">{error}</p>}<div className="form-actions"><button className="btn btn-warning" disabled={busy || noteLength < 10} onClick={() => void review('reject')}>Yêu cầu chụp lại</button><button className="btn btn-success" disabled={busy || expired || !photo || !checked || !!(applied?.reading?.fractionalDigits && !fractionalChecked) || !/^\d+$/.test(value) || !Number.isSafeInteger(Number(value)) || Number(value) > 999999999 || noteLength < 10} onClick={() => void review('approve')}>{busy ? 'Đang lưu…' : 'Xác minh chỉ số này'}</button></div>
+      {error && <p className="form-error" role="alert">{error}</p>}<div className="form-actions"><button className="btn btn-warning" disabled={busy || noteLength < 10} onClick={() => void review('reject')}>Yêu cầu chụp lại</button><button className="btn btn-success" disabled={busy || expired || !photo || !checked || !/^\d+$/.test(value) || !Number.isSafeInteger(Number(value)) || Number(value) > 999999999 || noteLength < 10} onClick={() => void review('approve')}>{busy ? 'Đang lưu…' : 'Xác minh chỉ số này'}</button></div>
     </> : <p className="muted">{statusLabels[submission.status]}{submission.verifiedValue !== undefined ? ` · ${submission.verifiedValue} ${unit(submission.utility)}` : ''}{submission.reviewNote ? ` · ${submission.reviewNote}` : ''}</p>}
   </div></Modal>;
 }

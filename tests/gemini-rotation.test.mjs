@@ -1,4 +1,4 @@
-/** Gemini API free-model rotation, B01/B04 integration, and B03 Vision Tier-2 fallback tests. */
+/** Gemini model rotation and meter proposals. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
@@ -19,7 +19,6 @@ import { dataFor } from '../src/backend/domain.mjs';
 import { createMeterSubmissionService } from '../src/backend/meter-submissions.mjs';
 import { createMeterReaderService } from '../src/backend/meter-reader-service.mjs';
 import { createMeterAutomaticService } from '../src/backend/meter-automatic.mjs';
-import { meterReaderModelDigests } from '../src/ai/meter-reader.mjs';
 
 function withEnv(t, overrides) {
   const previous = new Map();
@@ -245,13 +244,13 @@ test('Gemini is unavailable without a key and activates with B01/B04 safety guar
   assert.ok(b04.safetyAdvice.length > 0);
 });
 
-test('B03 Tier-2 Gemini Vision fallback runs only when local OCR is uncertain or disabled and preserves all review guards', async t => {
+test('B03 Gemini Vision rotates models while preserving all review guards', async t => {
   const store = openStore(':memory:');
   seedDemo(store);
   t.after(() => store.close());
   const owner = store.db.prepare('SELECT * FROM users WHERE id=?').get('owner_demo');
   const tenant = store.db.prepare('SELECT * FROM users WHERE id=?').get('user_tenant');
-  const bytes = await sharp({ create: { width: 240, height: 90, channels: 3, background: '#333' } }).png().toBuffer();
+  const bytes = await sharp('tests/fixtures/meter-synthetic.png').resize(240,90).png().toBuffer();
 
   async function until(check) {
     for (let i = 0; i < 400; i++) {
@@ -262,7 +261,6 @@ test('B03 Tier-2 Gemini Vision fallback runs only when local OCR is uncertain or
     assert.fail('background automatic meter job timed out');
   }
 
-  let localCalls = 0;
   let visionCalls = 0;
   let visionMode = 'ready';
 
@@ -288,31 +286,10 @@ test('B03 Tier-2 Gemini Vision fallback runs only when local OCR is uncertain or
   let auto;
   const submissions = createMeterSubmissionService(store, {
     onCreated: row => auto.enqueueCreated(row),
-    onReviewed: (user, row, proposal) => auto.rememberVerifiedLayout(user, row, proposal),
   });
   const reader = createMeterReaderService(store, {
-    run: async input => {
-      localCalls++;
-      return {
-        width: 240,
-        height: 90,
-        status: 'needs_review',
-        reading: null,
-        confidence: 0,
-        warnings: ['PaddleOCR chưa đọc chắc hàng số.'],
-        quality: null,
-        cells: [],
-        engine: 'paddleocr',
-        model: 'paddleocr-ppocrv6',
-        modelDigest: meterReaderModelDigests('electric').modelDigest,
-        ocrEvidence: { scope: 'automatic', observations: [], selectedObservationIndices: [], agreement: false },
-        config: null,
-        profileSource: input.profile ? 'confirmed' : null,
-        configNeedsConfirmation: false,
-      };
-    },
     visionEnabled: () => true,
-    visionFallback: async args => {
+    visionRun: async args => {
       visionCalls++;
       return geminiClient.geminiVisionMeter(args);
     },
@@ -334,7 +311,6 @@ test('B03 Tier-2 Gemini Vision fallback runs only when local OCR is uncertain or
   });
   await until(() => store.db.prepare('SELECT status FROM meter_reader_jobs WHERE submission_id=?').get(receipt.id)?.status === 'ready');
 
-  assert.equal(localCalls, 1);
   assert.equal(visionCalls, 1);
 
   const autoView = auto.get(owner, receipt.id, fileId);
@@ -342,18 +318,10 @@ test('B03 Tier-2 Gemini Vision fallback runs only when local OCR is uncertain or
   assert.equal(autoView.proposal.engine, 'gemini-vision');
   assert.equal(autoView.proposal.model, 'v-free-2');
   assert.equal(autoView.proposal.modelDigest, GEMINI_VISION_DIGEST);
-  assert.equal(autoView.proposal.profileSource, 'gemini-vision');
   assert.equal(autoView.proposal.reading.displayText, '13010');
   assert.equal(autoView.proposal.reading.integerValue, 13010);
-  assert.equal(autoView.proposal.config.decimals, 0);
-  assert.deepEqual(autoView.proposal.visionEvidence.rotatedFrom, ['v-free-1:429']);
-  assert.ok(Array.isArray(autoView.trace) && autoView.trace.length === 4);
-  assert.deepEqual(autoView.trace.map(step => step.stage), ['normalize', 'local_ocr', 'gemini_vision', 'final']);
-  assert.equal(autoView.trace[1].status, 'miss');
-  assert.equal(autoView.trace[2].status, 'ok');
-  assert.equal(autoView.trace[2].model, 'v-free-2');
-  assert.ok(autoView.trace[2].details.some(line => line.includes('v-free-1') && line.includes('xoay')));
-  assert.ok(!JSON.stringify(autoView.trace).includes('vision-test-key'));
+  assert.equal(autoView.proposal.visionEvidence.provider,'gemini');
+  assert.ok(!JSON.stringify(autoView).includes('vision-test-key'));
 
   // Tenant never sees any Gemini/OCR proposal data, and readings/invoices stay untouched before approval.
   const tenantPayload = JSON.stringify(dataFor(store, tenant));
@@ -377,8 +345,6 @@ test('B03 Tier-2 Gemini Vision fallback runs only when local OCR is uncertain or
   const approved = submissions.review(owner, receipt.id, approval);
   assert.equal(approved.submission.verificationSource, 'gemini-vision-and-human');
   assert.equal(approved.reading.electricNew, 13010);
-  // Gemini Vision never silently creates a mechanical meterProfile without explicit owner setup.
-  assert.equal(store.list('meterProfiles', owner.id).length, 0);
 
   // Wrong utility unit from Gemini Vision must be safely refused (needs_review).
   visionMode = 'wrong_unit';
@@ -392,19 +358,19 @@ test('B03 Tier-2 Gemini Vision fallback runs only when local OCR is uncertain or
   assert.equal(wrongUnit.status, 'needs_review');
   assert.equal(wrongUnit.reading, null);
 
-  // Check geminiVisionEnabled respects TROZY_METER_VISION_FALLBACK=off.
+  assert.equal(geminiVisionEnabled({ GEMINI_API_KEY:'k', TROZY_METER_VISION_ENABLED:'off' }),false);
   assert.equal(geminiVisionEnabled({ GEMINI_API_KEY: 'k', TROZY_METER_VISION_FALLBACK: 'off' }), false);
   assert.equal(geminiVisionEnabled({ GEMINI_API_KEY: 'k', TROZY_METER_VISION_FALLBACK: 'auto', TROZY_AI_ENABLED: '0' }), false);
   assert.equal(geminiVisionEnabled({ GEMINI_API_KEY: 'k', TROZY_METER_VISION_FALLBACK: 'auto', TROZY_AI_ENABLED: 'true' }), true);
 });
 
-test('camera guideBox ROI hint validates cleanly, stays hidden from tenant receipt, and forwards to local OCR worker', async t => {
+test('UC28 · reject crop metadata and forward only the photo and utility to Gemini', async t => {
   const store = openStore(':memory:');
   seedDemo(store);
   t.after(() => store.close());
   const owner = store.db.prepare('SELECT * FROM users WHERE id=?').get('owner_demo');
   const tenant = store.db.prepare('SELECT * FROM users WHERE id=?').get('user_tenant');
-  const bytes = await sharp({ create: { width: 240, height: 90, channels: 3, background: '#333' } }).png().toBuffer();
+  const bytes = await sharp('tests/fixtures/meter-synthetic.png').resize(240,90).png().toBuffer();
 
   const forwarded = [];
   let auto;
@@ -412,27 +378,8 @@ test('camera guideBox ROI hint validates cleanly, stays hidden from tenant recei
     onCreated: row => auto.enqueueCreated(row),
   });
   const reader = createMeterReaderService(store, {
-    run: async input => {
-      forwarded.push(input);
-      return {
-        width: 240,
-        height: 90,
-        status: 'needs_review',
-        reading: null,
-        confidence: 0,
-        warnings: ['Chưa đọc rõ.'],
-        quality: null,
-        cells: [],
-        engine: 'paddleocr',
-        model: 'paddleocr-ppocrv6',
-        modelDigest: meterReaderModelDigests('electric').modelDigest,
-        ocrEvidence: { scope: 'automatic', observations: [], selectedObservationIndices: [], agreement: false },
-        config: null,
-        profileSource: null,
-        configNeedsConfirmation: false,
-      };
-    },
-    visionEnabled: () => false,
+    visionEnabled: () => true,
+    visionRun: async input => {forwarded.push(input);return {status:'needs_review',reading:null};},
   });
   auto = createMeterAutomaticService(store, reader, { retryMs: 5, maxAttempts: 1 });
   t.after(async () => { await auto.close(); });
@@ -448,12 +395,11 @@ test('camera guideBox ROI hint validates cleanly, stays hidden from tenant recei
     err => err.status === 400
   );
 
-  const guideBox = { left: 0.12345, top: 0.35, width: 0.75, height: 0.22 };
   const receipt = submissions.submitPhotos(tenant, {
     roomId: 'room_101',
     period: '2026-11',
     utility: 'electric',
-    photos: [{ fileId, guideBox }],
+    photos: [{ fileId }],
   });
   // Tenant receipt never exposes internal guideBox metadata.
   assert.equal(receipt.photos[0].guideBox, undefined);
@@ -463,7 +409,7 @@ test('camera guideBox ROI hint validates cleanly, stays hidden from tenant recei
     await new Promise(resolve => setTimeout(resolve, 5));
   }
   assert.equal(forwarded.length, 1);
-  assert.deepEqual(forwarded[0].guideBox, { left: 0.1235, top: 0.35, width: 0.75, height: 0.22 });
+  assert.equal(forwarded[0].guideBox,undefined);
 });
 
 test('Gemini endpoint defaults to AI Studio (including AQ. keys), supports explicit vertex mode, and rotates on 400 API_KEY_INVALID', async () => {

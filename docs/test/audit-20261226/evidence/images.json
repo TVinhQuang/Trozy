@@ -1,0 +1,119 @@
+{
+  "runtime": "v24.19.0",
+  "results": [
+    {
+      "name": "IMG-Node-EXIF",
+      "status": "Pass",
+      "observed": {
+        "input": 21526,
+        "providerCalled": true,
+        "outgoing": 26147,
+        "unchanged": false,
+        "tagInInput": true,
+        "tagInRequest": false,
+        "status": "unavailable",
+        "readings": 0
+      },
+      "trace": [
+        [
+          "thue",
+          "POST",
+          "files",
+          201
+        ],
+        [
+          "thue",
+          "POST",
+          "meter/submissions",
+          202
+        ],
+        [
+          "chu",
+          "GET",
+          "meter/submissions/meter_sub_adbf9f2ed4944e6cab/automatic?fileId=file_7787cfecec804c8695",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "IMG-Worker-EXIF",
+      "status": "Fail",
+      "observed": {
+        "input": 21526,
+        "providerCalled": true,
+        "outgoing": 21526,
+        "unchanged": true,
+        "tagInInput": true,
+        "tagInRequest": true,
+        "status": "needs_review",
+        "tenant": 403,
+        "other": 404,
+        "readings": 0
+      },
+      "trace": []
+    },
+    {
+      "name": "IMG-Node-1x1",
+      "status": "Fail",
+      "observed": {
+        "input": 267,
+        "providerCalled": true,
+        "outgoing": 267,
+        "unchanged": false,
+        "tagInInput": false,
+        "tagInRequest": false,
+        "status": "unavailable",
+        "readings": 0
+      },
+      "trace": [
+        [
+          "thue",
+          "POST",
+          "files",
+          201
+        ],
+        [
+          "thue",
+          "POST",
+          "meter/submissions",
+          202
+        ],
+        [
+          "chu",
+          "GET",
+          "meter/submissions/meter_sub_b90699a1680b4d3f85/automatic?fileId=file_106cef9e81aa499eb2",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "IMG-Worker-1x1",
+      "status": "Fail",
+      "observed": {
+        "input": 267,
+        "providerCalled": true,
+        "outgoing": 267,
+        "unchanged": true,
+        "tagInInput": false,
+        "tagInRequest": false,
+        "status": "needs_review",
+        "tenant": 403,
+        "other": 404,
+        "readings": 0
+      },
+      "trace": []
+    }
+  ]
+}

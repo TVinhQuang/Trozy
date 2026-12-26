@@ -187,6 +187,8 @@ input, textarea { caret-color: var(--focus); }
 .page-header p { margin-top: 7px; max-width: 70ch; font-size: .875rem; color: var(--muted); }
 .header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .app-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 34px 84px; color: var(--muted); font-size: .6875rem; }
+/* Keep the footer out of the first paint until the lazy page has its real height. */
+.main-content:has(> .page-loading) + .app-footer { visibility: hidden; }
 .mobile-menu, .sidebar-close, .sidebar-overlay { display: none; }
 .sidebar-compact { --sidebar-width: 80px; }
 .sidebar-compact .sidebar-brand { padding: 24px 20px; }

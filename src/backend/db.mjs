@@ -36,7 +36,6 @@ export function openStore(path='data/trozy.sqlite') {
     CREATE UNIQUE INDEX IF NOT EXISTS rooms_code_unique ON records(owner_id,property_id,lower(json_extract(data,'$.code'))) WHERE collection='rooms';
 
     CREATE UNIQUE INDEX IF NOT EXISTS reading_period_unique ON records(owner_id,json_extract(data,'$.roomId'),json_extract(data,'$.period')) WHERE collection='readings';
-    CREATE UNIQUE INDEX IF NOT EXISTS meter_profile_unique ON records(owner_id,json_extract(data,'$.roomId'),json_extract(data,'$.utility')) WHERE collection='meterProfiles';
     CREATE UNIQUE INDEX IF NOT EXISTS meter_code_unique ON records(owner_id,property_id,lower(json_extract(data,'$.code'))) WHERE collection='meters';
     CREATE UNIQUE INDEX IF NOT EXISTS settings_property_unique ON records(owner_id,property_id) WHERE collection='settings';
     CREATE TABLE IF NOT EXISTS files(id TEXT PRIMARY KEY,owner_id TEXT NOT NULL REFERENCES users(id),uploader_id TEXT NOT NULL REFERENCES users(id),property_id TEXT,tenant_id TEXT,name TEXT NOT NULL,type TEXT NOT NULL,bytes BLOB NOT NULL,created_at TEXT NOT NULL);

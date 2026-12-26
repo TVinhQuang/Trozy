@@ -38,7 +38,7 @@ for(const kind of ['valid','replay','old','invalid','pending']){
     if(kind==='invalid')return verify('not-a-link',400);
     if(kind==='old'){await call('auth/resend-registration',{email:profile.email},null);await verify(old,400);}
     await verify(token());
-    if(kind==='replay')assert.equal((await verify(old)).ok,true);
+    if(kind==='replay')assert.match((await verify(old,409)).error,/đã được xác thực/);
     await call('auth/me',undefined,null,401);
     assert.equal((await call('auth/login',profile,null)).user.role,'tenant');
   });

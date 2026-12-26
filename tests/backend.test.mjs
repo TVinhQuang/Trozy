@@ -502,7 +502,8 @@ test('invite linking, local mail tokens, reset invalidation and origin protectio
   const verification=store.db.prepare('SELECT token FROM mail_outbox WHERE email=? AND kind=?').get('ha.demo@example.com','verify');
   assert.equal((await request('/api/auth/verify-email',post(null,{token:verification.token}))).status,200);
   const replay=await request('/api/auth/verify-email',post(null,{token:verification.token}));
-  assert.equal(replay.status,200);
+  assert.equal(replay.status,409);
+  assert.match(replay.body.error,/đã được xác thực/);
   assert.equal(replay.cookie,undefined);
   assert.equal(store.get('tenants','tenant_02').userId,registered.body.user.id);
   const forgot=await request('/api/auth/forgot-password',post(null,{email:'ha.demo@example.com'}));assert.equal(forgot.status,200);assert(!JSON.stringify(forgot.body).includes('"token"'));
@@ -732,12 +733,13 @@ test('M10 deposit settlement requires cleared invoices, tenant agreement and pay
   assert.equal(settlement.body.excessAmount,100000);
   const bill=store.get('invoices',settlement.body.excessInvoiceId);
   assert.equal(bill.status,'draft');assert.equal(bill.total,100000);
-  const respond=decision=>action('deposit-settlement-respond',{id:settlement.body.id,decision,note:'Kiểm tra lại chi phí'},tenant);
+  const respond=(decision,expectedVersion)=>action('deposit-settlement-respond',{id:settlement.body.id,decision,expectedVersion,note:'Kiểm tra lại chi phí'},tenant);
   await respond('dispute');
   const revised=await action('deposit-settlement-revise',{id:settlement.body.id,deductions:[{...settlement.body.deductions[0],amount:3700000}]});
   assert.equal(revised.status,200,revised.body.error);assert.equal(revised.body.excessInvoiceId,bill.id);
-  await respond('accept');
-  const finish=()=>action('deposit-settlement-refund',{id:settlement.body.id});
+  assert.equal((await respond('accept',settlement.body.reviewVersion)).status,409);
+  assert.equal((await respond('accept',revised.body.reviewVersion)).status,200);
+  const finish=()=>action('deposit-settlement-refund',{id:settlement.body.id,expectedVersion:revised.body.reviewVersion});
   assert.equal((await finish()).status,409);
   const issued=await action('invoice-issue',{id:bill.id});
   assert.equal(issued.status,200,issued.body.error);assert.equal(issued.body.total,200000);

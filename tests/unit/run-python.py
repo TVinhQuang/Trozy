@@ -50,30 +50,12 @@ def main():
     cov = coverage.Coverage(branch=True, source=[str(ROOT / 'src/ai')], data_file=None, config_file=False)
     cov.start()
     suite = unittest.TestSuite()
-    sources = [ROOT / 'tests' / (name + '.test.py') for name in
-               ('meter-layout', 'meter-paddle', 'meter-automatic', 'meter-reader-production')]
-    sources.append(ROOT / 'tests/unit/ocr_inputs.py')
-    sources.append(ROOT / 'tests/unit/meter_pipeline.py')
-    # These geometry contracts also apply to the implementations used by the
-    # production worker. The standalone trial commands retain their own target.
-    production_targets = {
-        'meter-trial-wheel.test.py': ('reader', 'meter_wheels'),
-        'meter-trial-row.test.py': ('row_geometry', 'meter_row_geometry'),
-        'meter-trial-yolo.test.py': ('yolo', 'meter_geometry'),
-    }
     sys.path.insert(0, str(ROOT / 'src/ai'))
-    sources.extend(ROOT / 'tests' / filename for filename in production_targets)
-    for filename in sources:
-        name = filename.name.split('.')[0].replace('-', '_')
-        if filename.name in production_targets:
-            name = name.replace('trial', 'production')
-        spec = importlib.util.spec_from_file_location(name, filename)
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        if filename.name in production_targets:
-            subject, target = production_targets[filename.name]
-            setattr(module, subject, importlib.import_module(target))
-        suite.addTests(unittest.defaultTestLoader.loadTestsFromModule(module))
+    filename = ROOT / 'tests/unit/ocr_inputs.py'
+    spec = importlib.util.spec_from_file_location('ocr_inputs', filename)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    suite.addTests(unittest.defaultTestLoader.loadTestsFromModule(module))
     result = unittest.TextTestRunner(resultclass=RecordedResult).run(suite)
     cov.stop()
     summary_path = reports / 'python.json'
@@ -94,7 +76,9 @@ def main():
     print(f'Python OCR: statements {statements:.2f}%, branches {branches:.2f}%, functions {hit_functions}/{len(functions)}')
     if statements < 80:
         print('Python statement coverage is below the PA5 target (80%).')
-    return int(not result.wasSuccessful() or not result.testsRun or statements < 80)
+    if branches < 80:
+        print('Python branch coverage is below the project target (80%).')
+    return int(not result.wasSuccessful() or not result.testsRun or statements < 80 or branches < 80)
 
 
 if __name__ == '__main__':

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Building2, ChevronDown, DoorOpen, LoaderCircle, MessageSquare, ReceiptText, ShieldCheck, UserRound } from 'lucide-react';
 import { Brand } from './brand-logo';
-import { api } from './api';
+import { api, ApiError } from './api';
 import { InstallHelp } from './install-help';
 import { Field } from './ui';
 
@@ -60,7 +60,13 @@ export function Auth({onAuthenticated,onLoginFocus}:{onAuthenticated:()=>Promise
         :'Email đã được xác thực. Bạn có thể đăng nhập.');
     setMode('login');await onAuthenticated();
    }
-  }catch(reason){setError((reason as Error).message);}finally{setBusy(false);}
+  }catch(reason){
+   if(mode==='verify' && reason instanceof ApiError && reason.status===409){
+    history.replaceState(null,'',location.pathname);
+    setMessage(reason.message);
+    setMode('login');
+   }else setError((reason as Error).message);
+  }finally{setBusy(false);}
  }
  function changeMode(next:string){
    if(busy)return;

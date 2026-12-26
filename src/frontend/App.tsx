@@ -206,7 +206,7 @@ export default function App({initial}:{initial?:Promise<Bootstrap>}={}){
           : formerTenant ? <section className="card"><div className="card-body stack"><h1>Lịch sử thuê phòng</h1><p>Bạn đã trả phòng. Bạn vẫn có thể tra cứu chứng từ của kỳ thuê đã kết thúc.</p><div className="form-actions"><button className="btn btn-primary" onClick={()=>navigate('invoices')}>Xem hóa đơn</button><button className="btn" onClick={()=>navigate('documents')}>Xem tài liệu</button></div></div></section>
           : !user.tenantId ? <div className="page-stack"><h1>Liên kết phòng đang thuê</h1><p>Nhập mã mời do chủ trọ cung cấp để liên kết tài khoản với phòng của bạn.</p><TenantLinkAccount/></div>
           : <section className="card"><div className="card-body stack"><h1>Chưa có phòng đang thuê</h1><p>Tài khoản đã liên kết hồ sơ. Bạn có thể xem thông tin chủ trọ đã ghi trước khi nhận phòng.</p><div><button className="btn" onClick={()=>navigate('profile')}>Xem hồ sơ thuê của tôi</button></div></div></section>
-        ) : <Suspense fallback={<p role="status">Đang mở trang…</p>}>
+        ) : <Suspense fallback={<p className="page-loading" role="status">Đang mở trang…</p>}>
           <Fragment key={`${safePage}-${propertyId}-${target?.visit||0}`}>
           {safePage==='dashboard'?<Dashboard/>:safePage==='assistant'?<AssistantPage returnQuestion={target?.question}/>:
            ['properties','tenants','contracts','services','deposits','transactions','handovers','vehicles','amenities'].includes(safePage)?<TenancyPages page={safePage}/>:

@@ -197,7 +197,7 @@ export async function authRoute(env,request,path,input,user,json) {
       WHERE token_hash=? AND expires_at>? AND kind IN ('verify','change-email')`,digest,Date.now()).first();
     if(!row){
       const completed=await statement(env,`SELECT 1 FROM auth_tokens t JOIN users u ON u.id=t.user_id WHERE t.token_hash=? AND t.kind='verified-receipt' AND t.expires_at>? AND u.verified=1 AND t.target_email=u.email`,digest,Date.now()).first();
-      if(completed)return json({ok:true,message:'Email đã được xác thực. Bạn có thể đăng nhập.'});
+      if(completed)fail(409,'Liên kết đã được sử dụng. Email đã được xác thực. Bạn có thể đăng nhập.');
     }
     if(!row||row.target_email!==(row.kind==='verify'?row.email:row.pending_email)) fail(400,'Liên kết không hợp lệ hoặc đã hết hạn.');
     const result=await env.DB.batch([

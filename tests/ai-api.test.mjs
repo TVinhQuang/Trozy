@@ -40,7 +40,7 @@ test('AI endpoints require authentication and advertise only implemented local c
  assert.equal((await anonymous('/extensions/B04',post({description:'Máy lạnh đang chảy nước liên tục.'}))).status,401);
  for(const request of [owner,tenant]){
   const bootstrap=await request('/bootstrap');
-  assert.deepEqual(bootstrap.body.capabilities,{B01:true,B02:true,B03:false,B04:true,B05:false});
+  assert.deepEqual(bootstrap.body.capabilities,{B01:true,B02:true,B03:false,B04:true,B05:false,meterReader:false});
  }
  const status=await owner('/ai/status');assert.equal(status.status,200);assert.equal(status.body.provider,'gemini');assert.equal(status.body.ocr,undefined);assert.equal(status.body.vision,undefined);
  assert.deepEqual(status.body.features,{B01:true,B02:true,B03:false,B04:true,B05:false});

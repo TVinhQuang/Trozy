@@ -61,10 +61,16 @@ def main(started_at):
              metric(py_cov['covered_branches'], py_cov['num_branches']),
              metric(py['functionsHit'], py['functionsTotal'])]
     lines.append('| Python trong src/ai | ' + ' | '.join(cells) + ' |')
-    lines += ['', 'Ngưỡng câu lệnh 80% áp dụng cho toàn bộ JS/TS và riêng cho Python. Hai dòng phân tách frontend dùng để theo dõi. Python đếm hàm có dòng thân hàm được thực thi.',
+    lines += ['', 'Ngưỡng câu lệnh 80% áp dụng cho toàn bộ JS/TS và riêng cho Python. Mục tiêu bổ sung cho nhánh JS/TS và nhánh Python là 80%. Hai dòng phân tách frontend dùng để theo dõi. Python đếm hàm có dòng thân hàm được thực thi.',
               '', '## Ca cần kiểm tra lại', '']
     if js['statements']['covered'] < 0.8 * js['statements']['total']:
         lines.append(f"JavaScript/TypeScript chưa đạt ngưỡng câu lệnh 80% ({js['statements']['pct']:.2f}%).")
+        lines.append('')
+    if js['branches']['covered'] < 0.8 * js['branches']['total']:
+        lines.append(f"JavaScript/TypeScript chưa đạt mục tiêu 80% nhánh ({js['branches']['pct']:.2f}%).")
+        lines.append('')
+    if py_cov['covered_branches'] < 0.8 * py_cov['num_branches']:
+        lines.append('Python chưa đạt mục tiêu 80% nhánh (' + metric(py_cov['covered_branches'], py_cov['num_branches']) + ').')
         lines.append('')
     if py_cov['covered_lines'] < 0.8 * py_cov['num_statements']:
         lines.append('Python chưa đạt ngưỡng câu lệnh 80% (' + metric(py_cov['covered_lines'], py_cov['num_statements']) + ').')

@@ -45,8 +45,8 @@ test('F02 · locked readings reject overrides, including stale drafts and direct
   }
   const draft=act('invoice-draft',billing);
   act('reading-unlock',{id:'m1',reason});
-  updateRecord(store,owner,'readings','m1',{electricNew:1532});
-  act('reading-finalize',{id:'m1',confirmAnomaly:true});
+  const changed=updateRecord(store,owner,'readings','m1',{electricNew:1532});
+  act('reading-finalize',{id:'m1',expectedVersion:changed.reviewVersion,confirmAnomaly:true});
   assert.throws(()=>act('invoice-issue',{id:draft.id}),/chỉ số.*chốt/i);
   const update={id:draft.id,electricNew:1532};
   const p=act('invoice-preview',update);
@@ -120,4 +120,53 @@ test('F05 · closed tenancy blocks ordinary debt and only accepts an explicit, u
   act('payment-record',{invoiceId:rec.id,amount:rec.total,method:'cash'});
   assert.equal(store.get('invoices',rec.id).paid,rec.total);
   assert.equal(store.get('contracts','c1').status,'ended');
+});
+
+// The consent belongs to the exact proposal shown in this window.
+test('UC41 · a stale acceptance or refund cannot apply to the revised proposal',()=>{
+ const {act,end}=setup();end();
+ act('invoice-issue',{...final,rent:0,adjustment:-370000});
+ const first=act('deposit-settlement-create',{contractId:'c1',deductions:[]});
+ const accept=version=>act('deposit-settlement-respond',{id:first.id,decision:'accept',expectedVersion:version},renter);
+ act('deposit-settlement-respond',{id:first.id,decision:'dispute',note:reason},renter);
+ const next=act('deposit-settlement-revise',{id:first.id,deductions:[]});
+ assert.throws(()=>accept(first.reviewVersion??0),e=>e.status===409);
+ assert.throws(()=>accept(undefined),e=>e.status===409);
+ accept(next.reviewVersion);
+ assert.throws(()=>act('deposit-settlement-refund',{id:first.id,expectedVersion:0}),e=>e.status===409);
+ assert.equal(act('deposit-settlement-refund',{id:first.id,expectedVersion:next.reviewVersion}).status,'refunded');
+});
+test('UC27 · an anomaly acknowledgement never finalizes a different draft',()=>{
+ const {act,store}=setup();
+ const draft=act('reading-unlock',{id:'m1',reason});
+ const changed=updateRecord(store,owner,'readings','m1',{electricNew:1532});
+ const confirm=expectedVersion=>act('reading-finalize',{id:'m1',expectedVersion,confirmAnomaly:true});
+ assert.throws(()=>confirm(draft.reviewVersion??0),e=>e.status===409);
+ assert.equal(store.get('readings','m1').confirmed,false);
+ assert.equal(confirm(changed.reviewVersion).electricNew,1532);
+});
+test('UC39/52 · unresolved report blocks cancellation and closure even with legacy cancelled bills',()=>{
+ const {act,store,end}=setup();
+ const monthly=act('invoice-issue',billing);
+ const report=act('payment-report-transfer',{invoiceId:monthly.id},renter);
+ assert.throws(()=>act('invoice-cancel',{id:monthly.id,reason}),e=>e.status===409);
+ revise(store,'invoices',monthly.id,{status:'cancelled'});
+ end();act('invoice-issue',{...final,rent:0,adjustment:-370000});
+ const settle=()=>act('deposit-settlement-create',{contractId:'c1',deductions:[]});
+ assert.throws(settle,/đối soát/);
+ act('payment-reject-transfer',{id:report.id,reason});
+ assert.equal(settle().status,'pending_tenant');
+});
+test('UC41/51 · each confirmed damage needs an allocation or a documented waiver',()=>{
+ const {act,store,end}=setup();end();
+ const h=store.list('handovers',owner.id).find(h=>h.type==='move_out');
+ const damage={label:'Cửa sổ',damageId:'d-window',amount:270000,reason};
+ revise(store,'handovers',h.id,{damages:[damage]});
+ act('invoice-issue',{...final,rent:0,adjustment:-370000});
+ const create=deductions=>act('deposit-settlement-create',{contractId:'c1',deductions});
+ assert.throws(()=>create([]),e=>e.status===409);
+ assert.throws(()=>create([{...damage,amount:0}]),/miễn/i);
+ const plan=create([{...damage,amount:0,waiverReason:'Chủ trọ đồng ý miễn do hao mòn'}]);
+ assert.equal(plan.deductions[0].waiverReason,'Chủ trọ đồng ý miễn do hao mòn');
+ assert.equal(plan.deductionTotal,0);
 });

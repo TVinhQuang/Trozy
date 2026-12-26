@@ -2,7 +2,7 @@
 
 Bảng này đối chiếu bản làm việc trên máy với 23 module và 73 use case của PA3 v2. PA1 và PA2 cung cấp mục tiêu và các luồng ban đầu. Khi tài liệu khác nhau, dùng sửa đổi PA3 v2 và quyết định sau PA3 của nhóm. Cột cuối dẫn tới nơi có thể kiểm tra hành vi. Các điều kiện triển khai và phạm vi nghiên cứu tùy chọn được ghi ở cuối bảng.
 
-**Căn cứ:** [Vision PA1](../../pa/PA1/Vision_Document%20%281.0%29.docx) · [Vision PA2](../../pa/PA2/Team11_Trozy_Vision_PA2_Version_2.0_Polished.docx) · [Đặc tả PA2 đã lưu trên GitHub](../../pa/PA2/TROZY_Use-case_Model_and_Specification_EN%20Q.docx) · [Đặc tả PA3 đã lưu trên GitHub](../../pa/PA3/Use%20case%20model%2C%20specifications.pdf) · [Chi tiết thay đổi trong bản PA3 v2 đã đối chiếu](../../pa/PA3/Changes.md) · [Chức năng chi tiết của web](Ch%E1%BB%A9c%20n%C4%83ng%20chi%20ti%E1%BA%BFt%20c%E1%BB%A7a%20web.docx).
+**Căn cứ:** [Vision PA1](../../pa/PA1/Vision_Document%20%281.0%29.docx) · [Vision PA2](../../pa/PA2/Team11_Trozy_Vision_PA2_Version_2.0_Polished.docx) · [Đặc tả PA2](../../pa/PA2/TROZY_Use-case_Model_and_Specification_EN.docx) · [Đặc tả PA3](../../pa/PA3/Use%20case%20model%2C%20specifications%20%28PA3%29.docx) · [Thay đổi PA3](../../pa/PA3/Changes.md) · [Chức năng chi tiết của web](Ch%E1%BB%A9c%20n%C4%83ng%20chi%20ti%E1%BA%BFt%20c%E1%BB%A7a%20web.docx).
 
 | Module | Use case | Luồng và ràng buộc đã đối chiếu | Mã hoặc kiểm thử |
 | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ Bảng này đối chiếu bản làm việc trên máy với 23 module và 73 u
 
 ### Kiểm chứng
 
-Ngày 09/12/2026, sổ PA5 của nhóm có 451 ca riêng cho 72 UC phát hành. Đã bổ sung luồng ngừng gửi xe theo kỳ (UC60), giá và số lượng dịch vụ người thuê nhìn thấy (UC31), ghi chú và điều chỉnh khoản chưa phát hành (UC30/32), cùng cách chọn cấu hình điện nước theo kỳ (UC26/29/32). Các bước tái hiện, dữ liệu bàn giao và điều kiện nghiệm thu nằm trong [hướng dẫn nhóm](../test/PA5-KIEM-THU-NHOM.md).
+Ngày 09/12/2026, sổ PA5 của nhóm có 451 ca riêng cho 72 UC phát hành. Đã bổ sung luồng ngừng gửi xe theo kỳ (UC60), giá và số lượng dịch vụ người thuê nhìn thấy (UC31), ghi chú và điều chỉnh khoản chưa phát hành (UC30/32), cùng cách chọn cấu hình điện nước theo kỳ (UC26/29/32). [Kết quả 09/12](../test/PA5-KET-QUA-20261209.md) được lưu riêng. Từ 25/12, nhóm dùng [phiếu thử theo từng người](../../pa/PA5/Thu-tay/README.md).
 
 Bộ kiểm thử trên máy sau khi tích hợp UC67 đạt 272/272 ca. Bảy ca UC67 kiểm tra quy tắc từng trường, giới hạn quyền truy cập, thay đổi sau khi xem trước, hoàn tác và thao tác xác nhận trên giao diện.
 

@@ -3,6 +3,7 @@ import {createGeminiClient, defaultClient, GeminiError} from './gemini.mjs';
 function provider(client, env) {
   const enabled = () => !['0','false'].includes(String(env.TROZY_AI_ENABLED).toLowerCase());
   return {
+    geminiVisionMeter: client.geminiVisionMeter,
     getStatus() {
       const status = client.getStatus();
       return enabled() ? status : {...status, available:false, modelInstalled:false, message:'Gemini đã được tắt trong cấu hình máy chủ.'};

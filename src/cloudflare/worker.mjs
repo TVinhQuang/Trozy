@@ -6,6 +6,9 @@ import {tenantUpdatesParams,tenantUpdatesQuery,tenantUpdatesResult} from '../bac
 import {readContractConfirmation} from '../backend/contract-confirmation.mjs';
 import {applyDueTransfers,occupancyAction} from '../backend/occupancy.mjs';
 import {meterWorkflow} from '../backend/meter-workflow.mjs';
+import {geminiVisionEnabled} from '../ai/gemini.mjs';
+import {visionStatus} from '../backend/meter-vision.mjs';
+import {automaticView,readNewPhotos,readPhoto,reviewProposal} from './meter-vision.mjs';
 import {accessLogQuery} from '../backend/access-log.mjs';
 import {classifyMaintenance} from '../ai/maintenance-engine.mjs';
 import {workerGemini} from '../ai/llm.mjs';
@@ -18,8 +21,7 @@ import {authRoute,limit,processLandlordSignups,sessionUser} from './auth.mjs';
 import {openOwnerStore} from './store.mjs';
 import {cleanInterruptedUploads,downloadFile,uploadFile} from './files.mjs';
 
-const capabilities={B01:true,B02:true,B03:false,B04:true,B05:false,meterReader:false,browserPdf:true,binaryUpload:true};
-const manual='Bản cloud dùng ảnh gốc để chủ trọ đối chiếu và nhập chỉ số thủ công.';
+const capabilities={B01:true,B02:true,B04:true,B05:false,browserPdf:true,binaryUpload:true};
 const json=(value,status=200,headers={})=>Response.json(value,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...headers}});
 
 async function readBytes(request,maxBytes) {
@@ -98,12 +100,13 @@ async function api(request,env,url,path,ctx) {
   const bootstrapTenant=path==='/bootstrap' && method==='GET' && user.role==='tenant'
     ?tenantUpdatesResult(user,(await env.DB.prepare(tenantUpdatesQuery).bind(...tenantUpdatesParams(user)).all()).results)
     :null;
-  let store=await openOwnerStore(env,user,{includeFiles:!['GET','HEAD'].includes(method)&&path!=='/files',tenantBootstrap:!!bootstrapTenant});
-  let result,status=200; const extra=[];
+  const meterEnabled=geminiVisionEnabled(env);
+  let store=await openOwnerStore(env,user,{includeFiles:method==='GET'?path.endsWith('/automatic'):method!=='HEAD'&&path!=='/files',tenantBootstrap:!!bootstrapTenant});
+  let result,status=200,newPhotos; const extra=[];
   const post=method==='POST';
   if(path==='/bootstrap'&&method==='GET'){
     applyDueTransfers(store,user); generateReminders(store,user);syncUtilityNotifications(store,user);
-    result={user:safeUser(user),data:dataFor(store,user,{invoiceSummaries:request.headers.get('X-Trozy-Invoices')==='summary'}),capabilities,
+    result={user:safeUser(user),data:dataFor(store,user,{invoiceSummaries:request.headers.get('X-Trozy-Invoices')==='summary'}),capabilities:{...capabilities,B03:meterEnabled,meterReader:meterEnabled},
       ...bootstrapTenant};
   } else if(path==='/files'&&post) {
     await limit(env,'files:'+user.id,30);
@@ -111,8 +114,11 @@ async function api(request,env,url,path,ctx) {
   } else if(/^\/files\/[^/]+$/.test(path)&&method==='GET') {
     return downloadFile(env,store,user,path.slice(7),url.searchParams.get('inline')==='1');
   } else if(path.startsWith('/meter/')) {
-    const workflow=meterWorkflow(store,{validateReaderProposalForReview(_store,_user,_row,body){
-      if(body.proposalId!==undefined) fail(409,'Đề xuất OCR không khả dụng trên bản cloud.');return null;
+    const workflow=meterWorkflow(store,{validateReaderProposalForReview:reviewProposal,onCreated(row){
+      if(!meterEnabled||!ctx?.waitUntil)return;
+      const started=Date.now();
+      store.put('meterSubmissions',{...row,photos:row.photos.map(photo=>({...photo,visionStarted:started}))});
+      newPhotos={row,started};
     }});
     const parts=path.split('/'), key=parts[3],action=parts[4];
     if(path==='/meter/submissions'&&method==='GET') result={records:dataFor(store,user).meterSubmissions};
@@ -123,15 +129,18 @@ async function api(request,env,url,path,ctx) {
     }else if(parts[2]==='submissions'&&key&&action==='review'&&post) result=workflow.review(user,key,input);
     else if(path==='/meter/reader/status'&&method==='GET'){
       if(user.role!=='landlord') fail(403,'Chỉ chủ trọ đọc công tơ.');
-      result={available:false,locatorAvailable:false,message:manual,reason:manual};
-    }else if(parts[2]==='submissions'&&key&&['image','automatic'].includes(action)&&method==='GET'){
-      if(user.role!=='landlord') fail(403,'Chỉ chủ trọ đối chiếu ảnh.');
-      const row=getRecord(store,user,'meterSubmissions',key);
-      const file=parts[5]||url.searchParams.get('fileId')||row.selectedFileId;
-      if(!row.photos.some(p=>p.fileId===file)) fail(404,'Ảnh không thuộc bộ gửi.');
-      if(action==='image') return downloadFile(env,store,user,file,true);
-      result={status:'unavailable',proposal:null,profile:null,fileId:file,submissionVersion:row.version,reason:manual};
-    }else fail(503,manual);
+      const utility=url.searchParams.get('utility');
+      if(utility&&!['electric','water'].includes(utility))fail(400,'Loại công tơ không hợp lệ.');
+      result=visionStatus(meterEnabled);
+    }else if(parts[2]==='submissions'&&key&&action==='automatic'&&method==='GET'&&parts.length===5){
+      result=automaticView(store,user,key,url.searchParams.get('fileId'));
+    }else if(parts[2]==='submissions'&&key&&action==='automatic'&&parts[5]==='retry'&&parts.length===6&&post){
+      if(user.role!=='landlord')fail(403,'Chỉ chủ trọ được yêu cầu đọc lại.');
+      if(!input||typeof input.fileId!=='string'||Object.keys(input).some(k=>!['fileId','version'].includes(k)))fail(400,'Chọn ảnh và phiên bản hợp lệ.');
+      await limit(env,'meter-retry:'+user.id,12);
+      await readPhoto(env,user,key,input.fileId,input.version);
+      return json(automaticView(await openOwnerStore(env,user),user,key,input.fileId),202);
+    }else fail(404,'Không tìm thấy chức năng công tơ.');
   } else if(path.startsWith('/occupancy/')&&post){
     result=occupancyAction(store,user,path.slice(11),input);
   } else if(path==='/import/preview'&&post) result=previewImport(store,user,input);
@@ -276,6 +285,7 @@ async function api(request,env,url,path,ctx) {
   }
   // A bootstrap can commit due transfers or reminders. Use the committed snapshot's token.
   if(path==='/bootstrap'&&method==='GET'&&user.role==='landlord')result.revision=hashToken(user.id+':'+store.version);
+  if(newPhotos)ctx.waitUntil(readNewPhotos(env,user,newPhotos.row,newPhotos.started));
   if(status===202&&result?.jobId&&result.status==='queued'&&ctx?.waitUntil)ctx.waitUntil(processExports(env,user));
   return json(result,status);
 }

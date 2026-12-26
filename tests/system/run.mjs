@@ -14,12 +14,12 @@ const dir=archive?projectDirectory('tmp/pa-audit15'):verifyOnly?projectDirectory
 assert.ok(dir);
 const env={...process.env,SMTP_HOST:'',SMTP_USER:'',SMTP_PASS:'',SMTP_FROM:'',
   TROZY_AI_ENABLED:'false',GEMINI_API_KEY:'',GEMINI_API_KEYS:'',TROZY_AI_AUTO_START:'false',
-  TROZY_METER_READER_ENABLED:'false',TROZY_METER_AUTOMATIC_ENABLED:'false',TROZY_METER_VISION_FALLBACK:'false',
+  TROZY_METER_VISION_ENABLED:'off',
   TROZY_QA_DIST:join(dir,'mapped'),TROZY_SYSTEM_DIR:dir,TROZY_ENGINE:'chrome',
   PLAYWRIGHT_BROWSERS_PATH:projectDirectory('.cache/playwright'),PYTHONUTF8:'1',PYTHONDONTWRITEBYTECODE:'1'};
 const json=name=>JSON.parse(readFileSync(join(dir,name+'.json'),'utf8'));
 const extras=['extra','paper2','exit','baseline','race'];
-const suites=['interface','journeys','workspace','settlements','navigation','recovery','billing-integrity'];
+const suites=['interface','journeys','workspace','settlements','navigation','recovery','pa5-followup','billing-integrity'];
 const webkit=process.argv.includes('--webkit');
 function launch(exe,args,overrides={},label){
   const run=spawnSync(exe,args,{env:{...env,...overrides},windowsHide:true,encoding:'utf8',stdio:label?'pipe':'inherit'});
@@ -57,6 +57,8 @@ function prepare(){
     ["bankName:'QA Vietcombank',bankBin:'970436'","bankName:'Vietcombank'"],
     ["reference.replaceAll('-','').includes('202610')","reference.includes('thang 10 2026 Tro An Nhien P101')"],
   ]);
+  // Validate the consumed-token conflict and the completion message on the private replay copy.
+  adapt('extra',[["save('02.05 02.07',again.s===200&&again.v.ok&&!again.c&&users().length===1&&users()[0].verified===1,[again.s,again.v.ok,!!again.c,users().length]);","save('02.05 02.07',again.s===409&&/đã được xác thực/.test(again.v.error)&&!again.c&&users().length===1&&users()[0].verified===1,[again.s,again.v.error,!!again.c,users().length]);"]]);
   adapt('operations',[["raw(owner,key,'DELETE',{})","raw(owner,key,'DELETE',{expectedVersion:updated.version})"]]);
   adapt('replay',[["if(['operations','stay'","if(['billing','operations','stay'"]]);
   // The archived booking is on 18 Dec at 10:00. Replay before its slot.

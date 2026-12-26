@@ -372,17 +372,12 @@ describe.each(['Node', 'Worker'])('Các luồng qua bộ xử lý yêu cầu %s'
     cookie = landlord;
     expect((await call('/meter/submissions')).records.map(s => s.id)).toContain(sent.id);
     const before = (await call('/meter/updates')).revision;
-    const photo = await apiRequest(app,path+'/image/'+upload.id,{cookie});
+    const photo = await apiRequest(app,'/files/'+upload.id+'?inline=1',{cookie});
     expect(photo.status).toBe(200);
     expect(photo.headers.get('content-type')).toBe('image/png');
-    if (runtime === 'Node') {
-      const layout = {roomId,utility:'water',digits:6,decimals:1,meterType:'mechanical',confirmed:true};
-      expect((await call('/meter/profile','PUT',layout)).profile.version).toBe(1);
-      expect((await call('/meter/profile?roomId='+roomId+'&utility=water')).profile.decimals).toBe(1);
-      await call(path+'/locate','POST',{fileId:upload.id,version:1},503);
-    } else {
-      expect((await call(path+'/automatic?fileId='+upload.id)).proposal).toBeNull();
-    }
+    const automatic=await call(path+'/automatic?fileId='+upload.id);
+    expect(automatic).toMatchObject({status:'unavailable',proposal:null,fileId:upload.id});
+    expect((await call('/meter/reader/status?utility=water')).available).toBe(false);
     const {submission,reading} = await call(path+'/review','POST',{version:1,decision:'approve',selectedFileId:upload.id,
       value:30,imageChecked:true,note});
     expect(submission).toMatchObject({verificationSource:'manual',status:'approved',version:2});
@@ -399,7 +394,7 @@ describe.each(['Node', 'Worker'])('Các luồng qua bộ xử lý yêu cầu %s'
     const blurred = await sharp(bytes).blur(8).png().toBuffer();
     const upload = image => call('/files','POST',{roomId,name:'cong-to.png',type:'image/png',purpose:'meter',data:image.toString('base64')},201);
     const create = async fileId => call('/meter/owner-evidence','POST',{roomId,utility:'electric',period,
-      photos:[{fileId,guideBox:{left:.1,top:.2,width:.7,height:.4}}]},201);
+      photos:[{fileId}]},201);
     const review = (id,change) => call('/meter/submissions/'+id+'/review','POST',{version:1,note,...change});
     const first = await create((await upload(blurred)).id);
     const rejected = await review(first.id,{decision:'reject',note:'Ảnh mờ, cần chụp lại mặt công tơ.'});

@@ -1,34 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { imageLayoutEvidence } from '../../src/shared/meter-layout-evidence.mjs';
 import { isSupportedRasterFormat, rasterMimeFromBytes } from '../../src/shared/raster-image.mjs';
 import { canReadFile, prepareUpload } from '../../src/backend/files.mjs';
 import { cleanInterruptedUploads } from '../../src/cloudflare/files.mjs';
-import { ready } from '../fixtures/meter-readout.mjs';
 import { openTestD1 } from '../fixtures/cloudflare-d1.mjs';
 import { fixture, owner, renter, scope } from './fixture.mjs';
 
 describe('Bằng chứng ảnh và quyền mở tệp', () => {
-  const meter = ready({mode:'auto',utility:'electric'});
-  const printed = {...meter.layoutEvidence,method:'printed-decimal',cells:[],separatorTexts:['13010.4','13 010.4']};
-  const observations = [{text:'13010.4'},{text:'13 010.4'},{text:'1301.04'}];
-  function checkPrinted(evidence, indices) {
-    return imageLayoutEvidence(evidence,meter.config,meter.reading,'electric',{observations,selectedObservationIndices:indices});
-  }
-  it('Dấu thập phân in trên mặt số cần hai quan sát độc lập cùng giá trị và vị trí', () => {
-    expect(checkPrinted(printed,[0,1])).toEqual(printed);
-    expect(checkPrinted(printed,[1,1])).toBeNull();
-    expect(checkPrinted(printed,[0,2])).toBeNull();
-    expect(checkPrinted({...printed,separatorTexts:['1301.04','1301.04']},[0,2])).toBeNull();
-    expect(checkPrinted({...printed,method:'unknown'},[0,1])).toBeNull();
-  });
-  it('Ô số màu đỏ chỉ xác định phần thập phân khi phần nguyên đủ rõ', () => {
-    const evidence = structuredClone(meter.layoutEvidence);
-    expect(checkPrinted(evidence,[])).toEqual(evidence);
-    evidence.cells[0].redShare = .05;
-    expect(checkPrinted(evidence,[])).toBeNull();
-    evidence.cells[0].index = 1;
-    expect(checkPrinted(evidence,[])).toBeNull();
-  });
   it.each(['VP8 ','VP8L','VP8X'])('Nhận dạng WebP %s trong một đoạn bộ đệm dù tên tệp có đuôi JPG', header => {
     const bytes = Uint8Array.from(Buffer.from('prefixRIFF0000WEBP'+header+'tail')).subarray(6,22);
     expect(rasterMimeFromBytes(bytes)).toBe('image/webp');

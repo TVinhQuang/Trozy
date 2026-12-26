@@ -1,0 +1,423 @@
+{
+  "runtime": "v24.19.0",
+  "engine": "chrome",
+  "version": "159.0.8154.113",
+  "layouts": [
+    {
+      "where": "deposits-before",
+      "width": 390,
+      "overflow": 0,
+      "modalOverflow": 0
+    },
+    {
+      "where": "reading-before",
+      "width": 1366,
+      "overflow": 0,
+      "modalOverflow": 0
+    },
+    {
+      "where": "correction",
+      "width": 1366,
+      "overflow": 0,
+      "modalOverflow": 0
+    },
+    {
+      "where": "tenant-invoice",
+      "width": 390,
+      "overflow": 0,
+      "modalOverflow": 0
+    },
+    {
+      "where": "upload-điện",
+      "width": 320,
+      "overflow": 0,
+      "modalOverflow": 0
+    },
+    {
+      "where": "upload-nước",
+      "width": 320,
+      "overflow": 0,
+      "modalOverflow": 0
+    },
+    {
+      "where": "transfer-before",
+      "width": 390,
+      "overflow": 0,
+      "modalOverflow": 0
+    },
+    {
+      "where": "transfer-after",
+      "width": 390,
+      "overflow": 0,
+      "modalOverflow": 0
+    }
+  ],
+  "errors": [],
+  "results": [
+    {
+      "name": "U1 · UC41 · bấm Đồng ý trong phiên đang hiển thị phương án cũ",
+      "status": "Fail",
+      "observed": {
+        "displayedRefund": 3420000,
+        "displayedDeduction": 80000,
+        "newAmountVisible": false,
+        "status": 200,
+        "saved": "accepted",
+        "savedDeduction": 880000,
+        "savedRefund": 2620000,
+        "refundRecorded": "refunded"
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-end",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "handovers/han_c865007726d44dc59e",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD_7e4e7b9f49fa4db296",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "files",
+          201
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-create",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-refund",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "U2 · UC27 · chủ trọ ở phiên cũ chốt số chưa xem",
+      "status": "Fail",
+      "observed": {
+        "seen": 1442,
+        "changed": 1462,
+        "status": 200,
+        "stored": 1462,
+        "confirmed": true
+      },
+      "trace": [
+        [
+          "chu",
+          "POST",
+          "readings",
+          201
+        ],
+        [
+          "chu",
+          "PATCH",
+          "readings/rea_b00bf92501344671ae",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "readings/rea_b00bf92501344671ae",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "U3 · UC42/52 · sửa khoản thu trong sổ sau đóng",
+      "status": "Fail",
+      "observed": {
+        "status": 200,
+        "tenantDue": 50000,
+        "visibleAmount": true
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/contract-end",
+          200
+        ],
+        [
+          "chu",
+          "PATCH",
+          "handovers/han_f31a20ef76f6434b88",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/handover-confirm",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD-10-101",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "invoices/HD_7d6d77ede16b4236bd",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/payment-record",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-create",
+          200
+        ],
+        [
+          "thue",
+          "POST",
+          "actions/deposit-settlement-respond",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/deposit-settlement-refund",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/tenancy-close",
+          200
+        ],
+        [
+          "thue",
+          "GET",
+          "invoices/HD_7d6d77ede16b4236bd",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "U4 · UC27/28 · dịch vụ ngừng, mới duyệt điện, nước còn chờ",
+      "status": "Fail",
+      "observed": {
+        "failedCalls": 2,
+        "manualReview": 200,
+        "status": 200,
+        "confirmed": true,
+        "waterUsage": 0,
+        "waterEvidence": "pending"
+      },
+      "trace": [
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "U5-before · UC39 · đứt kết nối khi báo chuyển, sau đó gửi lại",
+      "status": "Pass",
+      "observed": {
+        "visible": "Không kết nối được máy chủ Trozy. Vui lòng thử lại sau hoặc kiểm tra máy chủ ứng dụng.",
+        "interrupted": {
+          "pending": 0,
+          "paid": 2000000
+        },
+        "retry": 200,
+        "final": {
+          "pending": 1,
+          "paid": 2000000,
+          "amount": 125000
+        }
+      },
+      "trace": [
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "U5-after · UC39 · đứt kết nối khi báo chuyển, sau đó gửi lại",
+      "status": "Pass",
+      "observed": {
+        "visible": "Không kết nối được máy chủ Trozy. Vui lòng thử lại sau hoặc kiểm tra máy chủ ứng dụng.",
+        "firstCommitted": 200,
+        "interrupted": {
+          "pending": 1,
+          "paid": 2000000,
+          "amount": 125000
+        },
+        "retry": 200,
+        "final": {
+          "pending": 1,
+          "paid": 2000000,
+          "amount": 125000
+        }
+      },
+      "trace": [
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "U6 · UC39/52 · hủy hóa đơn khi đang chờ đối soát",
+      "status": "Fail",
+      "observed": {
+        "cancelResponse": 200,
+        "invoice": "cancelled",
+        "report": "pending",
+        "amount": 3819000,
+        "confirmButton": true
+      },
+      "trace": [
+        [
+          "chu",
+          "PATCH",
+          "settings/settings_property_01",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-preview",
+          200
+        ],
+        [
+          "chu",
+          "POST",
+          "actions/invoice-issue",
+          200
+        ],
+        [
+          "chu",
+          "GET",
+          "bootstrap",
+          200
+        ]
+      ]
+    }
+  ]
+}

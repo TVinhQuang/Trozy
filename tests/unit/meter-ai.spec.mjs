@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { meterWorkflow, meterSubmissionUsage } from '../../src/backend/meter-workflow.mjs';
 import { meterPhotoExpiry } from '../../src/shared/file-policy.mjs';
-import { validMeterLayout } from '../../src/backend/meter-profile.mjs';
 import { analyzeUtilities } from '../../src/ai/anomalies.mjs';
 import { classifyMaintenance } from '../../src/ai/maintenance-engine.mjs';
 import { answerQuestion } from '../../src/ai/copilot-engine.mjs';
@@ -67,8 +66,6 @@ describe('Ảnh điện nước, cảnh báo và trợ lý', () => {
       expect(result).toMatchObject({ status, consumption, previousValue: 1522 });
       expect(store.list('readings')).toHaveLength(1);
     });
-  it.each([[6, 1, true], [1, 0, true], [0, 0, false], [12, 4, true], [12, 0, false], [6, 6, false], [3.5, 1, false]])(
-    'UC28 · bố cục %i chữ số, %i số lẻ', (digits, decimals, expected) => expect(validMeterLayout(digits, decimals)).toBe(expected));
   it.each([['2024-01-30T20:00:00Z', '2024-02-28T20:00:00Z'], ['2025-01-30T20:00:00Z', '2025-02-27T20:00:00Z']])(
     'Ảnh hết hạn cùng giờ Việt Nam một tháng sau, kể cả năm nhuận %s', (uploaded, expected) => {
       expect(meterPhotoExpiry(uploaded)).toBe(Date.parse(expected) / 1000);

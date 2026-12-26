@@ -1,0 +1,168 @@
+{
+  "runtime": "v24.19.0",
+  "platform": "win32",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "logical": 16,
+  "api": [
+    {
+      "label": "plus100",
+      "who": "chu",
+      "concurrent": 1,
+      "rooms": 109,
+      "invoices": 2413,
+      "bytes": 2165614,
+      "errors": 0,
+      "latencyMs": {
+        "n": 30,
+        "p50": 22.1,
+        "p95": 36.2,
+        "max": 41.8
+      },
+      "rps": 41.2
+    },
+    {
+      "label": "plus100",
+      "who": "chu",
+      "concurrent": 10,
+      "rooms": 109,
+      "invoices": 2413,
+      "bytes": 2165614,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 114.2,
+        "p95": 164.2,
+        "max": 173.7
+      },
+      "rps": 60.9
+    },
+    {
+      "label": "plus100",
+      "who": "chu",
+      "concurrent": 25,
+      "rooms": 109,
+      "invoices": 2413,
+      "bytes": 2165614,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 293.4,
+        "p95": 477.5,
+        "max": 502.8
+      },
+      "rps": 53.5
+    },
+    {
+      "label": "plus100",
+      "who": "chu",
+      "concurrent": 50,
+      "rooms": 109,
+      "invoices": 2413,
+      "bytes": 2165614,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 548.1,
+        "p95": 832,
+        "max": 894
+      },
+      "rps": 58.5
+    },
+    {
+      "label": "plus100",
+      "who": "thue",
+      "concurrent": 25,
+      "rooms": 1,
+      "invoices": 4,
+      "bytes": 13364,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 75,
+        "p95": 102.1,
+        "max": 104.3
+      },
+      "rps": 304.3
+    },
+    {
+      "label": "plus300",
+      "who": "chu",
+      "concurrent": 1,
+      "rooms": 309,
+      "invoices": 7213,
+      "bytes": 6487014,
+      "errors": 0,
+      "latencyMs": {
+        "n": 30,
+        "p50": 48.7,
+        "p95": 65,
+        "max": 69.6
+      },
+      "rps": 20
+    },
+    {
+      "label": "plus300",
+      "who": "chu",
+      "concurrent": 10,
+      "rooms": 309,
+      "invoices": 7213,
+      "bytes": 6487014,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 280.8,
+        "p95": 429.5,
+        "max": 483.9
+      },
+      "rps": 23.1
+    },
+    {
+      "label": "plus300",
+      "who": "chu",
+      "concurrent": 25,
+      "rooms": 309,
+      "invoices": 7213,
+      "bytes": 6487014,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 693,
+        "p95": 1134.5,
+        "max": 1215
+      },
+      "rps": 22
+    },
+    {
+      "label": "plus300",
+      "who": "chu",
+      "concurrent": 50,
+      "rooms": 309,
+      "invoices": 7213,
+      "bytes": 6487014,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 1177.2,
+        "p95": 2113.3,
+        "max": 2277.8
+      },
+      "rps": 22.7
+    },
+    {
+      "label": "plus300",
+      "who": "thue",
+      "concurrent": 25,
+      "rooms": 1,
+      "invoices": 4,
+      "bytes": 13364,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 90,
+        "p95": 106.7,
+        "max": 108.1
+      },
+      "rps": 250.7
+    }
+  ]
+}

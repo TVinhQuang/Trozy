@@ -1,4 +1,3 @@
-import { readCounterRow } from './meter-photo-review';
 import { analyzeMeterPixels, type MeterImageQuality } from '../shared/meter-image-quality.mjs';
 
 export type MeterCaptureRectangle = { left: number; top: number; width: number; height: number };
@@ -30,7 +29,4 @@ export async function inspectMeterCapture(blob: Blob, rect: MeterCaptureRectangl
     const quality = analyzeMeterPixels({ data: pixels.data, width, height }, { scope: 'counter' });
     if (!cameraReadiness(quality)) throw Error(quality.reasons[0]);
   } finally { bitmap.close(); }
-
-  const readable = await readCounterRow(canvas, signal);
-  if (!readable) throw Error('Chưa đọc rõ dãy số. Đặt trọn hàng số vào khung, tránh lóa và đừng cắt hai đầu.');
 }

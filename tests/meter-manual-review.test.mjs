@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {openStore,id,now} from '../src/backend/db.mjs';
 import {seedDemo} from '../src/backend/seed.mjs';
-import {dataFor} from '../src/backend/domain.mjs';
+import {dataFor,performAction,updateRecord} from '../src/backend/domain.mjs';
 import {createMeterSubmissionService} from '../src/backend/meter-submissions.mjs';
 import {createApp} from '../src/backend/server.mjs';
 
@@ -31,6 +31,10 @@ test('photo-only submissions wait for manual review and only two explicit approv
  assert.throws(()=>f.service.review(f.owner,electric.id,{...input,note:''}),status(400));
  assert.throws(()=>f.service.review(f.owner,electric.id,{...input,selectedFileId:'foreign-file'}),status(400));
  const first=f.service.review(f.owner,electric.id,input);assert.equal(first.reading.confirmed,false);assert.equal(first.submission.verificationSource,'manual');
+ const finalize=()=>performAction(f.store,f.owner,'reading-finalize',{id:first.reading.id,confirmAnomaly:true});
+ assert.throws(finalize,status(409));
+ assert.throws(()=>updateRecord(f.store,f.owner,'readings',first.reading.id,{confirmed:true}),status(409));
+ assert.equal(f.store.get('readings',first.reading.id).confirmed,false);
  assert.equal(dataFor(f.store,f.tenant).readings.some(row=>row.id===first.reading.id),false);
  const second=f.service.review(f.owner,water.id,{...input,value:f.prior.waterNew+2,readingUpdatedAt:first.reading.updatedAt});
  assert.equal(second.reading.confirmed,true);assert.equal(second.reading.electricNew,f.prior.electricNew+10);assert.equal(second.reading.waterNew,f.prior.waterNew+2);

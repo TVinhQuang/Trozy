@@ -8,7 +8,7 @@ export default defineConfig({
   test: {
     // Module and component tests include isolated request handlers. Network suites run separately.
     include: ['tests/unit/*.spec.mjs'],
-    exclude: process.env.TROZY_UNIT_NO_ROUTES === '1' ? ['tests/unit/application-routes.spec.mjs'] : [],
+    exclude: process.env.TROZY_UNIT_NO_ROUTES === '1' ? ['tests/unit/*-routes.spec.mjs'] : [],
     testTimeout: 20000,
     maxWorkers: 4,
     environment: 'node',
@@ -25,7 +25,7 @@ export default defineConfig({
       reportOnFailure: true,
       reportsDirectory: reports + '/coverage',
       reporter: ['json-summary', 'lcovonly', 'text-summary'],
-      thresholds: { statements: 80 },
+      thresholds: { statements: 80, branches: 80 },
     },
   },
 });

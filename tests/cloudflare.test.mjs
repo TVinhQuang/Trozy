@@ -28,9 +28,9 @@ function fixture(t) {
   for (const [collection,id,extra] of [['properties','p',{}],['rooms','r',{code:'101',propertyId:'p'}],['tenants','tenant',{roomId:'r',propertyId:'p',status:'active',userId:'t'}],['rooms','next',{code:'102',propertyId:'p'}],['tenants','n',{roomId:'next',propertyId:'p',status:'active',userId:'neighbor'}],['contracts','c',{roomId:'r',tenantId:'tenant',propertyId:'p',status:'active',startDate:'2020-01-01',endDate:'2099-12-31'}]]) {
     sql.prepare('INSERT INTO records(collection,id,owner_id,property_id,tenant_id,data) VALUES(?,?,?,?,?,?)').run(collection,id,'o',extra.propertyId??null,extra.tenantId??null,JSON.stringify({id,ownerId:'o',...extra}));
   }
-  function request(user,path,body,method=body?'POST':'GET') {
+  function request(user,path,body,method=body?'POST':'GET',ctx={}) {
     return worker.fetch(new Request('https://trozy.example/api'+path,{method,
-      headers:{cookie:'trozy_session='+user,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}),env,{});
+      headers:{cookie:'trozy_session='+user,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}),env,ctx);
   }
   return {sql,blobs,request,env};
 }
@@ -281,6 +281,135 @@ test('cloud receipt correction, authorized PDF and all-device logout use the sam
   assert.equal((await request('t','/bootstrap')).status,200);
 });
 
+// The provider should receive decodable image data with no application metadata.
+const sharp=(await import('sharp')).default;
+const meterA=(await sharp('tests/fixtures/meter-synthetic.png').jpeg().toBuffer()).toString('base64');
+const meterB=(await sharp('tests/fixtures/meter-synthetic.png').resize(240,90).jpeg().toBuffer()).toString('base64');
+test('UC28 · Worker reads only new photos through Gemini and requires owner review',async t=>{
+  const {env,request}=fixture(t),jobs=[];
+  env.GEMINI_API_KEY='fixture';env.GEMINI_MODELS='fixture-model';
+  let calls=0;
+  t.mock.method(globalThis,'fetch',async(url,init)=>{
+    calls++;
+    const parts=JSON.parse(init.body).contents[0].parts;
+    assert.deepEqual(parts[1].inlineData,{mimeType:'image/jpeg',data:meterA});
+    assert.ok(!init.body.includes('meter.jpg'));
+    return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify({readable:true,uncertain:false,reading:123,unit:'m3',reason:'clear'})}]}}]});
+  });
+  const file=await (await request('t','/files',{name:'meter.jpg',type:'image/jpeg',purpose:'meter',roomId:'r',data:meterA})).json();
+  const photo={fileId:file.id};
+  const sent=await request('t','/meter/submissions',{roomId:'r',period:'2026-11',utility:'water',photos:[photo]},'POST',{waitUntil:p=>jobs.push(p)});
+  assert.equal(sent.status,202);
+  const receipt=await sent.json(),path='/meter/submissions/'+receipt.id;
+  assert.equal(jobs.length,1);
+  await Promise.all(jobs);
+  const get=actor=>request(actor,path+'/automatic?fileId='+file.id);
+  assert.equal((await get('t')).status,403);assert.equal((await get('other')).status,404);
+  const result=await (await get('o')).json();
+  assert.equal(result.status,'ready',JSON.stringify(result));assert.equal(calls,1);
+  assert.equal(result.proposal.reading.integerValue,123);
+  for(const actor of ['t','o'])assert.ok(!JSON.stringify(await (await request(actor,'/bootstrap')).json()).includes(result.proposal.id));
+  const retry=body=>request('o',path+'/automatic/retry',body);
+  assert.equal((await retry({...photo,version:3})).status,409);
+  assert.equal((await retry({...photo,version:1,host:'bad'})).status,400);
+  assert.equal((await retry({...photo,version:1})).status,202);
+  assert.equal(calls,2);
+  const fresh=await (await get('o')).json();
+  const approve=overrides=>request('o',path+'/review',{decision:'approve',version:1,value:123,selectedFileId:file.id,
+    imageChecked:true,note:'Đã kiểm tra ảnh gốc',proposalId:fresh.proposal.id,...overrides});
+  assert.equal((await approve({proposalId:result.proposal.id})).status,409);
+  assert.equal((await approve({value:124})).status,400);
+  assert.equal((await approve({imageChecked:false})).status,400);
+  assert.equal((await approve()).status,200);assert.equal((await approve()).status,409);
+});
+
+test('UC28 · reread cancels old approval immediately and cannot overwrite a manual review',async t=>{
+  const {env,request}=fixture(t);
+  Object.assign(env,{GEMINI_API_KEY:'fixture',GEMINI_MODELS:'example'});
+  const image={name:'electric.jpg',type:'image/jpeg',purpose:'meter',roomId:'r',data:meterA};
+  const {id:fileId}=await (await request('o','/files',image)).json();
+  const sent=await request('o','/meter/owner-evidence',{roomId:'r',period:'2026-11',utility:'electric',photos:[{fileId}]});
+  assert.equal(sent.status,201);
+  const row=await sent.json(),path='/meter/submissions/'+row.id;
+  let release,entered;
+  const calling=new Promise(resolve=>{entered=resolve;});
+  let calls=0;
+  t.mock.method(globalThis,'fetch',async()=>{
+    if(++calls===2){entered();await new Promise(resolve=>{release=resolve;});}
+    return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify({readable:true,uncertain:false,reading:123,unit:'kWh'})}]}}]});
+  });
+  const retry=()=>request('o',path+'/automatic/retry',{fileId,version:1});
+  const first=await (await retry()).json();
+  assert.equal(first.status,'ready');
+  const next=retry();
+  await calling;
+  try{
+    const view=await (await request('o',path+'/automatic')).json();
+    assert.equal(view.status,'processing');
+    assert.equal(view.proposal,null);
+    assert.equal((await retry()).status,409);
+    const review={decision:'approve',version:1,value:123,imageChecked:true,note:'Đã đối chiếu ảnh điện.'};
+    assert.equal((await request('o',path+'/review',{...review,proposalId:first.proposal.id})).status,409);
+    assert.equal((await request('o',path+'/review',review)).status,200);
+  }finally{release();}
+  assert.equal((await next).status,409);
+  const updated=await (await request('o','/meter/submissions')).json();
+  assert.equal(updated.records.find(item=>item.id===row.id).verificationSource,'manual');
+});
+
+test('UC28 · independent results per Worker photo, review refuses the wrong image and expired evidence',async t=>{
+  const {request,env,sql}=fixture(t),pending=[];
+  Object.assign(env,{GEMINI_API_KEY:'test',GEMINI_MODELS:'vision'});
+  const upload=async data=>(await (await request('o','/files',{name:'photo.jpg',type:'image/jpeg',purpose:'meter',roomId:'r',data})).json()).id;
+  const a=await upload(meterA),b=await upload(meterB);
+  t.mock.method(globalThis,'fetch',async(_url,init)=>{
+    const first=JSON.parse(init.body).contents[0].parts[1].inlineData.data===meterA;
+    const data={readable:first,uncertain:!first,reading:351,unit:'m3',reason:'fixture'};
+    return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(data)}]}}]});
+  });
+  const response=await request('o','/meter/owner-evidence',{roomId:'r',period:'2026-11',utility:'water',photos:[{fileId:a},{fileId:b}]},'POST',{waitUntil:p=>pending.push(p)});
+  assert.equal(response.status,201);
+  const path='/meter/submissions/'+(await response.json()).id;
+  await Promise.all(pending);
+  const get=file=>request('o',path+'/automatic?fileId='+file);
+  const first=await (await get(a)).json(),second=await (await get(b)).json();
+  assert.equal(first.status,'ready');assert.equal(second.status,'needs_review');assert.equal(second.proposal,null);
+  const input={version:1,decision:'approve',value:351,proposalId:first.proposal.id,selectedFileId:b,imageChecked:true,note:'Đã đối chiếu ảnh nước'};
+  assert.equal((await request('o',path+'/review',input)).status,409);
+  sql.prepare('UPDATE files SET expires_at=1 WHERE id=?').run(a);
+  assert.equal((await get(a)).status,409);
+  assert.equal((await request('o',path+'/review',{...input,selectedFileId:a})).status,410);
+  assert.equal((await request('o','/meter/reader/status?utility=gas')).status,400);
+  assert.equal((await request('o',path+'/locate',{})).status,404);
+});
+
+test('UC28 · Worker guards manual retry, changed files and an unavailable Gemini service',async t=>{
+  const {env,request,blobs}=fixture(t);
+  const file=await (await request('t','/files',{name:'capture.jpg',type:'image/jpeg',purpose:'meter',roomId:'r',data:meterA})).json();
+  const sub=await (await request('t','/meter/submissions',{roomId:'r',period:'2026-11',utility:'water',photos:[{fileId:file.id}]})).json();
+  const url='/meter/submissions/'+sub.id+'/automatic';
+  const retry=(actor='o',override={})=>request(actor,url+'/retry',{fileId:file.id,version:1,...override});
+  assert.equal((await request('t','/meter/reader/status')).status,403);
+  assert.equal((await (await request('o','/meter/reader/status')).json()).available,false);
+  assert.equal((await retry('t')).status,403);
+  assert.equal((await retry('other')).status,404);
+  assert.equal((await retry('o',{fileId:'other-file'})).status,403);
+  assert.equal((await retry()).status,503);
+  assert.equal((await (await request('o',url)).json()).status,'unavailable');
+  Object.assign(env,{GEMINI_API_KEY:'test',GEMINI_MODELS:'model'});
+  t.mock.method(globalThis,'fetch',async()=>{throw Error('offline')});
+  const original=blobs.get(file.id);
+  blobs.delete(file.id);
+  assert.equal((await retry()).status,409);
+  blobs.set(file.id,original);
+  const result=await (await retry()).json();
+  assert.equal(result.status,'unavailable');
+  assert.equal(result.proposal,null);
+  const review={decision:'approve',version:1,value:123,imageChecked:true,note:'Đã đối chiếu ảnh gốc.'};
+  assert.equal((await request('o','/meter/submissions/'+sub.id+'/review',{...review,proposalId:'missing'})).status,409);
+  assert.equal((await request('o','/meter/submissions/'+sub.id+'/review',review)).status,200);
+});
+
 test('cloud tenant submits a 4 MiB image, owner reviews, unrelated owner cannot read; expiry preserves history', async t => {
   const {sql,blobs,request}=fixture(t);
   const bytes=Buffer.alloc(4*1024*1024); bytes.set([255,216,255]);
@@ -345,7 +474,10 @@ test('mail verification uses a private delivery binding; OTP and reset grant are
   assert.equal((await request('','/auth/login',creds)).status,403);
   const token=new URL(sent.at(-1).url).searchParams.get('token');
   assert.equal((await request('','/auth/verify-email',{token})).status,200);
-  assert.equal((await request('','/auth/verify-email',{token})).status,200);
+  const replay=await request('','/auth/verify-email',{token});
+  assert.equal(replay.status,409);
+  assert.equal(replay.headers.get('set-cookie'),null);
+  assert.match((await replay.json()).error,/đã được xác thực/);
   assert.equal((await request('','/auth/login',creds)).status,200);
   assert.equal((await request('','/auth/forgot-password',{email})).status,200);
   const otp=sent.at(-1).otp;

@@ -1,4 +1,4 @@
-/** Native Gemini API transport with automatic model rotation and Vision fallback.
+/** Native Gemini API transport with automatic model rotation and meter photo proposals.
  *
  * Uses Node.js built-in fetch (no external SDK). API keys are sent strictly in the
  * x-goog-api-key request header and never logged or returned to clients.
@@ -94,7 +94,7 @@ export function geminiConfig(env = process.env) {
 }
 
 export function geminiVisionEnabled(env = process.env) {
-  const flag = String(env.TROZY_METER_VISION_FALLBACK || 'auto').trim().toLowerCase();
+  const flag = String(env.TROZY_METER_VISION_ENABLED || env.TROZY_METER_VISION_FALLBACK || 'auto').trim().toLowerCase();
   if (['off', 'false', '0', 'disabled'].includes(flag)) return false;
   if (flag !== 'gemini' && ['false', '0'].includes(String(env.TROZY_AI_ENABLED || '').trim().toLowerCase())) {
     return false;
@@ -241,7 +241,7 @@ function extractCandidateText(payload) {
   const textParts = parts
     .filter(part => part && typeof part.text === 'string' && !part.thought)
     .map(part => part.text);
-  const text = (textParts.length ? textParts : parts.map(part => part?.text || '')).join('').trim();
+  const text = textParts.join('').trim();
   if (!text || text.length > 32000) {
     throw new GeminiError('incomplete', 'Phản hồi Gemini trống hoặc vượt giới hạn.', 502);
   }
@@ -285,14 +285,9 @@ function normalizeVisionReading(data, { utility, width, height, model, attempts,
     reading: null,
     confidence: 0,
     warnings: [warning],
-    quality: null,
-    cells: [],
     engine: 'gemini-vision',
     model,
     modelDigest: GEMINI_VISION_DIGEST,
-    config: null,
-    profileSource: null,
-    configNeedsConfirmation: false,
     visionEvidence: {
       provider: 'gemini',
       model,
@@ -334,14 +329,9 @@ function normalizeVisionReading(data, { utility, width, height, model, attempts,
     },
     confidence: 0.85,
     warnings: ['Đây là chỉ số phần nguyên đề xuất trực tiếp từ Gemini Vision. Chủ nhà bắt buộc đối chiếu ảnh gốc trước khi lưu.'],
-    quality: null,
-    cells: [],
     engine: 'gemini-vision',
     model,
     modelDigest: GEMINI_VISION_DIGEST,
-    config: { digits: text.length, decimals: 0, corners: [[0, 0], [1, 0], [1, 1], [0, 1]] },
-    profileSource: 'gemini-vision',
-    configNeedsConfirmation: false,
     visionEvidence: {
       provider: 'gemini',
       model,
@@ -445,7 +435,7 @@ export function createGeminiClient({ fetchImpl = (...args) => globalThis.fetch(.
 
       const remainingMs = deadline - currentTime;
       if (remainingMs <= 50) {
-        throw failWithLog(new GeminiError('timeout', 'Gemini phản hồi quá lâu; đang dùng kết quả cục bộ.', 504));
+        throw failWithLog(new GeminiError('timeout', 'Gemini phản hồi quá lâu. Hãy thử lại sau.', 504));
       }
       if (signal?.aborted) {
         throw failWithLog(new GeminiError('aborted', 'Yêu cầu Gemini đã được hủy.', 499));
@@ -554,7 +544,7 @@ export function createGeminiClient({ fetchImpl = (...args) => globalThis.fetch(.
           cursor = (slotIndex + 1) % slots.length;
           rotatedFrom.push(`${slot.model}:timeout`);
           attemptLog.push({ model: slot.model, keySlot: `#${slot.keyIndex + 1}`, outcome: 'timeout', durationMs: elapsedMs, detail: 'Quá thời gian chờ → xoay model' });
-          lastError = new GeminiError('timeout', 'Gemini phản hồi quá lâu; đang dùng kết quả cục bộ.', 504);
+          lastError = new GeminiError('timeout', 'Gemini phản hồi quá lâu. Hãy thử lại sau.', 504);
           continue;
         }
         markSlotCooldown(slot.id, TRANSIENT_COOLDOWN_MS, 'network', now());
@@ -570,7 +560,7 @@ export function createGeminiClient({ fetchImpl = (...args) => globalThis.fetch(.
 
     if (lastError) {
       if (lastError.code === 'rate_limited') {
-        throw failWithLog(new GeminiError('rate_limited', 'Tất cả model Gemini đều đã tạm chạm hạn mức token. Đang dùng chế độ cục bộ và sẽ tự xoay lại khi hồi hạn mức.', 429));
+        throw failWithLog(new GeminiError('rate_limited', 'Tất cả model Gemini đều đã tạm chạm hạn mức token. Hãy thử lại sau khi hạn mức được cấp lại.', 429));
       }
       throw failWithLog(lastError);
     }
@@ -691,7 +681,7 @@ export function createGeminiClient({ fetchImpl = (...args) => globalThis.fetch(.
       ...(cooling.length ? { cooling } : {}),
       message: available
         ? `Đã cấu hình Gemini API (${activeSlot.model} · xoay vòng ${readyModelCount}/${config.models.length} model).`
-        : 'Các model Gemini đang tạm chờ hồi hạn mức token; hệ thống tự dùng chế độ cục bộ và tự xoay lại sau ít giây.',
+        : 'Các mô hình Gemini đang chờ cấp lại hạn mức. Hãy thử lại sau.',
     };
   }
 

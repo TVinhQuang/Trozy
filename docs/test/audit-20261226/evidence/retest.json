@@ -1,0 +1,739 @@
+{
+  "business-final": {
+    "version": "v24.19.0",
+    "results": [
+      {
+        "name": "B01-final · UC37/41/52 · sửa giảm biên nhận sau đóng",
+        "status": "Pass",
+        "observed": {
+          "response": 409,
+          "message": "Không thể tăng công nợ trên hóa đơn đã quyết toán. Nếu cần thu thêm, hãy lập phiếu truy thu từ hóa đơn cuối sau khi đóng hợp đồng.",
+          "contract": "ended",
+          "room": "vacant",
+          "deposit": "refunded",
+          "originalDue": 0,
+          "due": 0,
+          "tenantStatus": 200,
+          "tenantDue": 0,
+          "recoveries": 0
+        }
+      },
+      {
+        "name": "B01-older · UC37/41/52 · sửa giảm biên nhận sau đóng",
+        "status": "Pass",
+        "observed": {
+          "response": 409,
+          "message": "Không thể tăng công nợ trên hóa đơn đã quyết toán. Nếu cần thu thêm, hãy lập phiếu truy thu từ hóa đơn cuối sau khi đóng hợp đồng.",
+          "contract": "ended",
+          "room": "vacant",
+          "deposit": "refunded",
+          "originalDue": 0,
+          "due": 0,
+          "tenantStatus": 200,
+          "tenantDue": 0,
+          "recoveries": 0
+        }
+      },
+      {
+        "name": "B02 · UC39/52 · hủy hóa đơn còn báo chuyển tiền rồi đóng",
+        "status": "Pass",
+        "observed": {
+          "cancel": 409,
+          "reason": "Hóa đơn có báo chuyển khoản đang chờ. Hãy đối soát tại mục Thanh toán trước khi hủy."
+        }
+      },
+      {
+        "name": "B03 · UC41/51/52 · bỏ qua hư hỏng có ảnh khi hoàn cọc",
+        "status": "Pass",
+        "observed": {
+          "rejected": "Hư hỏng “Vỡ cửa sổ” trong biên bản chưa được xử lý. Hãy ghi số tiền hoặc lý do miễn thu."
+        }
+      },
+      {
+        "name": "B04 · UC37/39/52 · báo chuyển trên hóa đơn chưa hủy",
+        "status": "Pass",
+        "observed": {
+          "response": 409,
+          "message": "Cần đối soát báo chuyển khoản của hóa đơn HD-10-101 trước khi quyết toán."
+        }
+      },
+      {
+        "name": "B05 · UC37/39 · hai báo chuyển và hai lần xác nhận từ hai cửa sổ",
+        "status": "Pass",
+        "observed": {
+          "reports": [
+            200,
+            200
+          ],
+          "confirmed": [
+            200,
+            200
+          ],
+          "entries": 1,
+          "paidBefore": 2000000,
+          "paid": 4037500,
+          "total": 4037500
+        }
+      },
+      {
+        "name": "B06 · UC27 · bổ sung kỳ trước sau khi chốt kỳ sau",
+        "status": "Pass",
+        "observed": {
+          "response": 409,
+          "message": "Kỳ 2026-12 đã chốt. Không thể thay đổi chỉ số kỳ 2026-11. Hãy đối chiếu kỳ sau trước."
+        }
+      },
+      {
+        "name": "B07 · UC27/28/33 · có ảnh điện đã duyệt, nước vẫn chờ",
+        "status": "Pass",
+        "observed": {
+          "message": "Ảnh nước đang chờ. Hãy xác minh ảnh hoặc yêu cầu chụp lại trước khi chốt kỳ."
+        }
+      },
+      {
+        "name": "B08 · UC32/33 · cùng bản xem trước, hai mã gửi",
+        "status": "Pass",
+        "observed": {
+          "statuses": [
+            409,
+            200
+          ],
+          "n": 1
+        }
+      },
+      {
+        "name": "B09 · UC52 · truy thu cùng lý do, kỳ và số tiền, khác mã gửi",
+        "status": "Pass",
+        "observed": {
+          "responses": [
+            409,
+            200
+          ],
+          "visible": 1,
+          "amount": 50000
+        }
+      },
+      {
+        "name": "B10 · UC27/32 · đối chứng khi cả điện và nước đều được ghi",
+        "status": "Pass",
+        "observed": {
+          "waterOld": 120,
+          "waterNew": 126,
+          "waterItem": {
+            "name": "Nước",
+            "quantity": 6,
+            "rate": 15000,
+            "amount": 90000,
+            "formula": "Chỉ số công tơ",
+            "unit": "meter"
+          },
+          "total": 4100000
+        }
+      }
+    ]
+  },
+  "images-final": {
+    "version": "v24.19.0",
+    "results": [
+      {
+        "name": "IMG-Node-EXIF",
+        "status": "Pass",
+        "observed": {
+          "input": 21526,
+          "providerCalled": true,
+          "outgoing": 26147,
+          "unchanged": false,
+          "tagInInput": true,
+          "tagInRequest": false,
+          "status": "unavailable",
+          "readings": 0
+        }
+      },
+      {
+        "name": "IMG-Worker-EXIF",
+        "status": "Pass",
+        "observed": {
+          "input": 21526,
+          "providerCalled": true,
+          "outgoing": 21302,
+          "unchanged": false,
+          "tagInInput": true,
+          "tagInRequest": false,
+          "status": "needs_review",
+          "tenant": 403,
+          "other": 404,
+          "readings": 0
+        }
+      },
+      {
+        "name": "IMG-Node-1x1",
+        "status": "Pass",
+        "observed": {
+          "input": 267,
+          "providerCalled": false,
+          "outgoing": 0,
+          "unchanged": false,
+          "tagInInput": false,
+          "tagInRequest": false,
+          "status": "retake",
+          "readings": 0
+        }
+      },
+      {
+        "name": "IMG-Worker-1x1",
+        "status": "Pass",
+        "observed": {
+          "input": 267,
+          "providerCalled": false,
+          "outgoing": 0,
+          "unchanged": false,
+          "tagInInput": false,
+          "tagInRequest": false,
+          "status": "retake",
+          "tenant": 403,
+          "other": 404,
+          "readings": 0
+        }
+      }
+    ]
+  },
+  "ui-chrome": {
+    "version": "159.0.8154.113",
+    "results": [
+      {
+        "name": "U1 · UC41 · bấm Đồng ý trong phiên đang hiển thị phương án cũ",
+        "status": "Pass",
+        "observed": {
+          "displayedRefund": 3420000,
+          "displayedDeduction": 80000,
+          "newAmountVisible": false,
+          "status": 409,
+          "saved": "pending_tenant",
+          "savedDeduction": 880000,
+          "savedRefund": 2620000
+        }
+      },
+      {
+        "name": "U2 · UC27 · chủ trọ ở phiên cũ chốt số chưa xem",
+        "status": "Pass",
+        "observed": {
+          "seen": 1442,
+          "changed": 1462,
+          "status": 409,
+          "stored": 1462,
+          "confirmed": false
+        }
+      },
+      {
+        "name": "U3 · UC42/52 · sửa khoản thu trong sổ sau đóng",
+        "status": "Pass",
+        "observed": {
+          "status": 409,
+          "tenantDue": 0,
+          "visibleAmount": false
+        }
+      },
+      {
+        "name": "U4 · UC27/28 · dịch vụ ngừng, mới duyệt điện, nước còn chờ",
+        "status": "Pass",
+        "observed": {
+          "failedCalls": 2,
+          "manualReview": 200,
+          "status": 409,
+          "confirmed": false,
+          "waterUsage": 0,
+          "waterEvidence": "pending"
+        }
+      },
+      {
+        "name": "U5-before · UC39 · đứt kết nối khi báo chuyển, sau đó gửi lại",
+        "status": "Pass",
+        "observed": {
+          "visible": "Không kết nối được máy chủ Trozy. Vui lòng thử lại sau hoặc kiểm tra máy chủ ứng dụng.",
+          "interrupted": {
+            "pending": 0,
+            "paid": 2000000
+          },
+          "retry": 200,
+          "final": {
+            "pending": 1,
+            "paid": 2000000,
+            "amount": 125000
+          }
+        }
+      },
+      {
+        "name": "U5-after · UC39 · đứt kết nối khi báo chuyển, sau đó gửi lại",
+        "status": "Pass",
+        "observed": {
+          "visible": "Không kết nối được máy chủ Trozy. Vui lòng thử lại sau hoặc kiểm tra máy chủ ứng dụng.",
+          "firstCommitted": 200,
+          "interrupted": {
+            "pending": 1,
+            "paid": 2000000,
+            "amount": 125000
+          },
+          "retry": 200,
+          "final": {
+            "pending": 1,
+            "paid": 2000000,
+            "amount": 125000
+          }
+        }
+      },
+      {
+        "name": "U6 · UC39/52 · hủy hóa đơn khi đang chờ đối soát",
+        "status": "Pass",
+        "observed": {
+          "cancelResponse": 409,
+          "invoice": "issued",
+          "report": "pending",
+          "amount": 3819000,
+          "confirmButton": true
+        }
+      }
+    ]
+  },
+  "ui-webkit": {
+    "version": "26.5",
+    "results": [
+      {
+        "name": "U1 · UC41 · bấm Đồng ý trong phiên đang hiển thị phương án cũ",
+        "status": "Pass",
+        "observed": {
+          "displayedRefund": 3420000,
+          "displayedDeduction": 80000,
+          "newAmountVisible": false,
+          "status": 409,
+          "saved": "pending_tenant",
+          "savedDeduction": 880000,
+          "savedRefund": 2620000
+        }
+      },
+      {
+        "name": "U2 · UC27 · chủ trọ ở phiên cũ chốt số chưa xem",
+        "status": "Pass",
+        "observed": {
+          "seen": 1442,
+          "changed": 1462,
+          "status": 409,
+          "stored": 1462,
+          "confirmed": false
+        }
+      },
+      {
+        "name": "U3 · UC42/52 · sửa khoản thu trong sổ sau đóng",
+        "status": "Pass",
+        "observed": {
+          "status": 409,
+          "tenantDue": 0,
+          "visibleAmount": false
+        }
+      },
+      {
+        "name": "U4 · UC27/28 · dịch vụ ngừng, mới duyệt điện, nước còn chờ",
+        "status": "Pass",
+        "observed": {
+          "failedCalls": 2,
+          "manualReview": 200,
+          "status": 409,
+          "confirmed": false,
+          "waterUsage": 0,
+          "waterEvidence": "pending"
+        }
+      },
+      {
+        "name": "U5-before · UC39 · đứt kết nối khi báo chuyển, sau đó gửi lại",
+        "status": "Pass",
+        "observed": {
+          "visible": "Không kết nối được máy chủ Trozy. Vui lòng thử lại sau hoặc kiểm tra máy chủ ứng dụng.",
+          "interrupted": {
+            "pending": 0,
+            "paid": 2000000
+          },
+          "retry": 200,
+          "final": {
+            "pending": 1,
+            "paid": 2000000,
+            "amount": 125000
+          }
+        }
+      },
+      {
+        "name": "U5-after · UC39 · đứt kết nối khi báo chuyển, sau đó gửi lại",
+        "status": "Pass",
+        "observed": {
+          "visible": "Không kết nối được máy chủ Trozy. Vui lòng thử lại sau hoặc kiểm tra máy chủ ứng dụng.",
+          "firstCommitted": 200,
+          "interrupted": {
+            "pending": 1,
+            "paid": 2000000,
+            "amount": 125000
+          },
+          "retry": 200,
+          "final": {
+            "pending": 1,
+            "paid": 2000000,
+            "amount": 125000
+          }
+        }
+      },
+      {
+        "name": "U6 · UC39/52 · hủy hóa đơn khi đang chờ đối soát",
+        "status": "Pass",
+        "observed": {
+          "cancelResponse": 409,
+          "invoice": "issued",
+          "report": "pending",
+          "amount": 3819000,
+          "confirmButton": true
+        }
+      }
+    ]
+  },
+  "system": {
+    "billing-integrity": 5,
+    "evidence": 11,
+    "interface": 48,
+    "journeys": 22,
+    "navigation": 5,
+    "pa5-followup": 4,
+    "recovery": 6,
+    "settlements": 15,
+    "workspace": 17
+  },
+  "verification": {
+    "node": 272,
+    "vitest": 1231,
+    "python": 7,
+    "coverage": {
+      "lines": {
+        "total": 7109,
+        "covered": 6662,
+        "skipped": 0,
+        "pct": 93.71
+      },
+      "statements": {
+        "total": 13376,
+        "covered": 11513,
+        "skipped": 0,
+        "pct": 86.07
+      },
+      "functions": {
+        "total": 3544,
+        "covered": 2843,
+        "skipped": 0,
+        "pct": 80.22
+      },
+      "branches": {
+        "total": 14099,
+        "covered": 11291,
+        "skipped": 0,
+        "pct": 80.08
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    },
+    "pythonBranches": 88.89
+  },
+  "network": [
+    {
+      "label": "plus100",
+      "who": "chu",
+      "i": 1,
+      "code": 200,
+      "readyMs": 1300,
+      "payloadBytes": 78210,
+      "bootstrapMs": 178,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus100",
+      "who": "chu",
+      "i": 2,
+      "code": 200,
+      "readyMs": 1276,
+      "payloadBytes": 78210,
+      "bootstrapMs": 187,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus100",
+      "who": "chu",
+      "i": 3,
+      "code": 200,
+      "readyMs": 1320,
+      "payloadBytes": 78210,
+      "bootstrapMs": 191,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus100",
+      "who": "thue",
+      "i": 1,
+      "code": 200,
+      "readyMs": 818,
+      "payloadBytes": 13364,
+      "bootstrapMs": 126,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus100",
+      "who": "thue",
+      "i": 2,
+      "code": 200,
+      "readyMs": 803,
+      "payloadBytes": 13364,
+      "bootstrapMs": 127,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus100",
+      "who": "thue",
+      "i": 3,
+      "code": 200,
+      "readyMs": 820,
+      "payloadBytes": 13364,
+      "bootstrapMs": 113,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus300",
+      "who": "chu",
+      "i": 1,
+      "code": 200,
+      "readyMs": 1527,
+      "payloadBytes": 216965,
+      "bootstrapMs": 532,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus300",
+      "who": "chu",
+      "i": 2,
+      "code": 200,
+      "readyMs": 1283,
+      "payloadBytes": 216965,
+      "bootstrapMs": 298,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus300",
+      "who": "chu",
+      "i": 3,
+      "code": 200,
+      "readyMs": 1291,
+      "payloadBytes": 216965,
+      "bootstrapMs": 315,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus300",
+      "who": "thue",
+      "i": 1,
+      "code": 200,
+      "readyMs": 801,
+      "payloadBytes": 13364,
+      "bootstrapMs": 108,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus300",
+      "who": "thue",
+      "i": 2,
+      "code": 200,
+      "readyMs": 798,
+      "payloadBytes": 13364,
+      "bootstrapMs": 125,
+      "shift": 0,
+      "horizontal": 0
+    },
+    {
+      "label": "plus300",
+      "who": "thue",
+      "i": 3,
+      "code": 200,
+      "readyMs": 817,
+      "payloadBytes": 13364,
+      "bootstrapMs": 128,
+      "shift": 0,
+      "horizontal": 0
+    }
+  ],
+  "stress": [
+    {
+      "label": "plus100",
+      "who": "chu",
+      "concurrent": 1,
+      "rooms": 109,
+      "invoices": 2413,
+      "bytes": 2165614,
+      "errors": 0,
+      "latencyMs": {
+        "n": 30,
+        "p50": 15,
+        "p95": 26,
+        "max": 35.8
+      },
+      "rps": 58.9
+    },
+    {
+      "label": "plus100",
+      "who": "chu",
+      "concurrent": 10,
+      "rooms": 109,
+      "invoices": 2413,
+      "bytes": 2165614,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 70.8,
+        "p95": 108.1,
+        "max": 121.5
+      },
+      "rps": 93.3
+    },
+    {
+      "label": "plus100",
+      "who": "chu",
+      "concurrent": 25,
+      "rooms": 109,
+      "invoices": 2413,
+      "bytes": 2165614,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 166.3,
+        "p95": 258.2,
+        "max": 297
+      },
+      "rps": 97.2
+    },
+    {
+      "label": "plus100",
+      "who": "chu",
+      "concurrent": 50,
+      "rooms": 109,
+      "invoices": 2413,
+      "bytes": 2165614,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 331.4,
+        "p95": 485.6,
+        "max": 536.2
+      },
+      "rps": 97.6
+    },
+    {
+      "label": "plus100",
+      "who": "thue",
+      "concurrent": 25,
+      "rooms": 1,
+      "invoices": 4,
+      "bytes": 13364,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 44.2,
+        "p95": 52.3,
+        "max": 52.8
+      },
+      "rps": 518.7
+    },
+    {
+      "label": "plus300",
+      "who": "chu",
+      "concurrent": 1,
+      "rooms": 309,
+      "invoices": 7213,
+      "bytes": 6487014,
+      "errors": 0,
+      "latencyMs": {
+        "n": 30,
+        "p50": 39.2,
+        "p95": 55.2,
+        "max": 59.4
+      },
+      "rps": 24.5
+    },
+    {
+      "label": "plus300",
+      "who": "chu",
+      "concurrent": 10,
+      "rooms": 309,
+      "invoices": 7213,
+      "bytes": 6487014,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 211.6,
+        "p95": 343.1,
+        "max": 447.2
+      },
+      "rps": 31.5
+    },
+    {
+      "label": "plus300",
+      "who": "chu",
+      "concurrent": 25,
+      "rooms": 309,
+      "invoices": 7213,
+      "bytes": 6487014,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 518.5,
+        "p95": 816.5,
+        "max": 880
+      },
+      "rps": 30
+    },
+    {
+      "label": "plus300",
+      "who": "chu",
+      "concurrent": 50,
+      "rooms": 309,
+      "invoices": 7213,
+      "bytes": 6487014,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 954.7,
+        "p95": 1471.1,
+        "max": 1526.1
+      },
+      "rps": 32.9
+    },
+    {
+      "label": "plus300",
+      "who": "thue",
+      "concurrent": 25,
+      "rooms": 1,
+      "invoices": 4,
+      "bytes": 13364,
+      "errors": 0,
+      "latencyMs": {
+        "n": 100,
+        "p50": 59,
+        "p95": 65.3,
+        "max": 66.4
+      },
+      "rps": 398.1
+    }
+  ]
+}

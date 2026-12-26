@@ -46,33 +46,11 @@ export function openRouteApp(runtime) {
     };
   }
   const app = createApp({ dbPath: ':memory:', seed: false, distPath:fileURLToPath(new URL('./',import.meta.url)), meterReader: {
-    status: () => ({automaticAvailable:false,available:false}),
     visionEnabled: () => false,
-    run: async () => {throw Object.assign(new Error('Local inference offline'),{status:503});},
   } });
   return {
     seedRooms: (ownerId, propertyId, count) => insertVacantRooms(app.store.db,ownerId,propertyId,count),
-    async request(request) {
-      const url = new URL(request.url);
-      const bytes = request.body && Buffer.from(await request.arrayBuffer());
-      const req = Object.assign(Readable.from(bytes ? [bytes] : []), {
-        url: url.pathname + url.search, method: request.method, socket: { remoteAddress: '127.0.0.1' },
-        headers: { ...Object.fromEntries(request.headers), host: url.host },
-      });
-      const headers = new Headers();
-      let status, body;
-      const res = Object.assign(new EventEmitter(), {
-        setHeader: (name, value) => headers.set(name, value),
-        writeHead(code, values) {
-          this.headersSent = true;
-          status = code;
-          for (const [key, value] of Object.entries(values || {})) headers.set(key, value);
-        },
-        end(value) { this.writableEnded = true; body = value; },
-      });
-      await app.handler(req, res);
-      return new Response(body, { status, headers });
-    },
+    request: request => dispatchNode(app, request),
     lastCode(email, kind) {
       const row = app.store.db.prepare('SELECT token FROM mail_outbox WHERE email=? AND kind=? ORDER BY rowid DESC LIMIT 1').get(email, kind);
       if (!row) throw Error('Expected a local test email for ' + kind);
@@ -80,6 +58,28 @@ export function openRouteApp(runtime) {
     },
     close: () => app.close(),
   };
+}
+
+export async function dispatchNode(app, request) {
+  const url = new URL(request.url);
+  const bytes = request.body && Buffer.from(await request.arrayBuffer());
+  const req = Object.assign(Readable.from(bytes ? [bytes] : []), {
+    url: url.pathname + url.search, method: request.method, socket: { remoteAddress: '127.0.0.1' },
+    headers: { ...Object.fromEntries(request.headers), host: url.host },
+  });
+  const headers = new Headers();
+  let status, body;
+  const res = Object.assign(new EventEmitter(), {
+    setHeader: (name, value) => headers.set(name, value),
+    writeHead(code, values) {
+      this.headersSent = true;
+      status = code;
+      for (const [key, value] of Object.entries(values || {})) headers.set(key, value);
+    },
+    end(value) { this.writableEnded = true; body = value; },
+  });
+  await app.handler(req, res);
+  return new Response(body, { status, headers });
 }
 
 export function apiRequest(app, path, { method = 'GET', json, cookie } = {}) {
