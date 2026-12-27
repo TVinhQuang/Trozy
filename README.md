@@ -2,11 +2,12 @@
 
 Trozy là ứng dụng web quản lý nhà trọ của **Nhóm 11**, môn **Nhập môn Công nghệ phần mềm — 24C01**. Chủ trọ quản lý cơ sở, phòng, hợp đồng, điện nước và thu chi. Người thuê xem thông tin phòng, gửi ảnh công tơ, báo thanh toán và theo dõi yêu cầu ngay trên web.
 
-| Nội dung | Địa chỉ và tình trạng ngày 27/11/2026 |
+| Nội dung | Địa chỉ và tình trạng ngày 27/12/2026 |
 | --- | --- |
-| Demo PA4 | [Mở Trozy trên Cloudflare](https://trozy.nhom11.workers.dev) |
-| Mã nguồn | Nhánh [`main`](https://github.com/TVinhQuang/Trozy/tree/main) |
-| Phạm vi bản public | PA1–PA3, UC67 và tích hợp Gemini cho trợ lý, phân loại sửa chữa, đọc hợp đồng giấy. Ba luồng gọi mô hình cần secret phía máy chủ. |
+| Demo PA5 | [Mở Trozy trên Cloudflare](https://trozy.nhom11.workers.dev) |
+| Mã nguồn | [Kho GitHub](https://github.com/TVinhQuang/Trozy/tree/main). Bản kiểm thử ngày 27/12 dựa trên `66b9dae` kèm thay đổi local. [Mã định danh bản đã thử](pa/PA5/Testing/Evidence/run-index.json) |
+| Hồ sơ kiểm thử PA5 | [Test Plan](pa/PA5/Testing/Trozy_PA5_Test_Plan.docx) · [Test Cases](pa/PA5/Testing/Trozy_PA5_Test_Cases.xlsx) · [Test Report](pa/PA5/Testing/Trozy_PA5_Test_Report.xlsx) · [Auto Testing](pa/PA5/Testing/Trozy_PA5_Automated_Testing_Report.xlsx) |
+| Phạm vi bản public | Bản PA5 hỗ trợ chọn ngân hàng, tự tra BIN và xem thử VietQR. [Kết quả kiểm tra sau phát hành](pa/PA5/Testing/Evidence/public-528d1d73.json). |
 | Phạm vi theo đặc tả | [23 module và 73 use case](docs/requirements/FEATURE-COVERAGE.md), kèm mã nguồn, kiểm thử và điều kiện vận hành |
 | Theo dõi công việc | [Jira của Nhóm 11](https://projectse-1.atlassian.net/welcome/software?projectId=10001) |
 
@@ -38,7 +39,7 @@ Luồng chính đi từ thiết lập cơ sở và phòng, tiếp nhận ngườ
 
 ## Bản demo trên Cloudflare
 
-Bản demo PA4 dùng **Cloudflare Workers** cho API và giao diện, **D1** cho dữ liệu nghiệp vụ, **Workers KV** cho tệp riêng tư. Ảnh công tơ giới hạn 5 MiB mỗi ảnh và được giữ một tháng. Bản ghi xác minh và hóa đơn lưu ở D1. Worker chạy mỗi giờ để xử lý nhắc hạn và hàng đợi thư. Trang đăng nhập cho phép bắt đầu đăng ký chủ trọ qua email. Ngày 27/11/2026, API health xác nhận D1 hoạt động và bản demo có cấu hình gửi thư. [Mở Trozy](https://trozy.nhom11.workers.dev) · [Đăng ký chủ trọ](https://trozy.nhom11.workers.dev/?action=register-landlord) · [Hướng dẫn Cloudflare](docs/CLOUDFLARE.md)
+Bản demo PA5 dùng **Cloudflare Workers** cho API và giao diện, **D1** cho dữ liệu nghiệp vụ, **Workers KV** cho tệp riêng tư. Ảnh công tơ giới hạn 5 MiB mỗi ảnh và được giữ một tháng. Bản ghi xác minh và hóa đơn lưu ở D1. Worker chạy mỗi giờ để xử lý nhắc hạn và hàng đợi thư. Trang đăng nhập cho phép bắt đầu đăng ký chủ trọ qua email. Ngày 27/12/2026, API health xác nhận D1 hoạt động và bản demo có cấu hình gửi thư. [Mở Trozy](https://trozy.nhom11.workers.dev) · [Đăng ký chủ trọ](https://trozy.nhom11.workers.dev/?action=register-landlord) · [Hướng dẫn Cloudflare](docs/CLOUDFLARE.md)
 
 ### Cài Trozy trên điện thoại
 
@@ -87,7 +88,16 @@ Chép `.env.example` thành `.env` khi cần cấu hình môi trường riêng. 
 
 ## Kiểm thử và phát hành
 
+**Kiểm thử chức năng ngày 27/12/2026** đạt 457/457 ca, gồm 455 ca thuộc 72 use case phát hành và 2 ca vận hành. Có 453 ca được đối chiếu bằng công cụ và 4 ca do người dùng xác nhận trực tiếp.
+
+**Kiểm thử tự động** ghi nhận 2.414 lượt đạt, gồm 1.240 lượt unit. Các bộ có chạy lặp. Tổng này được báo cáo riêng với 457 ca chức năng. Mỗi use case phát hành có ít nhất 5 kịch bản system. Bộ UI chạy 126 kịch bản trên mỗi trình duyệt và có mã đối chiếu cho 55/72 use case. [Cách đọc kết quả, phạm vi và minh chứng](pa/PA5/Testing/README.md).
+
+[Báo cáo chính thức PA5, mục C.4 (PDF)](pa/PA5/Testing/Trozy_PA5_C4_Bao_cao_kiem_thu_tu_dong.pdf)
+
+
 Chạy riêng bộ kiểm thử đơn vị PA5 bằng `npm run test:unit` tại thư mục gốc. Mỗi lần chạy đầy đủ cập nhật số ca đạt, ca lỗi và độ phủ mã nguồn. [Cách chạy và thử lại lỗi trên web](pa/PA5/Unit/README.md) · [Kết quả unit PA5](pa/PA5/Unit/Ket-qua.md)
+
+**System test PA5** dùng `npm run test:system -- --archive --webkit` để chạy kịch bản HTTP, trình duyệt, hồi quy PA4 và đo độ phủ JS/TS. Lệnh cần Node 24, Playwright với Chromium hoặc Chrome và WebKit, Python có pypdf, thư mục `docs/test` và gói bằng chứng PA4. Xem [cấu hình và kết quả kiểm thử PA5](pa/PA5/Testing/README.md). Chạy `npm run test:system -- --current` khi chỉ cần các ca hiện hành trên Chromium hoặc Chrome. Chế độ này không tính độ phủ của bộ đầy đủ.
 
 ```powershell
 npm test
@@ -98,7 +108,7 @@ npm run cf:check
 
 GitHub Actions chạy kiểm thử Node, render trang, build production và đóng gói thử Cloudflare Worker khi có PR hoặc push vào `main`. Build hiện có cảnh báo kích thước một số gói JavaScript. [Workflow CI](.github/workflows/ci.yml) · [Các lần chạy CI](https://github.com/TVinhQuang/Trozy/actions/workflows/ci.yml) · [Chỉ mục kiểm thử](docs/test/README.md)
 
-Sau khi phát hành lên Cloudflare ngày 27/11/2026, trang chủ và các tệp JavaScript/CSS chính khớp bản build, `/api/health` xác nhận D1 hoạt động và API dữ liệu yêu cầu đăng nhập. Độ chính xác OCR trên tập ảnh thực tế, giao thư tới hộp thư và nghiệm thu từng luồng use case cần minh chứng riêng. [API health](https://trozy.nhom11.workers.dev/api/health)
+Ngày 27/12/2026, [kiểm tra sau phát hành](pa/PA5/Testing/Evidence/public-528d1d73.json) đối chiếu thành công 29 tệp public với bản build. [API health](https://trozy.nhom11.workers.dev/api/health) xác nhận D1 hoạt động. Yêu cầu lấy dữ liệu khi chưa đăng nhập trả về 401. Người dùng đã xác nhận liên kết Gmail chỉ dùng được một lần, VietQR, Gemini Vision và cài PWA. Với ảnh công tơ, nhóm kiểm tra luồng chủ trọ duyệt đề xuất. Bài đo độ chính xác OCR theo tập ảnh đã được loại khỏi PA5.
 
 ## Mã nguồn và tài liệu PA
 
@@ -111,6 +121,7 @@ Sau khi phát hành lên Cloudflare ngày 27/11/2026, trang chủ và các tệp
 | [`docs/`](docs/) | Yêu cầu, thiết kế, hướng dẫn và kiểm thử. [Mốc tiến độ 26/11](docs/PROJECT-STATUS.md) lưu kết quả lịch sử. |
 | [PA0](pa/PA0/) · [PA1](pa/PA1/) · [PA2](pa/PA2/) | Thiết lập nhóm, kế hoạch, Vision, đặc tả, prototype và báo cáo. Kế hoạch v2.0 ở [Project Plan PA2](<pa/PA2/rup_sdpln_sp (2.0).docx>). |
 | [PA3](pa/PA3/) · [PA4](pa/PA4/) | Kiến trúc, sơ đồ, UI và báo cáo PA3. Đề PA4 và hướng dẫn demo. [Thay đổi đặc tả PA3 v2](pa/PA3/Changes.md) · [Hướng dẫn demo](docs/CLOUDFLARE.md) |
+| [PA5](pa/PA5/README.md) | Hồ sơ kiểm thử chức năng, báo cáo tự động, minh chứng và phạm vi còn cần rà soát trước khi nộp. |
 
 Jira dùng để quản lý sprint và truy vết module, use case, task, test case. GitHub lưu mã nguồn, Pull Request và kết quả CI. Khi sửa tài liệu hoặc mã nguồn, ghi rõ phạm vi và minh chứng kiểm tra trong PR. Giữ dữ liệu demo ở dạng giả lập và để secret, `.env`, dữ liệu thật, ảnh định danh và runtime ngoài Git.
 

@@ -1,0 +1,70 @@
+{
+  "verifiedAt": "2026-12-27T14:26:01.245Z",
+  "site": "https://trozy.nhom11.workers.dev",
+  "health": {
+    "ok": true,
+    "database": "d1",
+    "files": "kv",
+    "mailAvailable": true
+  },
+  "anonymousBootstrap": 401,
+  "hashes": {
+    "/manifest.webmanifest": "b36d7c565ded832eae23448de5d81533db9f5c7d8a36ee01f83aac4eb4ef082c",
+    "/assets/ai-ui-Bi1rvBMq.js": "0f529be3a16c26e54e6d2c401f2f9e9b23db64f205f5cd9b0c546b2336549abd",
+    "/assets/business-pdf-link-CtGgdZYQ.js": "a87a1f7f45ece9263433045e43cbb87e08f2f9c99eff48be4d19a44ceefd0231",
+    "/assets/bank-fields-C6rKrtTe.js": "7863c2f22f84583bda4da9302c80cc3033b940ac759f59a08ebd67944ca8d8ba",
+    "/assets/Assistant-CIWcKqpj.js": "4efc79f7c8e7581b41b747e74f487f98e269990ae5a8e90ea16c8b8695dbc37d",
+    "/assets/copy-BrJu39Wl.js": "c3380006ab663553f7ba1f5348a8862f59d0502401aa5630cde8cc371344c0ab",
+    "/assets/contract-ocr-CPgZcIOy.js": "3636dca5de48bf40f43afb8cc172b556b1a4538ab85c41e24a4650dd98febdad",
+    "/assets/check-check-BioHBwC_.js": "5ac2d3e2d1ed2088a9c90a44e1b7cd5418eb7833b496cff5e1c4d2385660b617",
+    "/assets/calendar-days-CPXUtKDg.js": "c096687eb1a35e7f778f15be62247d9964f289f5d5d432c6e46eac09b85af5e1",
+    "/assets/Core-CA0PHC7X.js": "def05e128b907116487fb2226830b52f73d11c2b5d6f689a7450768c8cbcf3e6",
+    "/assets/download-DuAb1_7L.js": "1c24f545c6f80af5ddc6f3f08699625ff6e9e841bfefde044da31438cee8e9d9",
+    "/assets/Core-Du1i-1rC.css": "97cb365033215abffa1a708312d2ec4a2abbdf53be3bf8503e55d2d8e12ac1f0",
+    "/assets/Dashboard-Cby-MKsv.css": "65fd568cc32bb42497735cb77f84dcc5c1fd9cfd14a3a33bac5cdf6011f77bd9",
+    "/assets/Dashboard-Dl9rhrOs.js": "788c00f96d8f5036a93af825d7ea5a3ca3c20b2e9246ced949865f76358d4c2b",
+    "/assets/exceljs.bare.min-DrNO6c31.js": "01779b35ac733c702d1903c7aa34f9c608867b1548073ee5d485d681ccbf96a3",
+    "/assets/Operations-CnM1rN5b.js": "212c6b9a811d48a2da67eb0b2b3dda69e26b0d881e3c20be6b2538bc51e6b9e1",
+    "/assets/index-DPEC166x.js": "f059b2f4d76c531714a24ef01430cdffd834a95d2dc37fbdf32338beb4726efa",
+    "/assets/jszip.min-DwhuXT90.js": "20d38cf8a52932b4c26d16e716fd9e4f91f6ec5cf11a6a043b58e8f9880aee52",
+    "/assets/file-text-CRud-w5D.js": "91a75f78371609ebc0c85cbf57c4db77eea9bff5cc2ce60845b9fd1e93c49a05",
+    "/assets/index-DWUEs9t7.css": "0588197106fdda4bf5c53432cad770a2425294deb8842cbfe95f533292d39ccb",
+    "/assets/privacy-requests-DoUomFmd.js": "1358f5e3e1645a58f0c044f86a62b682244a8c6f7b0d127ccb51b5526c907c20",
+    "/assets/send-NFGMVa3E.js": "2bbb0440b387ad4d36589a9a92ca6b1a643e069bde84a7d45eb98e6726c4bbc9",
+    "/assets/refresh-cw-VffLooB8.js": "77dee81d6103ce54c465c681962c8d7774110d0ab279a73cea309a0826645cf2",
+    "/assets/simple-xlsx-9MLy6RLI.js": "1a7446677e894147b2b17c529797a41b64959c28da5fda3b3d024ca279acead6",
+    "/assets/pdfmake.min-DLpT6uFs.js": "730229e74546733fb9c9848c118d4ed98550017e162322b20199e6afc7bd09d9",
+    "/assets/_commonjsHelpers-Cpj98o6Y.js": "9625379badd4849610dfe6c15453cdf0c0071264c90eef177307fac094d2aa6c",
+    "/assets/_commonjs-dynamic-modules-TDtrdbi3.js": "590ab8057bc032c3e14f9f1a76aaeffd01da609413fb12888819ca0433c1fae9",
+    "/assets/Tenancy-DN6LBf0O.js": "a9d6177c12c54ee59db48442387c11218c2b4b999c2ddc82a615821cbb88a0be",
+    "/assets/_trozy-document-fonts-Bc9Mnzx5.js": "a44156292c145610c3ed2fecfd52f62d6fe0a12c4f8417ce0af3e0aceaa7b7dc"
+  },
+  "workerVersion": "528d1d73-49fb-4742-8a6c-ae52a4e41a10",
+  "trafficPercent": 100,
+  "sourceSHA256": "4ca0981632cfabc2f35666f2908170288d98d524580a7226a4b2372daa86798d",
+  "localCloudflareTestsPassed": 36,
+  "localBankTests": [
+    {
+      "id": "UC36-S01",
+      "name": "Bank list and automatic BIN on desktop",
+      "browser": "159.0.8154.113",
+      "pass": true
+    },
+    {
+      "id": "UC36-S01",
+      "name": "Thử QR riêng trước khi lưu, hóa đơn người thuê dùng đúng STK và số dư",
+      "browser": "159.0.8154.113",
+      "pass": true
+    },
+    {
+      "id": "UC36-S01",
+      "name": "Thử QR riêng trước khi lưu, hóa đơn người thuê dùng đúng STK và số dư",
+      "browser": "26.5",
+      "pass": true
+    }
+  ],
+  "bankOptionsComparedLocally": 50,
+  "publicAssetsMatched": 29,
+  "livePaymentTested": false,
+  "liveGeminiTested": false
+}

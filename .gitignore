@@ -38,7 +38,8 @@ service-account.local.json
 # Operating system, editor and Microsoft Office temporary files
 .DS_Store
 ._*
-/MODELS-OCR/*.lnk
+/MODELS-OCR/
+/meter-lab/
 Thumbs.db
 ehthumbs.db
 Desktop.ini

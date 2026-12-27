@@ -11,12 +11,14 @@ export function Auth({onAuthenticated,onLoginFocus}:{onAuthenticated:()=>Promise
  const [mode,setMode]=useState(action==='create-landlord'?'activate':action==='register-landlord'?'owner':action==='reset'?'forgot':action==='verify'?'verify':'login'),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(''),[email,setEmail]=useState(''),[password,setPassword]=useState('');
  const [localDemo,setLocalDemo]=useState(false),[mailAvailable,setMailAvailable]=useState(false);
  const [localOutbox,setLocalOutbox]=useState(false);
+ const [showDemo,setShowDemo]=useState(false);
  const [signupAvailable,setSignupAvailable]=useState<boolean|null>(null),[role,setRole]=useState('landlord');
  useEffect(()=>{
    const controller=new AbortController();
-   api<{database?:string,mailDelivery?:string,mailAvailable?:boolean,landlordSignup?:boolean}>('/health',{signal:controller.signal}).then(health=>{
+   api<{database?:string,demoAccounts?:boolean,mailDelivery?:string,mailAvailable?:boolean,landlordSignup?:boolean}>('/health',{signal:controller.signal}).then(health=>{
      if(controller.signal.aborted)return;
      setLocalDemo(health.database==='sqlite');
+     setShowDemo(health.database==='sqlite'&&health.demoAccounts!==false);
      setLocalOutbox(health.mailDelivery==='local-outbox');
      setMailAvailable(health.mailAvailable!==false);
      setSignupAvailable(Boolean(health.landlordSignup));
@@ -133,5 +135,5 @@ export function Auth({onAuthenticated,onLoginFocus}:{onAuthenticated:()=>Promise
     </>}
   </div>
   {mode==='login'&&<InstallHelp/>}
-  {mode==='login'&&localDemo&&<div className="demo-accounts"><div className="demo-divider"><span>KHÁM PHÁ BẰNG TÀI KHOẢN MẪU</span></div><div className="grid-2"><button className="demo-account" onClick={()=>{setEmail('chu@trozy.vn');setPassword('Trozy@2026');setError('');}}><Building2 size={19}/><div><b>Chủ trọ</b><small>Quản lý & vận hành</small></div><ChevronDown size={15}/></button><button className="demo-account" onClick={()=>{setEmail('thue@trozy.vn');setPassword('Trozy@2026');setError('');}}><UserRound size={19}/><div><b>Người thuê</b><small>Cổng thông tin riêng</small></div><ChevronDown size={15}/></button></div><p className="demo-note">Dữ liệu minh họa · Chọn vai trò để điền thông tin đăng nhập</p></div>}</div><p className="auth-footer">Không gian của bạn, được chăm chút mỗi ngày.</p></main></div>;
+  {mode==='login'&&showDemo&&<div className="demo-accounts"><div className="demo-divider"><span>KHÁM PHÁ BẰNG TÀI KHOẢN MẪU</span></div><div className="grid-2"><button className="demo-account" onClick={()=>{setEmail('chu@trozy.vn');setPassword('Trozy@2026');setError('');}}><Building2 size={19}/><div><b>Chủ trọ</b><small>Quản lý & vận hành</small></div><ChevronDown size={15}/></button><button className="demo-account" onClick={()=>{setEmail('thue@trozy.vn');setPassword('Trozy@2026');setError('');}}><UserRound size={19}/><div><b>Người thuê</b><small>Cổng thông tin riêng</small></div><ChevronDown size={15}/></button></div><p className="demo-note">Dữ liệu minh họa · Chọn vai trò để điền thông tin đăng nhập</p></div>}</div><p className="auth-footer">Không gian của bạn, được chăm chút mỗi ngày.</p></main></div>;
 }

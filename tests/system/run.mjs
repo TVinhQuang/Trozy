@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync,writeFileSync,mkdirSync,mkdtempSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
+import {randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import {projectDirectory} from '../../src/shared/project-paths.mjs';
 
@@ -10,8 +11,9 @@ const archive=process.argv.includes('--archive')||existsSync('docs/test/pa0-pa5-
 const tmp=projectDirectory('tmp');
 assert.ok(tmp);mkdirSync(tmp,{recursive:true});
 const verifyOnly=process.argv.includes('--verify');
-const dir=archive?projectDirectory('tmp/pa-audit15'):verifyOnly?projectDirectory(process.env.TROZY_SYSTEM_DIR||''):mkdtempSync(join(tmp,'system-'));
+const dir=verifyOnly?projectDirectory(process.env.TROZY_SYSTEM_DIR||''):archive?join(tmp,'pa5-system-'+randomUUID()):mkdtempSync(join(tmp,'system-'));
 assert.ok(dir);
+console.log('System test evidence:',dir);
 const env={...process.env,SMTP_HOST:'',SMTP_USER:'',SMTP_PASS:'',SMTP_FROM:'',
   TROZY_AI_ENABLED:'false',GEMINI_API_KEY:'',GEMINI_API_KEYS:'',TROZY_AI_AUTO_START:'false',
   TROZY_METER_VISION_ENABLED:'off',
@@ -19,7 +21,7 @@ const env={...process.env,SMTP_HOST:'',SMTP_USER:'',SMTP_PASS:'',SMTP_FROM:'',
   PLAYWRIGHT_BROWSERS_PATH:projectDirectory('.cache/playwright'),PYTHONUTF8:'1',PYTHONDONTWRITEBYTECODE:'1'};
 const json=name=>JSON.parse(readFileSync(join(dir,name+'.json'),'utf8'));
 const extras=['extra','paper2','exit','baseline','race'];
-const suites=['interface','journeys','workspace','settlements','navigation','recovery','pa5-followup','billing-integrity'];
+const suites=['interface','journeys','workspace','settlements','navigation','recovery','pa5-followup','billing-integrity','pa5-additions'];
 const webkit=process.argv.includes('--webkit');
 function launch(exe,args,overrides={},label){
   const run=spawnSync(exe,args,{env:{...env,...overrides},windowsHide:true,encoding:'utf8',stdio:label?'pipe':'inherit'});
@@ -46,9 +48,13 @@ function prepare(){
     node(['node_modules/vite/bin/vite.js','build','--outDir',env.TROZY_QA_DIST,'--sourcemap','hidden','--minify','false']);
     return;
   }
-  assert.ok(!existsSync(dir),'Preserve existing results. This runner needs an unused tmp/pa-audit15.');
+  assert.ok(!existsSync(dir),'Preserve existing results. This runner needs an unused directory.');
   launch(env.PA5_PYTHON||'python',['-B','docs/test/pa0-pa5-20261213/runner/prepare.py']);
   // Only the freshly verified private copy is updated. The signed-off archive stays intact.
+  // Use the configured interpreter for the historical invoice PDF check as well.
+  const pythonCall=readFileSync(join(dir,'interfaces.mjs'),'utf8').match(/execFileSync\('([^']+python\.exe)'/i);
+  assert.ok(pythonCall,'Missing PDF extraction command in the historical invoice test');
+  adapt('interfaces',[["'"+pythonCall[1]+"'","(process.env.PA5_PYTHON || 'python')"]]);
   for(const n of ['ui','business'])adapt(n,[['Đã thu thực tế','Tiền thu phân bổ vào hóa đơn']]);
   // Use the three editable fields and an actual supported bank. Assert the complete
   // month, property and room in the new transfer memo on the untouched demo bill.
@@ -61,9 +67,40 @@ function prepare(){
   adapt('extra',[["save('02.05 02.07',again.s===200&&again.v.ok&&!again.c&&users().length===1&&users()[0].verified===1,[again.s,again.v.ok,!!again.c,users().length]);","save('02.05 02.07',again.s===409&&/đã được xác thực/.test(again.v.error)&&!again.c&&users().length===1&&users()[0].verified===1,[again.s,again.v.error,!!again.c,users().length]);"]]);
   adapt('operations',[["raw(owner,key,'DELETE',{})","raw(owner,key,'DELETE',{expectedVersion:updated.version})"]]);
   adapt('replay',[["if(['operations','stay'","if(['billing','operations','stay'"]]);
+  // A fixed clock can prevent the UI from completing timers. Advance both sides
+  // from the historical fixture date, leaving browser timers and frames native.
+  adapt('replay',[
+    ["'tmp/pa-audit15/mapped'","process.env.TROZY_QA_DIST"],
+    ['await p.clock.setFixedTime(new Date())',`await p.addInitScript(({epoch})=>{
+      const RealDate=Date,offset=epoch-Date.now();
+      window.Date=class extends RealDate{
+        constructor(...args){super(...(args.length?args:[RealDate.now()+offset]))}
+        static now(){return RealDate.now()+offset}
+      }
+    },{epoch:Date.now()})`],
+  ]);
+  adapt('browserlib',[["await page.waitForFunction(()=>!!document.querySelector('#main-content h1'))","await page.locator('#main-content h1').first().waitFor({timeout:9500})"]]);
+  // Only these three fresh in-memory fixtures exercise creating the first
+  // handover. Keep the existing handover in the duplicate and history tests.
+  for(const name of ['stay','scenarios','authorization'])adapt(name,[
+    ["from './runlib.mjs';",`from './runlib.mjs';
+    assert.equal(store.get('handovers','handover_01').contractId,'contract_01');
+    store.remove('handovers','handover_01');`],
+  ]);
+  adapt('authorization',[
+    ["'meter/submissions/'+submission.id+'/image/'+submitFile.id,'meter/submissions/'+submission.id+'/read','POST',{fileId:submitFile.id,version:1,digits:6,decimals:1,corners:[[0,0],[1,0],[1,1],[0,1]],regionConfirmed:true}",
+     "'files/'+submitFile.id+'?inline=1','meter/submissions/'+submission.id+'/review','POST',{version:submission.version,decision:'approve',value:123,imageChecked:true,note:'Cross-property refusal test'}"],
+  ]);
+  adapt('settlement',[
+    ["{id:sett.id,decision:'accept'}","{id:sett.id,decision:'accept',expectedVersion:update.reviewVersion}"],
+    ["'deposit-settlement-refund',{id:sett.id}","'deposit-settlement-refund',{id:sett.id,expectedVersion:update.reviewVersion}"],
+    ["'actions/deposit-settlement-refund','POST',{id:sett.id}","'actions/deposit-settlement-refund','POST',{id:sett.id,expectedVersion:update.reviewVersion}"],
+  ]);
   // The archived booking is on 18 Dec at 10:00. Replay before its slot.
   for(const name of ['race','wk'])adapt(name,[["date:'2026-12-18',startTime:'10:00'", "date:new Date(Date.now()+86400000).toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'}),startTime:'10:00'"]]);
   adapt('billing',[
+    ["await patch('readings/'+rd.id,{electricNew:data.electricNew+1});const last=await act('reading-finalize',{id:rd.id,confirmAnomaly:true})",
+     "const revised=await patch('readings/'+rd.id,{electricNew:data.electricNew+1});const last=await act('reading-finalize',{id:rd.id,expectedVersion:revised.reviewVersion,confirmAnomaly:true})"],
     ['const noLonger=await calc();',`const current=await calc();
  const december=await post('readings',seedRead(r,'2026-12'));await act('reading-finalize',{id:december.id,confirmAnomaly:true});
  const noLonger=await act('invoice-preview',{roomId:r,period:'2026-12'});`],

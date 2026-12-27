@@ -1,5 +1,8 @@
 # Kết quả kiểm thử tự động Trozy ngày 07/12/2026
 
+Biên bản ngày 07/12 ghi nhận phiên bản đã thử tại thời điểm đó. Xem [bộ kiểm thử và kết quả phát hành PA5](../../pa/PA5/Testing/README.md) để đối chiếu phạm vi hiện hành.
+
+
 Lượt chạy ngày 08/12 đã kiểm lại các lỗi dưới đây. Xem [kết quả mới và danh sách cần thử tay](PA5-REMAINING-TEST-PLAN.md).
 
 Chạy trên mã nguồn hiện có tại D:\Trozy bằng Node 24.19.0 và Python 3.12.10. Hai ca unit thất bại và ba trong năm script live dừng ở assertion. Hai bộ unit đều dưới ngưỡng độ phủ câu lệnh 80%.
@@ -9,7 +12,6 @@ Chạy trên mã nguồn hiện có tại D:\Trozy bằng Node 24.19.0 và Pytho
 | Hệ thống, API và tích hợp Node | 287/287 đạt, 0 bỏ qua. Lượt đo coverage cũng đạt 287/287. |
 | Unit PA5 JavaScript/TypeScript | 195/197 đạt, 2 lỗi, 0 bỏ qua |
 | Unit PA5 Python OCR | 45/45 đạt, 0 bỏ qua |
-| Python thử nghiệm OCR ngoài PA5 | 27/27 đạt, gồm hàng chữ số 9, bánh số 8, YOLO 10 |
 | Giao diện, render, màu và xuất Excel | 10/10 script đạt |
 | AI/OCR live | 2/5 script đạt, 3/5 dừng sớm |
 | Production build và Cloudflare Worker dry-run | Cả hai đạt |
@@ -278,7 +280,6 @@ Vite cảnh báo quét phụ thuộc khi đóng máy chủ của một kiểm tr
 - meter bridge bounds concurrency, kills timed-out workers and removes only its own temp
 - meter bridge rejects oversized/malformed worker output and honors cancellation
 - water keeps wheels-v2 on a real locked crop and refuses blank pixels
-- electric dispatches to official PaddleOCR and preserves complete OCR observations
 - UC26–29 photo review uses the installed meter and retains the removed meter consumption
 - submission records require the image review service and cannot bypass owner access
 - invoice
@@ -615,102 +616,6 @@ Vite cảnh báo quét phụ thuộc khi đóng máy chủ của một kiểm tr
 - Đạt · Tài khoản, hồ sơ, lưu trú và hợp đồng > UC08 · tạo cơ sở cũng khởi tạo bộ cấu hình riêng cho cơ sở mới
 - Đạt · Tài khoản, hồ sơ, lưu trú và hợp đồng > UC12 · cho phép cùng số phòng ở cơ sở khác và chặn trùng trong cùng cơ sở
 - Đạt · Tài khoản, hồ sơ, lưu trú và hợp đồng > UC67 · người thuê xem kết quả yêu cầu riêng tư, dữ liệu duyệt nội bộ được lọc
-
-</details>
-
-<details>
-<summary>45 ca unit Python đạt</summary>
-
-- meter_layout.LayoutTests.test_bright_row_does_not_hide_extra_red_wheel
-- meter_layout.LayoutTests.test_clear_contiguous_red_suffix_supplies_boundary
-- meter_layout.LayoutTests.test_detected_count_accounts_for_entire_window_and_refuses_gaps
-- meter_layout.LayoutTests.test_electric_margin_cannot_contain_previous_white_glyph
-- meter_layout.LayoutTests.test_printed_decimal_requires_two_exact_texts
-- meter_layout.LayoutTests.test_shortened_dark_row_is_not_complete_when_previous_wheel_remains
-- meter_layout.LayoutTests.test_unknown_and_non_suffix_red_never_guess_zero_or_boundary
-- meter_paddle.PaddleMeterTests.test_automatic_numeric_serial_without_kwh_context_is_not_a_meter_reading
-- meter_paddle.PaddleMeterTests.test_disagreeing_printed_and_colored_decimal_evidence_is_refused
-- meter_paddle.PaddleMeterTests.test_electric_never_dispatches_to_water_models
-- meter_paddle.PaddleMeterTests.test_empty_invalid_score_or_mirrored_observations_are_not_promoted_to_evidence
-- meter_paddle.PaddleMeterTests.test_guide_box_roi_fallback_requires_kwh_context_and_two_clean_passes
-- meter_paddle.PaddleMeterTests.test_manual_selection_can_read_two_region_passes_without_full_photo_text
-- meter_paddle.PaddleMeterTests.test_multiple_automatic_rows_and_partial_text_never_get_joined
-- meter_paddle.PaddleMeterTests.test_parser_preserves_zeros_and_never_removes_unknown_letters_or_punctuation
-- meter_paddle.PaddleMeterTests.test_rotated_auto_fallback_reads_when_upright_has_no_kwh_context
-- meter_paddle.PaddleMeterTests.test_rotated_electric_observation_mapping_preserves_valid_ccw_polygons
-- meter_paddle.PaddleMeterTests.test_two_complete_passes_must_agree_and_have_real_source_polygons
-- meter_paddle.PaddleMeterTests.test_vietnamese_kwh_unit_variants_are_recognized_as_electric_context
-- meter_paddle.PaddleMeterTests.test_visible_decimal_conflicting_with_confirmed_layout_is_refused
-- meter_paddle.PaddleMeterTests.test_water_never_dispatches_to_paddle
-- meter_paddle.PaddleMeterTests.test_without_profile_agreement_on_digits_alone_does_not_guess_scale
-- meter_paddle.PaddleMeterTests.test_without_profile_two_explicit_decimal_observations_infer_layout
-- meter_automatic.AutomaticWorkerTests.test_automatic_corners_keep_chosen_direction_and_confirmed_count
-- meter_automatic.AutomaticWorkerTests.test_geometry_refusal_never_falls_back_to_broad_window
-- meter_automatic.AutomaticWorkerTests.test_map_rotated_crop_maps_all_rotations_within_frame
-- meter_automatic.AutomaticWorkerTests.test_missing_profile_runs_detection_without_guessing_ambiguous_layout
-- meter_automatic.AutomaticWorkerTests.test_multiple_windows_or_missing_window_do_not_select_an_arbitrary_crop
-- meter_automatic.AutomaticWorkerTests.test_parse_guide_box_rejects_invalid_and_pads_valid_box
-- meter_automatic.AutomaticWorkerTests.test_profile_cannot_supply_old_geometry_or_expected_digits
-- meter_automatic.AutomaticWorkerTests.test_reading_direction_needs_unique_evidence_and_margin
-- meter_automatic.AutomaticWorkerTests.test_zoomed_candidates_yields_meter_crop_fallback_when_window_zoom_missing
-- meter_reader_production.ProductionWorkerTests.test_blank_image_returns_no_reading_before_model_load
-- meter_reader_production.ProductionWorkerTests.test_edge_quality_uses_reader_scale_without_upscaling_source
-- meter_reader_production.ProductionWorkerTests.test_mirrored_and_crossed_reading_orders_are_refused
-- meter_reader_production.ProductionWorkerTests.test_production_mechanical_decoder_preserves_carry_without_history
-- meter_reader_production.ProductionWorkerTests.test_source_resolution_cannot_be_invented_by_cell_resize
-- ocr_inputs.ContractImages.test_accepted_photo_returns_only_recognized_text_with_bounded_length
-- ocr_inputs.ContractImages.test_no_detected_text_returns_empty_list
-- ocr_inputs.ContractImages.test_non_image_is_rejected_before_ocr
-- ocr_inputs.ContractImages.test_size_above_five_mebibytes_is_rejected_before_ocr
-- ocr_inputs.MeterInputs.test_entire_row_may_touch_the_bottom_and_right_edges
-- ocr_inputs.MeterInputs.test_incomplete_or_nonfinite_scores_do_not_produce_a_reading
-- ocr_inputs.MeterInputs.test_normalization_keeps_dark_and_light_wheels_separate
-- ocr_inputs.MeterInputs.test_row_must_fit_original_image_and_wheel_count
-
-</details>
-
-<details>
-<summary>9 ca meter-trial-row đạt</summary>
-
-- RowTests.test_complete_row_fits_cells_instead_of_broad_unit_window
-- RowTests.test_gap_from_missing_box_plus_stray_cannot_be_interpolated
-- RowTests.test_missing_box_is_never_padded
-- RowTests.test_no_selected_window_and_source_boundary_are_refused
-- RowTests.test_numeric_values_do_not_affect_any_selected_geometry
-- RowTests.test_off_row_units_or_tiny_extra_detection_do_not_shift_grid
-- RowTests.test_overlapping_alternative_classes_are_one_physical_box
-- RowTests.test_seven_contiguous_boxes_cannot_select_six_by_reading
-- RowTests.test_two_physical_rows_stay_ambiguous
-
-</details>
-
-<details>
-<summary>8 ca meter-trial-wheel đạt</summary>
-
-- WheelTests.test_bad_crop_coordinates_are_rejected
-- WheelTests.test_configured_count_mismatch_is_rejected_not_padded
-- WheelTests.test_context_uses_neighbouring_pixels_not_a_repeated_tight_crop
-- WheelTests.test_leading_zero_and_rounding_are_separate_diagnostics
-- WheelTests.test_mechanical_carry_is_resolved_across_neighbours
-- WheelTests.test_one_bad_wheel_is_not_hidden_by_confident_neighbours
-- WheelTests.test_preprocessing_preserves_red_wheel_dark_strokes
-- WheelTests.test_rounding_at_all_nines_is_explicit
-
-</details>
-
-<details>
-<summary>10 ca meter-trial-yolo đạt</summary>
-
-- GeometryTests.test_half_turn_is_explicit_and_flips_real_pixels_with_row_bounds
-- GeometryTests.test_invalid_geometry_and_invalid_grid_are_rejected
-- GeometryTests.test_obb_order_is_geometric_and_half_turn_stays_ambiguous
-- GeometryTests.test_reversed_reading_order_is_preserved_from_annotation
-- GeometryTests.test_source_boundary_context_is_reported_without_faking_a_full_row
-- GeometryTests.test_tilted_manual_row_restores_landmarks_and_keeps_context
-- GeometryTests.test_weathered_vertical_annotation_preserves_reading_order
-- SelectionTests.test_no_window_and_clipped_window_are_not_selected
-- SelectionTests.test_single_window_uses_rgb_reference_runtime_without_saving
-- SelectionTests.test_two_windows_stay_ambiguous_instead_of_choosing_largest
 
 </details>
 

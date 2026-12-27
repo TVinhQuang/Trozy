@@ -1,6 +1,15 @@
-import {mkdirSync,mkdtempSync,rmSync} from 'node:fs';
+import {existsSync,mkdirSync,mkdtempSync,rmSync} from 'node:fs';
 import {basename,dirname,join} from 'node:path';
 import {projectDirectory,runtimeRoot} from '../src/shared/project-paths.mjs';
+
+export function projectPython(){
+ if(process.env.PA5_PYTHON)return process.env.PA5_PYTHON;
+ const windows=process.platform==='win32';
+ const environment=projectDirectory('.venv');
+ const interpreter=environment && join(environment,windows?'Scripts/python.exe':'bin/python3');
+ if(interpreter && existsSync(interpreter))return interpreter;
+ return windows?'python':'python3';
+}
 
 /** A private temp directory per Node process; delete only that exact directory. */
 export function prepareProjectRuntime(){

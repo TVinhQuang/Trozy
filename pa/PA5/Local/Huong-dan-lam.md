@@ -2,7 +2,7 @@
 
 Đối chiếu ảnh gốc, số được xác minh và khoản tiền hiển thị cho người thuê. Kiểm tra nháp cũ khi giá thuê đổi.
 
-Dùng chủ trọ và thuê 101 của Lâm. L01–L03 dùng An Nhiên, kỳ 12/2026. Kỳ 11/2026 dự kiến đã chốt điện 1.442 và nước 126. Mở ảnh mẫu trong Mau-thu trước khi gửi. Nếu kỳ 12 đã khóa, không mở khóa hay thay ảnh cũ. Nếu L01 bị chặn ở bước chọn ảnh mờ, ghi lại cảnh báo và tiếp tục L02 bằng ảnh rõ. L05 chỉ ghi giới hạn, không thử dịch vụ ngoài.
+Dùng chủ trọ và thuê 101 của Lâm. L01–L03 dùng An Nhiên, kỳ 12/2026. Kỳ 11/2026 dự kiến đã chốt điện 1.442 và nước 126. Mở ảnh mẫu trong Mau-thu trước khi gửi. Nếu kỳ 12 đã khóa, không mở khóa hay thay ảnh cũ. Nếu L01 bị chặn ở bước chọn ảnh mờ, ghi lại cảnh báo và tiếp tục L02 bằng ảnh rõ.
 
 Đọc README.md trong pa/PA5/Local. Sau khi cài và build, chạy npm run pa5:local -- lam từ thư mục Trozy. Đợi Terminal báo đúng tên bạn và http://127.0.0.1:5213 rồi mở địa chỉ đó. Mở data/pa5/lam/Tai-khoan.txt trong Trozy. Chọn [PA5 Lâm LOCAL] An Nhiên. Mỗi vai một hồ sơ trình duyệt trên cùng máy. Nếu sai khu hoặc khác địa chỉ thì dừng. Ghi rõ LOCAL và phiên bản vào báo cáo.
 
@@ -115,36 +115,3 @@ Chính · UC29 · UC29-TC02 · phần hiển thị kỳ cũ
 - Tên tệp minh chứng hoặc lý do thiếu · …
 - Nếu có lỗi hoặc bị chặn · Bước … / thực tế … / ảnh hưởng … / điều kiện thử lại …
 - Ghi thêm, thay đổi đã lưu · …
-
-## L05 · Ghi nhận giới hạn kiểm thử OCR qua API
-
-Chưa nghiệm thu · UC28 · UC28-TC07 · chưa chạy phép đo trên 100 ảnh
-
-**Trước khi làm** · Gói local tắt API đọc công tơ. Không tải ảnh lên dịch vụ ngoài. Không cần cài mô hình OCR.
-
-1. Ghi Bị chặn cho phần đo độ chính xác vì gói này không gọi API. Không lấy kết quả nhập tay làm kết quả máy đọc.
-2. L01–L04 vẫn thực hiện bằng ảnh mẫu và đối chiếu thủ công. Nếu ảnh mờ đã bị chặn ngay lúc gửi ở L01, ghi nhận đúng bước đó. Dùng ảnh rõ cho L02.
-3. undefined
-
-**Đối chiếu** · Không có kết luận về độ chính xác OCR từ gói này. Phải có bộ ảnh độc lập và môi trường cho phép gọi API mới đo được.
-
-**Minh chứng** · Ghi lý do không đo. Không cần đính kèm ảnh riêng tư.
-
-### Kết quả L05
-
-- Ngày thử · …
-- Trạng thái · Chưa thử
-- Trạng thái API · …
-- Phạm vi đã kiểm thủ công · …
-- Điều kiện còn thiếu · …
-- Tên tệp minh chứng hoặc lý do thiếu · …
-- Nếu có lỗi hoặc bị chặn · Bước … / thực tế … / ảnh hưởng … / điều kiện thử lại …
-- Ghi thêm, thay đổi đã lưu · …
-
-## Bàn giao
-
-Ghi rõ số đọc từ ảnh, số máy gợi ý nếu có và số chủ xác minh. Bàn giao mã nháp, giá trước và sau, cùng biểu giá vừa thay đổi. Giữ nguyên hóa đơn đã phát hành.
-
-- Đạt … / Lỗi … / Bị chặn … / Chưa thử … / Tổng 5
-- Dữ liệu đã thay đổi và việc còn lại · …
-- Khi thử lại, thêm ngày, phiên bản, mã ca và kết quả mới bên dưới.

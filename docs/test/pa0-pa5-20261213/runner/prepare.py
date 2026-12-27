@@ -3,11 +3,14 @@ from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile
 import json
+import os
 import sys
 
 here = Path(__file__).resolve().parent
 project = here.parents[3]
-target = project / 'tmp' / 'pa-audit15'
+target = Path(os.environ.get('TROZY_SYSTEM_DIR') or project / 'tmp' / 'pa-audit15')
+if target.parent != project / 'tmp' or not target.name.startswith(('pa-audit', 'pa5-system-')):
+    raise ValueError('Expected a fresh PA audit directory directly under the project tmp folder.')
 archive = project / 'pa/PA4/evidence/L6-20261129/PA4-L6-Evidence.zip'
 if sha256(archive.read_bytes()).hexdigest() != '258825d95e42a417760d8971ba3576bb2a8da58c027c02333b98397e524a851c':
     raise ValueError('The PA4 archive has changed. Check the sources before replaying.')

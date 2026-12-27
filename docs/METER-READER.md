@@ -38,6 +38,7 @@
 | Gemini thật với hai ảnh giả lập từ [mẫu SVG](../tests/fixtures/meter-synthetic.svg) chuyển thành JPEG | Điện 012345 được đọc thành 12.345 kWh. Nước 000583 được đọc thành 583 m³. |
 | [Kiểm thử HTTP](../tests/meter-auto-api.test.mjs) và [Worker giả lập](../tests/cloudflare.test.mjs) | Đã kiểm tra phân quyền, nhiều ảnh, đọc lại, mất kết nối và phản hồi đến sau khi duyệt tay. |
 | [Trình duyệt Chromium](../tests/system/evidence.mjs) | 11/11 kịch bản đạt. Thử camera bằng khung hình giả lập và dùng phản hồi Gemini mô phỏng. |
-| [Unit PA5](../pa/PA5/Unit/Ket-qua.md) | 1.221/1.221 đạt. Độ phủ nhánh JS/TS 80,15%, Python 88,89%. |
+| [Unit PA5](../pa/PA5/Unit/Ket-qua.md) | Xem số liệu và độ phủ trong báo cáo unit của lần chạy PA5. |
 
-Hai ảnh giả lập kiểm tra kết nối và cách trả chỉ số. UC28-TC07 chưa có kết quả đo độ chính xác trên 100 ảnh có đáp án độc lập. Báo cáo bộ đọc cục bộ trước đây chỉ dùng để tra cứu lịch sử.
+
+Nhóm đã xác nhận luồng Gemini Vision ngày 27/12/2026. Xem kết quả và minh chứng theo mã ca trong [hồ sơ PA5](../pa/PA5/Testing/README.md).

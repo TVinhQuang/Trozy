@@ -1,11 +1,5 @@
 # Triển khai và chạy Trozy
 
-> **Cập nhật 31/10/2026:** đã tích hợp bộ đọc công tơ cơ YOLO + VisionState theo luồng chủ nhà chọn/xác nhận vùng, nhận đề xuất và đối chiếu ảnh trước khi lưu. Người thuê chỉ gửi ảnh. [Hướng dẫn/API hiện hành](METER-READER.md). Nội dung mô tả PaddleOCR/Tesseract/Ollama Vision hoặc API B03 cũ bên dưới là lịch sử trước khi gỡ; không dùng để triển khai bộ đọc mới.
-
-Trozy hiện có ứng dụng React/TypeScript, API Node.js và dữ liệu SQLite lưu trên máy. Chủ trọ và người thuê đăng nhập bằng tài khoản riêng; mọi truy cập dữ liệu được kiểm tra ở API. B01–B04 đã có provider và giao diện: trợ lý có nguồn dữ liệu, cảnh báo điện nước, OCR đọc công tơ với Vision kiểm tra khung, bổ sung một ô hoặc đọc dự phòng khi chưa có đề xuất, cùng phân loại sửa chữa. B01, B04 và đọc hợp đồng giấy UC16 dùng Gemini trên Node và Worker. Tra cứu và quy tắc có thể hoạt động khi thiếu khóa. B03 thiếu bằng chứng khung/chữ số thì cần chủ nhà xem ảnh hoặc nhập tay. B05 chưa triển khai.
-
-Tài liệu này mô tả mã ứng dụng trong `src/`, tách biệt với hai prototype HTML ở `pa/`. Phạm vi từng module và giới hạn được ghi tại [FEATURE-COVERAGE.md](requirements/FEATURE-COVERAGE.md); điểm nối B01–B05 ở [AI-INTEGRATION.md](analysis%20and%20design/AI-INTEGRATION.md).
-
 ## Yêu cầu và lệnh chạy
 
 Cần Node.js **24 trở lên**, npm đi kèm và trình duyệt hiện đại. Backend dùng `node:sqlite` tích hợp trong Node, không cần cài dịch vụ database hoặc SQLite CLI riêng. Chạy các lệnh tại thư mục gốc repo:
@@ -44,7 +38,7 @@ npm test
 npm run check:pages
 ```
 
-`npm test` chạy các test Node trong `tests/*.test.mjs`. Kiểm thử API dùng database riêng; test tệp tĩnh dùng thư mục tạm, không phụ thuộc việc đã build và không dùng dữ liệu demo đang thao tác. `npm run check:pages` dựng HTML tĩnh từ từng trang bằng dữ liệu API đã lọc quyền, theo vai trò/cơ sở; lệnh này không điều khiển trình duyệt hoặc giả lập thao tác người dùng. Kết quả kiểm tra và giới hạn xác minh được ghi ở [IMPLEMENTATION-VERIFICATION.md](test/IMPLEMENTATION-VERIFICATION.md).
+`npm test` chạy các test Node trong `tests/*.test.mjs`. Kiểm thử API dùng database riêng; test tệp tĩnh dùng thư mục tạm, không phụ thuộc việc đã build và không dùng dữ liệu demo đang thao tác. `npm run check:pages` dựng HTML tĩnh từ từng trang bằng dữ liệu API đã lọc quyền, theo vai trò/cơ sở; lệnh này không điều khiển trình duyệt hoặc giả lập thao tác người dùng. Kết quả kiểm tra và giới hạn xác minh được ghi ở [IMPLEMENTATION-VERIFICATION.md](test/reports/IMPLEMENTATION-VERIFICATION.md).
 
 ## Tài khoản và dữ liệu minh họa
 
@@ -83,14 +77,6 @@ Backend đọc các biến môi trường sau:
 | `GEMINI_MODELS` | Danh sách mặc định của Gemini client | Danh sách model theo thứ tự ưu tiên. |
 | `TROZY_AI_ENABLED` | Bật | Đặt `false` hoặc `0` để tắt B01/B04/UC16 gọi Gemini. |
 | `TROZY_GEMINI_TIMEOUT_MS` | `45000` | Ngân sách thời gian cho một yêu cầu Gemini, gồm cả lần thử dự phòng. |
-| `TROZY_OCR_TIMEOUT_MS` | `45000` | Thời gian chờ OCR; code giới hạn 5000–90000 ms. |
-| `TROZY_OCR_ENGINE` | `auto` | Ưu tiên PaddleOCR đã chuẩn bị, dùng Tesseract khi chưa sẵn sàng; `paddleocr` hoặc `tesseract` chọn riêng bộ OCR. Không tải model lúc nhận dạng. |
-| `TROZY_PADDLE_ROOT` | `.runtime/paddleocr` | Python portable, thư viện, model và cache trong dự án; đường dẫn ngoài dự án bị từ chối. |
-| `TROZY_PADDLE_THREADS` | `4` | Số luồng CPU, giới hạn 1–8. |
-| `TROZY_VISION_MODEL` | `qwen3-vl:4b-instruct` | Model đọc ảnh riêng; phải được tải cục bộ và có capability `vision`. Model văn bản `TROZY_AI_MODEL` không thay thế model ảnh. |
-| `TROZY_VISION_TIMEOUT_MS` | `90000` | Thời gian chờ tác vụ Vision; code giới hạn 100–180000 ms. Khi lỗi hoặc quá hạn, giữ bằng chứng đã có và báo cần kiểm tra. |
-| `TROZY_METER_ELECTRIC_TOLERANCE` | `1` | Chỉ dùng cho luồng `vision-guided-ocr` lịch sử; luồng hiện tại không so sánh hai dãy số nên không dùng ngưỡng này. |
-| `TROZY_METER_WATER_TOLERANCE` | `1` | Tương tự, không tham gia luồng `ocr-vision-assisted` hiện hành. |
 
 Có thể đặt biến trong PowerShell trước khi chạy. Ví dụ tạo database trống riêng:
 
@@ -126,28 +112,9 @@ http://127.0.0.1:5173/?action=reset&token=TOKEN_PHAT_TRIEN
 
 Khi dùng bản build thay cổng 5173 bằng 3001. Thông báo HTTP/ứng dụng rằng thư đã được tạo trong outbox chỉ xác nhận đã xếp hàng; không phải bằng chứng thư SMTP đã tới người nhận. Transport SMTP đã được kiểm thử bằng transport thay thế, nhưng cần cấu hình và kiểm tra tài khoản SMTP thực tế trước khi dùng với người dùng bên ngoài.
 
-## Gemini và bộ đọc công tơ
+## Gemini Vision và ảnh công tơ
 
-B01, B04 và UC16 gọi Gemini từ máy chủ. Đặt khóa trong `.env` khi phát triển hoặc dùng Worker secret khi triển khai. [Cấu hình Gemini và quy trình UC16](CLOUDFLARE.md#gemini)
-
-B02 dùng thống kê. Hướng dẫn cài và vận hành bộ đọc công tơ cục bộ nằm trong [quy trình B03](METER-READER.md).
-
-Thư viện JavaScript ở `node_modules/`, npm cache ở `.cache/npm/`, dữ liệu nghiệp vụ ở `data/`; cache/log/dataset/runtime riêng của Trozy cũng nằm trong dự án và được Git bỏ qua khi thích hợp. Mỗi tác vụ dùng thư mục tạm riêng trong dự án. Sau khi hoàn tất, chỉ dọn tệp tạm do tác vụ đó tạo và giữ lại ảnh gốc, model, dữ liệu và báo cáo.
-
-**Vị trí dự án ngày 29/10/2026:** dùng `D:\Trozy`, gồm Git, thư viện JavaScript, dữ liệu ứng dụng và các runtime/model dưới `.runtime/`. Đã kiểm tra SHA-256 trước khi loại bản runtime cũ trùng lặp; không tải/cài lại model. Ollama, Vision và PaddleOCR chạy được ở vị trí mới. Các đường dẫn trong báo cáo cũ giữ nguyên theo lịch sử. Xem [báo cáo kiểm chứng](test/METER-GUIDED-VALIDATION.md).
-
-Mở **Trợ lý Trozy → Kiểm tra** để xem trạng thái cấu hình Gemini. `capabilities.B01`–`B04` là provider đã cài, không bảo đảm runtime/model hiện sẵn sàng. Phản hồi gắn nhãn bộ xử lý thực tế. Khung chưa được chấp nhận hoặc cả các bước đọc đều chưa đủ bằng chứng thì B03 không tạo đề xuất và hiển thị lý do; chủ nhà vẫn có thể xác minh thủ công.
-
-- **Trợ lý Trozy:** hỏi công nợ, tiền thu, hợp đồng, phòng, sửa chữa hoặc nội quy; mở nguồn để đối chiếu. Bản nháp thông báo cần chủ trọ kiểm tra người nhận/nội dung và xác nhận gửi.
-- **Tiêu thụ điện nước:** xem cảnh báo và lịch sử tham chiếu; thiếu ba kỳ trước được báo rõ. Ghi chú kiểm tra không thay chỉ số/hóa đơn. Ngưỡng chỉnh trong Cài đặt → Nhắc lịch.
-- **Điện & nước:** OCR tự tìm khung/đọc; Vision kiểm tra khung, thử bổ sung một ô thiếu có vị trí rõ hoặc đọc dự phòng toàn hàng khi vẫn chưa có đề xuất. Chủ nhà thấy một đề xuất hoặc lý do ngắn; khung/lượt đọc/quan sát gốc nằm trong chi tiết. Chỉ số đề xuất vẫn cần ảnh, đơn vị, phần nguyên/phần lẻ hợp lệ và chủ nhà đối chiếu. Người thuê chỉ gửi ảnh; chỉ chủ nhà được xem xét/xác minh. Ảnh chỉ số không phải ảnh CCCD/tài liệu hợp đồng.
-- **Bảo trì & sự cố:** nhập mô tả, lấy gợi ý loại/ưu tiên, xem lý do và nhấn áp dụng; các trường vẫn sửa được trước khi gửi phiếu.
-
-Vision hiện hướng tới bộ số cơ và màn hình điện tử có đơn vị/cách chia thập phân rõ; mặt số chỉ có các kim cần kiểm tra thủ công. Phần số đỏ không được mặc định ghép vào chỉ số nguyên. Form nghiệp vụ hiện ghi chỉ số nguyên: dãy `00001.056 m³` vẫn hiển thị đầy đủ và chỉ cho dùng phần nguyên `1` sau khi người dùng kiểm tra quy ước. Model không nhận chỉ số kỳ trước để đoán số; việc so sánh lịch sử thực hiện sau nhận dạng.
-
-Trạng thái khung được chấp nhận không chứng minh chữ số đúng. Điểm OCR trong phần chi tiết chỉ là điểm nhận dạng văn bản; văn bản rỗng có điểm 0. Không ghép fragment hoặc dùng lịch sử sửa số. Đề xuất OCR hợp lệ luôn được giữ nguyên. Bước bổ sung một ô cần vị trí được chứng minh trước khi hỏi Vision. Nếu vẫn chưa có đề xuất, Vision có thể chép lại toàn hàng qua hai yêu cầu không chia sẻ đáp án (toàn cảnh + crop, rồi chỉ crop), không nhận số OCR/profile/lịch sử. Mỗi lượt chỉ yêu cầu hai nhóm chữ số và cờ chưa rõ; nhóm phải trùng và không còn chữ số chưa rõ. Transport không suy đơn vị/loại/quy ước nên nhánh dự phòng cần cấu hình công tơ đã xác nhận, khớp số ô/ranh giới nhóm; thiếu cấu hình thì chưa đề xuất. Validator không cho cấu hình ghi đè bằng chứng đã quan sát trái ngược. Chất lượng ảnh gốc và mật độ trung bình ít nhất 12 px/chữ số, chiều cao hàng ít nhất 24 px được kiểm tra; đây không phải đo từng ô hoặc bảo đảm chính xác. Các bước Vision dùng chung ngân sách mặc định 90 giây. Điểm/lượt đọc chỉ phản ánh nhận dạng văn bản và sự ổn định. Không suy ô bị rơi hoặc đoán bánh số đang xoay. Xem [thiết kế B03 hiện hành](<analysis and design/METER-OCR-VISION-ASSISTED.md>). Chưa có tập ảnh đánh giá đủ lớn để công bố độ chính xác trên các loại đồng hồ thực tế; báo cáo cũ giữ mốc lịch sử riêng.
-
-Hướng dẫn API, cấu hình, cách tính cảnh báo, giới hạn ảnh và phạm vi dữ liệu: [AI-INTEGRATION.md](analysis%20and%20design/AI-INTEGRATION.md). Khả năng đã có mã triển khai không đồng nghĩa chất lượng đã được kiểm chứng trên mọi ảnh hoặc mọi cách hỏi; xem báo cáo kiểm tra thực tế trước nghiệm thu.
+Đặt khóa Gemini ở máy chủ. Người thuê gửi ảnh, chủ trọ kiểm tra đề xuất và chốt chỉ số. [Cấu hình và kiểm tra UC28](METER-READER.md).
 
 ## Quy ước nghiệp vụ hiện tại
 

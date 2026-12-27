@@ -10,9 +10,9 @@ Từ PowerShell tại thư mục gốc của dự án, chạy lệnh sau. Bộ u
 npm.cmd run test:unit
 ```
 
-Lệnh chạy Vitest cho JavaScript/TypeScript, sau đó chạy unittest và coverage.py cho Python, kể cả khi Vitest phát hiện lỗi. Mã thoát khác 0 báo có ca thất bại, thiếu công cụ hoặc độ phủ câu lệnh dưới 80%. Báo cáo vẫn ghi lại các ca đã chạy. Để chạy riêng từng phần khi sửa một ca, dùng `npm.cmd run test:unit -- --js` hoặc `npm.cmd run test:unit -- --python`. Chạy lại lệnh đầy đủ để cập nhật bảng tổng hợp.
+Lệnh chạy Vitest cho JavaScript/TypeScript, sau đó chạy unittest và coverage.py cho Python, kể cả khi Vitest phát hiện lỗi. Mã thoát khác 0 báo có ca thất bại, thiếu công cụ hoặc độ phủ câu lệnh hoặc nhánh dưới 80% ở một trong hai phần. Báo cáo vẫn ghi lại các ca đã chạy. Để chạy riêng từng phần khi sửa một ca, dùng `npm.cmd run test:unit -- --js` hoặc `npm.cmd run test:unit -- --python`. Chạy lại lệnh đầy đủ để cập nhật bảng tổng hợp.
 
-Trên máy mới, dùng Node 24 trở lên và chạy `npm.cmd ci` ở thư mục dự án. Phần Python ưu tiên runtime OCR hiện có trong `.runtime/meter-digits/visionstate-yolo/python`. Nếu dùng Python khác, đặt `$env:PA5_PYTHON` thành đường dẫn trình thông dịch. Bộ đã chạy trên Python 3.12.10 với coverage.py 7.10.7. Lệnh dưới đây chuẩn bị các thư viện còn thiếu trong `.runtime/pa5-unit/python-tools` và dùng lại NumPy, Pillow, OpenCV nếu runtime đã có.
+Trên máy mới, dùng Node 24 trở lên và chạy `npm.cmd ci` ở thư mục dự án. Đặt `PA5_PYTHON` để chọn trình thông dịch. Nếu bỏ trống, bộ chạy dùng môi trường `.venv` của dự án khi có, sau đó dùng `python` trên Windows hoặc `python3` trên Linux/macOS. Bộ đã chạy trên Python 3.12.10 với coverage.py 7.10.7. Lệnh dưới đây chuẩn bị các thư viện còn thiếu trong `.runtime/pa5-unit/python-tools` và dùng lại NumPy và Pillow nếu runtime đã có.
 
 ```powershell
 npm.cmd run test:unit -- --setup-python
@@ -26,11 +26,11 @@ npm.cmd run test:unit -- --setup-python
 | Thu tiền, công nợ và cọc | Thu thiếu, đủ hoặc dư tiền, chống ghi thu hai lần, phân bổ số dư, biên nhận, trần cọc, hoàn và khấu trừ cọc. |
 | Tài khoản, cơ sở và lưu trú | Đăng nhập, mở biểu mẫu OTP, tải lại sau lỗi, tùy chọn người dùng, phạm vi dữ liệu hai vai, phòng trùng số ở hai cơ sở, phiên bản hợp đồng và quyền xem sau trả phòng. |
 | Vòng đời thuê | Xác nhận biên bản hai bên, lập và hủy lịch chuyển phòng, thời điểm nhắc nợ và hết hạn, đề xuất từ hợp đồng giấy, kiểm tra dữ liệu trước khi xác nhận. |
-| Điện nước và AI | Tiếp nhận, từ chối, gửi lại ảnh, chủ trọ duyệt rồi chốt chỉ số, lịch sử tiêu thụ, phát hiện bất thường và phản hồi dự phòng. Các bài Python kiểm tra đầu vào ảnh, vùng đọc, chữ số và trường hợp phải từ chối đọc. |
+| Điện nước và AI | Kiểm thử gửi ảnh, đề xuất Gemini Vision, mất kết nối, chụp lại, nhập tay, duyệt và chốt kỳ. Các bài Python kiểm tra ảnh hợp đồng giấy và khởi tạo thư viện. |
 | Vận hành cơ sở | Hai lượt đặt tranh một chỗ, khung giờ liền kề, tiến trình phiếu sự cố và hỗ trợ, thông báo đã đọc, tài sản, dữ liệu nhập trùng, xem trước xuất và xử lý yêu cầu riêng tư. |
 | Giao diện và lưu dữ liệu | Component theo vai người dùng, trạng thái hóa đơn, bảng tổng hợp phòng, lỗi API, giao diện liên kết hồ sơ và gửi email, xung đột phiên bản lưu và hoàn nguyên giao dịch. |
 
-Mã test mới nằm ở [tests/unit](../../../tests/unit). Bộ chạy dùng lại hai tệp Node kiểm tra thống kê và chất lượng ảnh cùng bốn tệp Python về công tơ. Bản ghi, HTTP, dịch vụ thư hoặc mô hình được thay bằng dữ liệu kiểm soát ở các ca cần chúng. Kết quả render component xác nhận nội dung hoặc hành vi được nêu trong từng ca. Kết quả thao tác thực tế của năm thành viên vẫn ghi riêng trong phiếu thử PA5 của từng người trong gói nhóm chia riêng.
+Mã test mới nằm ở [tests/unit](../../../tests/unit). Bộ chạy dùng lại các kiểm thử Node và D1 trong cùng tiến trình. Kiểm thử đọc công tơ dùng phản hồi Gemini mô phỏng. Bản ghi, HTTP, dịch vụ thư hoặc mô hình được thay bằng dữ liệu kiểm soát ở các ca cần chúng. Kết quả render component xác nhận nội dung hoặc hành vi được nêu trong từng ca. Kết quả thao tác thực tế của năm thành viên vẫn ghi riêng trong phiếu thử PA5 của từng người trong gói nhóm chia riêng.
 
 ## Ba lỗi đã sửa cần đối chiếu trên web
 
@@ -66,7 +66,7 @@ Khi ghi vào workbook, có thể dùng các mã UNIT-01/02/03 để nối ca t�
 | --- | --- |
 | Hóa đơn, hợp đồng, giao diện nghiệp vụ | Còn nhiều nhánh sửa, hủy, bấm lưu và xử lý lỗi chưa được chạy. Ưu tiên viết ca cho biểu mẫu tạo dịch vụ theo ngày, trả phòng kèm quyết toán và lỗi lưu điều chỉnh hóa đơn. Dùng UNIT-01 để kiểm trước tác động tới số tiền. |
 | Máy chủ local và Cloudflare | Lượt 20:39 ngày 08/12 phủ 81,17% câu lệnh trong `server.mjs`, 81,15% trong `worker.mjs` và 87,30% trong `cloudflare/auth.mjs`. Hai bộ xử lý HTTP đã được thử với đăng ký, liên kết người thuê, hợp đồng, hóa đơn, phiếu sửa chữa và ảnh công tơ. [Ca Node và Worker](../../../tests/unit/application-routes.spec.mjs) |
-| Hàng đợi đọc ảnh và kết quả mô hình | Độ phủ đạt 87,60% trong `meter-automatic.mjs` và 92,46% trong `meter-reader-service.mjs`. Đã kiểm tra tạo đề xuất, chủ nhà duyệt và kết quả tự động đến sau khi đã duyệt. UC28-TC07 còn cần chấm trên ít nhất 100 ảnh có nhãn độc lập. [Ca kết quả bộ đọc](../../../tests/unit/meter-reader-outcomes.spec.mjs) |
+| Hàng đợi và kết quả Gemini Vision | Có kiểm tra đổi ảnh, từ chối kết quả sai, nhập tay, trễ phản hồi và duyệt sau khi đọc lại. Kết quả kết nối với hai ảnh giả lập chưa đủ để nghiệm thu UC28-TC07 trên 100 ảnh độc lập. [Ca kiểm thử Gemini](../../../tests/unit/vision-proposals.spec.mjs) |
 | Trợ lý tìm phòng | Đã sửa lỗi từ “phòng” sau khi bỏ dấu khớp nhầm từ khóa “hỏng”. Trên web, chọn cơ sở có phòng trống, hỏi “Có những phòng trống nào?” và đối chiếu từng phòng trong câu trả lời. [Ca trên hai máy chủ](../../../tests/unit/application-routes.spec.mjs) |
 | Thư xác thực và khôi phục mật khẩu | Đã kiểm nội dung liên kết, OTP, thông báo trên màn hình và phản hồi của nhà cung cấp giả lập. Worker đã báo kênh gửi sẵn sàng ở lần kiểm cấu hình ngày 08/12. Ca nhận thư và hoàn tất xác thực qua hộp thư thật đang chờ nghiệm thu. [Kế hoạch thử tay](../../../docs/test/PA5-REMAINING-TEST-PLAN.md) |
 | Dự báo UC64/B05 | Mã đăng ký mặc định có B01, B02, B04. B05 được khai báo là điểm mở rộng. Chưa có bằng chứng cho dự báo công nợ, doanh thu và phòng trống bằng nhà cung cấp mặc định. Ghi trạng thái nghiên cứu/chưa triển khai nếu nhóm giữ phạm vi đó. [Đăng ký mô hình](../../../src/ai/register.mjs) · [Khai báo điểm mở rộng](../../../src/backend/extensions.mjs) |
@@ -74,6 +74,8 @@ Khi ghi vào workbook, có thể dùng các mã UNIT-01/02/03 để nối ca t�
 **Gợi ý cho năm thành viên khi thử tay.** Dũng có thể bắt đầu từ UNIT-03. Lâm thử UNIT-01 ở bản nháp trước khi phát hành, rồi thử UNIT-02 bằng hai vai. Quốc đối chiếu từng bước trả phòng với trạng thái hợp đồng và biên bản cuối cùng. Quang đối chiếu số dư, biên nhận và tổng thực thu sau khi một khoản thanh toán được phân bổ. Huy thử tạo phiếu sửa chữa ở vai thuê, xử lý ở vai chủ, rồi quay lại vai thuê để kiểm tra phản hồi và trạng thái sau khi tải lại. Ba việc sau là các luồng cần bằng chứng bổ sung.
 
 PA5 yêu cầu ít nhất 80% độ phủ câu lệnh cho bộ unit và đo riêng bộ system. Trong bộ unit, nhóm có thể xem riêng số đo JS/TS và Python để xác định phần cần bổ sung. Tỷ lệ ca đạt và độ phủ chức năng theo use case là hai số liệu khác với độ phủ câu lệnh. Chưa có bảng xác nhận mọi use case đạt từ bộ này.
+
+Từ 26/12, nhóm kiểm tra thêm ngưỡng 80% nhánh riêng cho JS/TS và Python. Vitest dùng lại các bài kiểm tra nghiệp vụ Node, D1 giả lập và các luồng API của bộ system bằng cách gọi trực tiếp bộ xử lý với SQLite riêng. Các lượt này có kiểm tra thành phần và tích hợp trong tiến trình. Khi báo cáo số lượng, không cộng lặp các ca dùng chung với Node hay system. Xem [báo cáo kiểm thử tự động PA5](../Testing/README.md) để đối chiếu kết quả phát hành.
 
 ## Bằng chứng xuất sau mỗi lần chạy
 

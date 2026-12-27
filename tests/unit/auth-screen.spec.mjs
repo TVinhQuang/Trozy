@@ -74,6 +74,20 @@ function authApi(query, health, responses = {}) {
   return requests;
 }
 
+it('PA5 không gợi ý hai tài khoản demo không tồn tại trong bộ cá nhân', async () => {
+  authApi('', { database:'sqlite', demoAccounts:false, mailDelivery:'local-outbox' });
+  await screen.findByRole('button', { name:'Đăng ký tài khoản người thuê' });
+  expect(screen.queryByText(/khám phá bằng tài khoản mẫu/i)).toBeNull();
+  expect(screen.queryByText('Chủ trọ')).toBeNull();
+  expect(screen.queryByText('Người thuê')).toBeNull();
+});
+
+it('Bản demo SQLite thông thường vẫn có hai nút chọn tài khoản', async () => {
+  authApi('', { database:'sqlite', demoAccounts:true });
+  await screen.findByText('Chủ trọ');
+  expect(screen.getByText('Người thuê')).toBeDefined();
+});
+
 function fillForm(button, values) {
   for (const [key, value] of Object.entries(values)) {
     const field = button.form.elements.namedItem(key);

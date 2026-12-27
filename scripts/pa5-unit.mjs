@@ -1,13 +1,13 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { projectPython } from './project-runtime.mjs';
 
 const [selection = '--all'] = process.argv.slice(2);
 if (!['--all', '--js', '--python', '--setup-python'].includes(selection)) {
   throw new Error('Use --all, --js, --python or --setup-python.');
 }
-const portable = resolve('.runtime/meter-digits/visionstate-yolo/python', process.platform === 'win32' ? 'python.exe' : 'bin/python3');
-const python = process.env.PA5_PYTHON || (existsSync(portable) ? portable : 'python');
+const python = projectPython();
 const reports = resolve('pa/PA5/Unit');
 mkdirSync(reports, { recursive: true });
 function run(program, args) {

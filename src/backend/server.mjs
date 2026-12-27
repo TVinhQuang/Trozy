@@ -273,7 +273,7 @@ export function createApp(options={}){
       try{path=decodeURIComponent(url.pathname);if(path.includes('\0'))fail(400,'Đường dẫn không hợp lệ.');}
       catch{fail(400,'Đường dẫn không hợp lệ.');}
       mutationOrigin(req);
-      if(path==='/api/health'&&req.method==='GET')return json(res,200,{ok:true,version:'0.1.0',database:'sqlite',mailDelivery:smtpConfigured()?'smtp':'local-outbox'});
+      if(path==='/api/health'&&req.method==='GET')return json(res,200,{ok:true,version:'0.1.0',database:'sqlite',demoAccounts:seed,mailDelivery:smtpConfigured()?'smtp':'local-outbox'});
       if(path==='/api/auth/login'&&req.method==='POST'){
         const input=await readJson(req);const email=cleanEmail(input.email);limit(`login:${req.socket.remoteAddress}:${email}`);
         const user=store.db.prepare('SELECT * FROM users WHERE email=? COLLATE NOCASE').get(email);

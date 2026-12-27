@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync,mkdirSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
 import {dirname,join,resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
+import {projectPython} from '../scripts/project-runtime.mjs';
 import {projectDirectory,projectRoot} from '../src/shared/project-paths.mjs';
 
 test('project runtime paths survive a Unicode project directory and reject storage outside it',()=>{
@@ -23,8 +24,9 @@ for(const exitCode of [0,7])test(`project launcher isolates and cleans temporary
  assert.equal(existsSync(observed.directory),false,'The launcher deletes only its completed child task temporary directory.');
 });
 
-const python=resolve(projectRoot,`.runtime/meter-digits/visionstate-yolo/python/${process.platform==='win32'?'python.exe':'bin/python3'}`);
-for(const exitCode of [0,7])test(`Python launcher executes the portable runtime and cleans temporary files after exit ${exitCode}`,{skip:!existsSync(python)},t=>{
+const probe=spawnSync(projectPython(),['-c','import sys; print(sys.executable)'],{encoding:'utf8',windowsHide:true});
+const python=probe.status===0?probe.stdout.trim():null;
+for(const exitCode of [0,7])test(`Python launcher uses the configured interpreter and cleans temporary files after exit ${exitCode}`,{skip:!python},t=>{
  const parent=resolve(projectRoot,'tmp');mkdirSync(parent,{recursive:true});
  const directory=mkdtempSync(join(parent,'python-launcher-'));
  t.after(()=>{
@@ -38,11 +40,11 @@ for(const exitCode of [0,7])test(`Python launcher executes the portable runtime 
   'print(json.dumps({"directory":os.environ["TEMP"],"tmp":os.environ["TMP"],"tmpdir":os.environ["TMPDIR"],"cache":os.environ["NPM_CONFIG_CACHE"],"executable":sys.executable,"args":sys.argv[1:],"noBytecode":sys.dont_write_bytecode}))',
   `sys.exit(${exitCode})`,
  ].join('\n'));
- const result=spawnSync(process.execPath,[join(projectRoot,'scripts/run-project.mjs'),'--python',script,'meter check','điện nước'],{cwd:projectRoot,encoding:'utf8',windowsHide:true,timeout:10000,env:{...process.env,PYTHONUTF8:'1'}});
+ const result=spawnSync(process.execPath,[join(projectRoot,'scripts/run-project.mjs'),'--python',script,'contract check','điện nước'],{cwd:projectRoot,encoding:'utf8',windowsHide:true,timeout:10000,env:{...process.env,PYTHONUTF8:'1'}});
  assert.equal(result.status,exitCode,result.stderr||result.error?.message);
  const observed=JSON.parse(result.stdout.trim());
  assert.equal(resolve(observed.executable),python);assert.equal(observed.noBytecode,true);
- assert.deepEqual(observed.args,['meter check','điện nước']);
+ assert.deepEqual(observed.args,['contract check','điện nước']);
  assert.equal(projectDirectory(observed.directory),observed.directory);
  assert.equal(observed.directory,observed.tmp);assert.equal(observed.directory,observed.tmpdir);
  assert.equal(observed.cache,resolve(projectRoot,'.cache/npm'));
