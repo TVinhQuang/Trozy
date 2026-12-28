@@ -75,6 +75,7 @@ Khi chủ trọ đã đóng lượt thuê và không còn khoản cần xử lý
 | UC06 | Tài khoản chưa liên kết đặt được ảnh đại diện. |
 | UC13 | Đổi trạng thái phòng có lý do trong nhật ký. Phòng có hợp đồng chờ hiệu lực không ngừng sử dụng được. |
 | UC17, UC22, UC60 | Xe đi theo người thuê khi chuyển phòng. Trả phòng kết thúc xe, lịch tiện ích và phiếu sửa chữa còn chờ xác nhận. |
+| UC20 | Chủ trọ hủy được hợp đồng chờ hiệu lực, nhập lý do, số cọc hoàn và số giữ lại. Tổng hai số phải bằng tiền cọc đang giữ. Ngày lập hóa đơn đặt theo cơ sở như UC09. |
 | UC21, UC22 | Chủ trọ thấy đề nghị gia hạn hoặc trả phòng ngay ở hợp đồng, biểu mẫu điền sẵn theo đề nghị. |
 | UC28 | Người thuê được báo khi cần chụp lại ảnh công tơ. |
 | UC38 | Lọc công nợ theo kỳ, chọn nhiều phòng và nhắc trong một lần. |
