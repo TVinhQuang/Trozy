@@ -91,6 +91,8 @@ Với B03, Worker dùng Gemini Vision cho ảnh công tơ mới. Worker giữ �
 
 Worker gọi Gemini cho B01, B03, B04 và UC16. Trong **Workers & Pages → trozy → Settings → Variables and Secrets**, thêm secret kiểu **Secret** tên `GEMINI_API_KEY` ở production rồi chọn **Deploy**. Có thể nhập khóa qua CLI bằng `node scripts/cloudflare.mjs cli secret put GEMINI_API_KEY --profile trozy-team`. Tên model có thể ghi đè bằng biến `GEMINI_MODELS`. Khóa chỉ được dùng ở máy chủ.
 
+`placement.region` trong `wrangler.jsonc` đặt Worker chạy gần Singapore. Mạng ở Việt Nam có lúc được chuyển tới trung tâm Hong Kong của Cloudflare, và Gemini API không phục vụ yêu cầu đi từ Hong Kong. Khi đó Gemini trả HTTP 400, ảnh công tơ không có đề xuất và trợ lý chuyển sang kết quả tra cứu cục bộ. Giữ cấu hình này khi phát hành lại.
+
 Sau khi đăng nhập, mở **Trợ lý Trozy → Kiểm tra** để xem cấu hình. Thử soạn một thông báo nháp với dữ liệu mẫu và kiểm tra nhãn Gemini để xác nhận có phản hồi thật. Khi thiếu khóa hoặc dịch vụ gián đoạn, B01 tra cứu theo quyền, B04 có quy tắc dự phòng và UC16 cho phép nhập tay. B02 tính bằng thống kê.
 
 UC16 nhận ảnh JPG, PNG hoặc WebP tối đa 5 MiB của chủ trọ và đọc ảnh ngay trong trình duyệt bằng mô hình tiếng Việt đi kèm. Trình duyệt loại trang không rõ hoặc có dấu hiệu CCCD. Khi chủ trọ đồng ý, Worker kiểm tra lại phần chữ đã lọc và chỉ gửi phần này đến Gemini. Ảnh gốc ở lại trên thiết bị. Đối chiếu và chọn các trường rồi lưu biểu mẫu như thường lệ. Với tài liệu thật có thông tin cá nhân, dùng Gemini API qua dự án Google Cloud đã liên kết tài khoản thanh toán đang hoạt động. Dùng tài liệu giả lập khi thử gói miễn phí. [Điều khoản Gemini API](https://ai.google.dev/gemini-api/terms)
