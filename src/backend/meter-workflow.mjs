@@ -1,7 +1,7 @@
 /** Tenant photos remain immutable; readings change only after landlord review. */
 import {createHash} from 'node:crypto';
 import {id,now} from './model.mjs';
-import {askForNewMeterPhoto,audit,fail,ownerId,tenantFor,visible,syncReadingAlerts} from './domain.mjs';
+import {askForNewMeterPhoto,confirmMeterPhoto,audit,fail,ownerId,tenantFor,visible,syncReadingAlerts} from './domain.mjs';
 import {tenantMeterReceipt,ownerMeterSubmission} from './meter-visibility.mjs';
 import {rasterMimeFromBytes} from '../shared/raster-image.mjs';
 import {meterConsumption} from '../shared/meter-consumption.mjs';
@@ -168,6 +168,7 @@ export function meterWorkflow(store,{onCreated=()=>{},validateReaderProposalForR
       audit(store,user,'meter-approve','meterSubmissions',saved,`${row.utility}: ${value.value}; ${proposal?`đề xuất Gemini Vision (${proposal.model}) + đối chiếu ảnh`:'nhập tay'}; ${note}`);
       audit(store,user,'meter-reading-verify','readings',reading,`Ảnh ${photo.fileId}; bộ gửi ${row.id}`);
       if(reading.confirmed)syncReadingAlerts(store,user,reading);
+      confirmMeterPhoto(store,saved,reading.confirmed);
       return {submission:ownerMeterSubmission(saved),reading};
     });
   }
