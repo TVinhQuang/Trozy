@@ -4,7 +4,7 @@ Trozy là ứng dụng web quản lý nhà trọ của **Nhóm 11**, môn **Nh�
 
 | Nội dung | Địa chỉ và tình trạng ngày 28/12/2026 |
 | --- | --- |
-| Demo PA5 | [Mở Trozy trên Cloudflare](https://trozy.nhom11.workers.dev). Demo chưa có các thay đổi ngày 28/12. |
+| Demo PA5 | [Mở Trozy trên Cloudflare](https://trozy.nhom11.workers.dev). Demo chạy mã nguồn `4e9cfd0`, phát hành ngày 28/12/2026. |
 | Mã nguồn | [Kho GitHub](https://github.com/TVinhQuang/Trozy/tree/main). Nhánh `main` đã có các thay đổi ngày 28/12 từ [PR #7](https://github.com/TVinhQuang/Trozy/pull/7). Bản kiểm thử PA5 ngày 27/12 dựa trên `66b9dae` kèm thay đổi local. [Mã định danh bản đã thử](pa/PA5/Testing/Evidence/run-index.json) |
 | Hồ sơ kiểm thử PA5 | [Test Plan](pa/PA5/Testing/Trozy_PA5_Test_Plan.docx) · [Test Cases](pa/PA5/Testing/Trozy_PA5_Test_Cases.xlsx) · [Test Report](pa/PA5/Testing/Trozy_PA5_Test_Report.xlsx) · [Auto Testing](pa/PA5/Testing/Trozy_PA5_Automated_Testing_Report.xlsx) |
 | Phạm vi bản public | Bản PA5 hỗ trợ chọn ngân hàng, tự tra BIN và xem thử VietQR. [Kết quả kiểm tra sau phát hành](pa/PA5/Testing/Evidence/public-528d1d73.json). |
@@ -40,7 +40,7 @@ Luồng chính đi từ thiết lập cơ sở và phòng, tiếp nhận ngườ
 
 ## Bản demo trên Cloudflare
 
-Bản demo PA5 dùng **Cloudflare Workers** cho API và giao diện, **D1** cho dữ liệu nghiệp vụ, **Workers KV** cho tệp riêng tư. Ảnh công tơ giới hạn 5 MiB mỗi ảnh và được giữ một tháng. Bản ghi xác minh và hóa đơn lưu ở D1. Với mã nguồn trên `main`, Worker nhắc hạn và lập hóa đơn nháp mỗi 15 phút, gửi thư đang chờ mỗi giờ. Demo dùng lịch này sau khi nhóm chạy migration `0007_tenant_stays.sql` và deploy lại. Trang đăng nhập cho phép bắt đầu đăng ký chủ trọ qua email. Ngày 27/12/2026, API health xác nhận D1 hoạt động và bản demo có cấu hình gửi thư. [Mở Trozy](https://trozy.nhom11.workers.dev) · [Đăng ký chủ trọ](https://trozy.nhom11.workers.dev/?action=register-landlord) · [Hướng dẫn Cloudflare](docs/CLOUDFLARE.md)
+Bản demo PA5 dùng **Cloudflare Workers** cho API và giao diện, **D1** cho dữ liệu nghiệp vụ, **Workers KV** cho tệp riêng tư. Ảnh công tơ giới hạn 5 MiB mỗi ảnh và được giữ một tháng. Bản ghi xác minh và hóa đơn lưu ở D1. Worker nhắc hạn và lập hóa đơn nháp mỗi 15 phút, gửi thư đang chờ mỗi giờ. Trang đăng nhập cho phép bắt đầu đăng ký chủ trọ qua email. Ngày 27/12/2026, API health xác nhận D1 hoạt động và bản demo có cấu hình gửi thư. [Mở Trozy](https://trozy.nhom11.workers.dev) · [Đăng ký chủ trọ](https://trozy.nhom11.workers.dev/?action=register-landlord) · [Hướng dẫn Cloudflare](docs/CLOUDFLARE.md)
 
 ### Cài Trozy trên điện thoại
 
