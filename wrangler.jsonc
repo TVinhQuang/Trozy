@@ -6,6 +6,7 @@
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
+  "placement": {"region": "aws:ap-southeast-1"},
   "vars": {"TROZY_PUBLIC_URL": "https://trozy.nhom11.workers.dev"},
   "assets": {
     "directory": "./dist",
