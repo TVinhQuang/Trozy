@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 import { createElement as h } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { AppContext } from '../../src/frontend/context.tsx';
 import { Invoices } from '../../src/frontend/pages/Core.tsx';
 import { OperationsPages } from '../../src/frontend/pages/Operations.tsx';
 import { TenancyPages } from '../../src/frontend/pages/Tenancy.tsx';
 import { collections } from '../../src/frontend/types.ts';
+import { today } from '../../src/frontend/api.ts';
 import { fixture, owner, scope } from './fixture.mjs';
 
 afterEach(cleanup);
@@ -102,11 +103,35 @@ it('UC58 · lỗi tài liệu cũ không còn khi mở lại hoặc chọn tệp
   expect(screen.queryByRole('alert')).toBeNull();
 });
 
-it('UC49 · lịch sử tài sản hiển thị tình trạng bằng tiếng Việt',()=>{
-  mount('assets',{assets:[{...scope,id:'asset',name:'Ghế',status:'broken'}],
-    audits:[{id:'a1',collection:'assets',recordId:'asset',changes:[{field:'status',before:'good',after:'broken'}]}]});
+it('UC49 · lịch sử tài sản tải riêng khi mở và hiển thị tình trạng bằng tiếng Việt',async()=>{
+  const request=vi.fn(async()=>Response.json({records:[{id:'a1',collection:'assets',recordId:'asset',changes:[{field:'status',before:'good',after:'broken'}]}]}));
+  vi.stubGlobal('fetch',request);
+  mount('assets',{assets:[{...scope,id:'asset',name:'Ghế',status:'broken'}]});
+  expect(request).not.toHaveBeenCalled();
   click('Lịch sử');
-  expect(dialog().textContent).toMatch(/(?:Hoạt động tốt|Sử dụng tốt) → Hư hỏng/);
+  await waitFor(()=>expect(dialog().textContent).toMatch(/(?:Hoạt động tốt|Sử dụng tốt) → Hư hỏng/));
+  expect(request).toHaveBeenCalledTimes(1);
+  expect(request.mock.calls[0][0]).toBe('/api/audits?collection=assets&recordId=asset');
+});
+
+it('UC49 · báo lỗi khi không tải được lịch sử tài sản',async()=>{
+  vi.stubGlobal('fetch',vi.fn(async()=>Response.json({error:'Máy chủ đang bận.'},{status:503})));
+  mount('assets',{assets:[{...scope,id:'asset',name:'Ghế',status:'broken'}]});
+  click('Lịch sử');
+  await waitFor(()=>expect(dialog().textContent).toContain('Máy chủ đang bận.'));
+});
+
+it('UC42 · hoàn cọc có trong sổ để đối chiếu nhưng không tính vào chi phí',()=>{
+  const date=today();
+  mount('transactions',{transactions:[
+    {...scope,id:'in',type:'income',amount:3000000,date,category:'Tiền phòng',source:'invoice'},
+    {...scope,id:'fix',type:'expense',amount:200000,date,category:'Sửa chữa'},
+    {...scope,id:'back',type:'expense',amount:1500000,date,category:'Hoàn cọc',source:'deposit_settlement'}]});
+  const text=document.body.textContent;
+  expect(text).toContain('1.500.000');
+  expect(text).toContain('2.800.000');
+  expect(text).not.toContain('1.700.000');
+  expect(text).not.toContain('1.300.000');
 });
 
 it.each([

@@ -3,7 +3,7 @@ import {deliverMail,mailConfigured} from './mail.mjs';
 import {randomBytes,randomInt,timingSafeEqual} from 'node:crypto';
 import {audit,fail} from '../backend/domain.mjs';
 import {hashToken,id,now,safeUser} from '../backend/model.mjs';
-import {expireTenantLinkRequests,tenantLinkRoutes} from '../backend/tenant-link.mjs';
+import {emailTaken,expireTenantLinkRequests,tenantLinkRoutes} from '../backend/tenant-link.mjs';
 
 const COOKIE='trozy_session';
 const encoder=new TextEncoder();
@@ -16,7 +16,8 @@ function workerTenantLinks(env){
     all:async(sql,params)=>(await statement(env,sql,...params).all()).results,
     batch:async items=>(await env.DB.batch(items.map(([sql,params])=>statement(env,sql,...params)))).map(result=>result.meta.changes),
     revision:ownerId=>[[`INSERT INTO owner_revisions(owner_id,version) SELECT ?,1 WHERE changes()=1
-      ON CONFLICT(owner_id) DO UPDATE SET version=version+1`,[ownerId]]]
+      ON CONFLICT(owner_id) DO UPDATE SET version=version+1`,[ownerId]]],
+    mail:()=>mailConfigured(env)
   });
 }
 function checkEmail(email) {
@@ -39,6 +40,10 @@ export function sessionToken(request) {
 }
 export function sessionUser(env,request) {
   return statement(env,'SELECT u.* FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token_hash=? AND s.expires_at>?',hashToken(sessionToken(request)),Date.now()).first();
+}
+async function blocked(env,bucket,max) {
+  const row=await statement(env,'SELECT hits FROM request_limits WHERE bucket=? AND expires_at>?',hashToken(bucket),Date.now()).first();
+  if(row?.hits>=max) fail(429,'Bạn đã nhập sai quá nhiều lần. Vui lòng đợi 15 phút rồi thử lại.');
 }
 export async function limit(env,bucket,max,windowMs=60000) {
   const time=Date.now();
@@ -114,11 +119,17 @@ export async function authRoute(env,request,path,input,user,json) {
   }
   if(request.method==='POST'&&path==='/auth/login') {
     await limit(env,'login:'+ip,40,900000);
+    const failures='login-failed:'+ip+':'+email;
+    await blocked(env,failures,8);
     const row=await statement(env,'SELECT * FROM users WHERE email=?',email).first();
-    if(!await matches(input.password,row?.password_hash)||!row) fail(401,'Email hoặc mật khẩu không đúng.');
+    if(!await matches(input.password,row?.password_hash)||!row){
+      await limit(env,failures,8,900000);
+      fail(401,'Email hoặc mật khẩu không đúng.');
+    }
     if(!row.verified) fail(403,'Hãy xác thực email trước khi đăng nhập.');
     const token=randomBytes(32).toString('hex');
-    await statement(env,'INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?,?,?)',hashToken(token),row.id,Date.now()+604800000).run();
+    await env.DB.batch([statement(env,'INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?,?,?)',hashToken(token),row.id,Date.now()+604800000),
+      statement(env,'DELETE FROM request_limits WHERE bucket=?',hashToken(failures))]);
     return json({user:safeUser(row)},200,{'Set-Cookie':cookie(token,604800)});
   }
   if(request.method==='POST'&&path==='/auth/logout') {
@@ -170,6 +181,7 @@ export async function authRoute(env,request,path,input,user,json) {
     if(!['landlord','tenant'].includes(input.role)||name.length<2||name.length>150||!phone||phone.length>30||![true,'on'].includes(input.consent)) fail(400,'Kiểm tra thông tin đăng ký và xác nhận đồng ý xử lý dữ liệu.');
     const uid=id('usr'),invitation=String(input.inviteCode||'').trim().toUpperCase();
     if(input.role==='tenant'&&invitation&&!await workerTenantLinks(env).invitation(invitation))fail(400,'Mã mời không hợp lệ hoặc đã hết hạn.');
+    if(await statement(env,'SELECT id FROM users WHERE email=?',email).first())fail(409,emailTaken);
     await statement(env,`INSERT INTO users(id,name,email,password_hash,role,phone,created_at,consented_at,pending_invite)
       VALUES(?,?,?,?,?,?,?,?,?)`,uid,name,email,await passwordDigest(input.password),input.role,phone,now(),now(),input.role==='tenant'?invitation||null:null).run();
     await issue(env,request,{id:uid,email},'verify');

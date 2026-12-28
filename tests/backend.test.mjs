@@ -8,6 +8,7 @@ import {promisify} from 'node:util';
 import {createApp} from '../src/backend/server.mjs';
 import {today} from '../src/backend/db.mjs';
 import {deliverAuthMail,authMail} from '../src/backend/mail.mjs';
+import {operatingEntries} from '../src/shared/ledger.mjs';
 
 async function fixture(t,options={}){
   const app=createApp({dbPath:':memory:',seed:true,...options});await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));
@@ -308,6 +309,41 @@ test('UC20 confirms future contracts without occupying a room early or promising
   assert.equal(store.get('tenants',tenant.id).status,'active');
   assert.equal(store.get('rooms',input.roomId).status,'occupied');
   assert.equal(store.list('audits').filter(a=>a.action==='contract-effective'&&a.recordId===one.id).length,1);
+});
+
+test('UC20 cancels a confirmed contract before its start date, frees the room and splits the deposit',async t=>{
+  const {store,request,login}=await fixture(t),owner=await login(),renter=await login('thue@trozy.vn');
+  const tenant=(await request('/api/tenants',post(owner,{propertyId:'property_01',roomId:'room_103',name:'Người thuê tương lai'}))).body;
+  const input={roomId:'room_103',propertyId:'property_01',tenantId:tenant.id,startDate:'2098-02-01',endDate:'2099-01-31',rent:3200000,deposit:3000000,terms:'Điều khoản thuê phòng'};
+  const act=(name,body,who=owner)=>request('/api/actions/'+name,post(who,body));
+  const draft=async()=> (await request('/api/contracts',post(owner,input))).body;
+  const one=await draft(),cancel=(body={},who)=>act('contract-cancel',{id:one.id,reason:'Người thuê đổi ý',...body},who);
+  assert.equal((await cancel()).status,409);
+  assert.equal((await act('contract-activate',{id:one.id})).body.status,'scheduled');
+  assert.equal((await act('deposit-record',{contractId:one.id,type:'receipt',amount:3000000,note:'Nhận cọc giữ phòng'})).status,200);
+  const second=await draft();
+  assert.equal((await act('contract-activate',{id:second.id})).status,409);
+  assert.equal((await cancel({refundAmount:3000000},renter)).status,403);
+  assert.equal((await cancel({reason:' ',refundAmount:3000000})).status,400);
+  const short=await cancel({refundAmount:2000000,keptAmount:500000});
+  assert.equal(short.status,409);assert.match(short.body.error,/3\.000\.000đ/);
+  assert.equal(store.get('contracts',one.id).status,'scheduled');
+  assert.equal(store.list('deposits').filter(d=>d.contractId===one.id).length,1);
+  const split={refundAmount:2000000,keptAmount:1000000},done=await cancel(split);
+  assert.equal(done.status,200,done.body.error);assert.equal(done.body.status,'cancelled');
+  assert.equal((await cancel(split)).status,200);
+  assert.equal((await cancel({refundAmount:3000000})).status,409);
+  assert.deepEqual(store.list('deposits').filter(d=>d.contractId===one.id).map(d=>[d.type,d.amount]),[['receipt',3000000],['deduction',1000000],['refund',2000000]]);
+  const ledger=store.list('transactions').filter(row=>row.sourceId===one.id);
+  assert.deepEqual(ledger.map(row=>[row.type,row.amount]),[['expense',2000000]]);
+  assert.deepEqual(operatingEntries(ledger),[]);
+  const notice=store.list('notifications').filter(row=>row.tenantId===tenant.id).at(-1);
+  assert.match(notice.title,/đã hủy/);assert.match(notice.body,/Người thuê đổi ý/);
+  assert.equal(store.list('audits').filter(row=>row.action==='contract-cancel'&&row.recordId===one.id).length,1);
+  assert.equal(store.get('rooms','room_103').status,'vacant');
+  assert.equal((await request('/api/contracts/'+one.id,{method:'DELETE',cookie:owner})).status,403);
+  assert.equal((await act('deposit-record',{contractId:one.id,type:'receipt',amount:1000,note:'Nhận thêm cọc'})).status,400);
+  assert.equal((await act('contract-activate',{id:second.id})).body.status,'scheduled');
 });
 
 test('UC21 prices invoices by the addendum effective date and requires agreement for split months',async t=>{

@@ -73,6 +73,8 @@ test('manual review preserves baseline, active tenancy and version checks',t=>{
  f.store.put('readings',{...f.prior,electricNew:f.prior.electricNew+1});
  assert.throws(()=>f.service.review(f.owner,receipt.id,input),status(409));
  const rejected=f.service.review(f.owner,receipt.id,{decision:'reject',version:1,note:'Ảnh chưa đủ rõ, vui lòng chụp lại.'});assert.equal(rejected.submission.status,'rejected');assert.equal(rejected.reading,null);
+ const asked=dataFor(f.store,f.tenant).notifications.filter(row=>/chụp lại/i.test(row.title));
+ assert.equal(asked.length,1);assert.match(asked[0].body,/Ảnh chưa đủ rõ/);
 });
 
 test('previously queued photos become reviewable while historical records and source bytes remain intact',t=>{

@@ -29,7 +29,7 @@ export async function uploadFile(env,store,user,input,rawBytes) {
 }
 
 export async function downloadFile(env,store,user,key,inline) {
-  const file=await env.DB.prepare("SELECT * FROM files WHERE id=? AND owner_id=? AND state='ready'").bind(key,ownerId(user)||user.id).first();
+  const file=await env.DB.prepare("SELECT * FROM files WHERE id=? AND (owner_id=? OR (uploader_id=? AND id=?)) AND state='ready'").bind(key,ownerId(user)||user.id,user.id,user.avatar_file_id).first();
   const allowed=canReadFile(store,user,file);
   if(file) await env.DB.prepare('INSERT INTO access_events(id,ownerId,propertyId,actorId,actorName,createdAt,resource,recordId,action,outcome) VALUES(?,?,?,?,?,?,?,?,?,?)')
     .bind(id('access'),file.owner_id,file.property_id,user.id,user.name,now(),'files',key,'download',allowed?'success':'denied').run();

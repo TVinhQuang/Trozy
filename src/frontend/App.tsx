@@ -14,7 +14,7 @@ const TenancyPages = lazy(()=>import('./pages/Tenancy').then(m=>({default:m.Tena
 const OperationsPages = lazy(()=>import('./pages/Operations').then(m=>({default:m.OperationsPages})));
 const AssistantPage = lazy(()=>import('./pages/Assistant').then(m=>({default:m.AssistantPage})));
 import { Modal } from './ui';
-import { TenantLinkAccount } from './tenant-link';
+import { PastStays, TenantLinkAccount } from './tenant-link';
 import { useTenantUpdates } from './tenant-updates';
 import { useMeterOwnerUpdates } from './meter-owner-updates';
 import { useWorkspaceShell } from './workspace-shell';
@@ -203,8 +203,8 @@ export default function App({initial}:{initial?:Promise<Bootstrap>}={}){
         {recordId&&target?.question&&<button className="btn btn-sm" onClick={()=>navigate('assistant',undefined,target.question)}>← Quay lại câu hỏi</button>}
         {propertyId===emptyWorkspaceId&&!historyPage&&!linkedTickets&&!['properties','profile','settings','assistant'].includes(safePage) ? (
           user.role==='landlord' ? <section className="card"><div className="card-body stack"><h1>Chưa có cơ sở đang hoạt động</h1><p>Thêm cơ sở hoặc kiểm tra các cơ sở đã lưu trữ để bắt đầu quản lý.</p><button className="btn btn-primary" onClick={()=>navigate('properties')}>Quản lý cơ sở</button></div></section>
-          : formerTenant ? <section className="card"><div className="card-body stack"><h1>Lịch sử thuê phòng</h1><p>Bạn đã trả phòng. Bạn vẫn có thể tra cứu chứng từ của kỳ thuê đã kết thúc.</p><div className="form-actions"><button className="btn btn-primary" onClick={()=>navigate('invoices')}>Xem hóa đơn</button><button className="btn" onClick={()=>navigate('documents')}>Xem tài liệu</button></div></div></section>
-          : !user.tenantId ? <div className="page-stack"><h1>Liên kết phòng đang thuê</h1><p>Nhập mã mời do chủ trọ cung cấp để liên kết tài khoản với phòng của bạn.</p><TenantLinkAccount/></div>
+          : formerTenant ? <section className="card"><div className="card-body stack"><h1>Lịch sử thuê phòng</h1><p>Bạn đã trả phòng. Bạn vẫn có thể tra cứu chứng từ của kỳ thuê đã kết thúc.</p><p>Khi không còn khoản cần xử lý, Trozy sẽ tách tài khoản khỏi nơi ở này. Hãy tải chứng từ cần giữ.</p><div className="form-actions"><button className="btn btn-primary" onClick={()=>navigate('invoices')}>Xem hóa đơn</button><button className="btn" onClick={()=>navigate('documents')}>Xem tài liệu</button></div></div></section>
+          : !user.tenantId ? <div className="page-stack"><h1>Liên kết phòng đang thuê</h1><p>Nhập mã mời do chủ trọ cung cấp để liên kết tài khoản với phòng của bạn.</p><TenantLinkAccount/><PastStays/></div>
           : <section className="card"><div className="card-body stack"><h1>Chưa có phòng đang thuê</h1><p>Tài khoản đã liên kết hồ sơ. Bạn có thể xem thông tin chủ trọ đã ghi trước khi nhận phòng.</p><div><button className="btn" onClick={()=>navigate('profile')}>Xem hồ sơ thuê của tôi</button></div></div></section>
         ) : <Suspense fallback={<p className="page-loading" role="status">Đang mở trang…</p>}>
           <Fragment key={`${safePage}-${propertyId}-${target?.visit||0}`}>

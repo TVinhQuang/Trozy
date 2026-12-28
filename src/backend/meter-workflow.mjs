@@ -1,7 +1,7 @@
 /** Tenant photos remain immutable; readings change only after landlord review. */
 import {createHash} from 'node:crypto';
 import {id,now} from './model.mjs';
-import {audit,fail,ownerId,tenantFor,visible,syncReadingAlerts} from './domain.mjs';
+import {askForNewMeterPhoto,audit,fail,ownerId,tenantFor,visible,syncReadingAlerts} from './domain.mjs';
 import {tenantMeterReceipt,ownerMeterSubmission} from './meter-visibility.mjs';
 import {rasterMimeFromBytes} from '../shared/raster-image.mjs';
 import {meterConsumption} from '../shared/meter-consumption.mjs';
@@ -143,7 +143,7 @@ export function meterWorkflow(store,{onCreated=()=>{},validateReaderProposalForR
       const note=cleanNote(value.note,true);
       if(value.decision==='reject'){
         const saved=store.put('meterSubmissions',{...row,status:'rejected',version:row.version+1,reviewedBy:user.id,reviewedAt:now(),reviewNote:note});
-        audit(store,user,'meter-reject','meterSubmissions',saved,note);
+        audit(store,user,'meter-reject','meterSubmissions',saved,note);askForNewMeterPhoto(store,saved,note);
         return {submission:ownerMeterSubmission(saved),reading:null};
       }
       must(value.imageChecked===true,'Hãy đối chiếu ảnh công tơ trước khi xác minh.');

@@ -11,7 +11,12 @@ export function prepareUpload(store,user,input,rawBytes){
     const type=input.type.startsWith('image/')?(rasterMimeFromBytes(bytes)||input.type):input.type;
     let propertyId=input.propertyId||null,tenantId=input.tenantId||null,roomId=input.roomId||null;
     if(input.roomId){const room=store.get('rooms',input.roomId);if(!visible(store,user,'rooms',room))fail(403,'Phòng không thuộc quyền truy cập.');propertyId=room.propertyId;}
-    if(user.role==='tenant'){const tenant=tenantFor(store,user);if(!tenant)fail(403,'Tài khoản chưa liên kết người thuê.');propertyId=tenant.propertyId;tenantId=tenant.id;roomId=tenant.roomId||null;}
+    if(user.role==='tenant'){
+      const tenant=tenantFor(store,user);
+      // Before linking, an account can only add its own avatar.
+      if(!tenant&&(!type.startsWith('image/')||input.purpose==='meter'))fail(403,'Tài khoản chưa liên kết người thuê.');
+      propertyId=tenant?.propertyId??null;tenantId=tenant?.id??null;roomId=tenant?.roomId||null;
+    }
     else{
       if(propertyId&&!visible(store,user,'properties',store.get('properties',propertyId)))fail(403,'Cơ sở không thuộc quyền truy cập.');
       if(tenantId){const tenant=store.get('tenants',tenantId);if(!visible(store,user,'tenants',tenant)||propertyId&&tenant.propertyId!==propertyId)fail(403,'Người thuê không thuộc phạm vi tệp.');propertyId=tenant.propertyId;}
@@ -20,6 +25,7 @@ export function prepareUpload(store,user,input,rawBytes){
 }
 
 export function canReadFile(store,user,file){
+    if(file&&file.id===user.avatar_file_id&&file.uploader_id===user.id)return true;
     if(!file||file.owner_id!==ownerId(user))return false;if(user.role==='landlord'||file.uploader_id===user.id)return true;
     const scoped=dataFor(store,user);
     return Object.values(scoped).flat().some(row=>row.fileId===file.id||row.photoFileId===file.id||row.electricPhotoFileId===file.id||row.waterPhotoFileId===file.id||row.imageFileId===file.id||row.imageFileIds?.includes(file.id)||row.resolutionFileId===file.id||row.evidenceFileId===file.id||(row.damages||[]).some(item=>item.evidenceFileId===file.id)||(row.items||[]).some(item=>item.evidenceFileId===file.id)||(row.photos||[]).some(photo=>photo.fileId===file.id)||(row.messages||[]).some(message=>message.fileId===file.id));

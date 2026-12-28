@@ -16,6 +16,7 @@ export function contractDocument(store,user,key,requestedVersion){
     'Cơ sở: '+(row.propertyName||'')+' · Phòng '+(row.roomCode||''),
     'Địa chỉ: '+(row.address||''),'Người thuê: '+(row.tenantName||''),
     ...(row.addenda?.length?['Phụ lục có hiệu lực từ '+row.addenda.at(-1).effectiveDate]:[]),
+    ...(contract.status==='cancelled'?[{text:'HỢP ĐỒNG ĐÃ HỦY ngày '+new Date(contract.cancelledAt).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+', trước ngày bắt đầu thuê. Lý do: '+contract.cancelReason,bold:true}]:[]),
     'Thời hạn: '+row.startDate+' — '+row.endDate,'Tiền thuê mỗi tháng: '+vnd(row.rent),'Tiền cọc thỏa thuận: '+vnd(row.deposit),
     {text:'Điều khoản hợp đồng',bold:true,margin:[0,14,0,4]},row.terms||'',
     {text:row.acceptedAt?'Đã xác nhận qua tài khoản ngày '+new Date(row.acceptedAt).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'Chưa xác nhận đã đọc',margin:[0,14,0,0]}];

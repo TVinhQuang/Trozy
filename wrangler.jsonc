@@ -27,6 +27,6 @@
       "kv_namespaces": [{"binding": "FILES"}]
     }
   },
-  "triggers": {"crons": ["15 * * * *"]},
+  "triggers": {"crons": ["15 * * * *", "0,30,45 * * * *"]},
   "minify": true
 }

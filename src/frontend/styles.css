@@ -320,6 +320,8 @@ tbody tr:hover { background: var(--surface-hover); }
 .empty-state h3 { font-size: 1rem; }
 .empty-state p { color: var(--muted); font-size: .8125rem; max-width: 40ch; }
 .empty-state .btn { margin-top: 10px; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; min-width: 0; }
+.filters>.field { flex: 1 1 170px; }
 .callout { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 11px; padding: 16px; border-radius: 10px; background: var(--primary-light); color: var(--primary-foreground); font-size: .8125rem; line-height: 1.8; overflow-wrap: anywhere; }
 .callout>svg { margin-top: 3px; color: var(--accent-text); }
 .callout>div, .callout>p { flex: 1; min-width: 0; }
@@ -329,6 +331,8 @@ tbody tr:hover { background: var(--surface-hover); }
 .detail-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin: 20px 0; }
 .detail-grid>div { min-width: 0; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
 .detail-grid span, .detail-grid dt { display: block; color: var(--muted); font-size: .75rem; margin-bottom: 5px; }
+.detail-grid .badge { display: inline-flex; margin: 0; color: var(--foreground); }
+.detail-grid .badge-dot { display: inline-block; margin: 0; }
 .detail-grid b, .detail-grid dd { margin: 0; font-size: .875rem; font-weight: 500; white-space: pre-wrap; overflow-wrap: anywhere; }
 .quick-link { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); font-size: .8125rem; color: var(--foreground); text-align: left; }
 .quick-link>span { display: flex; align-items: center; gap: 10px; }
@@ -425,6 +429,7 @@ tbody tr:hover { background: var(--surface-hover); }
 .notification-item { display: flex; align-items: flex-start; gap: 16px; padding: 22px; border-bottom: 1px solid var(--border); }
 .notification-item.unread { background: var(--primary-light); }
 .notification-item>div { flex: 1; min-width: 0; }
+.notification-item>.notification-icon { flex: none; }
 .notification-item .inline { flex-wrap: wrap; }
 .notification-icon { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border-radius: 11px; background: var(--primary-light); color: var(--accent-text); }
 .notification-item h3 { font-size: .9375rem; overflow-wrap: anywhere; }

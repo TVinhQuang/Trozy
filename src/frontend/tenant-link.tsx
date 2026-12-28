@@ -1,5 +1,5 @@
 import {useEffect,useState,type FormEvent} from 'react';
-import {api} from './api';
+import {api,date} from './api';
 import {useApp} from './context';
 import {Field} from './ui';
 import {pollWhileVisible} from './tenant-updates';
@@ -13,6 +13,30 @@ export const linkStatusText:Record<LinkStatus,string>={
   rejected:'Chủ trọ đã từ chối yêu cầu. Hãy xin mã mời mới để gửi lại.',
   expired:'Yêu cầu liên kết đã hết hiệu lực. Hãy kiểm tra mã mời với chủ trọ và gửi lại.'
 };
+
+type Stay={id:string;landlordName:string;propertyName:string;roomCode:string;startDate:string;endDate:string};
+/** Places this account has finished renting. Only names and dates remain. */
+export function PastStays() {
+  const {user}=useApp();
+  const [stays,setStays]=useState<Stay[]>([]);
+  const [error,setError]=useState('');
+  useEffect(()=>{
+    const request=new AbortController();
+    api<{stays?:Stay[]}>(linkRequestsPath,{signal:request.signal}).then(
+      result=>{setStays(result.stays??[]);setError('');},
+      failure=>{if(!request.signal.aborted)setError((failure as Error).message);});
+    return ()=>request.abort();
+  },[user.id,user.tenantId]);
+  if(!stays.length&&!error)return null;
+  return <section className="card">
+    <div className="card-header"><h2>Nơi từng ở</h2></div>
+    <div className="card-body stack">
+      {error?<p className="form-error" role="alert">Chưa tải được nơi từng ở. {error}</p>
+        :<><ul className="stack">{stays.map(stay=><li key={stay.id}><strong>{stay.propertyName}{stay.roomCode&&` · Phòng ${stay.roomCode}`}</strong><div className="muted">Chủ trọ {stay.landlordName} · {date(stay.startDate)} – {date(stay.endDate)}</div></li>)}</ul>
+        <p className="muted">Tài khoản đã tách khỏi các nơi ở này. Cần chứng từ cũ, hãy liên hệ chủ trọ.</p></>}
+    </div>
+  </section>;
+}
 
 export function TenantLinkAccount() {
   const {user,refresh,notify}=useApp();

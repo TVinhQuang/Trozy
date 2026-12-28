@@ -39,7 +39,7 @@ Luồng chính đi từ thiết lập cơ sở và phòng, tiếp nhận ngườ
 
 ## Bản demo trên Cloudflare
 
-Bản demo PA5 dùng **Cloudflare Workers** cho API và giao diện, **D1** cho dữ liệu nghiệp vụ, **Workers KV** cho tệp riêng tư. Ảnh công tơ giới hạn 5 MiB mỗi ảnh và được giữ một tháng. Bản ghi xác minh và hóa đơn lưu ở D1. Worker chạy mỗi giờ để xử lý nhắc hạn và hàng đợi thư. Trang đăng nhập cho phép bắt đầu đăng ký chủ trọ qua email. Ngày 27/12/2026, API health xác nhận D1 hoạt động và bản demo có cấu hình gửi thư. [Mở Trozy](https://trozy.nhom11.workers.dev) · [Đăng ký chủ trọ](https://trozy.nhom11.workers.dev/?action=register-landlord) · [Hướng dẫn Cloudflare](docs/CLOUDFLARE.md)
+Bản demo PA5 dùng **Cloudflare Workers** cho API và giao diện, **D1** cho dữ liệu nghiệp vụ, **Workers KV** cho tệp riêng tư. Ảnh công tơ giới hạn 5 MiB mỗi ảnh và được giữ một tháng. Bản ghi xác minh và hóa đơn lưu ở D1. Worker nhắc hạn và lập hóa đơn nháp mỗi 15 phút, gửi thư đang chờ mỗi giờ. Trang đăng nhập cho phép bắt đầu đăng ký chủ trọ qua email. Ngày 27/12/2026, API health xác nhận D1 hoạt động và bản demo có cấu hình gửi thư. [Mở Trozy](https://trozy.nhom11.workers.dev) · [Đăng ký chủ trọ](https://trozy.nhom11.workers.dev/?action=register-landlord) · [Hướng dẫn Cloudflare](docs/CLOUDFLARE.md)
 
 ### Cài Trozy trên điện thoại
 

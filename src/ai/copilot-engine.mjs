@@ -2,6 +2,7 @@ import {cleanForModel} from './model-text.mjs';
 import {normalizeVietnamese as normalize} from './maintenance-engine.mjs';
 import {billedUsage,compareInvoice,previousPeriod} from '../shared/invoice-comparison.mjs';
 import {invoiceLines} from '../shared/invoice-lines.mjs';
+import {operatingEntries} from '../shared/ledger.mjs';
 
 const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'});
 const money=value=>new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(Number(value)||0);
@@ -214,7 +215,7 @@ function deterministicAnswer(user,data,input,currentQuestion){
     const payments=get('payments').filter(row=>!period||String(row.date||row.createdAt).startsWith(period));
     const receipt=payments.filter(row=>!row.kind||row.kind==='receipt'),refund=payments.filter(row=>row.kind==='refund'),cash=sum(receipt,'amount')-sum(refund,'amount');
     const allocation=payments.reduce((s,row)=>s+Number(row.appliedAmount??((!row.kind||row.kind==='receipt')?row.amount:0)),0);
-    const expenses=get('transactions').filter(row=>row.type==='expense'&&row.source!=='payment_refund'&&(!period||String(row.date).startsWith(period)));
+    const expenses=operatingEntries(get('transactions')).filter(row=>row.type==='expense'&&row.source!=='payment_refund'&&(!period||String(row.date).startsWith(period)));
     const extras=get('transactions').filter(row=>row.type==='income'&&row.source!=='payment'&&(!period||String(row.date).startsWith(period)));
     return {...base,answer:`Trong ${when}:\n• Tiền thanh toán thực nhận: ${money(sum(receipt,'amount'))}.\n• Tiền thanh toán đã hoàn: ${money(sum(refund,'amount'))}.\n• Thực thu ròng từ thanh toán: ${money(cash)}.\n• Phân bổ vào hóa đơn trong kỳ: ${money(allocation)} (phân bổ số dư không nhận thêm tiền).\n• Tổng hóa đơn đã phát hành: ${money(sum(issued,'total'))}.`+(user.role==='landlord'?`\n• Thu vận hành khác: ${money(sum(extras,'amount'))}; chi vận hành: ${money(sum(expenses,'amount'))}.`:'')+'\nTiền cọc và số dư trả trước được theo dõi riêng.',sources:[...withSources('payments',payments,row=>`Thanh toán ${row.id}`),...withSources('transactions',[...extras,...expenses])].slice(0,30),_known:true};
   }
