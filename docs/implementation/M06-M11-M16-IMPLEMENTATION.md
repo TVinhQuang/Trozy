@@ -61,7 +61,8 @@
 ### M11 - Income and Expense Management (UC42-UC43)
 
 - Sổ thu/chi thủ công theo cơ sở, phòng, loại, danh mục, ngày, số tiền, mô tả và tệp minh chứng; lưu lịch sử sửa/xóa theo cơ chế hiện hành.
-- Xác nhận tiền hóa đơn tự tạo bút toán thu; hoàn tiền hóa đơn/trả dư và hoàn cọc tạo bút toán chi tương ứng.
+- Xác nhận tiền hóa đơn tự tạo bút toán thu; hoàn tiền hóa đơn/trả dư và hoàn cọc tạo bút toán chi tương ứng. Bút toán hoàn cọc dùng để đối chiếu, không tính vào tổng chi và chênh lệch thu chi vì tiền cọc nhận vào không phải doanh thu.
+- Hóa đơn của hợp đồng đã quyết toán hoặc đã đóng không nhận hoàn tiền. Khoản trả lại sau đó ghi thành một khoản chi nhập tay.
 - Báo cáo theo khoảng ngày/cơ sở, phân biệt hóa đơn đã lập, tiền đã thu theo hóa đơn, công nợ còn lại, khoản thu khác, chi phí và dòng tiền ròng.
 - Hỗ trợ xuất CSV, Excel (`exceljs`) và in/lưu PDF qua hộp thoại in trình duyệt.
 - Sổ thu chi này không phải kế toán kép; sổ cọc vẫn cần được đối chiếu ở phân hệ M10.
@@ -72,7 +73,8 @@
 - Trợ lý B01 tạo bản nháp; người dùng có thể xem trước/chỉnh nội dung, chọn phạm vi và tự xác nhận gửi. Việc mở bản nháp không gửi thông báo.
 - Lưu lịch sử người nhận, read/unread và thời điểm đọc; chủ trọ xem trạng thái đọc theo từng người.
 - Tùy chọn email theo tài khoản người nhận; thư được đưa vào `notification_mail_outbox`, có chống trùng người nhận và retry có giới hạn. Cần cấu hình SMTP để gửi email thật.
-- Backend chạy chu kỳ nhắc hàng ngày khi tiến trình ứng dụng đang hoạt động: hóa đơn sắp đến hạn/quá hạn, hợp đồng sắp/đến ngày kết thúc và thay đổi trạng thái ticket. Nếu tắt server, chu kỳ không chạy trong thời gian đó; chưa có push/SMS.
+- Mọi thông báo mới, gồm yêu cầu hỗ trợ và thay đổi trạng thái của yêu cầu, được đưa vào hàng đợi email ngay khi lưu, theo tùy chọn của từng người nhận.
+- Backend chạy chu kỳ nhắc mỗi giờ khi tiến trình ứng dụng đang hoạt động: hóa đơn sắp đến hạn/quá hạn, hợp đồng sắp/đến ngày kết thúc, lập hóa đơn nháp từ ngày lập hóa đơn và báo phòng còn thiếu dữ liệu. Nếu tắt server, chu kỳ không chạy trong thời gian đó; chưa có push/SMS.
 
 ## 3. Các tệp đã thay đổi hoặc bổ sung
 

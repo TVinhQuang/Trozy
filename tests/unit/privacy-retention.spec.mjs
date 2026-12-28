@@ -87,3 +87,27 @@ it('Người thuê có thể rút yêu cầu đang chờ mà không xóa thông 
   click('Xác nhận hủy yêu cầu');
   await waitFor(()=>expect(action).toHaveBeenCalledWith('privacy-cancel',{id:'request'}));
 });
+
+it('UC67 · chủ trọ ghi nhận yêu cầu nhận bản sao, xem trước rồi mới tải tệp',async()=>{
+  const copy={...request,kind:'copy',source:'external',fields:['contracts','vehicles'],requesterName:'Khách thuê'};
+  const saved=vi.spyOn(URL,'createObjectURL').mockReturnValue('blob:copy');vi.spyOn(URL,'revokeObjectURL').mockReturnValue();
+  const action=open([copy]);
+  click('Tiếp nhận yêu cầu bên ngoài');
+  const choose=(label,value)=>fireEvent.change(modal().getByLabelText(label),{target:{value}});
+  choose(/Loại yêu cầu/,'copy');choose(/^Hồ sơ thuê/,'t');choose(/Họ tên người gửi/,'Khách thuê');
+  expect(modal().queryByLabelText('Email đăng nhập')).toBeNull();
+  fireEvent.click(modal().getByLabelText('Hợp đồng'));click('Ghi nhận yêu cầu');
+  await waitFor(()=>expect(action).toHaveBeenCalledWith('privacy-submit',expect.objectContaining({kind:'copy',tenantId:'t',fields:['contracts']})));
+  await waitFor(()=>expect(screen.queryByRole('dialog')).toBeNull());
+
+  action.mockResolvedValueOnce({status:'reviewed',previewId:'three',decisions:[{field:'contracts',eligible:true,reason:'1 bản ghi.'},{field:'vehicles',eligible:false,reason:'Chưa có dữ liệu.'}]});
+  click('Kiểm tra yêu cầu');
+  expect(modal().queryByLabelText(/Tình trạng tất toán/)).toBeNull();
+  fireEvent.click(modal().getByLabelText(/Đã đối chiếu trực tiếp/));click('Xem trước kết quả');
+  await screen.findByText(/Sẽ xuất/);expect(modal().getByText(/Không xuất/)).toBeTruthy();
+  action.mockResolvedValueOnce({id:'request',copiedFields:['contracts']}).mockResolvedValueOnce({format:'trozy-copy-v1'});
+  click('Xác nhận và tải bản sao');
+  await waitFor(()=>expect(action).toHaveBeenLastCalledWith('privacy-download',{id:'request'}));
+  await waitFor(()=>expect(saved).toHaveBeenCalled());
+  expect(action).toHaveBeenCalledWith('privacy-confirm',{id:'request',previewId:'three',confirmed:true,fields:['contracts']});
+});

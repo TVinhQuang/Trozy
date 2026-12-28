@@ -1,7 +1,8 @@
 import {exportJobs,ownedExport,prepareExportFile,finishExport,requestExport} from './scoped-export.mjs';
 import {meterPhotoExpiry} from '../shared/file-policy.mjs';
 import {prepareUpload,canReadFile} from './files.mjs';
-import {queueReminderSql,reminderMailId,acceptsNotice,preferenceKeys} from '../shared/notification-preferences.mjs';
+import {queueReminderSql,reminderMailId,preferenceKeys} from '../shared/notification-preferences.mjs';
+import {noticeRecipients} from './notice-recipients.mjs';
 import {occupancyAction,applyDueTransfers} from './occupancy.mjs';
 import {createServer as httpCreateServer} from 'node:http';
 import {promisify} from 'node:util';
@@ -15,11 +16,12 @@ import {openStore,createUser,safeUser,passwordMatches,passwordHash,hashToken,id,
 import {bootstrapView,ownerSummaryCache} from './owner-bootstrap.mjs';
 import {tenantUpdatesParams,tenantUpdatesQuery,tenantUpdatesResult} from './tenant-updates.mjs';
 import {readContractConfirmation} from './contract-confirmation.mjs';
-import {expireTenantLinkRequests,sqliteTenantLinks} from './tenant-link.mjs';
+import {emailTaken,expireTenantLinkRequests,sqliteTenantLinks} from './tenant-link.mjs';
+import {releaseFormerAccounts} from './tenant-release.mjs';
 import {contractTarget,contractExcerpt,readPaperContract,proposedFields} from './paper-contract.mjs';
 import {recordAccess,readAccessLog} from './access-log.mjs';
 import {seedDemo} from './seed.mjs';
-import {HttpError,fail,publicTenant,dataFor,createRecord,updateRecord,deleteRecord,performAction,previewImport,importRecords,generatePeriodInvoices,generateReminders,audit,ownerId,tenantFor,visible} from './domain.mjs';
+import {HttpError,fail,publicTenant,dataFor,matchingAudits,createRecord,updateRecord,deleteRecord,performAction,previewImport,importRecords,prepareBillingDrafts,generateReminders,audit,ownerId,tenantFor,visible} from './domain.mjs';
 import {extensionCapabilities} from './extensions.mjs';
 import {smtpConfigured,deliverAuthMail,deliverNotificationMail} from './mail.mjs';
 import {registerDefaultExtensions} from '../ai/register.mjs';
@@ -100,7 +102,9 @@ export function createApp(options={}){
     return compressed.get(file);
   }
   const limiter=new Map();
-  function limit(key,max=8,minutes=15){const time=Date.now();const value=limiter.get(key);if(!value||value.until<=time){limiter.set(key,{count:1,until:time+minutes*60000});return;}if(value.count>=max)fail(429,'Bạn đã thử quá nhiều lần. Vui lòng đợi 15 phút rồi thử lại.');value.count++;if(limiter.size>10000)for(const [key,value]of limiter)if(value.until<=time)limiter.delete(key);}
+  const tooManyTries=()=>fail(429,'Bạn đã thử quá nhiều lần. Vui lòng đợi 15 phút rồi thử lại.');
+  function blocked(key,max=8){const value=limiter.get(key);if(value?.until>Date.now()&&value.count>=max)tooManyTries();}
+  function limit(key,max=8,minutes=15){const time=Date.now();const value=limiter.get(key);if(!value||value.until<=time){limiter.set(key,{count:1,until:time+minutes*60000});return;}if(value.count>=max)tooManyTries();value.count++;if(limiter.size>10000)for(const [key,value]of limiter)if(value.until<=time)limiter.delete(key);}
   function userFor(req){const token=tokenFromCookie(req);if(!token)return null;const row=store.db.prepare('SELECT u.* FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token_hash=? AND s.expires_at>?').get(hashToken(token),Date.now());return row||null;}
   function requireUser(req){const user=userFor(req);if(!user?.verified)fail(401,'Vui lòng đăng nhập để tiếp tục.');return user;}
   function cookie(res,userId){const token=randomBytes(32).toString('hex');const expires=Date.now()+7*86400000;store.db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?,?,?)').run(hashToken(token),userId,expires);res.setHeader('Set-Cookie',`${COOKIE}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800${secureCookies?'; Secure':''}`);}
@@ -114,33 +118,26 @@ export function createApp(options={}){
     store.db.prepare('INSERT INTO mail_outbox(id,email,kind,token,created_at) VALUES(?,?,?,?,?)').run(record.id,email,kind,token,now());
     if(smtpConfigured())setImmediate(()=>{void deliverAuthMail(store,record);});
   }
-  function notificationRecipients(notification){
-    const people=new Map();
-    const add=(account,tenantId)=>{if(!account)return;let preferences={};try{preferences=JSON.parse(account.notification_preferences||'{}')}catch{};if(!acceptsNotice(preferences,notification,'email'))return;people.set(account.id,{id:account.id,email:account.email});};
-    if(notification.recipientUserId){
-      const recipient=store.account(notification.recipientUserId);
-      if(notification.source!=='utility-ai'||recipient?.id===notification.ownerId||recipient?.role==='tenant'&&recipient.landlord_id===notification.ownerId&&recipient.tenant_id===notification.tenantId&&store.get('tenants',notification.tenantId)?.userId===recipient.id)add(recipient);
-      return [...people.values()];
-    }
-    const tenants=store.list('tenants',notification.ownerId).filter(tenant=>tenant.status==='active'&&tenant.userId&&tenant.propertyId===notification.propertyId);
-    let targets=tenants;
-    if(notification.tenantId){const target=store.get('tenants',notification.tenantId);targets=target?.ownerId===notification.ownerId&&target.userId?[target]:[];}
-    else if(notification.roomId)targets=tenants.filter(tenant=>tenant.roomId===notification.roomId);
-    else if(Array.isArray(notification.roomIds)&&notification.roomIds.length)targets=tenants.filter(tenant=>notification.roomIds.includes(tenant.roomId));
-    if(notification.scope==='all'||notification.automatic){
-      add(store.db.prepare('SELECT id,email,notification_preferences FROM users WHERE id=?').get(notification.ownerId));
-      if(notification.scope==='all')targets=tenants;
-    }
-    for(const tenant of targets)add(store.db.prepare("SELECT id,email,notification_preferences FROM users WHERE id=? AND role='tenant' AND verified=1 AND tenant_id=? AND landlord_id=?").get(tenant.userId,tenant.id,notification.ownerId));
-    return [...people.values()];
+  function queueNotificationEmails(notification){
+    const phase=notification.automatic&&notification.phase;
+    const sql=phase?queueReminderSql:"INSERT OR IGNORE INTO notification_mail_outbox(id,notification_id,owner_id,user_id,email,status,created_at) VALUES(?,?,?,?,?,'queued',?)";
+    for(const {userId,email} of noticeRecipients(store,notification))
+      store.db.prepare(sql).run(phase?reminderMailId(notification,userId):id('nmail'),notification.id,notification.ownerId,userId,email,now());
   }
-  function queueNotificationEmails(notification,recipients){
-    let queued=0;
-    for(const recipient of recipients||[]){if(!recipient?.email||recipient.enabled===false)continue;const uid=recipient.userId||recipient.id;
-      const phase=notification.automatic&&notification.phase;
-      const sql=phase?queueReminderSql:"INSERT OR IGNORE INTO notification_mail_outbox(id,notification_id,owner_id,user_id,email,status,created_at) VALUES(?,?,?,?,?,'queued',?)";
-      const result=store.db.prepare(sql).run(phase?reminderMailId(notification,uid):id('nmail'),notification.id,notification.ownerId,uid,recipient.email,now());queued+=Number(result.changes||0);}
-    return queued;
+  // Every rule that adds a notice can also email it. Reminders are queued per phase and
+  // repair tickets after classification. A rolled-back notice no longer exists here.
+  const newNotices=[],saveRecord=store.put;
+  store.put=(collection,row)=>{
+    const fresh=collection==='notifications'&&!row.automatic&&!row.id.startsWith('issue_notice_')&&!store.get(collection,row.id);
+    const saved=saveRecord(collection,row);
+    if(fresh&&newNotices.push(saved.id)===1)setImmediate(queueNewNotices);
+    return saved;
+  };
+  function queueNewNotices(){
+    const added=newNotices.splice(0);
+    if(closing)return;
+    for(const key of added){const notice=store.get('notifications',key);if(notice)queueNotificationEmails(notice);}
+    scheduleNotificationDispatch();
   }
   async function dispatchNotificationEmails(){
     if(!smtpConfigured())return;
@@ -148,7 +145,7 @@ export function createApp(options={}){
     const queue=store.db.prepare("SELECT * FROM notification_mail_outbox WHERE status IN ('queued','failed') AND attempts<? ORDER BY created_at LIMIT 40").all(retryLimit);
     for(const item of queue){
       const notification=store.get('notifications',item.notification_id);if(!notification){store.db.prepare("UPDATE notification_mail_outbox SET status='skipped',last_error='NOTIFICATION_NOT_FOUND' WHERE id=?").run(item.id);continue;}
-      const recipient=notificationRecipients(notification).find(person=>person.id===item.user_id&&person.email===item.email);
+      const recipient=noticeRecipients(store,notification).find(person=>person.userId===item.user_id&&person.email===item.email);
       if(!recipient||notification.automatic&&notification.phase&&item.id!==reminderMailId(notification,item.user_id)){store.db.prepare("UPDATE notification_mail_outbox SET status='skipped' WHERE id=?").run(item.id);continue;}
       let file; if(notification.fileId){const saved=store.db.prepare('SELECT name,type,bytes FROM files WHERE id=? AND owner_id=?').get(notification.fileId,notification.ownerId);if(saved)file={name:saved.name,type:saved.type,bytes:Buffer.from(saved.bytes)};}
       await deliverNotificationMail(store,item,notification,{file});
@@ -160,20 +157,27 @@ export function createApp(options={}){
     if(closing)return;
     notificationDispatch=notificationDispatch.then(()=>dispatchNotificationEmails()).catch(error=>{console.error('[Trozy notification mail]',error);});
   };
+  function releaseAccounts(landlord){
+    if(landlord.role!=='landlord')return;
+    for(const {userId,writes} of releaseFormerAccounts(store,landlord)){
+      for(const [sql,params] of writes)store.db.prepare(sql).run(...params);
+      store.db.prepare('DELETE FROM ai_history WHERE user_id=?').run(userId);
+    }
+  }
   function runReminderCycle(){
     if(closing)return;
     try{
       store.db.prepare("UPDATE files SET bytes=zeroblob(0) WHERE purpose='meter' AND expires_at<=unixepoch() AND length(bytes)>0").run();
       const landlords=store.db.prepare("SELECT * FROM users WHERE role='landlord'").all();
-      for(const landlord of landlords){applyDueTransfers(store,landlord);store.transaction(()=>{
-        generateReminders(store,landlord);
-        const day=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'});
-        for(const cfg of store.list('settings',landlord.id)){
-          if(cfg.billingDay===Number(day.slice(-2))&&!store.get('properties',cfg.propertyId)?.archived)generatePeriodInvoices(store,landlord,{propertyId:cfg.propertyId,period:day.slice(0,7)});
-        }
-      });}
+      for(const landlord of landlords){
+        // One account with damaged data must not stop reminders for the others.
+        try{
+          applyDueTransfers(store,landlord);
+          store.transaction(()=>{generateReminders(store,landlord);prepareBillingDrafts(store,landlord);releaseAccounts(landlord);});
+        }catch(error){if(!closing)console.error('[Trozy reminders]',landlord.id,error);}
+      }
       const automatic=store.db.prepare("SELECT id,owner_id,data FROM records WHERE collection='notifications' AND json_extract(data,'$.automatic')=1 ORDER BY rowid DESC").all();
-      for(const item of automatic){const notification=JSON.parse(item.data);queueNotificationEmails({...notification,id:item.id,ownerId:item.owner_id},notificationRecipients({...notification,id:item.id,ownerId:item.owner_id}));}
+      for(const item of automatic)queueNotificationEmails({...JSON.parse(item.data),id:item.id,ownerId:item.owner_id});
       scheduleNotificationDispatch();
     }catch(error){if(!closing)console.error('[Trozy reminders]',error);}
   }
@@ -236,7 +240,7 @@ export function createApp(options={}){
         const notice=store.get('notifications','issue_notice_'+issue.id);
         if(notice){
           const updated=store.put('notifications',{...notice,body:issue.title+' · '+(proposal?'Gợi ý: '+proposal.category:'Cần phân loại thủ công')});
-          queueNotificationEmails(updated,notificationRecipients(updated));
+          queueNotificationEmails(updated);
         }
         return saved;
       });
@@ -262,7 +266,7 @@ export function createApp(options={}){
     const expires=purpose==='meter'?meterPhotoExpiry(created):null;
     const key=id('file');
     store.db.prepare('INSERT INTO files(id,owner_id,uploader_id,property_id,tenant_id,room_id,name,type,bytes,created_at,purpose,expires_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)')
-      .run(key,ownerId(user),user.id,propertyId,tenantId,roomId,name,type,bytes,created,purpose,expires);
+      .run(key,ownerId(user)??user.id,user.id,propertyId,tenantId,roomId,name,type,bytes,created,purpose,expires);
     return {id:key,name,type,size:bytes.length,...(expires?{expiresAt:new Date(expires*1000).toISOString()}:{})};
   }
   async function handler(req,res){
@@ -275,16 +279,17 @@ export function createApp(options={}){
       mutationOrigin(req);
       if(path==='/api/health'&&req.method==='GET')return json(res,200,{ok:true,version:'0.1.0',database:'sqlite',demoAccounts:seed,mailDelivery:smtpConfigured()?'smtp':'local-outbox'});
       if(path==='/api/auth/login'&&req.method==='POST'){
-        const input=await readJson(req);const email=cleanEmail(input.email);limit(`login:${req.socket.remoteAddress}:${email}`);
+        const input=await readJson(req);const email=cleanEmail(input.email),attempts=`login:${req.socket.remoteAddress}:${email}`;blocked(attempts);
         const user=store.db.prepare('SELECT * FROM users WHERE email=? COLLATE NOCASE').get(email);
         // A dummy scrypt also runs for unknown emails to reduce timing-based account discovery.
         const matches=user?passwordMatches(String(input.password||''),user.password_hash):passwordMatches(String(input.password||''),'00000000000000000000000000000000:00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000');
-        if(!user||!matches)fail(401,'Email hoặc mật khẩu không đúng.');if(!user.verified)fail(403,'Hãy xác thực email trước khi đăng nhập. Bạn có thể yêu cầu gửi lại thư.');cookie(res,user.id);return json(res,200,{user:safeUser(user)});
+        if(!user||!matches){limit(attempts);fail(401,'Email hoặc mật khẩu không đúng.');}
+        limiter.delete(attempts);if(!user.verified)fail(403,'Hãy xác thực email trước khi đăng nhập. Bạn có thể yêu cầu gửi lại thư.');cookie(res,user.id);return json(res,200,{user:safeUser(user)});
       }
       if(path==='/api/auth/register'&&req.method==='POST'){
         const input=await readJson(req);limit(`register:${req.socket.remoteAddress}`,15);const email=cleanEmail(input.email);validateEmail(email);validatePassword(input.password);const name=String(input.name||'').trim();if(name.length<2||name.length>150)fail(400,'Họ tên cần từ 2 đến 150 ký tự.');if(!['landlord','tenant'].includes(input.role))fail(400,'Vai trò đăng ký không hợp lệ.');
         const result=store.transaction(()=>{
-          if(store.db.prepare('SELECT id FROM users WHERE email=? COLLATE NOCASE').get(email))fail(409,'Email đã được sử dụng.');
+          if(store.db.prepare('SELECT id FROM users WHERE email=? COLLATE NOCASE').get(email))fail(409,emailTaken);
           if(input.consent!==true&&input.consent!=='on')fail(400,'Cần đồng ý xử lý dữ liệu trước khi đăng ký.');
           const phone=String(input.phone||'').trim();if(!phone||phone.length>30)fail(400,'Vui lòng nhập số điện thoại hợp lệ.');
           const code=String(input.inviteCode||'').trim().toUpperCase();
@@ -355,6 +360,7 @@ export function createApp(options={}){
           }
         });
         const link=verified&&await tenantLinks.submit(verified.user,verified.code,{afterVerification:true});
+        if(link)scheduleNotificationDispatch();
         return json(res,200,{ok:true,...(link?{linkStatus:link.status}:{})});
       }
       if(path==='/api/auth/resend-registration'&&req.method==='POST'){
@@ -370,11 +376,15 @@ export function createApp(options={}){
         const user=requireUser(req);
         if(path==='/api/auth/link-tenant'&&req.method==='POST'){
           const input=await readJson(req);limit('link:'+user.id,8);
-          return json(res,200,await tenantLinks.submit(user,input.inviteCode));
+          const link=await tenantLinks.submit(user,input.inviteCode);
+          scheduleNotificationDispatch();return json(res,200,link);
         }
         if(path==='/api/auth/tenant-link-requests'){
           if(req.method==='GET')return json(res,200,await tenantLinks.status(user));
-          if(req.method==='POST')return json(res,200,await tenantLinks.decide(user,await readJson(req)));
+          if(req.method==='POST'){
+            const decision=await tenantLinks.decide(user,await readJson(req));
+            scheduleNotificationDispatch();return json(res,200,decision);
+          }
         }
         const logMatch=path.match(/^\/api\/access-log(?:\/([^/]+))?$/);
         const confirmation = path.match(/^\/api\/contracts\/([^/]+)\/confirmation$/);
@@ -454,7 +464,7 @@ export function createApp(options={}){
         }
         if(path==='/api/export'&&req.method==='GET'){
           if(user.role==='landlord')fail(400,'Chọn cơ sở và xem trước dữ liệu xuất.');
-          audit(store,user,'export','data',{id:user.id});return json(res,200,{format:'trozy-backup-v1',exportedAt:now(),user:safeUser(user),data:dataFor(store,user)});
+          audit(store,user,'export','data',{id:user.id});return json(res,200,{format:'trozy-backup-v1',exportedAt:now(),user:safeUser(user),data:dataFor(store,user,{audits:true})});
         }
         const occupancy=path.match(/^\/api\/occupancy\/(preview|confirm|list|cancel|stay)$/);
         if(occupancy&&req.method==='POST'){const input=await readJson(req);return json(res,200,store.transaction(()=>occupancyAction(store,user,occupancy[1],input)));}
@@ -480,7 +490,7 @@ export function createApp(options={}){
         if(meterAuto&&req.method==='POST'&&meterAuto[2]==='retry'){
           limit(`meter-auto-retry:${user.id}`,12,1);return json(res,202,meterAutomatic.retry(user,meterAuto[1],await readJson(req)));
         }
-        if(path==='/api/meter/submissions'&&req.method==='GET')return json(res,200,{records:dataFor(store,user).meterSubmissions});
+        if(path==='/api/meter/submissions'&&req.method==='GET')return json(res,200,{records:dataFor(store,user,{only:['meterSubmissions']}).meterSubmissions});
         if(path==='/api/meter/updates'&&req.method==='GET'){
           if(user.role!=='landlord')fail(403,'Chỉ chủ nhà nhận cập nhật bộ ảnh công tơ.');
           const current=summaries.lookup(user);
@@ -514,11 +524,8 @@ export function createApp(options={}){
         }
         const actionMatch=path.match(/^\/api\/actions\/([a-z-]+)$/);
         if(actionMatch&&req.method==='POST'){
-          const input=await readJson(req),before=new Set(store.list('notifications',ownerId(user)).map(row=>row.id));
-          const result=store.transaction(()=>performAction(store,user,actionMatch[1],input));
-          const created=store.list('notifications',ownerId(user)).filter(row=>!before.has(row.id));
-          for(const notification of created)queueNotificationEmails(notification,notificationRecipients(notification));
-          if(created.length)setImmediate(scheduleNotificationDispatch);
+          const input=await readJson(req);
+          const result=store.transaction(()=>{const saved=performAction(store,user,actionMatch[1],input);releaseAccounts(user);return saved;});
           if(actionMatch[1]==='notification-send')return json(res,200,{notification:result.notification,emailQueued:result.emailRecipients?.filter(item=>item.enabled&&item.email).length||0,emailDelivery:smtpConfigured()?'queued':'awaiting_smtp_configuration'});
           return json(res,200,result);
         }
@@ -548,7 +555,7 @@ export function createApp(options={}){
         const collectionMatch=path.match(/^\/api\/(privacyRequests|[a-z]+)(?:\/([^/]+))?$/);
         if(collectionMatch&&COLLECTIONS.includes(collectionMatch[1])){
           const [,collection,key]=collectionMatch;
-          if(req.method==='GET'){const scoped=dataFor(store,user)[collection];if(key){const row=scoped.find(row=>row.id===key&&(collection!=='audits'||!url.searchParams.get('propertyId')||row.propertyId===url.searchParams.get('propertyId')));recordAccess(store,user,store.get(collection,key),collection,key,'view',row?'success':'denied');if(!row)fail(404,'Không tìm thấy dữ liệu.');return json(res,200,row);}return json(res,200,{records:scoped});}
+          if(req.method==='GET'){let scoped=dataFor(store,user,{only:[collection]})[collection];if(collection==='audits')scoped=matchingAudits(scoped,url.searchParams);if(key){const row=scoped.find(row=>row.id===key);recordAccess(store,user,store.get(collection,key),collection,key,'view',row?'success':'denied');if(!row)fail(404,'Không tìm thấy dữ liệu.');return json(res,200,row);}return json(res,200,{records:scoped});}
           if(req.method==='POST'&&!key){const input=await readJson(req);const record=store.transaction(()=>createRecord(store,user,collection,input));return json(res,201,collection==='tenants'?publicTenant(record,user.role):record);}
           if(req.method==='PATCH'&&key){const input=await readJson(req);const record=store.transaction(()=>updateRecord(store,user,collection,key,input));return json(res,200,collection==='tenants'?publicTenant(record,user.role):record);}
           if(req.method==='DELETE'&&key){const input=await readJson(req);return json(res,200,store.transaction(()=>deleteRecord(store,user,collection,key,input)));}
@@ -579,7 +586,7 @@ export function createApp(options={}){
   }
   const server=httpCreateServer(handler);server.requestTimeout=30000;server.headersTimeout=15000;
   const exportTimer=setInterval(resumeExports,60000);exportTimer.unref();
-  const reminderTimer=setInterval(runReminderCycle,24*60*60*1000);reminderTimer.unref?.();
+  const reminderTimer=setInterval(runReminderCycle,60*60*1000);reminderTimer.unref?.();
   const initialReminder=setImmediate(runReminderCycle);
   let closePromise;
   return {server,store,handler,meterAutomatic,close:()=>{

@@ -90,3 +90,53 @@ test('UC67 rechecks new open cases, rolls back contact removal with its result, 
   assert.equal(confirm(fresh).status,'complete');
   assert.equal(store.list('audits').filter(a=>a.action==='privacy-complete').length,1);
 });
+
+test('UC67 copies out only the verified requester\'s own records, also after the account was detached',t=>{
+  const {store,put,action,confirm,user}=fixture(t);
+  put('contracts',{id:'lease',tenantId:'tenant',roomId:'room',status:'ended',startDate:'2026-01-01',endDate:'2026-10-01',rent:100});
+  put('invoices',{id:'bill',tenantId:'tenant',roomId:'room',period:'2026-09',status:'issued',total:100,paid:100});
+  put('invoices',{id:'draft',tenantId:'tenant',roomId:'room',period:'2026-10',status:'draft',total:5,paid:0});
+  put('invoices',{id:'next-guest',tenantId:'other',roomId:'room',period:'2026-11',status:'issued',total:70,paid:0});
+  const request={kind:'copy',propertyId:'property',tenantId:'tenant',source:'delegate',requesterName:'Chị Mai',fields:['tenants','contracts','invoices','vehicles']};
+  assert.throws(()=>action('submit',{...request,source:'linked',tenantId:undefined,propertyId:undefined},user),e=>e.status===403);
+  assert.throws(()=>action('submit',{...request,fields:['transactions']}),e=>e.status===400);
+  const row=action('submit',request);
+  assert.throws(()=>action('preview',{id:row.id,identityChecked:true}),/ủy quyền/);
+  const review=()=>action('preview',{id:row.id,identityChecked:true,authorityChecked:true});
+  const first=review();
+  assert.deepEqual(first.decisions.map(d=>[d.field,d.count]),[['tenants',1],['contracts',1],['invoices',1],['vehicles',0]]);
+  put('invoices',{id:'late',tenantId:'tenant',roomId:'room',period:'2026-08',status:'issued',total:9,paid:9});
+  assert.throws(()=>confirm(first),e=>e.status===409);
+  assert.throws(()=>action('download',{id:row.id}),e=>e.status===409);
+  const before=JSON.stringify([store.get('tenants','tenant'),store.list('invoices')]);
+  const done=confirm(review());
+  assert.equal(done.status,'partial');assert.equal(confirm({...done,previewId:store.get('privacyRequests',row.id).previewId}).status,'partial');
+  const file=action('download',{id:row.id});
+  assert.deepEqual([file.subject,file.requester,Object.keys(file.data)],['An','Chị Mai',['tenants','contracts','invoices']]);
+  assert.deepEqual(file.data.invoices.map(item=>item.id).sort(),['bill','late']);
+  assert.ok(!JSON.stringify(file).includes('Hà'),'other household members are left out');
+  assert.equal(JSON.stringify([store.get('tenants','tenant'),store.list('invoices')]),before);
+  const notices=store.list('notifications').filter(item=>item.privacyRequestId===row.id);
+  assert.deepEqual(notices.map(item=>item.recipientUserId).sort(),['owner','user'],'the account holder hears about a copy given to somebody else');
+  assert.match(store.list('audits').find(item=>item.action==='privacy-partial').detail,/Đã xuất một phần · .*Hóa đơn · Người yêu cầu Chị Mai/);
+  assert.throws(()=>action('download',{id:row.id},user),e=>e.status===403);
+
+  store.put('privacyRequests',{...store.get('privacyRequests',row.id),finishedAt:'2026-11-01T00:00:00.000Z'});
+  assert.throws(()=>action('download',{id:row.id}),e=>e.status===410);
+  store.put('tenants',{...store.get('tenants','tenant'),userId:null});
+  const again=action('submit',{...request,source:'external',requesterName:'An',fields:['contracts']});
+  const ready=confirm(action('preview',{id:again.id,identityChecked:true}));
+  assert.equal(ready.status,'complete');assert.equal(action('download',{id:again.id}).data.contracts[0].id,'lease');
+});
+
+test('UC67 gives a household member only their own profile',t=>{
+  const {put,action,confirm}=fixture(t);
+  put('contracts',{id:'lease',tenantId:'tenant',roomId:'room',status:'ended',startDate:'2026-01-01',endDate:'2026-10-01',rent:100});
+  const row=action('submit',{kind:'copy',propertyId:'property',tenantId:'tenant',personId:'member',source:'external',requesterName:'Hà',fields:['tenants','contracts']});
+  const preview=action('preview',{id:row.id,identityChecked:true});
+  assert.deepEqual(preview.decisions.map(d=>d.eligible),[true,false]);
+  confirm(preview);
+  const {data}=action('download',{id:row.id});
+  assert.deepEqual(data.tenants.map(({name,phone})=>[name,phone]),[['Hà','0900000001']]);
+  assert.equal(data.contracts,undefined);
+});

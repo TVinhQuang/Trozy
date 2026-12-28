@@ -1,6 +1,6 @@
-import {mailConfigured,queueNotification,queueAutomaticReminders,deliverQueuedNotifications} from './mail.mjs';
+import {mailConfigured,queueNewNotices,queueAutomaticReminders,deliverQueuedNotifications} from './mail.mjs';
 import {exportJobs,ownedExport,prepareExportFile,finishExport,requestExport} from '../backend/scoped-export.mjs';
-import {audit,createRecord,dataFor,deleteRecord,fail,generatePeriodInvoices,generateReminders,getRecord,importRecords,ownerId,performAction,previewImport,publicTenant,updateRecord} from '../backend/domain.mjs';
+import {audit,createRecord,dataFor,dataSources,deleteRecord,fail,generateReminders,getRecord,importRecords,matchingAudits,ownerId,performAction,prepareBillingDrafts,previewImport,publicTenant,updateRecord} from '../backend/domain.mjs';
 import {COLLECTIONS,hashToken,id,now,safeUser,today} from '../backend/model.mjs';
 import {tenantUpdatesParams,tenantUpdatesQuery,tenantUpdatesResult} from '../backend/tenant-updates.mjs';
 import {readContractConfirmation} from '../backend/contract-confirmation.mjs';
@@ -19,6 +19,7 @@ import {scopeInput,validateResult,syncUtilityNotifications,alertFingerprint} fro
 import {contractDocument,invoiceDocument,receiptDocument} from '../backend/business-documents.mjs';
 import {authRoute,limit,processLandlordSignups,sessionUser} from './auth.mjs';
 import {openOwnerStore} from './store.mjs';
+import {releaseFormerAccounts} from '../backend/tenant-release.mjs';
 import {cleanInterruptedUploads,downloadFile,uploadFile} from './files.mjs';
 
 const capabilities={B01:true,B02:true,B04:true,B05:false,browserPdf:true,binaryUpload:true};
@@ -48,8 +49,21 @@ function access(env,user,row,resource,key,action,outcome) {
   return env.DB.prepare('INSERT INTO access_events(id,ownerId,propertyId,actorId,actorName,createdAt,resource,recordId,action,outcome) VALUES(?,?,?,?,?,?,?,?,?,?)')
     .bind(id('access'),ownerId(user)||user.id,row?.ownerId===ownerId(user)?row.propertyId||null:null,user.id,user.name,now(),resource,key,action,outcome);
 }
+// Load what a request can use. Anything not named here takes the store default.
+function storeScope(user,method,path) {
+  if(path.startsWith('/export/files/')||path==='/export/jobs')return {only:['exportJobs','properties']};
+  if(path.startsWith('/export'))return {without:[]};
+  if(method!=='GET')return {};
+  if(path.startsWith('/access-log'))return {only:['properties']};
+  const collection=path==='/meter/submissions'?'meterSubmissions':/^\/([A-Za-z]+)(?:\/[^/]+)?$/.exec(path)?.[1];
+  if(collection==='files'||COLLECTIONS.includes(collection)) {
+    if(user.role==='tenant')return {tenantBootstrap:true};
+    return {only:collection==='files'?[]:dataSources(collection)};
+  }
+  return {without:['audits','writeReceipts']};
+}
 async function processExports(env,user){
-  const store=await openOwnerStore(env,user,{includeFiles:false});
+  const store=await openOwnerStore(env,user,{includeFiles:false,without:[]});
   for(const job of store.list('exportJobs',user.id)){
     if(job.expiresAt<=Date.now()){store.remove('exportJobs',job.id);continue;}
     if(job.status!=='queued')continue;
@@ -58,7 +72,45 @@ async function processExports(env,user){
     finishExport(store,job,!!payload);
     if(payload)audit(store,user,job.operation,'data',{id:job.propertyId,propertyId:job.propertyId},job.collections.join(', '));
   }
-  await store.commit();
+  await store.commit(queueNewNotices(env,store));
+  return store.version;
+}
+
+const scheduledMark=(env,name,cursor)=>env.DB.prepare('INSERT INTO scheduled_work(name,cursor) VALUES(?,?) ON CONFLICT(name) DO UPDATE SET cursor=excluded.cursor')
+  .bind(name,cursor).run();
+const releaseAccounts=(env,store,landlord)=>releaseFormerAccounts(store,landlord)
+  .flatMap(({writes})=>writes.map(([sql,params])=>env.DB.prepare(sql).bind(...params)));
+function sendNewMail(env,ctx){
+  if(!ctx?.waitUntil||!mailConfigured(env))return;
+  ctx.waitUntil(deliverQueuedNotifications(env,{freshOnly:true}).catch(error=>console.error('Trozy mail delivery failed',error.name)));
+}
+/**
+ * Each landlord keeps the day and revision of the last finished pass. A pass is due
+ * once a day and again after a change, so idle accounts cost no reads. A retry mark
+ * is written before the work: an account that fails or exhausts the CPU limit goes to
+ * the back of the queue ('retry' sorts after dates, the oldest attempt first).
+ */
+const LANDLORD_CRON='0,30,45 * * * *';
+async function runLandlordSchedule(env){
+  const date=today();
+  const due=await env.DB.prepare(`SELECT u.* FROM users u
+    LEFT JOIN owner_revisions r ON r.owner_id=u.id
+    LEFT JOIN scheduled_work w ON w.name='owner:'||u.id
+    WHERE u.role='landlord' AND (w.cursor IS NULL OR w.cursor<>?||':'||coalesce(r.version,0))
+    ORDER BY coalesce(w.cursor,''),u.id LIMIT 4`).bind(date).all();
+  let failed=0;
+  for(const user of due.results){
+    await scheduledMark(env,'owner:'+user.id,'retry:'+Date.now());
+    try{
+      const store=await openOwnerStore(env,user,{includeFiles:false});
+      applyDueTransfers(store,user);generateReminders(store,user);prepareBillingDrafts(store,user);
+      const released=releaseAccounts(env,store,user);
+      await store.commit([...released,...queueNewNotices(env,store),...queueAutomaticReminders(env,store,user.id)]);
+      const version=store.list('exportJobs',user.id).length?await processExports(env,user):store.version;
+      await scheduledMark(env,'owner:'+user.id,date+':'+version);
+    }catch(error){failed++;console.error('Trozy scheduled account failed',user.id,error.name,error.status||'');}
+  }
+  if(failed)throw new Error(failed+' scheduled account(s) failed');
 }
 
 async function api(request,env,url,path,ctx) {
@@ -80,7 +132,11 @@ async function api(request,env,url,path,ctx) {
     catch {fail(400,'Thông tin tệp không hợp lệ.');}
     if(!input||typeof input!=='object'||Array.isArray(input))fail(400,'Thông tin tệp không hợp lệ.');
   }else input=await requestBody(request);
-  if(path.startsWith('/auth/')) return authRoute(env,request,path,input,user,json);
+  if(path.startsWith('/auth/')){
+    const response=await authRoute(env,request,path,input,user,json);
+    if(method==='POST'&&['/auth/link-tenant','/auth/tenant-link-requests','/auth/verify-email'].includes(path))sendNewMail(env,ctx);
+    return response;
+  }
   const confirmation = path.match(/^\/contracts\/([^/]+)\/confirmation$/);
   if (method === 'GET' && confirmation) {
     return json(await readContractConfirmation(user, confirmation[1],
@@ -101,8 +157,8 @@ async function api(request,env,url,path,ctx) {
     ?tenantUpdatesResult(user,(await env.DB.prepare(tenantUpdatesQuery).bind(...tenantUpdatesParams(user)).all()).results)
     :null;
   const meterEnabled=geminiVisionEnabled(env);
-  let store=await openOwnerStore(env,user,{includeFiles:method==='GET'?path.endsWith('/automatic'):method!=='HEAD'&&path!=='/files',tenantBootstrap:!!bootstrapTenant});
-  let result,status=200,newPhotos; const extra=[];
+  let store=await openOwnerStore(env,user,{includeFiles:method==='GET'?path.endsWith('/automatic'):method!=='HEAD'&&path!=='/files',tenantBootstrap:!!bootstrapTenant,...storeScope(user,method,path)});
+  let result,status=200,newPhotos,mails=[]; const extra=[];
   const post=method==='POST';
   if(path==='/bootstrap'&&method==='GET'){
     applyDueTransfers(store,user); generateReminders(store,user);syncUtilityNotifications(store,user);
@@ -121,7 +177,7 @@ async function api(request,env,url,path,ctx) {
       newPhotos={row,started};
     }});
     const parts=path.split('/'), key=parts[3],action=parts[4];
-    if(path==='/meter/submissions'&&method==='GET') result={records:dataFor(store,user).meterSubmissions};
+    if(path==='/meter/submissions'&&method==='GET') result={records:dataFor(store,user,{only:['meterSubmissions']}).meterSubmissions};
     else if(post&&['/meter/submissions','/meter/owner-evidence'].includes(path)){
       await limit(env,'meter:'+user.id,8);
       const sent=path.endsWith('owner-evidence')?workflow.submitOwnerEvidence(user,input):workflow.submitPhotos(user,input);
@@ -227,9 +283,8 @@ async function api(request,env,url,path,ctx) {
   } else if(path.startsWith('/actions/')&&post){
     result=performAction(store,user,path.slice(9),input);
     if(path==='/actions/notification-send'){
-      const queue=mailConfigured(env)?queueNotification(env,result.notification,result.emailRecipients):[];
-      extra.push(...queue);
-      result={notification:result.notification,emailQueued:queue.length,emailDelivery:mailConfigured(env)?'queued':'awaiting_smtp_configuration'};
+      const emailQueued=mailConfigured(env)?result.emailRecipients.filter(person=>person.enabled&&person.email).length:0;
+      result={notification:result.notification,emailQueued,emailDelivery:mailConfigured(env)?'queued':'awaiting_smtp_configuration'};
     }
   } else if(post&&(path==='/issues'||path==='/issues/retry-classification')){
     const retry=path.endsWith('retry-classification');
@@ -239,7 +294,8 @@ async function api(request,env,url,path,ctx) {
     else {
       // Save the ticket and its notification before waiting for the external model.
       const previous=store.get('issues',issue.id);
-      await store.commit();
+      mails=queueNewNotices(env,store);
+      await store.commit(mails);
       let provider=workerGemini(env);
       try{await limit(env,'ai:'+user.id,20);}catch(error){if(error.status!==429)throw error;provider=null;}
       let proposal;
@@ -252,6 +308,8 @@ async function api(request,env,url,path,ctx) {
       const attempt={at:now(),status:proposal?'available':'failed',proposal};
       result=unchanged?store.put('issues',{...latest,classificationAttempt:attempt.status,classificationProposal:proposal||latest.classificationProposal,
         classificationHistory:[...(latest.classificationHistory||[]),attempt]}):latest;
+      const notice=unchanged&&store.get('notifications','issue_notice_'+issue.id);
+      if(notice)store.put('notifications',{...notice,body:issue.title+' · '+(proposal?'Gợi ý: '+proposal.category:'Cần phân loại thủ công')});
     }
     status=retry?200:201;
   } else {
@@ -259,7 +317,9 @@ async function api(request,env,url,path,ctx) {
     if(!match||!COLLECTIONS.includes(match[1])) fail(404,'Chức năng chưa khả dụng trên bản cloud.');
     const [,collection,key]=match;
     if(method==='GET'){
-      const rows=dataFor(store,user)[collection];result=key?rows.find(r=>r.id===key&&(collection!=='audits'||!url.searchParams.get('propertyId')||r.propertyId===url.searchParams.get('propertyId'))):{records:rows};
+      let rows=dataFor(store,user,{only:[collection]})[collection];
+      if(collection==='audits')rows=matchingAudits(rows,url.searchParams);
+      result=key?rows.find(r=>r.id===key):{records:rows};
       if(!result) fail(404,'Không tìm thấy dữ liệu.');
       if(key) extra.push(access(env,user,store.get(collection,key),collection,key,'view','success'));
     }else if(post&&!key||method==='PATCH'&&key){
@@ -272,7 +332,10 @@ async function api(request,env,url,path,ctx) {
   if(post&&(path.startsWith('/meter/submissions/')||path.startsWith('/readings')||['/actions/reading-finalize','/actions/invoice-adjust'].includes(path))){
     extra.push(...queueAutomaticReminders(env,store,ownerId(user)));
   }
-  try{await store.commit(extra);}
+  if(post&&path.startsWith('/actions/')&&user.role==='landlord')extra.push(...releaseAccounts(env,store,user));
+  const added=queueNewNotices(env,store);
+  mails=[...mails,...added];
+  try{await store.commit([...extra,...added]);}
   catch(error){
     const create=post&&((path==='/tickets'&&input.submissionId)||(['/transactions','/bookings','/charges'].includes(path)&&input.requestId));
     const replayable=create||['/actions/payment-report-transfer','/actions/payment-confirm-transfer'].includes(path)
@@ -281,8 +344,10 @@ async function api(request,env,url,path,ctx) {
     if(error.status!==409||!replayable)throw error;
     const fresh=await openOwnerStore(env,user);
     result=create?createRecord(fresh,user,path.slice(1),input):performAction(fresh,user,path.slice(9),input);
-    await fresh.commit();
+    mails=queueNewNotices(env,fresh);
+    await fresh.commit(mails);
   }
+  if(mails.length)sendNewMail(env,ctx);
   // A bootstrap can commit due transfers or reminders. Use the committed snapshot's token.
   if(path==='/bootstrap'&&method==='GET'&&user.role==='landlord')result.revision=hashToken(user.id+':'+store.version);
   if(newPhotos)ctx.waitUntil(readNewPhotos(env,user,newPhotos.row,newPhotos.started));
@@ -303,23 +368,16 @@ export default {
       return json({error:'Không thể xử lý yêu cầu.'},500);
     }
   },
-  async scheduled(_event,env) {
-    await processLandlordSignups(env);
-    await cleanInterruptedUploads(env);
-    await deliverQueuedNotifications(env);
-    const cursor=await env.DB.prepare("SELECT cursor FROM scheduled_work WHERE name='owners'").first();
-    const owners=(await env.DB.prepare("SELECT * FROM users WHERE role='landlord' AND id>? ORDER BY id LIMIT 4").bind(cursor?.cursor||'').all()).results;
-    for(const user of owners){
-      const store=await openOwnerStore(env,user,{includeFiles:false});applyDueTransfers(store,user);generateReminders(store,user);
-      const date=today();
-      for(const config of store.list('settings',user.id)){
-        if(config.billingDay===Number(date.slice(-2))&&!store.get('properties',config.propertyId)?.archived)
-          generatePeriodInvoices(store,user,{propertyId:config.propertyId,period:date.slice(0,7)});
-      }
-      await store.commit(queueAutomaticReminders(env,store,user.id));
-      if(store.list('exportJobs',user.id).length)await processExports(env,user);
+  async scheduled(event,env) {
+    // Mail stays hourly: three attempts should outlast a short provider outage.
+    // Run every job, then report failures so Cloudflare still marks the run.
+    const failed=[];
+    const jobs=event.cron===LANDLORD_CRON?{landlords:runLandlordSchedule}
+      :{signups:processLandlordSignups,uploads:cleanInterruptedUploads,mail:deliverQueuedNotifications,landlords:runLandlordSchedule};
+    for(const [name,run] of Object.entries(jobs)){
+      try{await run(env);}
+      catch(error){failed.push(name);console.error('Trozy scheduled job failed',name,error.name);}
     }
-    await env.DB.prepare("INSERT INTO scheduled_work(name,cursor) VALUES('owners',?) ON CONFLICT(name) DO UPDATE SET cursor=excluded.cursor")
-      .bind(owners.length===4?owners.at(-1).id:'').run();
+    if(failed.length)throw new Error('Scheduled work incomplete: '+failed.join(', '));
   },
 };

@@ -15,7 +15,7 @@ export const fail=(status,message)=>{throw new HttpError(status,message);};
 const must=(condition,message,status=400)=>{if(!condition)fail(status,message);};
 const fields={
   properties:'name address description contact phone floors zones rules archived',
-  rooms:'propertyId code zone floor area capacity price status maintenanceDuringStay amenities description imageFileId imageFileIds',
+  rooms:'propertyId code zone floor area capacity price status maintenanceDuringStay statusReason amenities description imageFileId imageFileIds',
   tenants:'propertyId roomId name birthDate email phone identityNumber members',
   contracts:'propertyId roomId tenantId startDate endDate rent deposit terms status version',
   readings:'propertyId roomId period electricOld electricNew waterOld waterNew confirmed photoFileId electricPhotoFileId waterPhotoFileId meterBreakdown',
@@ -31,7 +31,7 @@ const fields={
   tickets:'propertyId roomId tenantId title category body fileId invoiceId',
   documents:'propertyId roomId tenantId contractId name category version content fileId visibility isTemplate',
   vehicles:'propertyId roomId tenantId plate type parkingSpot fee status',
-  amenities:'propertyId name description capacity maxMinutes active',
+  amenities:'propertyId name description capacity maxMinutes openFrom openUntil active',
   bookings:'propertyId amenityId tenantId date startTime endTime',
   settings:'propertyId electricRate waterRate billingDay bankName bankAccount bankOwner bankBin invoiceNote contractTerms notificationDays anomalyThreshold electricMethod waterMethod electricPersonRate waterPersonRate electricFixedFee waterFixedFee effectiveFrom rateHistory'
 };
@@ -40,10 +40,11 @@ const defaults={properties:{floors:1,rules:'',archived:false},rooms:{floor:1,sta
 const numeric=new Set('floor floors area capacity maxMinutes price rent deposit electricOld electricNew waterOld waterNew rate amount cost electricReading waterReading fee version electricRate waterRate billingDay notificationDays anomalyThreshold serviceFee adjustment electricPersonRate waterPersonRate electricFixedFee waterFixedFee finalReading initialReading'.split(' '));
 const booleans=new Set(['active','archived','confirmed','isTemplate','maintenanceDuringStay']);
 const enumFields={
-  rooms:{status:['vacant','occupied','maintenance','handover','archived']},tenants:{status:['pending','active','left']},contracts:{status:['draft','scheduled','active','terminating','ended']},meters:{utility:['electric','water'],status:['active','replaced']},services:{unit:['room','person','month','usage','vehicle']},charges:{type:['charge','deduction']},invoices:{status:['draft','issued','cancelled']},transactions:{type:['income','expense']},issues:{priority:['low','normal','urgent']},assets:{status:['good','repair','broken','retired']},handovers:{type:['move_in','move_out']},notifications:{kind:['general','invoice','contract','maintenance']},documents:{category:['contract','receipt','rules','other'],visibility:['all','tenant','landlord']},settings:{electricMethod:['meter','person','fixed'],waterMethod:['meter','person','fixed']},vehicles:{status:['pending','active','inactive']}
+  rooms:{status:['vacant','occupied','maintenance','handover','archived']},tenants:{status:['pending','active','left']},contracts:{status:['draft','scheduled','active','terminating','ended','cancelled']},meters:{utility:['electric','water'],status:['active','replaced']},services:{unit:['room','person','month','usage','vehicle']},charges:{type:['charge','deduction']},invoices:{status:['draft','issued','cancelled']},transactions:{type:['income','expense']},issues:{priority:['low','normal','urgent']},assets:{status:['good','repair','broken','retired']},handovers:{type:['move_in','move_out']},notifications:{kind:['general','invoice','contract','maintenance']},documents:{category:['contract','receipt','rules','other'],visibility:['all','tenant','landlord']},settings:{electricMethod:['meter','person','fixed'],waterMethod:['meter','person','fixed']},vehicles:{status:['pending','active','inactive']}
 };
 const tenantCreate=new Set(['issues','tickets','vehicles','bookings']);
 const tenantUpdate=new Set(['vehicles']);
+const clockTime=/^([01]\d|2[0-3]):[0-5]\d$/;
 const immutable=new Set(['privacyRequests','payments','credits','deposits','depositSettlements','audits','meterSubmissions']);
 export function creditAccounts(store,owner,payments=store.list('payments',owner)){
   const accounts=[];
@@ -79,6 +80,16 @@ function invoiceInput(existing,input){
 function checkPaymentIdentity(store,invoice){
   const allocated=store.list('payments',invoice.ownerId).filter(payment=>payment.invoiceId===invoice.id).reduce((sum,payment)=>sum+appliedAmount(payment),0);
   must(Number.isSafeInteger(invoice.paid)&&invoice.paid>=0&&invoice.paid<=invoice.total&&allocated===invoice.paid,'Sổ thanh toán và hóa đơn không khớp. Vui lòng kiểm tra dữ liệu trước khi tiếp tục.',409);
+}
+// Reducing what was paid on these bills would reopen debt after both sides settled.
+// Recovery bills are issued after closing and keep their own balance.
+function isSettledBill(store,user,invoice){
+  if(invoice.recoveryOf)return false;
+  const lease=invoice.contractId?store.get('contracts',invoice.contractId):
+    store.list('contracts',user.id).find(c=>c.tenantId===invoice.tenantId&&c.roomId===invoice.roomId&&
+      c.startDate?.slice(0,7)<=invoice.period&&invoice.period<=(c.agreedEndDate||c.endDate)?.slice(0,7));
+  return !!lease&&(lease.status==='ended'||store.list('depositSettlements',user.id)
+    .some(s=>s.contractId===lease.id&&s.status==='refunded'));
 }
 function assertCredits(store,owner){
   must(creditAccounts(store,owner).every(credit=>Number.isSafeInteger(credit.balance)&&credit.balance>=0&&credit.balance<=credit.amount),'Sổ tiền trả dư không hợp lệ.',409);
@@ -194,18 +205,24 @@ function listCandidates(store,user,collection){
   }
   return store.list(collection,owner);
 }
-export function dataFor(store,user,{invoiceSummaries=false}={}){
+// Stored collections a landlord needs to show one collection through dataFor.
+export const dataSources=collection=>['tenants','credits'].includes(collection)?[collection,'payments']:[collection];
+/** `only` returns just those collections. The activity log grows fastest, so it is
+ * an empty list unless the caller asks for it. */
+export function dataFor(store,user,{invoiceSummaries=false,only,audits=false}={}){
   if(user.role==='tenant'&&!user.landlord_id)return Object.fromEntries(COLLECTIONS.map(key=>[key,[]]));
-  const owner=ownerId(user),payments=listCandidates(store,user,'payments'),credits=creditAccounts(store,owner,payments);
+  const owner=ownerId(user),needs=name=>!only||only.some(collection=>dataSources(collection).includes(name));
+  const payments=needs('payments')?listCandidates(store,user,'payments'):[],credits=creditAccounts(store,owner,payments);
   // Reuse only for this synchronous read. Changes of room or tenant take
   // effect on the next request, including the end-of-contract handover.
-  const contracts=listCandidates(store,user,'contracts');
+  const contracts=user.role==='tenant'||needs('contracts')?listCandidates(store,user,'contracts'):[];
   const scope=user.role==='tenant'?tenancyScope(store,user,contracts):undefined;
   const balances=new Map();
   for(const credit of credits)balances.set(credit.tenantId,(balances.get(credit.tenantId)??0)+credit.balance);
   function rows(collection){
     if(collection==='payments')return payments;
     if(collection==='credits')return credits;
+    if(collection==='audits'&&!audits&&!only)return [];
     if(user.role==='tenant'&&['audits','transactions','meters'].includes(collection))return [];
     if(collection==='readings'&&scope?.tenant&&store.listReadings)return store.listReadings(owner,scope.spans);
     if(collection==='contracts')return contracts;
@@ -215,7 +232,7 @@ export function dataFor(store,user,{invoiceSummaries=false}={}){
     }
     return listCandidates(store,user,collection);
   }
-  return Object.fromEntries(COLLECTIONS.map(collection=>[collection,rows(collection).filter(row=>visibleInScope(store,user,collection,row,scope)).map(row=>{
+  return Object.fromEntries((only??COLLECTIONS).map(collection=>[collection,rows(collection).filter(row=>visibleInScope(store,user,collection,row,scope)).map(row=>{
     // The owner list does not need historical line items, adjustments or notes.
     // Keep drafts editable and tenant cost breakdowns complete.
     if(invoiceSummaries&&user.role==='landlord'&&collection==='invoices'&&row.status==='issued'){
@@ -246,10 +263,23 @@ export function dataFor(store,user,{invoiceSummaries=false}={}){
     return result;
   })]));
 }
+/** The activity log is read by property or by record, never as one long list. */
+export const matchingAudits=(rows,params)=>rows.filter(row=>['propertyId','collection','recordId'].every(name=>!params.get(name)||row[name]===params.get(name)));
 export function getRecord(store,user,collection,key){must(typeof key==='string'&&key.trim(),'Thiếu mã bản ghi.');const row=store.get(collection,key);must(visible(store,user,collection,row),'Không tìm thấy dữ liệu hoặc bạn không có quyền truy cập.',404);return row;}
 export function audit(store,user,action,collection,row,detail=''){
   const auditOwner=collection==='users'&&row?.id===user.id ? ownerId(user)??user.id : ownerId(user);
   store.put('audits',{id:id('audit'),ownerId:auditOwner,propertyId:row?.propertyId||(collection==='properties'?row?.id:undefined),actorId:user.id,actorName:user.name,action,collection,recordId:row?.id,detail,changes:store.changeFields(collection,row?.id)});
+}
+/** A notice about something the tenant did. Only the landlord receives it. */
+function notifyLandlord(store,user,row,title,body,kind,links={}){
+  const owner=ownerId(user);
+  store.put('notifications',{id:id('not'),ownerId:owner,propertyId:row.propertyId,roomId:row.roomId,recipientUserId:owner,title,body,kind,readBy:[],...links});
+}
+/** The tenant sends photos only, so a refused set needs a new photo from them. */
+export function askForNewMeterPhoto(store,row,reason){
+  if(row.source==='owner'||!row.tenantId)return;
+  store.put('notifications',{id:id('not'),ownerId:row.ownerId,propertyId:row.propertyId,roomId:row.roomId,tenantId:row.tenantId,kind:'general',readBy:[],
+    title:`Cần chụp lại ảnh công tơ ${row.utility==='electric'?'điện':'nước'} kỳ ${row.period}`,body:reason+'\nHãy gửi ảnh mới trong mục Điện & nước.'});
 }
 function notifyTicketParty(store,user,ticket,body){
   const recipient=user.role==='tenant'?ticket.ownerId:store.get('tenants',ticket.tenantId)?.userId;
@@ -271,6 +301,7 @@ function checkFile(store,user,key,scope={},purpose='attachment'){
   if(row.tenant_id)must(row.tenant_id===scope.tenantId,'Tệp đính kèm riêng không thể chia sẻ sang hồ sơ khác.',403);
 }
 function checkMoveIn(store,contract,row){
+  must(contract.status!=='cancelled','Hợp đồng đã hủy, không lập biên bản nhận phòng.',409);
   const start=contract.currentRoomFrom||contract.startDate;
   must(contract.roomId===row.roomId&&contract.tenantId===row.tenantId&&row.date>=start&&row.date<=contract.endDate,
     'Biên bản nhận phòng phải thuộc đúng phòng và thời gian thuê.',409);
@@ -380,6 +411,12 @@ function normalize(store,user,collection,input,existing){
         row.status='occupied';row.maintenanceDuringStay=true;
       }
       if(row.status!=='occupied'&&row.status!=='handover')row.maintenanceDuringStay=false;
+      if(existing){
+        const changed=row.status!==existing.status||!!row.maintenanceDuringStay!==!!existing.maintenanceDuringStay;
+        row.statusReason=changed?text(input.statusReason||'','Lý do đổi trạng thái',0,500):existing.statusReason;
+        if(row.status==='archived'&&existing.status!=='archived')
+          must(!store.list('contracts',row.ownerId).some(c=>c.roomId===row.id&&c.status==='scheduled'),'Phòng có hợp đồng đã xác nhận chờ hiệu lực. Hãy xử lý hợp đồng đó trước khi ngừng sử dụng phòng.',409);
+      }
       if(row.zone)must((store.get('properties',row.propertyId)?.zones||'').split('\n').includes(row.zone),'Khu/dãy không thuộc cơ sở đã chọn.');
       must(/^[\p{L}\p{N}_-]{1,20}$/u.test(row.code),'Mã phòng gồm 1–20 chữ, số, dấu gạch, không có khoảng trắng.');must(row.area>0&&row.capacity>=1&&row.capacity<=30,'Diện tích phải lớn hơn 0; sức chứa từ 1 đến 30.');
       const duplicate=store.list('rooms',row.ownerId).find(r=>r.propertyId===row.propertyId&&r.code.toLowerCase()===row.code.toLowerCase()&&r.id!==row.id);must(!duplicate,'Mã phòng đã tồn tại trong cơ sở này.',409);
@@ -462,16 +499,20 @@ function normalize(store,user,collection,input,existing){
         row.discontinuedFrom=existing.discontinuedFrom||nextBillingPeriod(today());
         row.status='active';
       }
-      const registered=v=>v.status==='pending'||vehicleAppliesInPeriod(v,month);
+      const registered=v=>(v.status==='pending'||vehicleAppliesInPeriod(v,month))&&store.get('tenants',v.tenantId)?.status!=='left';
       const plateKey=v=>v.plate.replaceAll(/\W/g,'').toLowerCase();
       must(!registered(row)||!store.list('vehicles',row.ownerId).some(v=>v.id!==row.id&&registered(v)&&plateKey(v)===plateKey(row)),'Biển số xe đã được đăng ký.',409);
       break;
     }
-    case 'amenities':must((row.maxMinutes??0)<=1440,'Thời lượng tối đa không vượt 1440 phút.');must(row.capacity>=1&&row.capacity<=100,'Sức chứa tiện ích từ 1 đến 100.');break;
+    case 'amenities':must((row.maxMinutes??0)<=1440,'Thời lượng tối đa không vượt 1440 phút.');must(row.capacity>=1&&row.capacity<=100,'Sức chứa tiện ích từ 1 đến 100.');
+      if(row.openFrom||row.openUntil)must(clockTime.test(row.openFrom||'')&&clockTime.test(row.openUntil||'')&&row.openFrom<row.openUntil,'Giờ mở cửa cần đủ giờ bắt đầu và kết thúc theo dạng 08:30.');
+      break;
     case 'bookings':{
       const amenity=reference(store,user,'amenities',row.amenityId);must(amenity.active,'Tiện ích tạm ngừng nhận đăng ký.');must(!row.propertyId||row.propertyId===amenity.propertyId,'Tiện ích không thuộc cơ sở.');row.propertyId=amenity.propertyId;
       if(user.role==='landlord')must(row.tenantId,'Vui lòng chọn người thuê đăng ký tiện ích.');
-      must(/^([01]\d|2[0-3]):[0-5]\d$/.test(row.startTime)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(row.endTime)&&row.startTime<row.endTime,'Khoảng thời gian đăng ký không hợp lệ.');
+      must(clockTime.test(row.startTime)&&clockTime.test(row.endTime)&&row.startTime<row.endTime,'Khoảng thời gian đăng ký không hợp lệ.');
+      const inHours=(start,end)=>!amenity.openFrom||start>=amenity.openFrom&&end<=amenity.openUntil;
+      must(inHours(row.startTime,row.endTime),`Tiện ích mở cửa từ ${amenity.openFrom} đến ${amenity.openUntil}.`);
       if(user.role==='tenant'){
         const day=today();
         const time=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'});
@@ -491,7 +532,7 @@ function normalize(store,user,collection,input,existing){
       }
       if(!available(row.startTime,row.endTime)){
         const starts=[...new Set([row.endTime,...bookings.map(b=>b.endTime)])].filter(t=>t>row.startTime).sort();
-        const next=starts.find(t=>minutes(t)+duration<1440&&available(t,hhmm(minutes(t)+duration)));
+        const next=starts.find(t=>minutes(t)+duration<1440&&inHours(t,hhmm(minutes(t)+duration))&&available(t,hhmm(minutes(t)+duration)));
         const suggestion=next?' Khung giờ còn trống: '+next+'–'+hhmm(minutes(next)+duration)+'.':' Vui lòng chọn ngày khác.';
         const own=bookings.some(b=>b.tenantId===row.tenantId&&b.startTime<row.endTime&&b.endTime>row.startTime);
         must(false,(own?'Người thuê đã có lịch trùng giờ cho tiện ích này.':'Tiện ích đã đủ lượt đăng ký trong thời gian này.')+suggestion,409);
@@ -652,7 +693,10 @@ function insertRecord(store,user,collection,input){
   if(collection==='charges')refreshLinkedDraftCharge(store,saved);
   if(collection==='readings'&&saved.confirmed)syncReadingAlerts(store,user,saved);
   if(collection==='bookings')notify(store,user,saved,'Đã xác nhận đăng ký tiện ích',store.get('amenities',saved.amenityId).name+' · '+saved.date+' '+saved.startTime+' – '+saved.endTime,'general');
-  if(collection==='tickets'&&saved.contractId)store.put('notifications',{id:id('not'),ownerId:saved.ownerId,propertyId:saved.propertyId,recipientUserId:saved.ownerId,title:'Đề nghị hợp đồng mới',body:saved.title,kind:'contract',readBy:[]});
+  if(collection==='tickets'){
+    if(saved.contractId)notifyLandlord(store,user,saved,'Đề nghị hợp đồng mới',saved.title,'contract',{ticketId:saved.id});
+    else notifyLandlord(store,user,saved,saved.invoiceId?'Yêu cầu rà soát hóa đơn mới':'Yêu cầu hỗ trợ mới','Phòng '+roomCode(store,saved.roomId)+' · '+saved.title,'support',{ticketId:saved.id});
+  }
   if(collection==='issues'){
     store.put('notifications',{id:'issue_notice_'+saved.id,ownerId:saved.ownerId,propertyId:saved.propertyId,roomId:saved.roomId,recipientUserId:saved.ownerId,issueId:saved.id,title:'Phiếu sửa chữa mới',body:saved.title,kind:'maintenance',readBy:[]});
   }
@@ -688,7 +732,8 @@ export function updateRecord(store,user,collection,key,input){
     const contracts=store.list('contracts',user.id).filter(c=>c.propertyId===key&&['active','terminating','scheduled'].includes(c.status));
     if(contracts.length)must(false,'Cần kết thúc các hợp đồng trước khi lưu trữ cơ sở. '+contracts.map(c=>c.id+' (phòng '+(store.get('rooms',c.roomId)?.code||c.roomId)+')').join(', '));
   }
-  const saved=store.put(collection,row);if(collection==='invoices')assignInvoiceCharges(store,saved);audit(store,user,'update',collection,saved);
+  const saved=store.put(collection,row);if(collection==='invoices')assignInvoiceCharges(store,saved);
+  audit(store,user,'update',collection,saved,collection==='rooms'&&saved.statusReason!==existing.statusReason?saved.statusReason:'');
   if(collection==='charges')refreshLinkedDraftCharge(store,saved);
   if(collection==='readings'&&(existing.confirmed||saved.confirmed))syncReadingAlerts(store,user,saved);
   return saved;
@@ -723,6 +768,7 @@ export function deleteRecord(store,user,collection,key,input={}){
   if(collection==='charges')refreshLinkedDraftCharge(store,row,true);
   store.remove(collection,key);audit(store,user,'delete',collection,row);return {ok:true};
 }
+const roomCode=(store,roomId)=>roomId&&store.get('rooms',roomId)?.code||'đã lưu trữ';
 function notify(store,user,row,title,body,kind='general'){
   return store.put('notifications',{id:id('not'),ownerId:ownerId(user),propertyId:row.propertyId,roomId:row.roomId,tenantId:row.tenantId,title,body,kind,readBy:[]});
 }
@@ -840,11 +886,22 @@ function supplementaryAmounts(settlement){
   const items=settlement.deductions.filter(item=>item.excess).map(item=>({damageId:item.damageId,name:item.label,quantity:1,rate:item.excess,amount:item.excess,evidenceFileId:item.evidenceFileId}));
   return {items,total:settlement.excessAmount};
 }
+// Shown while the tenant can still open the documents of this tenancy.
+const keepCopies='Khi chủ trọ đóng lượt thuê, tài khoản sẽ tách khỏi nơi ở này. Hãy tải hóa đơn, biên nhận và hợp đồng cần giữ trước đó.';
+/** Parking, bookings and repairs awaiting the tenant end together with the tenancy. */
+function endTenantServices(store,user,tenantId){
+  const own=collection=>store.list(collection,ownerId(user)).filter(row=>row.tenantId===tenantId);
+  for(const vehicle of own('vehicles'))if(vehicle.status!=='inactive')store.put('vehicles',{...vehicle,status:'inactive'});
+  for(const booking of own('bookings'))if(booking.status==='confirmed'&&booking.date>today())store.put('bookings',{...booking,status:'cancelled'});
+  for(const issue of own('issues'))if(issue.status==='resolved')
+    store.put('issues',{...issue,status:'closed',history:[...(issue.history||[]),{status:'closed',actorId:user.id,at:now(),reason:'Lượt thuê đã kết thúc'}]});
+}
 function completeCheckout(store,user,contract){
   must(!store.list('contracts',ownerId(user)).some(other=>other.id!==contract.id&&other.roomId===contract.roomId&&other.status==='active'),'Phòng đã có lượt thuê khác; không thể hoàn tất lại biên bản cũ.',409);
   const saved=store.put('contracts',{...contract,status:'ended',endedAt:now()});
   const room=reference(store,user,'rooms',contract.roomId);store.put('rooms',{...room,status:room.maintenanceDuringStay?'maintenance':'vacant',maintenanceDuringStay:false});
   const tenant=reference(store,user,'tenants',contract.tenantId);store.put('tenants',{...tenant,status:'left',occupantStatus:'left',moveOutDate:today(),memberProfiles:roomMembers(tenant).map(m=>({...m,status:'left',moveOutDate:m.moveOutDate||today()}))});
+  endTenantServices(store,user,tenant.id);
   return saved;
 }
 function handoverAssets(store,owner,roomId){
@@ -870,6 +927,30 @@ function endContract(store,user,contract,input){
   const saved=store.put('contracts',{...contract,status:'terminating',terminationRequestedAt:now(),terminationApprovedBy:user.id,agreedEndDate,terminationReason:reason,moveOutId:handover.id});
   notify(store,user,saved,'Đã duyệt chấm dứt hợp đồng','Ngày trả phòng đã thống nhất: '+agreedEndDate,'contract');
   const room=reference(store,user,'rooms',contract.roomId);store.put('rooms',{...room,status:'handover'});
+  return saved;
+}
+/**
+ * UC20. A confirmed contract can be withdrawn until its start date. Nobody has
+ * moved in, so there is no handover: the room is free again and the deposit is
+ * split the way both sides agreed. From the start date on, UC22 applies.
+ */
+function cancelContract(store,user,contract,input){
+  const reason=text(input.reason,'Lý do hủy',3,2000);
+  const refund=number(input.refundAmount??0,'Số tiền hoàn cọc'),kept=number(input.keptAmount??0,'Số tiền cọc giữ lại');
+  if(contract.status==='cancelled'&&contract.cancelReason===reason&&contract.cancelRefund===refund&&contract.cancelKept===kept)return contract;
+  must(contract.status==='scheduled','Chỉ hủy được hợp đồng đang chờ hiệu lực.',409);
+  must(contract.startDate>today(),'Đã đến ngày bắt đầu thuê. Hãy kết thúc hợp đồng theo thủ tục trả phòng.',409);
+  const held=heldDeposit(store,user,contract.id),vnd=value=>value.toLocaleString('vi-VN')+'đ';
+  must(refund+kept===held,held?`Số hoàn và số giữ lại phải cộng đúng ${vnd(held)} tiền cọc đang giữ.`:'Hợp đồng không còn tiền cọc đang giữ.',409);
+  const entry={ownerId:user.id,propertyId:contract.propertyId,roomId:contract.roomId,date:today()};
+  const note='Hủy hợp đồng trước ngày thuê: '+reason;
+  for(const [type,amount] of [['deduction',kept],['refund',refund]])
+    if(amount)store.put('deposits',{...entry,id:id('dep'),tenantId:contract.tenantId,contractId:contract.id,type,amount,note});
+  if(refund)store.put('transactions',{...entry,id:id('txn'),type:'expense',category:'Hoàn tiền cọc',amount:refund,description:'Hoàn tiền cọc khi hủy hợp đồng '+contract.id,source:'contract_cancellation',sourceId:contract.id});
+  const saved=store.put('contracts',{...contract,status:'cancelled',cancelledAt:now(),cancelledBy:user.id,cancelReason:reason,cancelRefund:refund,cancelKept:kept});
+  audit(store,user,'contract-cancel','contracts',saved,reason);
+  notify(store,user,saved,'Hợp đồng đã hủy trước ngày thuê',`Hợp đồng phòng ${roomCode(store,contract.roomId)} bắt đầu ngày ${contract.startDate} đã được hủy.\nLý do: ${reason}`+
+    (held?`\nTiền cọc: hoàn ${vnd(refund)}, giữ lại ${vnd(kept)}.`:''),'contract');
   return saved;
 }
 export function contractSnapshot(store,contract){
@@ -965,7 +1046,12 @@ function refreshLinkedDraftCharge(store,charge,removed=false){
   if(target?.finalInvoice&&charge.sourceId&&!charge.finalDraftId)store.put('charges',{...charge,finalDraftId:target.id});
 }
 function invoiceServices(store,user,input,room,tenant,contract,billPeriod){
-  const vehicles=store.list('vehicles',user.id).filter(vehicle=>vehicle.tenantId===tenant.id&&vehicle.roomId===room.id&&vehicleAppliesInPeriod(vehicle,billPeriod));
+  // After a room transfer both rooms can have a bill for the month. Parking goes on the first one.
+  const lease=store.get('contracts',contract.id),rooms=new Set([lease.roomId,...(lease.roomPeriods||[]).map(part=>part.roomId)]);
+  const parked=rooms.size<2?new Set():new Set(store.list('invoices',user.id)
+    .filter(bill=>bill.id!==input.id&&bill.contractId===lease.id&&bill.roomId!==room.id&&bill.period===billPeriod&&bill.status!=='cancelled')
+    .flatMap(bill=>(bill.serviceItems||[]).map(line=>line.serviceId)));
+  const vehicles=store.list('vehicles',user.id).filter(vehicle=>vehicle.tenantId===tenant.id&&rooms.has(vehicle.roomId)&&vehicleAppliesInPeriod(vehicle,billPeriod)&&!parked.has('vehicle:'+vehicle.id));
   const original=input.id&&store.get('invoices',input.id);
   const adjustingIssued=original?.status==='issued'&&original.ownerId===user.id&&original.roomId===room.id&&original.tenantId===tenant.id&&original.period===billPeriod;
   const originalIds=new Set(adjustingIssued?(original.serviceItems||[]).map(line=>line.serviceId):[]);
@@ -1016,17 +1102,60 @@ export function generatePeriodInvoices(store,user,input){
   must(user.role==='landlord','Chỉ chủ trọ được lập hóa đơn.',403);
   const property=reference(store,user,'properties',input.propertyId),billPeriod=period(input.period);
   must(!property.archived,'Cơ sở đã lưu trữ.');
-  const contracts=store.list('contracts',user.id).filter(c=>c.propertyId===property.id&&c.status==='active'&&(c.currentRoomFrom||c.startDate).slice(0,7)<=billPeriod&&c.endDate.slice(0,7)>=billPeriod);
-  const results=[];
+  return {period:billPeriod,results:draftInvoices(store,user,periodContracts(store,user,property.id,billPeriod),billPeriod)};
+}
+function periodContracts(store,user,propertyId,billPeriod){
+  return store.list('contracts',user.id).filter(c=>c.propertyId===propertyId&&c.status==='active'&&(c.currentRoomFrom||c.startDate).slice(0,7)<=billPeriod&&c.endDate.slice(0,7)>=billPeriod);
+}
+const isPeriodicBill=invoice=>!invoice.settlementId&&!invoice.finalInvoice&&!invoice.recoveryOf;
+function draftInvoices(store,user,contracts,billPeriod){
+  const results=[],billed=store.list('invoices',user.id).filter(i=>i.period===billPeriod&&i.status!=='cancelled'&&isPeriodicBill(i));
   for(const contract of contracts){
-    const prior=store.list('invoices',user.id).find(i=>i.roomId===contract.roomId&&i.period===billPeriod&&i.status!=='cancelled'&&!i.settlementId&&!i.finalInvoice&&!i.recoveryOf);
+    const prior=billed.find(i=>i.roomId===contract.roomId);
     if(prior){results.push({roomId:contract.roomId,id:prior.id,status:'existing'});continue;}
     try{
       const draft=createRecord(store,user,'invoices',{roomId:contract.roomId,contractId:contract.id,period:billPeriod});
       results.push({roomId:contract.roomId,id:draft.id,status:'created'});
     }catch(error){if(!(error instanceof HttpError))throw error;results.push({roomId:contract.roomId,status:'pending',reason:error.message});}
   }
-  return {period:billPeriod,results};
+  return results;
+}
+/**
+ * UC32 on a schedule. From the billing day on, prepare drafts for rooms that have
+ * enough data and tell the landlord which rooms do not. Later passes pick those
+ * rooms up, and a missed day is made good. A room that already has a bill for the
+ * period, even a cancelled one, belongs to the landlord and is left alone.
+ */
+export function prepareBillingDrafts(store,user){
+  const date=today(),thisMonth=date.slice(0,7);
+  const lastMonth=new Date(Date.parse(thisMonth+'-01')-86400000).toISOString().slice(0,7);
+  const localDay=value=>new Date(value).toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'});
+  for(const config of store.list('settings',user.id)){
+    const property=store.get('properties',config.propertyId);
+    if(!config.billingDay||!property||property.archived)continue;
+    for(const billPeriod of [lastMonth,thisMonth]){
+      const key='billing_'+property.id+'_'+billPeriod,existing=store.get('notifications',key);
+      const billingDate=billPeriod+'-'+String(config.billingDay).padStart(2,'0');
+      // Last month only continues while it still has rooms waiting for data.
+      if(date<billingDate||billPeriod===lastMonth&&existing?.phase!=='pending')continue;
+      const billed=store.list('invoices',user.id).filter(i=>i.period===billPeriod&&isPeriodicBill(i));
+      const due=periodContracts(store,user,property.id,billPeriod).filter(c=>(c.currentRoomFrom||c.startDate)<=billingDate&&
+        (!c.createdAt||localDay(c.createdAt)<=billingDate)&&!billed.some(i=>i.roomId===c.roomId&&(i.status!=='cancelled'||i.tenantId===c.tenantId)));
+      const results=draftInvoices(store,user,due,billPeriod),pending=results.filter(r=>r.status==='pending');
+      const draftedRoomIds=[...new Set([...(existing?.draftedRoomIds||[]),...results.filter(r=>r.status==='created').map(r=>r.roomId)])];
+      if(!existing&&!draftedRoomIds.length&&!pending.length)continue;
+      const phase=pending.length?'pending':'ready',shown=pending.slice(0,20);
+      const body=[draftedRoomIds.length?`${property.name}: đã lập ${draftedRoomIds.length} hóa đơn nháp kỳ ${billPeriod}. Hãy kiểm tra trước khi phát hành.`
+          :`${property.name}: chưa lập hóa đơn nháp tự động nào cho kỳ ${billPeriod}.`,
+        ...(pending.length?[`Còn ${pending.length} phòng chưa lập được:`,...shown.map(r=>`• Phòng ${roomCode(store,r.roomId)}: ${r.reason}`),
+          ...(pending.length>shown.length?[`• và ${pending.length-shown.length} phòng khác.`]:[]),
+          'Khi phòng có đủ chỉ số, Trozy tự lập nháp ở lần kiểm tra kế tiếp. Bạn cũng có thể lập tay trong mục Hóa đơn.']:[])].join('\n');
+      if(existing?.phase===phase&&existing.body===body)continue;
+      store.put('notifications',{...existing,id:key,ownerId:user.id,propertyId:property.id,recipientUserId:user.id,draftedRoomIds,body,phase,
+        title:pending.length?`Còn phòng chưa lập được hóa đơn kỳ ${billPeriod}`:`Đã lập hóa đơn nháp kỳ ${billPeriod}`,
+        kind:'invoice',automatic:true,readBy:existing?.phase===phase?existing.readBy:[]});
+    }
+  }
 }
 export function calculateInvoice(store,user,input){
   must(user.role==='landlord','Chỉ chủ trọ được lập hóa đơn.',403);
@@ -1190,7 +1319,7 @@ export function performAction(store,user,name,input){
 }
 function runAction(store,user,name,input){
   if(name.startsWith('privacy-'))return privacyAction(store,user,name.slice(8),input);
-  const ownerActions=['reading-finalize','reading-unlock','contract-activate','contract-renew','contract-end','tenancy-close','invoice-preview','invoice-draft','invoice-issue','invoice-adjust','invoice-cancel','payment-record','payment-refund','payment-apply-credit','credit-refund','credit-apply','deposit-record','invite-tenant','meter-replace','notification-send','payment-confirm-transfer','payment-reject-transfer','debt-reminder-send','deposit-settlement-create','deposit-settlement-revise','deposit-settlement-refund'];
+  const ownerActions=['reading-finalize','reading-unlock','contract-activate','contract-renew','contract-end','contract-cancel','tenancy-close','invoice-preview','invoice-draft','invoice-issue','invoice-adjust','invoice-cancel','payment-record','payment-refund','payment-apply-credit','credit-refund','credit-apply','deposit-record','invite-tenant','meter-replace','notification-send','payment-confirm-transfer','payment-reject-transfer','debt-reminder-send','deposit-settlement-create','deposit-settlement-revise','deposit-settlement-refund'];
   if(ownerActions.includes(name))must(user.role==='landlord','Chỉ chủ trọ được thực hiện thao tác này.',403);
   let row,saved;
   switch(name){
@@ -1232,6 +1361,7 @@ function runAction(store,user,name,input){
       saved=store.put('contracts',{...row,endDate:input.endDate,rent,terms,addenda:[...(row.addenda||[]),addendum],version:row.version+1,acceptedAt:null,acceptedBy:null,acceptedVersion:null,versions:[...(row.versions||[]),contractSnapshot(store,row)]});audit(store,user,name,'contracts',saved);resolveContractRequest(store,user,saved,'renew','Đã gia hạn hợp đồng đến '+saved.endDate);notify(store,user,saved,'Hợp đồng đã được gia hạn',`Thời hạn mới đến ${input.endDate}.`,'contract');return saved;
     }
     case 'contract-end':row=getRecord(store,user,'contracts',input.id);if(row.status==='terminating'&&row.moveOutId)return row;saved=endContract(store,user,row,input);resolveContractRequest(store,user,saved,'move_out','Đã duyệt đề nghị trả phòng và mở hồ sơ bàn giao.');audit(store,user,name,'contracts',saved);return saved;
+    case 'contract-cancel':return cancelContract(store,user,getRecord(store,user,'contracts',input.id),input);
     case 'contract-accept':{
       row=getRecord(store,user,'contracts',input.id);must(user.role==='tenant'&&row.tenantId===user.tenant_id,'Chỉ người thuê liên kết được xác nhận hợp đồng.',403);
       must(row.status==='active','Hợp đồng chưa có hiệu lực.');
@@ -1301,6 +1431,7 @@ function runAction(store,user,name,input){
       must(!store.list('payments',user.id).some(p=>p.invoiceId===row.id&&p.kind==='transfer_report'&&p.status==='pending'),
         'Hóa đơn có báo chuyển khoản đang chờ. Hãy đối soát tại mục Thanh toán trước khi hủy.',409);
       const reason=text(input.reason,'Lý do hủy',5,1000);saved=store.put('invoices',{...row,status:'cancelled',cancelReason:reason,cancelledAt:now()});for(const charge of store.list('charges',user.id).filter(item=>item.invoiceId===row.id||item.finalDraftId===row.id))store.put('charges',{...charge,invoiceId:null,finalDraftId:null});audit(store,user,name,'invoices',saved,reason);
+      if(row.status==='issued'&&!row.recoveryOf)notify(store,user,saved,'Đã hủy hóa đơn',`Hóa đơn ${saved.id} kỳ ${saved.period} đã hủy, bạn không cần thanh toán hóa đơn này. Lý do: ${reason}`,'invoice');
       if(row.recoveryOf)notify(store,user,saved,'Đã hủy phiếu truy thu',`Phiếu truy thu ${saved.id} kỳ ${saved.period} đã hủy. Lý do: ${reason}`,'invoice');
       return saved;
     }
@@ -1326,7 +1457,7 @@ function runAction(store,user,name,input){
       must(row.status==='issued'&&row.paid<row.total,'Hóa đơn không còn công nợ.');
       const amount=number(input.amount??(row.total-row.paid),'Số tiền đã chuyển',{min:1});date(input.date||today(),'Ngày chuyển khoản');
       saved=store.put('payments',{id:id('pay'),ownerId:ownerId(user),propertyId:row.propertyId,roomId:row.roomId,tenantId:row.tenantId,invoiceId:row.id,kind:'transfer_report',status:'pending',amount,appliedAmount:0,creditAmount:0,method:'transfer',date:input.date||today(),note:String(input.note||'').slice(0,1000),reportRequestId:requestId,reportedAt:now(),reportedBy:user.id,reportedDate:input.date||today(),reportedAmount:amount,reportedBalance:row.total-row.paid,reportedVersion:row.version||1});
-      const landlord=store.account(user.landlord_id);if(landlord)store.put('notifications',{id:id('not'),ownerId:ownerId(user),propertyId:row.propertyId,roomId:row.roomId,tenantId:row.tenantId,recipientUserId:user.landlord_id,title:'Người thuê báo đã chuyển khoản',body:`Phòng ${row.roomId} báo chuyển ${amount.toLocaleString('vi-VN')}đ cho hóa đơn ${row.id}. Vui lòng đối chiếu tài khoản ngân hàng.`,kind:'invoice',readBy:[]});
+      const landlord=store.account(user.landlord_id);if(landlord)store.put('notifications',{id:id('not'),ownerId:ownerId(user),propertyId:row.propertyId,roomId:row.roomId,tenantId:row.tenantId,recipientUserId:user.landlord_id,title:'Người thuê báo đã chuyển khoản',body:`Phòng ${roomCode(store,row.roomId)} báo chuyển ${amount.toLocaleString('vi-VN')}đ cho hóa đơn ${row.id}. Vui lòng đối chiếu tài khoản ngân hàng.`,kind:'invoice',readBy:[]});
       audit(store,user,name,'payments',saved);return saved;
     }
     case 'payment-correct':{
@@ -1350,13 +1481,8 @@ function runAction(store,user,name,input){
       const otherApplied=invoice.paid-appliedAmount(receipt);
       const delta=amount-receipt.amount;
       const applied=delta>=0?appliedAmount(receipt)+Math.min(delta,invoice.total-invoice.paid):Math.min(amount,appliedAmount(receipt));
-      if(!invoice.recoveryOf&&applied<appliedAmount(receipt)){
-        const lease=invoice.contractId?store.get('contracts',invoice.contractId):
-          store.list('contracts',user.id).find(c=>c.tenantId===invoice.tenantId&&c.roomId===invoice.roomId&&
-            c.startDate?.slice(0,7)<=invoice.period&&invoice.period<=(c.agreedEndDate||c.endDate)?.slice(0,7));
-        const settled=lease&&(lease.status==='ended'||store.list('depositSettlements',user.id)
-          .some(s=>s.contractId===lease.id&&s.status==='refunded'));
-        must(!settled,'Không thể tăng công nợ trên hóa đơn đã quyết toán. Nếu cần thu thêm, hãy lập phiếu truy thu từ hóa đơn cuối sau khi đóng hợp đồng.',409);
+      if(applied<appliedAmount(receipt)){
+        must(!isSettledBill(store,user,invoice),'Không thể tăng công nợ trên hóa đơn đã quyết toán. Nếu cần thu thêm, hãy lập phiếu truy thu từ hóa đơn cuối sau khi đóng hợp đồng.',409);
       }
       const creditAmount=amount-applied;
       const usedCredit=store.list('payments',user.id).filter(p=>p.creditSourceId===receipt.id).reduce((total,p)=>total-(p.creditAmount||0),0);
@@ -1411,6 +1537,7 @@ function runAction(store,user,name,input){
       const amount=number(input.amount,'Số tiền hoàn',{min:1}),method=input.method||'transfer';must(['cash','transfer'].includes(method),'Phương thức hoàn tiền không hợp lệ.');date(input.date||today(),'Ngày hoàn');const note=text(input.note||input.reason,'Lý do hoàn tiền',3,2000),entries=[];
       if(input.invoiceId){
         row=getRecord(store,user,'invoices',input.invoiceId);must(row.status==='issued','Hóa đơn không ở trạng thái phát hành.');checkPaymentIdentity(store,row);must(amount<=row.paid,'Số tiền hoàn vượt số tiền đã phân bổ vào hóa đơn.');
+        must(!isSettledBill(store,user,row),'Lượt thuê đã quyết toán nên không thể hoàn tiền từ hóa đơn này, vì hóa đơn sẽ còn nợ trở lại. Nếu đã trả tiền cho người thuê, hãy ghi một khoản chi trong Sổ thu chi.',409);
         checkFinancialDuplicate(store,user,'payments',{kind:'refund',invoiceId:row.id,amount,date:input.date||today()},input);
         const entry=store.put('payments',{id:id('pay'),ownerId:user.id,propertyId:row.propertyId,roomId:row.roomId,tenantId:row.tenantId,invoiceId:row.id,kind:'refund',refundSource:'invoice',amount,appliedAmount:-amount,creditAmount:0,method,date:input.date||today(),note});entries.push(entry);
         saved=store.put('invoices',{...row,paid:row.paid-amount});checkPaymentIdentity(store,saved);
@@ -1448,7 +1575,7 @@ function runAction(store,user,name,input){
       store.put('meters',{...old,replacedBy:replacement.id});
       for(const submission of store.list('meterSubmissions',user.id).filter(s=>s.roomId===row.roomId&&s.period===periodKey&&s.utility===row.utility&&['pending','processing','approved'].includes(s.status))){
         const updated=store.put('meterSubmissions',{...submission,priorStatus:submission.status,status:'rejected',version:(submission.version||0)+1,reviewNote:'Công tơ đã thay. Cần gửi ảnh của thiết bị mới.',supersededByMeterId:replacement.id});
-        audit(store,user,'meter-replace','meterSubmissions',updated);
+        audit(store,user,'meter-replace','meterSubmissions',updated);askForNewMeterPhoto(store,updated,updated.reviewNote);
       }
       if(periodReading){const oldKey=row.utility==='electric'?'electricOld':'waterOld',newKey=row.utility==='electric'?'electricNew':'waterNew';store.put('readings',{...periodReading,reviewVersion:(periodReading.reviewVersion??0)+1,[oldKey]:initialReading,[newKey]:initialReading,[utilityKey+'PhotoFileId']:null,meterSubmissionIds:Object.fromEntries(Object.entries(periodReading.meterSubmissionIds||{}).filter(([utility])=>utility!==row.utility)),reviewedUtilities:(periodReading.reviewedUtilities||[]).filter(u=>u!==row.utility),manualUtilities:(periodReading.manualUtilities??(periodReading.reviewedUtilities?[]:['electric','water'])).filter(u=>u!==row.utility),meterBreakdown:[...(periodReading.meterBreakdown||[]).filter(item=>item.utility!==row.utility),...periodSegments]});}
       audit(store,user,name,'meters',old,{replacementId:replacement.id});audit(store,user,name,'meters',store.get('meters',replacement.id),{replacesId:row.id});return {old:store.get('meters',row.id),replacement:store.get('meters',replacement.id)};
@@ -1497,7 +1624,7 @@ function runAction(store,user,name,input){
       const bill=supplementaryDraft(store,user,proposal);
       saved=store.put('depositSettlements',{...proposal,excessInvoiceId:bill?.id||null});
       audit(store,user,name,'depositSettlements',saved);
-      notify(store,user,saved,'Đề nghị quyết toán tiền cọc','Vui lòng kiểm tra khoản khấu trừ, số tiền vượt cọc và số tiền hoàn.','general');
+      notify(store,user,saved,'Đề nghị quyết toán tiền cọc','Vui lòng kiểm tra khoản khấu trừ, số tiền vượt cọc và số tiền hoàn. '+keepCopies,'general');
       return saved;
     }
     case 'tenancy-close':{
@@ -1533,7 +1660,7 @@ function runAction(store,user,name,input){
         store.put('deposits',{id:id('dep'),ownerId:user.id,propertyId:row.propertyId,roomId:row.roomId,tenantId:row.tenantId,contractId:row.contractId,type:'refund',amount,date:dateValue,note:`Hoàn cọc theo quyết toán ${row.id}`,settlementId:row.id,method});
         store.put('transactions',{id:id('txn'),ownerId:user.id,propertyId:row.propertyId,roomId:row.roomId,type:'expense',category:'Hoàn tiền cọc',amount,date:dateValue,description:`Hoàn tiền cọc theo quyết toán ${row.id}`,source:'deposit_settlement',sourceId:row.id});
       }
-      saved=store.put('depositSettlements',{...row,status:'refunded',refundOutcome:amount?'refunded':'no_refund_due',refundReference:String(input.reference||'').slice(0,200),refundMethod:amount?method:null,refundDate:dateValue,refundedAt:now(),refundedBy:user.id});audit(store,user,name,'depositSettlements',saved);notify(store,user,row,'Đã hoàn tiền cọc',`Chủ trọ đã ghi nhận hoàn ${amount.toLocaleString('vi-VN')}đ theo quyết toán.`,'general');return saved;
+      saved=store.put('depositSettlements',{...row,status:'refunded',refundOutcome:amount?'refunded':'no_refund_due',refundReference:String(input.reference||'').slice(0,200),refundMethod:amount?method:null,refundDate:dateValue,refundedAt:now(),refundedBy:user.id});audit(store,user,name,'depositSettlements',saved);notify(store,user,row,'Đã hoàn tiền cọc',`Chủ trọ đã ghi nhận hoàn ${amount.toLocaleString('vi-VN')}đ theo quyết toán. ${keepCopies}`,'general');return saved;
     }
     case 'deposit-settlement-respond':{
       must(user.role==='tenant','Chỉ người thuê liên kết mới được phản hồi đề nghị quyết toán.',403);row=store.get('depositSettlements',input.id);must(row&&row.ownerId===ownerId(user)&&row.tenantId===user.tenant_id&&row.status==='pending_tenant','Không tìm thấy đề nghị quyết toán cần phản hồi.',404);
@@ -1541,7 +1668,7 @@ function runAction(store,user,name,input){
       if(input.decision==='accept')requireDamageAllocation(store,store.get('contracts',row.contractId),row.deductions||[]);
       if(input.decision==='accept'){saved=store.put('depositSettlements',{...row,status:'accepted',tenantConfirmedAt:now(),tenantNote:String(input.note||'').slice(0,1000)});}
       else{saved=store.put('depositSettlements',{...row,status:'disputed',tenantNote:text(input.note||'','Ý kiến chưa đồng ý',5,1000),tenantRespondedAt:now()});}
-      audit(store,user,name,'depositSettlements',saved);notify(store,user,row,input.decision==='accept'?'Người thuê đã xác nhận quyết toán':'Người thuê có ý kiến về quyết toán',saved.tenantNote||'Người thuê đã xác nhận đề nghị quyết toán.','general');return saved;
+      audit(store,user,name,'depositSettlements',saved);notifyLandlord(store,user,row,input.decision==='accept'?'Người thuê đã xác nhận quyết toán':'Người thuê có ý kiến về quyết toán','Phòng '+roomCode(store,row.roomId)+' · '+(saved.tenantNote||'Người thuê đã xác nhận đề nghị quyết toán.'),'general');return saved;
     }
     case 'deposit-record':{
       row=getRecord(store,user,'contracts',input.contractId);must(['receipt','deduction','refund'].includes(input.type),'Loại giao dịch cọc không hợp lệ.');if(input.type==='receipt')must(['active','draft','scheduled'].includes(row.status),'Lượt thuê đã kết thúc; không nhận thêm cọc.');const amount=number(input.amount,'Số tiền',{min:1});const balance=heldDeposit(store,user,row.id);
@@ -1582,8 +1709,18 @@ function runAction(store,user,name,input){
       }
       if(input.status==='closed'){if(input.rating!==undefined)extra.rating=number(input.rating,'Đánh giá',{min:1});must(!extra.rating||extra.rating<=5,'Đánh giá từ 1 đến 5.');}
       saved=store.put('issues',{...row,...extra,status:input.status,history:[...(row.history||[]),{status:input.status,actorId:user.id,at:now(),resolution:extra.resolution,reason:extra.reason,category:extra.category,priority:extra.priority}]});
+      // Nobody is left to confirm the repair once the tenancy is over.
+      if(input.status==='resolved'&&store.get('tenants',row.tenantId)?.status==='left')
+        saved=store.put('issues',{...saved,status:'closed',history:[...saved.history,{status:'closed',actorId:user.id,at:now(),reason:'Lượt thuê đã kết thúc'}]});
       if(input.status==='resolved'&&extra.cost>0&&input.recordExpense===true&&!row.expenseId){const transaction=store.put('transactions',{id:id('txn'),ownerId:ownerId(user),propertyId:row.propertyId,roomId:row.roomId,type:'expense',category:'Bảo trì',amount:extra.cost,date:today(),description:`Sửa chữa: ${row.title}`,source:'issue',sourceId:row.id});saved=store.put('issues',{...saved,expenseId:transaction.id});}
-      audit(store,user,name,'issues',saved);notify(store,user,saved,'Cập nhật yêu cầu sửa chữa',`Yêu cầu “${row.title}” đã được cập nhật.`,'maintenance');return saved;
+      audit(store,user,name,'issues',saved);
+      if(user.role==='landlord')notify(store,user,saved,'Cập nhật yêu cầu sửa chữa',`Yêu cầu “${row.title}” ${{progress:row.status==='resolved'?'được mở lại để xử lý tiếp.':'đã được tiếp nhận.',rejected:'không được tiếp nhận. Lý do: '+extra.reason,resolved:'đã sửa xong. Hãy kiểm tra và xác nhận.'}[input.status]}`,'maintenance');
+      else{
+        const reopened=input.status==='progress';
+        notifyLandlord(store,user,saved,reopened?'Người thuê mở lại phiếu sửa chữa':'Người thuê đã xác nhận sửa xong',
+          'Phòng '+roomCode(store,row.roomId)+' · '+row.title+(reopened?' · Lý do: '+extra.reason:extra.rating?' · Đánh giá '+extra.rating+'/5':''),'maintenance',{issueId:row.id});
+      }
+      return saved;
     }
     case 'handover-feedback':{
       row=getRecord(store,user,'handovers',input.id);
@@ -1686,14 +1823,21 @@ function runAction(store,user,name,input){
       row=getRecord(store,user,'tickets',input.id);must(!row.cancelledAt,'Đề nghị đã rút. Hãy tạo đề nghị mới.',409);
       must(['open','progress','resolved'].includes(input.status),'Trạng thái không hợp lệ.');
       must(user.role==='landlord'||(row.status==='resolved'&&input.status==='open'),'Bạn chỉ được mở lại yêu cầu đã giải quyết.',403);
+      const rejected=input.rejected===true;
+      must(!rejected||user.role==='landlord'&&input.status==='resolved','Chỉ chủ trọ được từ chối yêu cầu.',403);
       if(row.status===input.status)return row;
-      saved=store.put('tickets',{...row,status:input.status});
-      notifyTicketParty(store,user,saved,{open:'Yêu cầu đã được mở lại.',progress:'Yêu cầu đang được xử lý.',resolved:'Yêu cầu đã được giải quyết.'}[input.status]);
-      audit(store,user,name,'tickets',saved);return saved;
+      const reason=rejected?text(input.reason,'Lý do từ chối',3,2000):input.reason?text(input.reason,'Lý do',1,2000):'';
+      const outcome=(rejected?'Yêu cầu không được chấp nhận.':{open:'Yêu cầu đã được mở lại.',progress:'Yêu cầu đang được xử lý.',resolved:'Yêu cầu đã được giải quyết.'}[input.status])+(reason?' Lý do: '+reason:'');
+      saved=store.put('tickets',{...row,status:input.status,rejectedAt:rejected?now():null,
+        messages:reason?[...(row.messages||[]),{id:id('msg'),authorId:user.id,authorName:user.name,body:outcome,createdAt:now()}]:row.messages});
+      notifyTicketParty(store,user,saved,outcome);
+      audit(store,user,name,'tickets',saved,reason);return saved;
     case 'invite-tenant':{
-      row=getRecord(store,user,'tenants',input.id);must(!row.userId,'Hồ sơ đã liên kết với tài khoản.');const inviteCode=id('INV').slice(4).toUpperCase();saved=store.put('tenants',{...row,inviteCode,inviteExpiresAt:Date.now()+7*86400000});audit(store,user,name,'tenants',saved);return {inviteCode,expiresAt:saved.inviteExpiresAt};
+      row=getRecord(store,user,'tenants',input.id);must(!row.userId,'Hồ sơ đã liên kết với tài khoản.');must(row.status!=='left','Người thuê đã rời phòng. Lập hợp đồng mới cho hồ sơ này và kích hoạt trước khi mời lại.',409);const inviteCode=id('INV').slice(4).toUpperCase();saved=store.put('tenants',{...row,inviteCode,inviteExpiresAt:Date.now()+7*86400000});audit(store,user,name,'tenants',saved);return {inviteCode,expiresAt:saved.inviteExpiresAt};
     }
-    case 'booking-cancel':row=getRecord(store,user,'bookings',input.id);must(row.status==='confirmed','Lượt đăng ký đã hủy.');saved=store.put('bookings',{...row,status:'cancelled'});audit(store,user,name,'bookings',saved);return saved;
+    case 'booking-cancel':row=getRecord(store,user,'bookings',input.id);must(row.status==='confirmed','Lượt đăng ký đã hủy.');saved=store.put('bookings',{...row,status:'cancelled'});audit(store,user,name,'bookings',saved);
+      if(user.role==='landlord')notify(store,user,saved,'Chủ trọ đã hủy lịch tiện ích',(store.get('amenities',row.amenityId)?.name||'Tiện ích')+' · '+row.date+' '+row.startTime+' – '+row.endTime);
+      return saved;
     default:fail(404,'Không tìm thấy thao tác nghiệp vụ.');
   }
 }
@@ -1720,13 +1864,6 @@ export function generateReminders(store,user){
     const daysUntil=Math.round((Date.parse(contract.endDate+'T00:00:00Z')-midnight)/86400000);
     if(contract.status!=='active'||daysUntil>days){if(store.get('notifications',key))store.remove('notifications',key);continue;}
     notice(key,contract,daysUntil<0?'Hợp đồng đã đến ngày kết thúc':'Hợp đồng sắp kết thúc','Hợp đồng kết thúc ngày '+contract.endDate+'. Vui lòng trao đổi về gia hạn hoặc kế hoạch bàn giao.','contract',contract.endDate+':'+(daysUntil<0?'expired':'upcoming'));
-  }
-  for(const ticket of listCandidates(store,user,'tickets').filter(allowed)){
-    if(!['progress','resolved'].includes(ticket.status))continue;
-    const key='rem_ticket_'+ticket.id,phase=String(ticket.status)+':'+String(ticket.updatedAt||ticket.createdAt||'');
-    const title=ticket.status==='resolved'?'Yêu cầu hỗ trợ đã được xử lý':'Yêu cầu hỗ trợ đang được tiếp nhận';
-    const body=`Yêu cầu “${ticket.title}” của phòng ${ticket.roomId||''} đã chuyển sang trạng thái ${ticket.status==='resolved'?'đã giải quyết':'đang xử lý'}. Vui lòng mở mục Yêu cầu hỗ trợ để xem cập nhật.`;
-    notice(key,ticket,title,body,'general',phase);
   }
 }
 export function previewImport(store,user,input){

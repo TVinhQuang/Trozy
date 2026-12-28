@@ -84,6 +84,24 @@ describe('Vòng đời thuê, biểu mẫu hợp đồng và nhắc hạn', () =
     expect(store.get('tenants', 't1').status).toBe('pending');
     expect(store.list('notifications')).toContainEqual(expect.objectContaining({ recipientUserId: owner.id, body: expect.stringMatching(/sức chứa/) }));
   });
+  it('UC20 · hủy được đến hết ngày trước ngày thuê, sau đó phải làm thủ tục trả phòng', () => {
+    scheduleMoveIn();
+    const cancel = () => performAction(store, owner, 'contract-cancel', { id: 'c1', reason: 'Người thuê đổi ý' });
+    vi.setSystemTime(new Date('2026-11-03T05:00:00Z'));
+    expect(cancel).toThrow(/thủ tục trả phòng/);
+    // 23:30 on 2 November in Vietnam.
+    vi.setSystemTime(new Date('2026-11-02T16:30:00Z'));
+    expect(cancel()).toMatchObject({ status: 'cancelled', cancelReason: 'Người thuê đổi ý', cancelRefund: 0, cancelKept: 0 });
+    expect(store.list('deposits')).toEqual([]);
+    expect(store.list('transactions')).toEqual([]);
+    vi.setSystemTime(new Date('2026-11-03T05:00:00Z'));
+    applyDueContracts(store, owner);
+    expect(store.get('contracts', 'c1').status).toBe('cancelled');
+    expect(store.get('rooms', 'r1').status).toBe('vacant');
+    expect(store.get('tenants', 't1').status).toBe('pending');
+    store.put('handovers', { ...scope, id: 'ho', contractId: 'c1', type: 'move_in', date: '2026-11-03', status: 'draft', condition: 'Tốt' });
+    expect(() => confirm(owner)).toThrow(/đã hủy/);
+  });
   it('UC50 · cần cả hai bên xác nhận để lấy chỉ số mở đầu', () => {
     handover();
     expect(() => confirm(renter)).toThrow(/Chủ trọ cần xác nhận/);

@@ -27,11 +27,14 @@ export async function deliverMail(env, kind, message) {
 }
 
 import {acceptsNotice,queueReminderSql,reminderMailId} from '../shared/notification-preferences.mjs';
+import {noticeRecipients} from '../backend/notice-recipients.mjs';
 
-export function queueNotification(env, notification, recipients) {
-  return recipients.filter(person=>person.email && person.enabled).map(person=>
+/** Mail rows for the notices this request adds. Reminders are queued per phase below. */
+export function queueNewNotices(env,store) {
+  if(!mailConfigured(env))return [];
+  return store.created('notifications').filter(notice=>!notice.automatic).flatMap(notice=>noticeRecipients(store,notice).map(person=>
     env.DB.prepare('INSERT OR IGNORE INTO notification_mail_outbox(id,notification_id,owner_id,user_id,email,created_at) VALUES(?,?,?,?,?,?)')
-      .bind(id('nmail'),notification.id,notification.ownerId,person.userId,person.email,now()));
+      .bind(id('nmail'),notice.id,notice.ownerId,person.userId,person.email,now())));
 }
 
 export function queueAutomaticReminders(env,store,owner){
@@ -49,16 +52,18 @@ export function queueAutomaticReminders(env,store,owner){
   }
   return writes;
 }
-export async function deliverQueuedNotifications(env) {
+// A request sends its new mail at once. Retries wait for the hourly run.
+export async function deliverQueuedNotifications(env,{freshOnly=false}={}) {
   if (!mailConfigured(env)) return;
   // A claim expires after an interrupted invocation. Recheck the recipient and
   // preference at dispatch so account changes never forward private notices.
   const due = await env.DB.prepare(`SELECT q.*,r.data,u.email AS current_email,u.tenant_id,u.notification_preferences,t.data AS tenant_data
     FROM notification_mail_outbox q LEFT JOIN records r ON r.collection='notifications' AND r.id=q.notification_id AND r.owner_id=q.owner_id
-    LEFT JOIN users u ON u.id=q.user_id AND u.verified=1 AND (u.landlord_id=q.owner_id OR (u.role='landlord' AND u.id=q.owner_id))
+    LEFT JOIN users u ON u.id=q.user_id AND u.verified=1 AND (u.landlord_id=q.owner_id OR (u.role='landlord' AND u.id=q.owner_id)
+      OR json_extract(r.data,'$.source')='account-release')
     LEFT JOIN records t ON t.owner_id=q.owner_id AND t.collection='tenants' AND t.id=u.tenant_id
-    WHERE q.attempts<3 AND (q.status IN ('queued','failed') OR (q.status='sending' AND q.claimed_at<unixepoch()-600))
-    ORDER BY q.created_at LIMIT 3`).all();
+    WHERE ${freshOnly?"q.attempts=0 AND q.status='queued'":"q.attempts<3 AND (q.status IN ('queued','failed') OR (q.status='sending' AND q.claimed_at<unixepoch()-600))"}
+    ORDER BY q.created_at LIMIT 6`).all();
   for (const item of due.results) {
     const claim = await env.DB.prepare(`UPDATE notification_mail_outbox SET status='sending',attempts=attempts+1,claimed_at=unixepoch()
       WHERE id=? AND attempts=? AND status=?`).bind(item.id,item.attempts,item.status).run();
@@ -68,7 +73,9 @@ export async function deliverQueuedNotifications(env) {
       const prefs=JSON.parse(item.notification_preferences || '{}');
       const notice=item.data&&JSON.parse(item.data);
       const tenant=item.tenant_data&&JSON.parse(item.tenant_data);
-      const authorized=item.user_id===item.owner_id||tenant?.userId===item.user_id&&
+      // The farewell notice is sent after its account was detached.
+      const farewell=notice?.source==='account-release'&&notice.recipientUserId===item.user_id;
+      const authorized=item.user_id===item.owner_id||farewell||tenant?.userId===item.user_id&&
         (notice?.tenantId?notice.tenantId===tenant.id:tenant.status==='active'&&tenant.propertyId===notice?.propertyId&&
           (!notice.roomIds?.length||notice.roomIds.includes(tenant.roomId))&&(!notice.roomId||notice.roomId===tenant.roomId));
       const samePhase=!notice?.automatic||item.id===reminderMailId(notice,item.user_id);

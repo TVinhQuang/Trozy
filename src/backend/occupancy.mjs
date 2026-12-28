@@ -54,6 +54,8 @@ function apply(store,user,record,view){
   store.put('contracts',{...contract,roomId:primaryRoom.id,roomCode:primaryRoom.code,propertyId:primaryRoom.propertyId,propertyName:newProperty.name,address:newProperty.address,
     currentRoomFrom:repMoves?view.date:roomStart,roomPeriods:periods,version:info.version,terms:contract.terms+'\n'+view.terms,versions:[...(contract.versions||[]),contractSnapshot(store,contract)],acceptedAt:null,acceptedBy:null,acceptedVersion:null});
   store.put('tenants',{...source,memberProfiles:primaryMembers,members:primaryMembers.filter(m=>!['left','pending'].includes(m.status)).map(m=>m.name).join('\n'),propertyId:primaryRoom.propertyId,roomId:primaryRoom.id,moveInDate:repMoves?view.date:source.moveInDate,occupancyHistory:[...(source.occupancyHistory||[]),info]});
+  if(repMoves)for(const vehicle of store.list('vehicles',user.id))if(vehicle.tenantId===source.id&&vehicle.status!=='inactive')
+    store.put('vehicles',{...vehicle,roomId:newRoom.id,propertyId:newRoom.propertyId});
   if(view.otherContract){
     const draft=getRecord(store,user,'contracts',view.otherContract.id),rep=members.find(m=>m.id===draft.tenantId),splitMembers=members.filter(m=>!['left','pending'].includes(m.status)&&m.id!==rep.id&&movingIds.has(m.id)!==repMoves);
     store.put('tenants',{...rep,id:rep.id,ownerId:user.id,roomId:splitRoom.id,propertyId:splitRoom.propertyId,status:'active',moveInDate:view.date,memberProfiles:splitMembers,members:splitMembers.map(m=>m.name).join('\n'),occupancyHistory:[{...info,documentIds:[]} ]});

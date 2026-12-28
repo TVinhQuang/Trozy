@@ -23,16 +23,33 @@ SELECT r.rowid AS seq,r.collection,r.id,r.data FROM rooms CROSS JOIN records r I
   WHERE r.owner_id=? AND r.collection='readings' AND json_extract(r.data,'$.roomId')=rooms.room
 ORDER BY seq`;
 
-export async function openOwnerStore(env, user, {includeFiles=true,tenantBootstrap=false}={}) {
+// D1 bills every scanned row. Name the collections a read needs, or the ones it
+// leaves out. Each query stays on one index range, so skipped rows are not read.
+const ownerRows='SELECT rowid AS seq,collection,id,data FROM records INDEXED BY records_owner WHERE owner_id=?';
+function ownerRecordsQuery(owner,only,without) {
+  if(only) return only.length
+    ? {sql:`${ownerRows} AND collection IN (${only.map(()=>'?').join(',')}) ORDER BY seq`,params:[owner,...only]}
+    : {sql:'SELECT collection,id,data FROM records WHERE 0',params:[]};
+  const skipped=[...without].sort(),parts=[],params=[];
+  for(let i=0;i<=skipped.length;i++) {
+    parts.push(ownerRows+(i?' AND collection>?':'')+(i<skipped.length?' AND collection<?':''));
+    params.push(owner,...skipped.slice(Math.max(0,i-1),i+1));
+  }
+  return {sql:parts.join(' UNION ALL ')+' ORDER BY seq',params};
+}
+
+// Business rules only append to the activity log, so it is loaded on request.
+export async function openOwnerStore(env, user, {includeFiles=true,tenantBootstrap=false,only,without=['audits']}={}) {
   if (!/^[\da-f]{64}$/i.test(env.TROZY_DATA_KEY || '')) fail(503,'Chưa cấu hình khóa dữ liệu Trozy.');
   const owner = ownerId(user) || user.id;
   const db = env.DB;
   const find = (sql, ...params) => db.prepare(sql).bind(...params);
   const scoped=tenantBootstrap&&user.role==='tenant'&&user.tenant_id&&user.landlord_id;
+  const wanted=ownerRecordsQuery(owner,only,without);
   const [revision, records, files, accounts] = await db.batch([
     find('SELECT version FROM owner_revisions WHERE owner_id=?', owner),
     scoped ? find(tenantDashboardSQL,owner,user.tenant_id,owner,owner,user.tenant_id,owner)
-      : find('SELECT collection,id,data FROM records WHERE owner_id=? ORDER BY rowid', owner),
+      : find(wanted.sql,...wanted.params),
     includeFiles ? find("SELECT * FROM files WHERE owner_id=? AND state='ready'", owner) : find('SELECT id FROM files WHERE 0'),
     find('SELECT id,name,email,role,tenant_id,landlord_id,notification_preferences FROM users WHERE id=? OR landlord_id=?',owner,owner),
   ]);
@@ -61,9 +78,15 @@ export async function openOwnerStore(env, user, {includeFiles=true,tenantBootstr
   const decoded = new Map();
   let changes = new Map();
 
+  // Fail loudly: an unloaded collection must never look like an empty one.
+  function requireLoaded(collection) {
+    if(!scoped&&(only?!only.includes(collection):without.includes(collection)))
+      throw new Error('Collection not loaded for this request: '+collection);
+  }
   function get(collection,key) {
     const ref=collection+'/'+key;
     if(changes.has(ref)) return structuredClone(changes.get(ref));
+    requireLoaded(collection);
     if(!initial.has(ref)) return null;
     if(!decoded.has(ref)) decoded.set(ref,codec.decode(initial.get(ref)));
     return structuredClone(decoded.get(ref));
@@ -77,6 +100,7 @@ export async function openOwnerStore(env, user, {includeFiles=true,tenantBootstr
     get, version,
     list(collection,requestedOwner) {
       if(requestedOwner && requestedOwner!==owner) return [];
+      requireLoaded(collection);
       const keys=new Set(collectionKeys.get(collection));
       const prefix=collection+'/';
       for(const key of changes.keys())if(key.startsWith(prefix))keys.add(key.slice(prefix.length));
@@ -89,6 +113,7 @@ export async function openOwnerStore(env, user, {includeFiles=true,tenantBootstr
       return saved;
     },
     remove(collection,key) { changes.set(collection+'/'+key,null); },
+    created:collection=>[...changes].filter(([ref,row])=>row&&ref.startsWith(collection+'/')&&!initial.has(ref)).map(([,row])=>row),
     changeFields(collection,key) {
       const ref=collection+'/'+key;
       if(!changes.has(ref)||!auditFields[collection]) return [];
@@ -105,7 +130,12 @@ export async function openOwnerStore(env, user, {includeFiles=true,tenantBootstr
     },
     hasPropertyFile:(id,property)=>id===owner && files.results.some(f=>f.property_id===property),
     async commit(extra=[]) {
-      if(!changes.size&&!extra.length) return;
+      // Access logs and mail queues are not business changes. Moving the revision
+      // for them would reload every open tab and reject someone else's save.
+      if(!changes.size) {
+        if(extra.length) await db.batch(extra);
+        return;
+      }
       const statements=[find(`INSERT INTO owner_revisions(owner_id,version) VALUES(?,1)
         ON CONFLICT(owner_id) DO UPDATE SET version=CASE WHEN version=? THEN version+1 ELSE -1 END`,owner,version)];
       for(const [ref,row] of changes) {

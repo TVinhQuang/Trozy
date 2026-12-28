@@ -7,7 +7,7 @@ export function exportSnapshot(store,user,input){
   if(user.role!=='landlord')fail(403,'Chỉ chủ trọ được xuất dữ liệu cơ sở.');
   const property=getRecord(store,user,'properties',input.propertyId);
   if(!['backup','export'].includes(input.operation)||!Array.isArray(input.collections)||!input.collections.length||input.collections.some(c=>!COLLECTIONS.includes(c)))fail(400,'Chọn nghiệp vụ và loại dữ liệu hợp lệ.');
-  const scoped=dataFor(store,user);
+  const scoped=dataFor(store,user,{audits:true});
   const data={};
   for(const c of [...new Set(input.collections)].sort()){
     const rows=scoped[c].filter(r=>(c==='properties'?r.id:r.propertyId)===property.id);

@@ -10,6 +10,7 @@ export function safeUser(user) { return {id:user.id,name:user.name,email:user.em
 
 export const auditFields={
     assets:'code name assetType roomId status warrantyDate note',
+    rooms:'code zone floor area capacity price status maintenanceDuringStay statusReason amenities',vehicles:'plate roomId fee parkingSpot status discontinuedFrom',
     contracts:'roomId tenantId status startDate endDate agreedEndDate rent deposit terms version acceptedVersion',
     services:'name rate unit active effectiveFrom roomIds contractIds',settings:'billingDay invoiceNote contractTerms electricMethod waterMethod electricRate waterRate electricFixedFee waterFixedFee electricPersonRate waterPersonRate effectiveFrom notificationDays anomalyThreshold bankName bankBin',
     invoices:'period status total paid rent adjustment dueDate version items finalInvoice checkoutPeriod finalPeriodReason remainingChargesConfirmed recoveryOf recoveryReason',payments:'invoiceId kind status amount appliedAmount creditAmount date method',

@@ -71,12 +71,21 @@ Các bước dưới đây dành cho một bản cài mới. Tạo một bản s
 
 Chủ trọ chọn **Tạo tài khoản chủ trọ** trên trang đăng nhập hoặc mở [trang đăng ký](https://trozy.nhom11.workers.dev/?action=register-landlord). Trozy giữ yêu cầu email trong 7 ngày. Khi có kênh gửi thư, liên kết có hiệu lực 24 giờ và dùng một lần. Người giữ hộp thư tự điền tên, điện thoại và đặt mật khẩu để đăng nhập vào khu quản lý riêng. Email cũ đã có tài khoản vẫn đăng nhập như trước.
 
-Khi dịch vụ thư tạm ngừng, yêu cầu mới nằm trong bảng D1 `landlord_signups`. Lịch hàng giờ thử gửi tối đa 5 yêu cầu đang chờ mỗi lượt, dùng `TROZY_PUBLIC_URL` làm địa chỉ của liên kết. Có thể yêu cầu lại trên trang đăng ký sau 10 phút. Chạy migration `0003_landlord_signups.sql` trước khi phát hành phiên bản này. Chọn một trong hai kênh gửi thư sau.
+Khi dịch vụ thư tạm ngừng, yêu cầu mới nằm trong bảng D1 `landlord_signups`. Lịch hàng giờ thử gửi tối đa 5 yêu cầu đang chờ mỗi lượt, dùng `TROZY_PUBLIC_URL` làm địa chỉ của liên kết. Có thể yêu cầu lại trên trang đăng ký sau 10 phút. Chạy đủ migration, gồm `0007_tenant_stays.sql`, trước khi phát hành phiên bản này. Chọn một trong hai kênh gửi thư sau.
 
 - Với Brevo, dùng địa chỉ gửi đã xác minh của nhóm, đặt `BREVO_API_KEY` và `MAIL_FROM` bằng `npm run cf -- secret put <tên>`, rồi thử đăng ký với một hộp thư nhóm kiểm soát. OTP đặt lại mật khẩu có hiệu lực 10 phút. [API email giao dịch của Brevo](https://developers.brevo.com/reference/send-transac-email)
-- Nếu nhóm có dịch vụ thư riêng chạy trên Workers, có thể thêm Service Binding tên `MAILER`. Worker gọi nội bộ `POST /auth` với `to`, `kind` và `url` hoặc `otp`. Với thông báo do chủ trọ gửi, `POST /notification` nhận `id`, `to`, `subject`, `text` và có thể có `attachment` dạng `{name, content}` với nội dung base64. Trả HTTP 2xx khi nhận thành công. Lịch hàng giờ gửi tối đa ba email thông báo đã xếp hàng mỗi lượt, tối đa ba lần thử cho mỗi email.
+- Nếu nhóm có dịch vụ thư riêng chạy trên Workers, có thể thêm Service Binding tên `MAILER`. Worker gọi nội bộ `POST /auth` với `to`, `kind` và `url` hoặc `otp`. Với thông báo trong ứng dụng, `POST /notification` nhận `id`, `to`, `subject`, `text` và có thể có `attachment` dạng `{name, content}` với nội dung base64. Trả HTTP 2xx khi nhận thành công. Email của thông báo mới được gửi ngay sau thao tác tạo ra nó, tối đa sáu email mỗi lượt. Lịch hàng giờ gửi phần còn lại và thử lại email lỗi, tối đa ba lần cho mỗi email.
 
 Với B03, Worker dùng Gemini Vision cho ảnh công tơ mới. Worker giữ ảnh gốc trong KV, kiểm tra định dạng và kích thước, bỏ siêu dữ liệu khỏi bản gửi. Khi không thể chuẩn bị bản gửi, chủ trọ kiểm tra thủ công hoặc yêu cầu chụp lại. Chủ trọ kiểm tra ảnh trước khi lưu. Đặt `TROZY_METER_VISION_ENABLED=off` nếu chỉ muốn xác minh thủ công. Xem [quy trình công tơ](METER-READER.md).
+
+## Lịch chạy nền
+
+`wrangler.jsonc` khai báo hai lịch theo giờ UTC. Lịch ở phút 15 chạy toàn bộ việc: gửi thư đang chờ, dọn tệp tải lên dở dang, nhắc hạn và lập hóa đơn nháp. Lịch ở phút 0, 30 và 45 chỉ nhắc hạn và lập hóa đơn nháp.
+
+- Mỗi lượt xử lý tối đa 4 chủ trọ, tương ứng 384 lượt mỗi ngày. Mỗi chủ trọ được xử lý khi sang ngày mới hoặc khi dữ liệu thay đổi. Chủ trọ không có thay đổi không bị đọc lại dữ liệu.
+- Lịch cũng tách tài khoản người thuê đã trả phòng và tất toán. [Điều kiện tách](requirements/FEATURE-COVERAGE.md#tách-tài-khoản-khi-trả-phòng--quyết-định-ngày-28122026)
+- Một chủ trọ gặp lỗi được thử lại ở lượt sau và không chặn những người còn lại. Lượt có lỗi hiện là thất bại trong nhật ký Cloudflare.
+- Từ ngày lập hóa đơn của mỗi cơ sở, hệ thống lập nháp cho phòng đủ dữ liệu và gửi chủ trọ một thông báo liệt kê phòng còn thiếu cùng lý do. Phòng được lập nháp ở lượt sau khi đã đủ dữ liệu.
 
 ## Gemini
 
