@@ -417,6 +417,15 @@ tbody tr:hover { background: var(--surface-hover); }
 .toast>span { width: 30px; height: 30px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: var(--success-bg); color: var(--success); }
 .toast p { flex: 1; min-width: 0; font-size: .8125rem; overflow-wrap: anywhere; }
 .toast-error>span { color: var(--danger); background: var(--danger-bg); }
+/* Above the assistant button, and above an open dialog so the news is not missed. */
+.live-notices { position: fixed; right: 24px; bottom: 84px; z-index: 95; width: min(380px,calc(100vw - 32px)); display: flex; flex-direction: column-reverse; gap: 10px; pointer-events: none; }
+.live-notice { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border: 1px solid var(--primary-border); border-radius: 12px; background: var(--surface); box-shadow: 0 10px 40px #27314225; pointer-events: auto; animation: live-notice-in .2s ease-out; }
+.live-notice-icon { width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: var(--primary); color: var(--accent-text); }
+.live-notice>div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.live-notice strong { font-size: .9375rem; }
+.live-notice p { margin: 4px 0 10px; color: var(--muted); font-size: .875rem; white-space: pre-line; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+@keyframes live-notice-in { from { opacity: 0; transform: translateY(12px); } }
+@media (max-width: 700px) { .live-notices { top: 12px; right: 16px; bottom: auto; flex-direction: column; } }
 
 /* Operations */
 .issue-board { display: grid; grid-template-columns: repeat(4,minmax(245px,1fr)); overflow-x: auto; gap: 18px; padding-bottom: 8px; min-width: 0; overscroll-behavior-x: contain; }
@@ -685,7 +694,7 @@ tbody tr:hover { background: var(--surface-hover); }
 }
 @media print {
   body { background: white; }
-  .sidebar, .workspace-chrome, .topbar, .scopebar, .app-footer, .main-content, .toast, .form-actions { display: none !important; }
+  .sidebar, .workspace-chrome, .topbar, .scopebar, .app-footer, .main-content, .toast, .live-notices, .form-actions { display: none !important; }
   .main-content:has(.report-print) { display: block !important; max-width: none; margin: 0; padding: 0; }
   .report-print .header-actions, .report-print .report-filters { display: none !important; }
   .report-print .card { box-shadow: none; overflow: visible; break-inside: auto; }

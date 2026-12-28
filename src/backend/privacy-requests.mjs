@@ -21,9 +21,9 @@ function subject(store,row){
   const person=row.personId===tenant.id?tenant:roomMembers(tenant).find(m=>m.id===row.personId);
   return {tenant,person};
 }
-function notify(store,row,recipient,title,body){
+function notify(store,user,row,recipient,title,body){
   store.put('notifications',{id:id('notice'),ownerId:row.ownerId,propertyId:row.propertyId,tenantId:row.tenantId,
-    recipientUserId:recipient,kind:'general',privacyRequestId:row.id,title,body,readBy:[]});
+    recipientUserId:recipient,actorId:user.id,kind:'general',privacyRequestId:row.id,title,body,readBy:[]});
 }
 function submit(store,user,input){
   const online=user.role==='tenant',kind=input.kind??'delete';
@@ -46,7 +46,7 @@ function submit(store,user,input){
   const row=store.put('privacyRequests',{id:id('privacy'),ownerId:tenant.ownerId,propertyId:tenant.propertyId,tenantId:tenant.id,personId,
     subjectName:person.name,...(kind==='copy'?{kind}:{}),source,requesterName,requestedBy:user.id,fields,status:'pending'});
   audit(store,user,'privacy-submit','privacyRequests',row);
-  if(online)notify(store,row,row.ownerId,'Yêu cầu xóa dữ liệu mới','Mở Cài đặt → Dữ liệu để kiểm tra yêu cầu '+row.id+'.');
+  if(online)notify(store,user,row,row.ownerId,'Yêu cầu xóa dữ liệu mới','Mở Cài đặt → Dữ liệu để kiểm tra yêu cầu '+row.id+'.');
   return publicPrivacyRequest(row,user.role);
 }
 function reviewInput(row,input){
@@ -119,11 +119,11 @@ function finish(store,user,row,status,extra={}){
   const saved=store.put('privacyRequests',{...row,review:null,fingerprint:null,status,finishedAt:now(),finishedBy:user.id,...extra});
   audit(store,user,'privacy-'+status,'privacyRequests',saved,[requestStatus(saved),(saved.copiedFields||saved.deletedFields||[]).map(f=>requestFields(saved)[f]).join(', '),row.kind==='copy'&&'Người yêu cầu '+row.requesterName].filter(Boolean).join(' · '));
   const message=requestStatus(saved)+'. Mã yêu cầu '+row.id+'.';
-  notify(store,saved,row.ownerId,'Kết quả xử lý yêu cầu dữ liệu',message);
-  if(row.source==='linked')notify(store,saved,row.requestedBy,'Kết quả yêu cầu dữ liệu của bạn',message+' Xem chi tiết trong Tài khoản.');
+  notify(store,user,saved,row.ownerId,'Kết quả xử lý yêu cầu dữ liệu',message);
+  if(row.source==='linked')notify(store,user,saved,row.requestedBy,'Kết quả yêu cầu dữ liệu của bạn',message+' Xem chi tiết trong Tài khoản.');
   // The account holder learns about a copy even when somebody else asked for it.
   const holder=saved.copiedFields?.length&&row.personId===row.tenantId&&store.get('tenants',row.tenantId)?.userId;
-  if(holder)notify(store,saved,holder,'Chủ trọ đã xuất bản sao dữ liệu của bạn','Theo yêu cầu của '+row.requesterName+'. Mã yêu cầu '+row.id+'.');
+  if(holder)notify(store,user,saved,holder,'Chủ trọ đã xuất bản sao dữ liệu của bạn','Theo yêu cầu của '+row.requesterName+'. Mã yêu cầu '+row.id+'.');
   return publicPrivacyRequest(saved,user.role);
 }
 export function privacyAction(store,user,action,input){

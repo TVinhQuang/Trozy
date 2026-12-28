@@ -17,6 +17,7 @@ import { Modal } from './ui';
 import { PastStays, TenantLinkAccount } from './tenant-link';
 import { useTenantUpdates } from './tenant-updates';
 import { useMeterOwnerUpdates } from './meter-owner-updates';
+import { LiveNotices, noticePage } from './live-notices';
 import { useWorkspaceShell } from './workspace-shell';
 import { allNav } from './navigation';
 import { QuickNavigation, SecondaryNavigation } from './workspace-navigation';
@@ -217,6 +218,7 @@ export default function App({initial}:{initial?:Promise<Bootstrap>}={}){
       <footer className="app-footer"><InstallWelcome key={user.id} userId={user.id}/><span>© 2026 Trozy. Chăm chút không gian sống.</span></footer>
     </div>
     {safePage!=='assistant'&&<button inert={mobile&&narrow} className="assistant-fab" onClick={()=>navigate('assistant')}><Sparkles size={18}/>Hỏi Trozy</button>}
+    <LiveNotices key={user.id+':'+(user.tenantId||'')} user={user} notices={bootstrap.data.notifications} onOpen={row=>{if(user.role==='landlord'&&row.propertyId)setPropertyId(row.propertyId);navigate(...noticePage(row));}}/>
     {toast&&<div className={`toast toast-${toast.kind}`} role={toast.kind==='error'?'alert':'status'}><span>{toast.kind==='success'?<Check size={18}/>:<X size={18}/>}</span><p>{toast.message}</p><button className="icon-button" onClick={()=>setToast(null)} aria-label="Đóng thông báo"><X size={15}/></button></div>}
 
     {propertyManager&&user.role==='landlord'&&<PropertyManager mode={propertyManager} onClose={closePropertyManager} onSelect={id=>setRequestedProperty({userId:user.id,id})}/>}

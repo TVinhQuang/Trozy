@@ -430,7 +430,12 @@ test('cloud tenant submits a 4 MiB image, owner reviews, unrelated owner cannot 
   const review={decision:'approve',version:ownerInbox.records.find(r=>r.id===sub.id).version,value:123,imageChecked:true,note:'Đã đối chiếu ảnh gốc.'};
   assert.equal((await request('t','/meter/submissions/'+sub.id+'/review',review)).status,403);
   assert.equal((await request('o','/meter/submissions/'+sub.id+'/review',{...review,imageChecked:false})).status,400);
+  const watched=async()=>(await (await request('t','/tenant/updates')).json()).revision,before=await watched();
   assert.equal((await request('o','/meter/submissions/'+sub.id+'/review',review)).status,200);
+  // The tenant's open screen notices the decision, which never states the reading itself.
+  assert.notEqual(await watched(),before);
+  const told=(await (await request('t','/bootstrap')).json()).data.notifications.find(row=>row.meterSubmissionId===sub.id);
+  assert.match(told.title,/^Đã xác minh ảnh công tơ/);assert.doesNotMatch(told.title+told.body,/123/);
   sql.prepare('UPDATE files SET expires_at=1 WHERE id=?').run(file.id);
   assert.equal((await request('o','/files/'+file.id)).status,410);
   const bootstrap=await (await request('o','/bootstrap')).json();
